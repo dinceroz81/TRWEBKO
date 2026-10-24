@@ -238,3 +238,5 @@ export type ServerPacket =
       npcName: string;
       reply: string;
     };
+
+export * from "./world";

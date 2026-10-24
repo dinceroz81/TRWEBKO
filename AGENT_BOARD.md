@@ -16,6 +16,7 @@ Kural: işe başlarken satırı "Devam" yap, bitince "Bitti" yap. Kullanıcıya 
 | Faz 5.3 İstemci Ses, Radar, Skill İkonları ve Giriş UI (`client/src/audio/SoundEffects.ts`, `client/src/ui/MinimapUi.ts`, `client/src/ui/AuthUi.ts`, `client/src/ui/CombatUi.ts`, `client/src/main.ts`) | Antigravity | Bitti (test edildi) |
 | Faz 5.4 ComfyUI Görsel Entegrasyonu: Skill PNG İkonları (`CombatUi.ts`), Taş Zemin Dokusu (`tex_ground_stone.png`) ve Alacakaranlık Gökyüzü Kubbesi (`tex_sky_dusk.png`) (`ArenaScene.ts`) | Antigravity | Bitti (test edildi) |
 | Faz 6 & 7 (M2 & M5): Gerçek Moradon Haritası (`MoradonWorld.ts`) + İskelet/GLB Yükleyici (`AnimatedEntityController.ts`) + Eklem Animasyonlu Rig (`CharacterRig.ts`) + Partikül VFX (`VfxManager.ts`) + ACES/Bloom Post-Process (`ArenaScene.ts`) | Antigravity | Bitti (test edildi) |
+| M2/M5 Google AI 2D Varlık Üretimi (`client/public/assets/gen/**`, `docs/ASSET_LICENSES.md`) + `models/ai/manifest.json` 3D Sahne/Karakter Bağlama | Antigravity | Devam |
 | Faz 8: Sunucu Yaratık AI (Worm/Kecoon/Lycan spawn, aggro, XP/Level, Loot kutusu) ve `ARENA_RADIUS` genişletme (`server/src/monsters.ts`, `packages/shared`) | Claude | Bekliyor (`cloud/accounts` sonrası) |
 
 ## İş Paylaşımı Planı (kota tasarrufu: Claude yalnızca zor/kritik işlerde)
