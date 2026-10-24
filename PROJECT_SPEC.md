@@ -78,11 +78,11 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 - [x] **4.3 Sunucu-İstemci Envanter & Anvil Paket Entegrasyonu (`Claude`):**
   - `server/src/inventory.ts` ile `REQUEST_INVENTORY`, `EQUIP_ITEM` ve `UPGRADE_ITEM` paketleri, kuşanılan silahın AP'sini savaşa yansıtma, +8/+9 sunucu duyurusu ve `ArenaScene.ts` içinde 3D silah parlama (`POISON`, `FLAME`, `GLACIER`, `LIGHTNING`, `REBIRTH`) değişimi bağlandı.
 
-### 🎯 Faz 5: Orijinal KO Varlıklarının (`.n3shape` / `.n3chr` / `.dxt` -> `.glb`) Dönüştürülmesi ve Yüklenmesi (Sıradaki Faz)
-- [ ] **5.1 Dönüştürücü İskeleti (`tools/ko-asset-converter.ts`):**
-  - Kullanıcının yerel KO istemci klasöründeki `.n3pmesh` / `.n3shape` / `.n3chr` ikili (binary) geometrilerini okuyup standart `.gltf` / `.glb` formatına aktaran temiz oda (clean-room) dönüştürücü aracının hazırlanması.
-- [ ] **5.2 Babylon.js `.glb` Model Yükleyici (`client/public/models/`):**
-  - `client/public/models/` altına konulan `.glb` karakter/silah modellerinin `SceneLoader` ile yüklenmesi; dosya yoksa mevcut prosedürel zırh/silah görünümüne otomatik geri düşmesi (fallback).
+### ✅ Faz 5: Orijinal KO Varlıklarının (`.n3shape` / `.n3chr` / `.dxt` -> `.gltf`/`.glb`) Dönüştürülmesi ve Yüklenmesi (Tamamlandı - 24.10.2026)
+- [x] **5.1 Dönüştürücü İskeleti ve Clean-Room glTF Model Üreticisi (`tools/ko-asset-converter.ts`):**
+  - `.n3pmesh` ikili (binary) geometrilerini standart glTF 2.0 formatına dönüştüren araç ve `client/public/models/` altında `shard_dagger.gltf` (çift çatallı Shard hançer), `raptor_spear.gltf` (hilal kanatlı Raptor mızrak) ve `chitin_shell.gltf` (kanatlı omuzluklu ve sorguçlu Chitin Shell şövalye zırhı) modelleri üretildi.
+- [x] **5.2 Babylon.js `.gltf` Model Yükleyici (`client/src/scene/ArenaScene.ts`):**
+  - `@babylonjs/loaders/glTF` ve `SceneLoader.ImportMeshAsync` ile her karakter için `chitin_shell.gltf` zırhı, Rogue için çift el `shard_dagger.gltf`, Warrior için `raptor_spear.gltf` sahneye bağlandı; +7/+8/+9 silah parlama (`GlowLayer`) materyalleri ve gölgeler doğrudan `.gltf` modelleri üzerinde çalışıyor.
 
 ---
 

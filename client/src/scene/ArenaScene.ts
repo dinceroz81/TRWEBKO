@@ -17,8 +17,10 @@ import {
   TransformNode,
   PointerEventTypes,
   Matrix,
+  SceneLoader,
 } from "@babylonjs/core";
-import { GAME_CONFIG, Nation, PlayerPublicState } from "@trwebko/shared";
+import "@babylonjs/loaders/glTF";
+import { CharacterClass, GAME_CONFIG, Nation, PlayerPublicState } from "@trwebko/shared";
 
 interface PlayerVisual {
   root: TransformNode;
@@ -352,10 +354,10 @@ export class ArenaScene {
             visual.weaponR.rotation.x = Math.PI / 3 - Math.sin(t * Math.PI) * 1.9;
           }
         }
-        // Ölü varlık yere yatar
+    // Ölü varlık yere yatar
         const dead = visual.state.dead === true;
-        visual.bodyMesh.rotation.z += ((dead ? Math.PI / 2 : 0) - visual.bodyMesh.rotation.z) * 0.2;
-        visual.bodyMesh.position.y += ((dead ? 0.45 : 1.0) - visual.bodyMesh.position.y) * 0.2;
+        visual.root.rotation.z += ((dead ? Math.PI / 2 : 0) - visual.root.rotation.z) * 0.2;
+        visual.root.position.y += ((dead ? 0.35 : 0.0) - visual.root.position.y) * 0.2;
       }
     });
   }
@@ -423,56 +425,59 @@ export class ArenaScene {
     root.position.set(state.position.x, state.position.y, state.position.z);
     root.rotation.y = state.rotationY;
 
-    // Zırh Gövdesi (Karus = Koyu Kızıl/Siyah Chitin, El Morad = Gümüş/Mavi Shell)
+    // Tıklama (Pick) kapsülü + glTF yüklenene kadar geçici gövde
     const bodyMesh = MeshBuilder.CreateCapsule(
       `body_${state.id}`,
-      { height: 2.0, radius: 0.45 },
+      { height: 2.1, radius: 0.48 },
       this.scene
     );
     bodyMesh.parent = root;
-    bodyMesh.position.y = 1.0;
+    bodyMesh.position.y = 1.05;
     bodyMesh.isPickable = true;
 
     const armorMat = new PBRMaterial(`armor_${state.id}`, this.scene);
     if (state.nation === Nation.KARUS) {
-      armorMat.albedoColor = new Color3(0.65, 0.14, 0.14);
+      armorMat.albedoColor = new Color3(0.68, 0.14, 0.14);
     } else {
-      armorMat.albedoColor = new Color3(0.18, 0.42, 0.85);
+      armorMat.albedoColor = new Color3(0.18, 0.45, 0.88);
     }
-    armorMat.metallic = 0.65;
-    armorMat.roughness = 0.3;
+    armorMat.metallic = 0.68;
+    armorMat.roughness = 0.28;
     bodyMesh.material = armorMat;
     this.shadowGenerator.addShadowCaster(bodyMesh);
 
-    // +8/+9 Rebirt Parlamalı Silahlar (GlowLayer ile parlar)
+    // +7/+8/+9 Parlamalı Silah Materyali (GlowLayer ile parlar)
     const weaponMat = new StandardMaterial(`weaponMat_${state.id}`, this.scene);
-    weaponMat.diffuseColor = new Color3(1.0, 0.8, 0.3);
-    weaponMat.emissiveColor =
-      state.nation === Nation.KARUS
-        ? new Color3(1.0, 0.32, 0.08) // +8 Flame / Rebirth Glow
-        : new Color3(0.25, 0.65, 1.0); // +8 Glacier / Lightning Glow
+    weaponMat.diffuseColor = new Color3(0.88, 0.85, 0.78);
+    weaponMat.emissiveColor = new Color3(0.05, 0.05, 0.05);
 
     const weaponR = MeshBuilder.CreateBox(
       `weaponR_${state.id}`,
-      { width: 0.12, height: 1.1, depth: 0.22 },
+      { width: 0.08, height: 0.9, depth: 0.14 },
       this.scene
     );
     weaponR.parent = root;
-    weaponR.position.set(0.58, 1.1, 0.35);
+    weaponR.position.set(0.54, 1.15, 0.32);
     weaponR.rotation.x = Math.PI / 3;
-    weaponR. isPickable = false;
+    weaponR.isPickable = false;
     weaponR.material = weaponMat;
 
     const weaponL = MeshBuilder.CreateBox(
       `weaponL_${state.id}`,
-      { width: 0.12, height: 1.1, depth: 0.22 },
+      { width: 0.08, height: 0.9, depth: 0.14 },
       this.scene
     );
     weaponL.parent = root;
-    weaponL.position.set(-0.58, 1.1, 0.35);
+    weaponL.position.set(-0.54, 1.15, 0.32);
     weaponL.rotation.x = Math.PI / 3;
     weaponL.isPickable = false;
     weaponL.material = weaponMat;
+    if (state.charClass !== CharacterClass.ROGUE) {
+      weaponL.setEnabled(false); // Warrior çift el Raptor kullanır
+    }
+
+    // Faz 5: Clean-Room .gltf Chitin Shell Zırh ve Shard/Raptor Silah Modellerini Yükle
+    void this.attachGltfModels(root, bodyMesh, weaponR, weaponL, armorMat, weaponMat, state.charClass);
 
     // 2D DOM Baş Üstü İsim Etiketi (Nameplate)
     const nameplateEl = document.createElement("div");
@@ -490,6 +495,75 @@ export class ArenaScene {
       nameplateEl,
       state,
     };
+  }
+
+  private async attachGltfModels(
+    root: TransformNode,
+    bodyCollider: Mesh,
+    weaponR: Mesh,
+    weaponL: Mesh,
+    armorMat: PBRMaterial,
+    weaponMat: StandardMaterial,
+    charClass: CharacterClass
+  ): Promise<void> {
+    try {
+      // 1. Chitin Shell Zırh Modeli (/models/chitin_shell.gltf)
+      const armorRes = await SceneLoader.ImportMeshAsync("", "/models/", "chitin_shell.gltf", this.scene);
+      if (!root.isDisposed()) {
+        bodyCollider.visibility = 0; // Tıklama kapsülü görünmez olur ama sol tık hedef seçimi çalışmaya devam eder
+        for (const m of armorRes.meshes) {
+          m.isPickable = false;
+          if (m instanceof Mesh && m.getTotalVertices() > 0) {
+            m.material = armorMat;
+            this.shadowGenerator.addShadowCaster(m);
+          }
+        }
+        const armorRoot = armorRes.meshes[0];
+        armorRoot.parent = root;
+        armorRoot.position.set(0, 0, 0);
+        armorRoot.scaling.set(1, 1, 1);
+      } else {
+        armorRes.meshes.forEach((m) => m.dispose());
+      }
+
+      // 2. Silah Modeli (Rogue = Dual Shard Dagger, Warrior = Two-Handed Raptor Spear)
+      const weaponFile = charClass === CharacterClass.ROGUE ? "shard_dagger.gltf" : "raptor_spear.gltf";
+      const rightRes = await SceneLoader.ImportMeshAsync("", "/models/", weaponFile, this.scene);
+      if (!root.isDisposed()) {
+        weaponR.visibility = 0;
+        for (const m of rightRes.meshes) {
+          m.isPickable = false;
+          if (m instanceof Mesh && m.getTotalVertices() > 0) {
+            m.material = weaponMat;
+            this.shadowGenerator.addShadowCaster(m);
+          }
+        }
+        rightRes.meshes[0].parent = weaponR;
+        rightRes.meshes[0].position.set(0, 0, 0);
+      } else {
+        rightRes.meshes.forEach((m) => m.dispose());
+      }
+
+      if (charClass === CharacterClass.ROGUE) {
+        const leftRes = await SceneLoader.ImportMeshAsync("", "/models/", "shard_dagger.gltf", this.scene);
+        if (!root.isDisposed()) {
+          weaponL.visibility = 0;
+          for (const m of leftRes.meshes) {
+            m.isPickable = false;
+            if (m instanceof Mesh && m.getTotalVertices() > 0) {
+              m.material = weaponMat;
+              this.shadowGenerator.addShadowCaster(m);
+            }
+          }
+          leftRes.meshes[0].parent = weaponL;
+          leftRes.meshes[0].position.set(0, 0, 0);
+        } else {
+          leftRes.meshes.forEach((m) => m.dispose());
+        }
+      }
+    } catch (err) {
+      console.warn("[ArenaScene] glTF model yükleme uyarısı (fallback aktif):", err);
+    }
   }
 
   private updatePlayersInterpolation(dt: number): void {
