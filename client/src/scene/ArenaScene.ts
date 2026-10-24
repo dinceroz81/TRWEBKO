@@ -403,24 +403,34 @@ export class ArenaScene {
 
       // İskelet / Eklem Animasyonu (Yürüme, Nefes Alma, Pelerin Dalgalanması ve Kılıç Savurma)
       const j = visual.joints;
-      if (isMoving) {
+      if (j.archetype === "WORM" && j.wormSegments) {
+        j.walkPhase += dt * (isMoving ? 9.5 : 4.2);
+        for (let idx = 0; idx < j.wormSegments.length; idx++) {
+          const seg = j.wormSegments[idx];
+          const wave = Math.sin(j.walkPhase - idx * 0.9);
+          seg.position.x = wave * (isMoving ? 0.22 : 0.08);
+          seg.position.y = (idx === 0 ? 0.32 : 0.08) + Math.abs(wave) * 0.14;
+        }
+      } else if (isMoving) {
         j.walkPhase += dt * 11.5;
         const swing = Math.sin(j.walkPhase);
+        const basePelvisY = j.archetype === "KECOON" ? 0.72 : 0.92;
         j.legL.rotation.x = swing * 0.68;
         j.legR.rotation.x = -swing * 0.68;
         j.shoulderL.rotation.x = -swing * 0.45;
         j.shoulderR.rotation.x = swing * 0.45;
-        j.pelvis.position.y = 0.92 + Math.abs(Math.cos(j.walkPhase)) * 0.06;
+        j.pelvis.position.y = basePelvisY + Math.abs(Math.cos(j.walkPhase)) * 0.06;
         j.torso.rotation.x = 0.1; // Koşarken hafif öne eğilme
         j.cape.rotation.x = 0.48 + Math.sin(j.walkPhase * 2) * 0.12;
       } else {
         j.walkPhase += dt * 2.2;
         const idleBreath = Math.sin(j.walkPhase);
+        const basePelvisY = j.archetype === "KECOON" ? 0.72 : 0.92;
         j.legL.rotation.x *= 0.82;
         j.legR.rotation.x *= 0.82;
         j.shoulderL.rotation.x = idleBreath * 0.04;
         j.shoulderR.rotation.x = -idleBreath * 0.04;
-        j.pelvis.position.y = 0.92 + idleBreath * 0.015;
+        j.pelvis.position.y = basePelvisY + idleBreath * 0.015;
         j.torso.rotation.x *= 0.85;
         j.cape.rotation.x = 0.14 + idleBreath * 0.04;
       }
