@@ -131,6 +131,15 @@ export type ClientPacket =
       mode: "NEAREST" | "CLEAR" | "DIRECT";
       targetId?: string;
     }
+  | {
+      // Hesap (M4): parola yalnızca bu pakette taşınır, sunucuda scrypt ile hash'lenir.
+      type: "REGISTER";
+      username: string;
+      password: string;
+      nation: Nation;
+      charClass: CharacterClass;
+    }
+  | { type: "LOGIN"; username: string; password: string }
   | { type: "REQUEST_INVENTORY" }
   | { type: "EQUIP_ITEM"; itemNum: number }
   | { type: "UPGRADE_ITEM"; itemNum: number; useTrina: boolean }
@@ -158,6 +167,12 @@ export type ServerPacket =
       players: PlayerPublicState[];
       ollamaAvailable: boolean;
       ollamaModel: string;
+    }
+  | {
+      type: "AUTH_RESULT";
+      success: boolean;
+      message: string;
+      username?: string;
     }
   | {
       type: "PONG";

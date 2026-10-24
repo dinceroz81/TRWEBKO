@@ -1,4 +1,4 @@
-import { ClientPacket, ServerPacket, GAME_CONFIG } from "@trwebko/shared";
+import { CharacterClass, ClientPacket, ServerPacket, GAME_CONFIG, Nation } from "@trwebko/shared";
 
 export type PacketListener = (packet: ServerPacket) => void;
 
@@ -84,6 +84,14 @@ export class NetworkClient {
 
   public sendSelectTarget(mode: "NEAREST" | "CLEAR" | "DIRECT", targetId?: string): void {
     this.send({ type: "SELECT_TARGET", mode, targetId });
+  }
+
+  public sendRegister(username: string, password: string, nation: Nation, charClass: CharacterClass): void {
+    this.send({ type: "REGISTER", username, password, nation, charClass });
+  }
+
+  public sendLogin(username: string, password: string): void {
+    this.send({ type: "LOGIN", username, password });
   }
 
   public requestInventory(): void {

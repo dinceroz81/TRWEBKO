@@ -8,3 +8,5 @@ dist/
 *.tmp.mjs
 .claude/
 .agent/
+server/data/players.json
+server/data/players.json.*
