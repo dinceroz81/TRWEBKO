@@ -223,6 +223,7 @@ net.onPacket((packet) => {
 
     case "ANVIL_RESULT": {
       sfx.playAnvilResult(packet.success);
+      arena.playAnvilVfx(packet.success);
       inventoryUi.showAnvilMessage(packet.message, packet.success);
       appendChat(packet.message, packet.success ? "chat-npc" : "chat-sys");
       break;
@@ -239,6 +240,7 @@ net.onPacket((packet) => {
     }
 
     case "DAMAGE": {
+      arena.playHitVfx(packet.targetId, packet.crit);
       const pos = arena.projectEntity(packet.targetId);
       const mine = packet.attackerId === net.playerId;
       const taken = packet.targetId === net.playerId;
@@ -253,6 +255,9 @@ net.onPacket((packet) => {
     }
 
     case "HEAL": {
+      if (packet.amount > 0) {
+        arena.playHealVfx(packet.targetId, packet.kind);
+      }
       const pos = arena.projectEntity(packet.targetId);
       if (packet.targetId === net.playerId && packet.amount > 0) {
         sfx.playHeal(packet.kind);

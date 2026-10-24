@@ -90,6 +90,26 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 
 ---
 
+### 🎯 Faz 6 – Faz 10: Prototipten Gerçek Knight Online Dünyasına Geçiş Planı (Master Roadmap)
+Şu anki yapı yalnızca **Faz 1–5 Çekirdek Motor Prototipi**dir (küçük yuvarlak arena + ilkel prosedürel şekiller). Gerçek bir Knight Online deneyimi için sıradaki 5 ana faz:
+
+- [x] **Faz 6: Gerçek Moradon Haritası & Arazi (`client/src/scene/MoradonWorld.ts`):**
+  - Küçük 28m silindir arena yerine **280m × 280m Moradon Haritası**:
+    - **Merkez Kale & Meydan (Town):** 8 basamaklı geniş Moradon Merdivenleri, ikiz iç kale kuleleri, Karus/El Morad kraliyet sancakları, 16 segmentli kale surları, 8 burç kulesi, 4 kemerli çıkış kapısı (Gates), 3 katlı sekizgen Magic Anvil tapınağı, Doğu Warp Gate portalı ve Batı Sundries pavyonu.
+    - **Dış Av Alanları (Hunting Grounds):** Yükseklik haritalı (`Heightmap Terrain`) engebeli çayır/tepe arazi, 48 çam/meşe ağacı ve kayalar.
+- [x] **Faz 7: İskelet Animasyonlu (Rigged) 3D Karakterler, Yaratıklar ve VFX (`AnimatedEntityController.ts`, `CharacterRig.ts`, `VfxManager.ts`):**
+  - `/models/characters/*.glb` ve `/models/monsters/*.glb` için `AnimationGroup` (`IDLE`, `RUN`, `ATTACK`, `DEAD`) kontrolcüsü + eklemli şövalye/boss rig (adım atan bacaklar, kol savurma, dalgalanan pelerin, boynuzlu boss miğferleri).
+  - **Skill & Anvil Görsel Efektleri (`ParticleSystem` + `DefaultRenderingPipeline`):** Minor/Pot yükselen ışık halkası, vuruş kıvılcım/kan patlaması, +7/+8/+9 silah element partikülleri, FXAA + ACES Tone Mapping + Bloom.
+- [ ] **Faz 8: Sunucu Yetkili Yaratık (Monster AI), Spawn, XP/Level ve Kutu (Loot Box) Sistemi:**
+  - `K_NPCPOS` tablosuna göre Moradon çayırlarında doğan yaratıklar (Aggro, kovalama, saldırı, ölüm, yeniden doğma).
+  - Yaratık kesince kazanılan **XP, Level Up (1 -> 83), Stat/Skill Point** dağılımı (`U` tuşu karakter penceresi) ve yere düşen **Loot Kutusu** (Noah + İtem + BUS düşürme).
+- [ ] **Faz 9: Kalıcı Hesap/Veritabanı (`cloud/accounts`), NPC Diyalog/Görev (`quests.json`) ve Parti (Party) Sistemi:**
+  - Giriş/Kayıt (`AuthUi`), MySQL kalıcı karakter/envanter kaydı, 8 kişilik Party barı (sağ kenar) ve NPC görev alışverişi.
+- [ ] **Faz 10: Colony Zone (Ronark Land) & Warp Gate Geçişi:**
+  - Moradon Warp Gate üzerinden **Ronark Land (CZ)** PK haritasına ışınlanma, Bowl bölgesi (Chaos Stone / Boss spawn) ve Irk Savaşı (NP - National Point) sıralaması.
+
+---
+
 ## 7. Mimari ve Dosya Haritası (Antigravity & Claude Code İçin Rehber)
 
 ```text
