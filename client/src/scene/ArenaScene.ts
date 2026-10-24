@@ -67,11 +67,11 @@ export class ArenaScene {
     this.nameplatesLayer = document.getElementById("nameplates-layer");
 
     this.scene = new Scene(this.engine);
-    // Klasik Moradon / Ronark Land akşamüstü atmosferi
-    this.scene.clearColor = new Color4(0.06, 0.07, 0.12, 1.0);
+    // Klasik Moradon sıcak, doygun gün ışığı atmosferi (docs/ART_DIRECTION.md)
+    this.scene.clearColor = new Color4(0.45, 0.56, 0.74, 1.0);
     this.scene.fogMode = Scene.FOGMODE_EXP2;
-    this.scene.fogDensity = 0.0038;
-    this.scene.fogColor = new Color3(0.09, 0.08, 0.14);
+    this.scene.fogDensity = 0.0022;
+    this.scene.fogColor = new Color3(0.58, 0.54, 0.62);
 
     // Klasik KO Kamera Açısı (Karakteri üst-arkadan takip eden ArcRotateCamera)
     this.camera = new ArcRotateCamera(
@@ -101,35 +101,31 @@ export class ArenaScene {
     });
     this.glowLayer.intensity = 0.78;
 
-    // Işıklandırma (Gökyüzü + Güneş Gölgeli + Kale Meşaleleri)
+    // Işıklandırma (Düz, parlak sıcak gün ışığı + yumuşak gölge - docs/ART_DIRECTION.md)
     const hemiLight = new HemisphericLight("hemiLight", new Vector3(0, 1, 0), this.scene);
-    hemiLight.intensity = 0.65;
-    hemiLight.diffuse = new Color3(0.82, 0.86, 0.96);
-    hemiLight.groundColor = new Color3(0.24, 0.21, 0.17);
+    hemiLight.intensity = 0.92;
+    hemiLight.diffuse = new Color3(1.0, 0.96, 0.88);
+    hemiLight.groundColor = new Color3(0.48, 0.4, 0.3);
 
-    const dirLight = new DirectionalLight("sunLight", new Vector3(-0.55, -1.1, -0.45), this.scene);
-    dirLight.position = new Vector3(38, 65, 32);
-    dirLight.intensity = 1.55;
-    dirLight.diffuse = new Color3(1.0, 0.93, 0.8);
+    const dirLight = new DirectionalLight("sunLight", new Vector3(-0.5, -1.1, -0.45), this.scene);
+    dirLight.position = new Vector3(42, 72, 36);
+    dirLight.intensity = 1.65;
+    dirLight.diffuse = new Color3(1.0, 0.94, 0.82);
 
     this.shadowGenerator = new ShadowGenerator(2048, dirLight);
     this.shadowGenerator.useBlurExponentialShadowMap = true;
     this.shadowGenerator.blurKernel = 16;
 
-    // Sinematik Post-Process Hattı (FXAA, ACES Tone Mapping, Bloom, Kontrast)
-    const pipeline = new DefaultRenderingPipeline("koRenderPipeline", true, this.scene, [
+    // Hafif FXAA ve Silah Parlama Bloom'u (Abartılı karanlık post-process yok - ART_DIRECTION.md)
+    const pipeline = new DefaultRenderingPipeline("koRenderPipeline", false, this.scene, [
       this.camera,
     ]);
     pipeline.fxaaEnabled = true;
     pipeline.bloomEnabled = true;
-    pipeline.bloomThreshold = 0.72;
-    pipeline.bloomWeight = 0.35;
-    pipeline.bloomKernel = 48;
-    pipeline.imageProcessingEnabled = true;
-    pipeline.imageProcessing.toneMappingEnabled = true;
-    pipeline.imageProcessing.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_ACES;
-    pipeline.imageProcessing.contrast = 1.16;
-    pipeline.imageProcessing.exposure = 1.08;
+    pipeline.bloomThreshold = 0.82;
+    pipeline.bloomWeight = 0.22;
+    pipeline.bloomKernel = 32;
+    pipeline.imageProcessingEnabled = false;
 
     // Faz 6 & 7: Gerçek Moradon Haritası, Eklem Animasyonlu Karakter Rig ve Canlı Partikül Motoru
     const world = new MoradonWorld(this.scene, this.shadowGenerator, this.glowLayer);
@@ -437,12 +433,14 @@ export class ArenaScene {
 
       // Saldırı (Skill / R) Kılıç & Gövde Savurma Animasyonu
       const act = this.actionAnims.get(id);
+      let attackProgress: number | null = null;
       if (act) {
         const t = (now - act.start) / act.ms;
         if (t >= 1) {
           this.actionAnims.delete(id);
           j.torso.rotation.y = 0;
         } else {
+          attackProgress = t;
           const slash = Math.sin(t * Math.PI);
           j.shoulderR.rotation.x = -slash * 1.95;
           j.shoulderL.rotation.x = -slash * 1.35;
@@ -452,7 +450,7 @@ export class ArenaScene {
         j.torso.rotation.y *= 0.85;
       }
 
-      // Ölüm / Yeniden Doğma Yatış Animasyonu ve GLB İskelet Durum Geçişi
+      // Ölüm / Yeniden Doğma Yatış Animasyonu, İskelet Durum Geçişi ve TRELLIS.2 Prosedürel Kök Animasyonu
       const dead = visual.state.dead === true;
       if (dead) {
         visual.animCtrl.playState("DEAD");
@@ -463,6 +461,8 @@ export class ArenaScene {
       } else {
         visual.animCtrl.playState("IDLE");
       }
+
+      visual.animCtrl.updateProceduralMotion(dt, isMoving, attackProgress, dead);
 
       if (!visual.animCtrl.isUsingGlbRig) {
         visual.root.rotation.z += ((dead ? Math.PI / 2 : 0) - visual.root.rotation.z) * 0.2;
