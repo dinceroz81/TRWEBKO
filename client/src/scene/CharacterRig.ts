@@ -829,8 +829,10 @@ export class CharacterRigBuilder {
         this.scene
       );
       if (!root.isDisposed()) {
+        const hideArmor = Boolean((torso.metadata as { glbActive?: boolean } | null)?.glbActive);
         for (const m of armorRes.meshes) {
           m.isPickable = false;
+          if (hideArmor) m.isVisible = false;
           if (m instanceof Mesh && m.getTotalVertices() > 0) {
             m.material = armorMat;
             this.shadowGenerator.addShadowCaster(m);

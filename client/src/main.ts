@@ -2,6 +2,7 @@ import { Nation, PlayerPublicState } from "@trwebko/shared";
 import { SoundEffects } from "./audio/SoundEffects";
 import { NetworkClient } from "./network/NetworkClient";
 import { ArenaScene } from "./scene/ArenaScene";
+import { CharacterQuestUi } from "./ui/CharacterQuestUi";
 import { CombatUi } from "./ui/CombatUi";
 import { InventoryUi } from "./ui/InventoryUi";
 import { MinimapUi } from "./ui/MinimapUi";
@@ -63,6 +64,7 @@ function updateSelfHud(self: PlayerPublicState): void {
   uiMpFill.style.width = `${mpPct}%`;
   uiMpText.textContent = `${self.mp} / ${self.maxMp}`;
   uiPos.textContent = `X: ${self.position.x.toFixed(1)}, Z: ${self.position.z.toFixed(1)}`;
+  charQuestUi.updateSelf(self);
 }
 
 function updateTargetHud(): void {
@@ -92,6 +94,14 @@ const combatUi = new CombatUi((id) => net.sendUseSkill(id));
 const inventoryUi = new InventoryUi({
   onEquip: (num) => net.sendEquip(num),
   onUpgrade: (num, useTrina) => net.sendUpgrade(num, useTrina),
+});
+
+const charQuestUi = new CharacterQuestUi({
+  onAskNpc: (npcName, prompt) => {
+    appendChat(`[Sen -> ${npcName}]: ${prompt}`, "chat-line");
+    net.sendNpcChat(npcName, prompt);
+  },
+  onToggleInventory: () => inventoryUi.toggle(),
 });
 
 const DENY_TEXT: Record<string, string> = {
