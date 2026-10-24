@@ -24,6 +24,7 @@ interface CandidateModel {
   folder: string;
   file: string;
   targetHeight: number;
+  nativeSkinnedHeight?: number;
   rotYOffset: number;
 }
 
@@ -34,8 +35,8 @@ const CONTAINER_CACHE = new Map<string, Promise<AssetContainer | null>>();
  * 1) Önce `/models/characters/*.glb` ve `/models/monsters/*.glb` (iskeletli CC0 Quaternius modelleri),
  * 2) Yoksa `/models/ai/*.glb` (RTX 5060 Ti TRELLIS.2 AI 3D modelleri) yükler.
  * 3) `AssetContainer` önbelleği ile aynı GLB'yi belleğe yalnız 1 kez yükler ve `instantiateModelsToScene` ile çoğaltır.
- * 4) İskeletli modellerde `refreshBoundingInfo(true)` ve kemik tepe noktası ile gerçek boyutu (FBX 100x ölçek hatası olmadan)
- *    normalize eder; iskeletsiz AI 3D modellerde prosedürel kök animasyonu çalıştırır.
+ * 4) İskeletli modellerde `manifest.json` içindeki `approxHeightMeters` değerine göre ölçekler ve `alwaysSelectAsActiveMesh`
+ *    ile `gltfpack` `inverseBindMatrix` kırpılmasını önler; iskeletsiz AI 3D modellerde prosedürel kök animasyonu çalıştırır.
  */
 export class AnimatedEntityController {
   private clips: LoadedClips = {};
@@ -76,7 +77,13 @@ export class AnimatedEntityController {
       id === "dummy_2"
     ) {
       return [
-        { folder: "/models/monsters/", file: "wolf.glb", targetHeight: 1.35, rotYOffset: 0 },
+        {
+          folder: "/models/monsters/",
+          file: "wolf.glb",
+          targetHeight: 1.25,
+          nativeSkinnedHeight: 1.0,
+          rotYOffset: 0,
+        },
         { folder: "/models/ai/", file: "wolf.glb", targetHeight: 1.45, rotYOffset: -Math.PI / 2 },
       ];
     }
@@ -84,7 +91,13 @@ export class AnimatedEntityController {
     // Worm / Slime -> monsters/slime_green.glb
     if (name.includes("worm") || name.includes("slime") || id.includes("worm")) {
       return [
-        { folder: "/models/monsters/", file: "slime_green.glb", targetHeight: 1.1, rotYOffset: 0 },
+        {
+          folder: "/models/monsters/",
+          file: "slime_green.glb",
+          targetHeight: 1.05,
+          nativeSkinnedHeight: 0.9,
+          rotYOffset: 0,
+        },
       ];
     }
 
@@ -96,7 +109,13 @@ export class AnimatedEntityController {
       id.includes("goblin")
     ) {
       return [
-        { folder: "/models/monsters/", file: "goblin.glb", targetHeight: 1.45, rotYOffset: 0 },
+        {
+          folder: "/models/monsters/",
+          file: "goblin.glb",
+          targetHeight: 1.45,
+          nativeSkinnedHeight: 1.2,
+          rotYOffset: 0,
+        },
         { folder: "/models/ai/", file: "mon_goblin.glb", targetHeight: 1.45, rotYOffset: Math.PI },
       ];
     }
@@ -104,7 +123,13 @@ export class AnimatedEntityController {
     // Skeleton / İskelet -> monsters/skeleton.glb, yoksa ai/mon_skeleton.glb
     if (name.includes("skeleton") || name.includes("iskelet") || id.includes("skeleton")) {
       return [
-        { folder: "/models/monsters/", file: "skeleton.glb", targetHeight: 1.95, rotYOffset: 0 },
+        {
+          folder: "/models/monsters/",
+          file: "skeleton.glb",
+          targetHeight: 1.9,
+          nativeSkinnedHeight: 1.7,
+          rotYOffset: 0,
+        },
         { folder: "/models/ai/", file: "mon_skeleton.glb", targetHeight: 1.95, rotYOffset: Math.PI },
       ];
     }
@@ -118,7 +143,13 @@ export class AnimatedEntityController {
       id === "dummy_3"
     ) {
       return [
-        { folder: "/models/monsters/", file: "orc_brute.glb", targetHeight: 2.25, rotYOffset: 0 },
+        {
+          folder: "/models/monsters/",
+          file: "orc_brute.glb",
+          targetHeight: 2.2,
+          nativeSkinnedHeight: 2.0,
+          rotYOffset: 0,
+        },
         { folder: "/models/ai/", file: "mon_orc.glb", targetHeight: 2.25, rotYOffset: Math.PI },
       ];
     }
@@ -126,7 +157,13 @@ export class AnimatedEntityController {
     // Zombie / Ghoul -> monsters/zombie.glb
     if (name.includes("zombie") || name.includes("ghoul") || id.includes("zombie")) {
       return [
-        { folder: "/models/monsters/", file: "zombie.glb", targetHeight: 1.9, rotYOffset: 0 },
+        {
+          folder: "/models/monsters/",
+          file: "zombie.glb",
+          targetHeight: 1.85,
+          nativeSkinnedHeight: 1.7,
+          rotYOffset: 0,
+        },
         { folder: "/models/ai/", file: "mon_ghoul.glb", targetHeight: 1.9, rotYOffset: Math.PI },
       ];
     }
@@ -134,28 +171,58 @@ export class AnimatedEntityController {
     // Demon / Boss -> monsters/demon.glb
     if (name.includes("demon") || name.includes("boss") || id.includes("demon")) {
       return [
-        { folder: "/models/monsters/", file: "demon.glb", targetHeight: 2.35, rotYOffset: 0 },
+        {
+          folder: "/models/monsters/",
+          file: "demon.glb",
+          targetHeight: 2.25,
+          nativeSkinnedHeight: 1.8,
+          rotYOffset: 0,
+        },
       ];
     }
 
     // Dragon / Wyvern -> monsters/dragon.glb
     if (name.includes("dragon") || name.includes("wyvern") || id.includes("dragon")) {
       return [
-        { folder: "/models/monsters/", file: "dragon.glb", targetHeight: 2.6, rotYOffset: 0 },
+        {
+          folder: "/models/monsters/",
+          file: "dragon.glb",
+          targetHeight: 2.5,
+          nativeSkinnedHeight: 2.0,
+          rotYOffset: 0,
+        },
       ];
     }
 
     // Oyuncu Karakterleri: Rogue -> characters/rogue.glb, Warrior -> characters/monarch.glb
     if (this.state.charClass === CharacterClass.ROGUE) {
       return [
-        { folder: "/models/characters/", file: "rogue.glb", targetHeight: 1.95, rotYOffset: 0 },
+        {
+          folder: "/models/characters/",
+          file: "rogue.glb",
+          targetHeight: 1.9,
+          nativeSkinnedHeight: 1.7,
+          rotYOffset: 0,
+        },
         { folder: "/models/ai/", file: "chr_rogue.glb", targetHeight: 2.0, rotYOffset: Math.PI },
       ];
     }
 
     return [
-      { folder: "/models/characters/", file: "monarch.glb", targetHeight: 2.05, rotYOffset: 0 },
-      { folder: "/models/characters/", file: "adventurer.glb", targetHeight: 2.0, rotYOffset: 0 },
+      {
+        folder: "/models/characters/",
+        file: "monarch.glb",
+        targetHeight: 1.95,
+        nativeSkinnedHeight: 1.7,
+        rotYOffset: 0,
+      },
+      {
+        folder: "/models/characters/",
+        file: "adventurer.glb",
+        targetHeight: 1.9,
+        nativeSkinnedHeight: 1.7,
+        rotYOffset: 0,
+      },
       { folder: "/models/ai/", file: "chr_warrior.glb", targetHeight: 2.1, rotYOffset: Math.PI },
       { folder: "/models/ai/", file: "knight.glb", targetHeight: 2.1, rotYOffset: Math.PI },
     ];
@@ -237,6 +304,7 @@ export class AnimatedEntityController {
       const childMeshes = modelNode.getChildMeshes(false);
       for (const m of childMeshes) {
         m.isPickable = false;
+        m.alwaysSelectAsActiveMesh = true;
         if (m instanceof Mesh && m.getTotalVertices() > 0) {
           this.shadowGenerator.addShadowCaster(m);
         }
@@ -303,6 +371,7 @@ export class AnimatedEntityController {
         modelNode,
         childMeshes,
         cand.targetHeight,
+        cand.nativeSkinnedHeight,
         cand.rotYOffset,
         this.hasSkeletalClips
       );
@@ -310,8 +379,10 @@ export class AnimatedEntityController {
       this.modelPivot = pivot;
       this.hasGlbModel = true;
 
-      // Prosedürel yedek gövdeyi gizle
-      this.fallbackRoot.setEnabled(false);
+      // Prosedürel yedek gövde meshlerini gizle (ancak +7/+8/+9 silah VFX emitör düğümleri aktif kalsın)
+      for (const fm of this.fallbackRoot.getChildMeshes(false)) {
+        fm.isVisible = false;
+      }
       this.playState("IDLE", true);
       return;
     }
@@ -321,20 +392,20 @@ export class AnimatedEntityController {
     modelNode: TransformNode,
     meshes: AbstractMesh[],
     targetHeight: number,
+    nativeSkinnedHeight: number | undefined,
     rotYOffset: number,
     isSkinned: boolean
   ): void {
     if (meshes.length === 0) return;
 
-    // İskeletli Quaternius GLB modellerinde armatür düğümü scale=100 taşıdığı için
-    // CPU boundingBox ham veride 100x (~170m) dönebilir. İskeletli modellerde gerçek boy ~1.7m'dir.
-    if (isSkinned) {
-      for (const m of meshes) {
-        if (m instanceof Mesh && m.skeleton) {
-          m.skeleton.prepare();
-          m.refreshBoundingInfo(true);
-        }
-      }
+    // İskeletli CC0 Quaternius modellerinde `gltfpack` her parçanın (`Feet`, `Legs`, `Body`, `Head`)
+    // konum/ölçeğini `inverseBindMatrices` içine gömdüğü için GPU'da tam `approxHeightMeters` boyunda çizilir.
+    if (isSkinned && nativeSkinnedHeight && nativeSkinnedHeight > 0) {
+      const scale = targetHeight / nativeSkinnedHeight;
+      modelNode.scaling.setAll(scale);
+      modelNode.rotation.y = rotYOffset;
+      modelNode.position.set(0, 0, 0);
+      return;
     }
 
     modelNode.computeWorldMatrix(true);
@@ -348,30 +419,13 @@ export class AnimatedEntityController {
       max = Vector3.Maximize(max, bi.maximumWorld);
     }
 
-    let rawHeight = max.y - min.y;
-    if (!Number.isFinite(rawHeight) || rawHeight <= 0.05) {
-      rawHeight = targetHeight;
-    }
-
-    // Eğer FBX 100x armatür ölçeği yüzünden rawHeight > 20m çıktıysa 100'e bölerek gerçek metre boyunu al
-    if (isSkinned && rawHeight > 20) {
-      const factor = 0.01;
-      rawHeight *= factor;
-      min.scaleInPlace(factor);
-      max.scaleInPlace(factor);
-    }
-
-    const scale = targetHeight / Math.max(0.2, rawHeight);
+    const rawHeight = Math.max(0.1, max.y - min.y);
+    const scale = targetHeight / rawHeight;
     modelNode.scaling.setAll(scale);
     modelNode.rotation.y = rotYOffset;
-
-    if (!isSkinned) {
-      const centerX = (min.x + max.x) * 0.5;
-      const centerZ = (min.z + max.z) * 0.5;
-      modelNode.position.set(-centerX * scale, -min.y * scale, -centerZ * scale);
-    } else {
-      modelNode.position.set(0, 0, 0);
-    }
+    const centerX = (min.x + max.x) * 0.5;
+    const centerZ = (min.z + max.z) * 0.5;
+    modelNode.position.set(-centerX * scale, -min.y * scale, -centerZ * scale);
   }
 
   public playState(next: EntityAnimState, force = false): void {
