@@ -269,12 +269,41 @@ export class InventoryUi {
 
   private iconForItem(strName: string): string {
     const n = strName.toLowerCase();
-    if (n.includes("bow")) return "/assets/icons/icon_3_arrows.png";
-    if (n.includes("raptor")) return "/assets/icons/icon_2_heavy.png";
-    if (n.includes("shard") || n.includes("dagger") || n.includes("mirage")) {
-      return "/assets/icons/icon_1_quick.png";
+    if (n.includes("shard")) return "/assets/gen/items/item_shard_dagger.png";
+    if (n.includes("mirage") || n.includes("dagger") || n.includes("cleaver")) {
+      return "/assets/gen/items/item_mirage_dagger.png";
     }
-    return "/assets/icons/icon_r_basic.png";
+    if (n.includes("raptor") || n.includes("glave") || n.includes("spear")) {
+      return "/assets/gen/items/item_raptor_spear.png";
+    }
+    if (n.includes("bow") || n.includes("crossbow")) {
+      return "/assets/gen/items/item_iron_bow.png";
+    }
+    if (n.includes("elixir") || n.includes("staff") || n.includes("wizard")) {
+      return "/assets/gen/items/item_elixir_staff.png";
+    }
+    if (n.includes("impact") || n.includes("mace") || n.includes("club")) {
+      return "/assets/gen/items/item_iron_impact.png";
+    }
+    if (n.includes("scorpion")) return "/assets/gen/items/item_scorpion_shield.png";
+    if (n.includes("shield")) return "/assets/gen/items/item_chitin_shield.png";
+    if (n.includes("pauldron") || n.includes("breastplate")) {
+      return "/assets/gen/items/item_shell_pauldron.png";
+    }
+    if (n.includes("pad") || n.includes("legging")) return "/assets/gen/items/item_shell_pads.png";
+    if (n.includes("helmet") || n.includes("cap")) return "/assets/gen/items/item_shell_helmet.png";
+    if (n.includes("boot")) return "/assets/gen/items/item_shell_boots.png";
+    if (n.includes("gauntlet") || n.includes("glove")) {
+      return "/assets/gen/items/item_shell_gauntlets.png";
+    }
+    if (n.includes("robe")) return "/assets/gen/items/item_crimson_robe.png";
+    if (n.includes("scroll") || n.includes("bus")) return "/assets/gen/items/item_bus_scroll.png";
+    if (n.includes("trina")) return "/assets/gen/items/item_trina_piece.png";
+    if (n.includes("ring")) return "/assets/gen/items/item_ring_of_life.png";
+    if (n.includes("neck") || n.includes("belt")) return "/assets/gen/items/item_iron_necklace.png";
+    if (n.includes("hp") || n.includes("water")) return "/assets/gen/items/item_hp_potion.png";
+    if (n.includes("mp") || n.includes("potion")) return "/assets/gen/items/item_mp_potion.png";
+    return "/assets/gen/items/item_raptor_spear.png";
   }
 
   private renderGrid(): void {

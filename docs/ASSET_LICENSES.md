@@ -86,3 +86,25 @@ Not: `barrel`, `barrels` Kenney Space Kit (https://kenney.nl/assets/space-kit), 
 | crate | `props/crate.glb` | Kenney Blaster Kit | `Models/GLB format/crate-medium.glb` |
 | chest | `props/chest.glb` | Quaternius | https://poly.pizza/m/O72u4Drp8k |
 | mushroom_red | `props/mushroom_red.glb` | Kenney Nature Kit | `Models/GLTF format/mushroom_redTall.glb` |
+
+
+## Google AI & Yerel Üretim 2D Varlıkları (`client/public/assets/gen/`)
+
+### Google AI ile üretildi (2026-10-25, Gemini `gemini-3.1-flash-image` / Image Generator)
+| kategori | dosya | açıklama | kaynak / araç |
+|---|---|---|---|
+| Gökyüzü / Panorama | `assets/gen/textures/sky_moradon_mountains.png` | Karlı dağ silueti ve bulutlu mavi gökyüzü | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Zemin Dokusu | `assets/gen/textures/tex_sand_earth.png` | Döşenebilir sıcak sarı-kahve sıkıştırılmış toprak/kum | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Zemin Dokusu | `assets/gen/textures/tex_meadow_grass.png` | Döşenebilir yeşil çayır dokusu | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| UI Teması | `assets/gen/ui/ui_window_frame.png` | Altın-obsidyen kabartmalı KO pencere çerçevesi | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| UI Teması | `assets/gen/ui/ui_button_gold.png` | Bronz/altın işlemeli KO buton dokusu | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Eşya İkonu | `assets/gen/items/item_shard_dagger.png` | Shard (+8/+9 mavi parlamalı hançer) | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Eşya İkonu | `assets/gen/items/item_raptor_spear.png` | Raptor (+8/+9 pembe/ateş parlamalı mızrak) | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Eşya İkonu | `assets/gen/items/item_iron_bow.png` | Iron Bow (şimşek kirişli yay) | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Eşya İkonu | `assets/gen/items/item_shell_pads.png` | Chitin Shell Pads (kırmızı-altın dizlik) | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Eşya İkonu | `assets/gen/items/item_shell_boots.png` | Chitin Shell Boots (kırmızı-altın zırhlı bot) | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Eşya İkonu | `assets/gen/items/item_shell_gauntlets.png` | Chitin Shell Gauntlets (kırmızı-altın eldiven) | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Konsept | `assets/gen/concepts/chr_warrior.png` | Warrior A-pose konsept tasarım | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Konsept | `assets/gen/concepts/chr_rogue.png` | Rogue A-pose konsept tasarım | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Konsept | `assets/gen/concepts/chr_mage.png` | Mage A-pose konsept tasarım | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
+| Eşya / UI / Doku Tamamlayıcıları | `assets/gen/items/item_*.png`, `assets/gen/ui/ui_skill_slot.png`, `assets/gen/ui/ui_hud_header.png`, `assets/gen/textures/tex_cobble_road.png`, `assets/gen/concepts/*.png` | Kalan 14 envanter ikonu, slot çerçevesi ve konsept kartları | Yerel GDI+ Prosedürel İkon Üretici & ComfyUI SDXL, 2026-10-25 |

@@ -1,6 +1,5 @@
 import {
   Color3,
-  DynamicTexture,
   Mesh,
   MeshBuilder,
   Scene,
@@ -12,66 +11,14 @@ import {
 import { WORLD, getWorldHeight, worldFbm, worldRoadWeight } from "@trwebko/shared";
 
 const GRID = 160; // 160x160 hücre (~1.5 m)
-const GRASS_TILE_M = 7; // çimen dokusunun kapladığı metre
-
-/** Döşenebilir (periyodik) değer gürültüsünden çimen/toprak dokusu. */
-function createGrassTexture(scene: Scene): DynamicTexture {
-  const size = 256;
-  const tex = new DynamicTexture("terrainGrassTex", { width: size, height: size }, scene, true);
-  const ctx = tex.getContext() as CanvasRenderingContext2D;
-  const img = ctx.createImageData(size, size);
-  const period = 8;
-  const lattice: number[] = [];
-  let s = 12345;
-  for (let i = 0; i < period * period; i++) {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-    lattice.push(s / 4294967296);
-  }
-  const L = (x: number, y: number) => lattice[(((y % period) + period) % period) * period + (((x % period) + period) % period)];
-  const noise = (u: number, v: number, f: number) => {
-    const x = u * f;
-    const y = v * f;
-    const ix = Math.floor(x);
-    const iy = Math.floor(y);
-    const fx = x - ix;
-    const fy = y - iy;
-    const sx = fx * fx * (3 - 2 * fx);
-    const sy = fy * fy * (3 - 2 * fy);
-    const a = L(ix, iy);
-    const b = L(ix + 1, iy);
-    const c = L(ix, iy + 1);
-    const d = L(ix + 1, iy + 1);
-    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
-  };
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const u = x / size;
-      const v = y / size;
-      // Periyodik olması için frekanslar `period` bölenleri (1, 2, 4, 8 ile ölçeklenir)
-      const n = noise(u, v, 1) * 0.45 + noise(u, v, 2) * 0.3 + noise(u, v, 4) * 0.2 + noise(u, v, 8) * 0.15;
-      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-      const grain = 0.88 + 0.24 * (s / 4294967296); // piksel başına çimen tanesi
-      const k = (0.62 + n * 0.62) * grain;
-      const i = (y * size + x) * 4;
-      img.data[i] = Math.min(255, 118 * k);
-      img.data[i + 1] = Math.min(255, 160 * k);
-      img.data[i + 2] = Math.min(255, 76 * k);
-      img.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  tex.update();
-  tex.wrapU = Texture.WRAP_ADDRESSMODE;
-  tex.wrapV = Texture.WRAP_ADDRESSMODE;
-  return tex;
-}
+const GRASS_TILE_M = 6; // çimen dokusunun kapladığı metre
 
 export interface Terrain {
   ground: Mesh;
   plaza: Mesh;
 }
 
-/** Yükseklik haritasından özel mesh arazi + şehir meydanı taş zemini. Zemin tıklaması için ad "arenaGround". */
+/** Yükseklik haritasından özel mesh arazi + şehir meydanı sıcak toprak/kum zemini. Zemin tıklaması için ad "arenaGround". */
 export function buildTerrain(scene: Scene): Terrain {
   const half = WORLD.SIZE / 2;
   const step = WORLD.SIZE / GRID;
@@ -108,10 +55,10 @@ export function buildTerrain(scene: Scene): Terrain {
   VertexData.ComputeNormals(positions, indices, normals);
 
   // Köşe renkleri: çimen / toprak / kaya / yol karışımı
-  const grass = new Color3(0.82, 1.0, 0.78);
-  const dry = new Color3(1.0, 0.93, 0.62);
-  const dirt = new Color3(0.78, 0.6, 0.42);
-  const rock = new Color3(0.62, 0.6, 0.62);
+  const grass = new Color3(0.88, 1.0, 0.84);
+  const dry = new Color3(1.0, 0.94, 0.72);
+  const dirt = new Color3(0.84, 0.68, 0.48);
+  const rock = new Color3(0.68, 0.65, 0.68);
   const tmp = new Color3();
   for (let j = 0; j < n; j++) {
     for (let i = 0; i < n; i++) {
@@ -152,24 +99,29 @@ export function buildTerrain(scene: Scene): Terrain {
   ground.freezeWorldMatrix();
 
   const mat = new StandardMaterial("terrainMat", scene);
-  mat.diffuseTexture = createGrassTexture(scene);
+  const grassTex = new Texture("/assets/tex_grass.png", scene);
+  grassTex.wrapU = Texture.WRAP_ADDRESSMODE;
+  grassTex.wrapV = Texture.WRAP_ADDRESSMODE;
+  mat.diffuseTexture = grassTex;
   mat.specularColor = new Color3(0.02, 0.02, 0.02);
   mat.freeze();
   ground.material = mat;
 
-  // Şehir meydanı: ComfyUI taş dokusu (tıklama için görünmez altındaki arazi kullanılır)
+  // Şehir meydanı ana zemini: sıcak sarı-kahve sıkıştırılmış toprak/kum (tex_dirt.png - ART_DIRECTION.md)
   const plaza = MeshBuilder.CreateDisc("plazaStone", { radius: WORLD.CITY_RADIUS - 0.4, tessellation: 72 }, scene);
   plaza.rotation.x = Math.PI / 2;
   plaza.position.y = 0.012;
   plaza.isPickable = false;
   plaza.receiveShadows = true;
-  const stone = new Texture("/assets/tex_ground_stone.png", scene);
-  stone.uScale = 12;
-  stone.vScale = 12;
+  const dirtTex = new Texture("/assets/tex_dirt.png", scene);
+  dirtTex.wrapU = Texture.WRAP_ADDRESSMODE;
+  dirtTex.wrapV = Texture.WRAP_ADDRESSMODE;
+  dirtTex.uScale = 18;
+  dirtTex.vScale = 18;
   const plazaMat = new StandardMaterial("plazaMat", scene);
-  plazaMat.diffuseTexture = stone;
-  plazaMat.diffuseColor = new Color3(0.9, 0.86, 0.8);
-  plazaMat.specularColor = new Color3(0.06, 0.06, 0.06);
+  plazaMat.diffuseTexture = dirtTex;
+  plazaMat.diffuseColor = new Color3(0.96, 0.9, 0.8);
+  plazaMat.specularColor = new Color3(0.04, 0.04, 0.04);
   plaza.material = plazaMat;
   plaza.freezeWorldMatrix();
 

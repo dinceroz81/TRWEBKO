@@ -7,7 +7,6 @@ import {
   Engine,
   GlowLayer,
   HemisphericLight,
-  ImageProcessingConfiguration,
   Matrix,
   Mesh,
   MeshBuilder,
@@ -19,7 +18,7 @@ import {
   Vector3,
 } from "@babylonjs/core";
 import "@babylonjs/loaders/glTF";
-import { Nation, PlayerPublicState } from "@trwebko/shared";
+import { Nation, PlayerPublicState, getWorldHeight } from "@trwebko/shared";
 import { AnimatedEntityController } from "../entities/AnimatedEntityController";
 import { ArticulatedJoints, CharacterRigBuilder } from "./CharacterRig";
 import { MoradonWorld } from "./MoradonWorld";
@@ -70,8 +69,8 @@ export class ArenaScene {
     // Klasik Moradon sıcak, doygun gün ışığı atmosferi (docs/ART_DIRECTION.md)
     this.scene.clearColor = new Color4(0.45, 0.56, 0.74, 1.0);
     this.scene.fogMode = Scene.FOGMODE_EXP2;
-    this.scene.fogDensity = 0.0022;
-    this.scene.fogColor = new Color3(0.58, 0.54, 0.62);
+    this.scene.fogDensity = 0.002;
+    this.scene.fogColor = new Color3(0.58, 0.56, 0.64);
 
     // Klasik KO Kamera Açısı (Karakteri üst-arkadan takip eden ArcRotateCamera)
     this.camera = new ArcRotateCamera(
@@ -127,7 +126,7 @@ export class ArenaScene {
     pipeline.bloomKernel = 32;
     pipeline.imageProcessingEnabled = false;
 
-    // Faz 6 & 7: Gerçek Moradon Haritası, Eklem Animasyonlu Karakter Rig ve Canlı Partikül Motoru
+    // Birleştirilmiş Moradon Haritası, İskelet/AI Karakter Yükleyici ve Canlı Partikül Motoru
     const world = new MoradonWorld(this.scene, this.shadowGenerator, this.glowLayer);
     world.build();
 
@@ -198,7 +197,7 @@ export class ArenaScene {
           if (pick?.hit && pick.pickedPoint) {
             const tx = pick.pickedPoint.x;
             const tz = pick.pickedPoint.z;
-            this.moveMarker.position.set(tx, 0.06, tz);
+            this.moveMarker.position.set(tx, getWorldHeight(tx, tz) + 0.06, tz);
             this.moveMarker.isVisible = true;
             this.onGroundClick?.(tx, tz);
           }
@@ -322,7 +321,7 @@ export class ArenaScene {
       }
       visual.state = st;
       this.applyWeaponGlow(visual, st);
-      visual.targetPosition.set(st.position.x, st.position.y, st.position.z);
+      visual.targetPosition.set(st.position.x, getWorldHeight(st.position.x, st.position.z), st.position.z);
       visual.targetRotationY = st.rotationY;
     }
 
@@ -464,9 +463,12 @@ export class ArenaScene {
 
       visual.animCtrl.updateProceduralMotion(dt, isMoving, attackProgress, dead);
 
+      const groundY = getWorldHeight(visual.root.position.x, visual.root.position.z);
       if (!visual.animCtrl.isUsingGlbRig) {
         visual.root.rotation.z += ((dead ? Math.PI / 2 : 0) - visual.root.rotation.z) * 0.2;
-        visual.root.position.y += ((dead ? 0.35 : 0.0) - visual.root.position.y) * 0.2;
+        visual.root.position.y = groundY + (dead ? 0.35 : 0.0);
+      } else {
+        visual.root.position.y = groundY;
       }
 
       if (id === this.selfPlayerId) {

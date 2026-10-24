@@ -30,12 +30,12 @@ interface CandidateModel {
 const CONTAINER_CACHE = new Map<string, Promise<AssetContainer | null>>();
 
 /**
- * M2 (MASTER_PLAN & AI3D_EVAL):
- * 1) Önce `/models/characters/*.glb` veya `/models/monsters/*.glb` (iskeletli CC0 modelleri),
- * 2) Yoksa `/models/ai/knight.glb` ve `/models/ai/wolf.glb` (RTX 5060 Ti TRELLIS.2 AI 3D modelleri) yükler.
+ * M2 (MASTER_PLAN & client/public/models/manifest.json):
+ * 1) Önce `/models/characters/*.glb` ve `/models/monsters/*.glb` (iskeletli CC0 Quaternius modelleri),
+ * 2) Yoksa `/models/ai/*.glb` (RTX 5060 Ti TRELLIS.2 AI 3D modelleri) yükler.
  * 3) `AssetContainer` önbelleği ile aynı GLB'yi belleğe yalnız 1 kez yükler ve `instantiateModelsToScene` ile çoğaltır.
- * 4) İskeletsiz AI 3D modellerde (`animations: 0`) koşma zıplaması, sağa-sola adım salınımı, ileri atılma (lunge)
- *    ve nefes alma prosedürel kök animasyonlarını çalıştırır.
+ * 4) İskeletli modellerde `refreshBoundingInfo(true)` ve kemik tepe noktası ile gerçek boyutu (FBX 100x ölçek hatası olmadan)
+ *    normalize eder; iskeletsiz AI 3D modellerde prosedürel kök animasyonu çalıştırır.
  */
 export class AnimatedEntityController {
   private clips: LoadedClips = {};
@@ -64,37 +64,100 @@ export class AnimatedEntityController {
     const id = this.state.id.toLowerCase();
     const name = this.state.name.toLowerCase();
 
-    // Kurt / Lycan / Bulcan / Dummy_1-2 -> Önce monsters/lycan.glb, yoksa ai/wolf.glb
+    // Kurt / Lycan / Bulcan / Dummy_1-2 -> Önce iskeletli monsters/wolf.glb, yoksa ai/wolf.glb
     if (
       name.includes("wolf") ||
       name.includes("lycan") ||
       name.includes("bulcan") ||
+      name.includes("kurt") ||
       id.includes("wolf") ||
       id.includes("lycan") ||
       id === "dummy_1" ||
       id === "dummy_2"
     ) {
       return [
-        { folder: "/models/monsters/", file: "lycan.glb", targetHeight: 1.55, rotYOffset: 0 },
+        { folder: "/models/monsters/", file: "wolf.glb", targetHeight: 1.35, rotYOffset: 0 },
         { folder: "/models/ai/", file: "wolf.glb", targetHeight: 1.45, rotYOffset: -Math.PI / 2 },
       ];
     }
 
-    // Worm / Kecoon -> Özel GLB varsa yükle, yoksa eklemli Worm/Kecoon rig'i çalışsın
-    if (name.includes("worm") || id.includes("worm")) {
-      return [{ folder: "/models/monsters/", file: "worm.glb", targetHeight: 1.3, rotYOffset: 0 }];
-    }
-    if (name.includes("kecoon") || id.includes("kecoon")) {
+    // Worm / Slime -> monsters/slime_green.glb
+    if (name.includes("worm") || name.includes("slime") || id.includes("worm")) {
       return [
-        { folder: "/models/monsters/", file: "kecoon.glb", targetHeight: 1.5, rotYOffset: 0 },
+        { folder: "/models/monsters/", file: "slime_green.glb", targetHeight: 1.1, rotYOffset: 0 },
       ];
     }
 
-    // Oyuncu Karakterleri & Şövalye Kuklaları -> Önce iskeletli CC0, yoksa TRELLIS.2 ai/knight.glb
-    const charFile = this.state.charClass === CharacterClass.ROGUE ? "rogue.glb" : "warrior.glb";
+    // Kecoon / Goblin -> monsters/goblin.glb, yoksa ai/mon_goblin.glb
+    if (
+      name.includes("kecoon") ||
+      name.includes("goblin") ||
+      id.includes("kecoon") ||
+      id.includes("goblin")
+    ) {
+      return [
+        { folder: "/models/monsters/", file: "goblin.glb", targetHeight: 1.45, rotYOffset: 0 },
+        { folder: "/models/ai/", file: "mon_goblin.glb", targetHeight: 1.45, rotYOffset: Math.PI },
+      ];
+    }
+
+    // Skeleton / İskelet -> monsters/skeleton.glb, yoksa ai/mon_skeleton.glb
+    if (name.includes("skeleton") || name.includes("iskelet") || id.includes("skeleton")) {
+      return [
+        { folder: "/models/monsters/", file: "skeleton.glb", targetHeight: 1.95, rotYOffset: 0 },
+        { folder: "/models/ai/", file: "mon_skeleton.glb", targetHeight: 1.95, rotYOffset: Math.PI },
+      ];
+    }
+
+    // Orc / Uruk / Brute / Dummy_3 -> monsters/orc_brute.glb, yoksa ai/mon_orc.glb
+    if (
+      name.includes("orc") ||
+      name.includes("uruk") ||
+      name.includes("brute") ||
+      id.includes("orc") ||
+      id === "dummy_3"
+    ) {
+      return [
+        { folder: "/models/monsters/", file: "orc_brute.glb", targetHeight: 2.25, rotYOffset: 0 },
+        { folder: "/models/ai/", file: "mon_orc.glb", targetHeight: 2.25, rotYOffset: Math.PI },
+      ];
+    }
+
+    // Zombie / Ghoul -> monsters/zombie.glb
+    if (name.includes("zombie") || name.includes("ghoul") || id.includes("zombie")) {
+      return [
+        { folder: "/models/monsters/", file: "zombie.glb", targetHeight: 1.9, rotYOffset: 0 },
+        { folder: "/models/ai/", file: "mon_ghoul.glb", targetHeight: 1.9, rotYOffset: Math.PI },
+      ];
+    }
+
+    // Demon / Boss -> monsters/demon.glb
+    if (name.includes("demon") || name.includes("boss") || id.includes("demon")) {
+      return [
+        { folder: "/models/monsters/", file: "demon.glb", targetHeight: 2.35, rotYOffset: 0 },
+      ];
+    }
+
+    // Dragon / Wyvern -> monsters/dragon.glb
+    if (name.includes("dragon") || name.includes("wyvern") || id.includes("dragon")) {
+      return [
+        { folder: "/models/monsters/", file: "dragon.glb", targetHeight: 2.6, rotYOffset: 0 },
+      ];
+    }
+
+    // Oyuncu Karakterleri: Rogue -> characters/rogue.glb, Warrior -> characters/monarch.glb
+    if (this.state.charClass === CharacterClass.ROGUE) {
+      return [
+        { folder: "/models/characters/", file: "rogue.glb", targetHeight: 1.95, rotYOffset: 0 },
+        { folder: "/models/ai/", file: "chr_rogue.glb", targetHeight: 2.0, rotYOffset: Math.PI },
+      ];
+    }
+
     return [
-      { folder: "/models/characters/", file: charFile, targetHeight: 2.1, rotYOffset: 0 },
-      { folder: "/models/ai/", file: "knight.glb", targetHeight: 2.15, rotYOffset: Math.PI },
+      { folder: "/models/characters/", file: "monarch.glb", targetHeight: 2.05, rotYOffset: 0 },
+      { folder: "/models/characters/", file: "adventurer.glb", targetHeight: 2.0, rotYOffset: 0 },
+      { folder: "/models/ai/", file: "chr_warrior.glb", targetHeight: 2.1, rotYOffset: Math.PI },
+      { folder: "/models/ai/", file: "knight.glb", targetHeight: 2.1, rotYOffset: Math.PI },
     ];
   }
 
@@ -121,6 +184,27 @@ export class AnimatedEntityController {
 
     CONTAINER_CACHE.set(key, promise);
     return promise;
+  }
+
+  /**
+   * `manifest.json` içindeki klip listesine göre öncelik sırasıyla en uygun animasyonu seçer;
+   * `Idle_Gun_Shoot` veya `Idle_HitReact` gibi istenmeyen alt klipleri dışlar.
+   */
+  private static pickBestClip(
+    groups: AnimationGroup[],
+    priorities: string[],
+    excludes: string[] = []
+  ): AnimationGroup | undefined {
+    const cleanGroups = groups.filter((ag) => {
+      const lower = ag.name.toLowerCase();
+      return !excludes.some((ex) => lower.includes(ex));
+    });
+
+    for (const pat of priorities) {
+      const found = cleanGroups.find((ag) => ag.name.toLowerCase().includes(pat));
+      if (found) return found;
+    }
+    return undefined;
   }
 
   private async loadBestAvailableGlb(): Promise<void> {
@@ -150,7 +234,6 @@ export class AnimatedEntityController {
         rn.parent = modelNode;
       }
 
-      // Tüm alt meshleri gölgeye ekle ve tıklamayı ana kapsüle bırak
       const childMeshes = modelNode.getChildMeshes(false);
       for (const m of childMeshes) {
         m.isPickable = false;
@@ -159,34 +242,71 @@ export class AnimatedEntityController {
         }
       }
 
-      // Boyutu ve taban yüksekliğini (ayaklar y=0) otomatik normalize et
-      this.normalizeBounds(modelNode, childMeshes, cand.targetHeight, cand.rotYOffset);
-
-      // İskelet animasyon gruplarını eşle
-      for (const ag of instantiated.animationGroups) {
+      const groups = instantiated.animationGroups;
+      for (const ag of groups) {
         ag.stop();
-        const n = ag.name.toLowerCase();
-        if (n.includes("idle") || n.includes("stand") || n.includes("wait")) {
-          this.clips.idle = ag;
-        } else if (n.includes("run") || n.includes("walk") || n.includes("move")) {
-          this.clips.run = ag;
-        } else if (
-          n.includes("attack") ||
-          n.includes("slash") ||
-          n.includes("hit") ||
-          n.includes("bite")
-        ) {
-          this.clips.attack = ag;
-        } else if (n.includes("dead") || n.includes("die") || n.includes("death")) {
-          this.clips.dead = ag;
-        }
       }
 
-      if (!this.clips.idle && instantiated.animationGroups.length > 0) {
-        this.clips.idle = instantiated.animationGroups[0];
+      this.clips.idle = AnimatedEntityController.pickBestClip(
+        groups,
+        ["idle_sword", "attacking_idle", "skeleton_idle", "man_idle", "flying_idle", "|idle", "idle"],
+        ["gun", "shoot", "hit", "jump", "duck"]
+      );
+      this.clips.run = AnimatedEntityController.pickBestClip(
+        groups,
+        [
+          "|run",
+          "skeleton_running",
+          "man_run",
+          "gallop",
+          "fast_flying",
+          "dragon_flying",
+          "bat_flying",
+          "run",
+          "walk",
+        ],
+        ["gun", "shoot", "back", "left", "right", "jump", "attack"]
+      );
+      this.clips.attack = AnimatedEntityController.pickBestClip(
+        groups,
+        [
+          "sword_slash",
+          "man_swordslash",
+          "dagger_attack",
+          "skeleton_attack",
+          "dragon_attack",
+          "bat_attack",
+          "idle_attack",
+          "bite_front",
+          "|attack",
+          "attack",
+          "weapon",
+          "punch",
+          "headbutt",
+        ],
+        ["recieve", "react", "idle_gun"]
+      );
+      this.clips.dead = AnimatedEntityController.pickBestClip(
+        groups,
+        ["|death", "skeleton_death", "man_death", "dragon_death", "bat_death", "death", "dead", "die"],
+        []
+      );
+
+      if (!this.clips.idle && groups.length > 0) {
+        this.clips.idle = groups[0];
       }
 
-      this.hasSkeletalClips = instantiated.animationGroups.length > 0;
+      this.hasSkeletalClips = groups.length > 0;
+
+      // Boyutu ve taban yüksekliğini (ayaklar y=0) otomatik normalize et
+      this.normalizeBounds(
+        modelNode,
+        childMeshes,
+        cand.targetHeight,
+        cand.rotYOffset,
+        this.hasSkeletalClips
+      );
+
       this.modelPivot = pivot;
       this.hasGlbModel = true;
 
@@ -201,25 +321,57 @@ export class AnimatedEntityController {
     modelNode: TransformNode,
     meshes: AbstractMesh[],
     targetHeight: number,
-    rotYOffset: number
+    rotYOffset: number,
+    isSkinned: boolean
   ): void {
     if (meshes.length === 0) return;
+
+    // İskeletli Quaternius GLB modellerinde armatür düğümü scale=100 taşıdığı için
+    // CPU boundingBox ham veride 100x (~170m) dönebilir. İskeletli modellerde gerçek boy ~1.7m'dir.
+    if (isSkinned) {
+      for (const m of meshes) {
+        if (m instanceof Mesh && m.skeleton) {
+          m.skeleton.prepare();
+          m.refreshBoundingInfo(true);
+        }
+      }
+    }
+
     modelNode.computeWorldMatrix(true);
     let min = new Vector3(Infinity, Infinity, Infinity);
     let max = new Vector3(-Infinity, -Infinity, -Infinity);
     for (const m of meshes) {
+      if (m.getTotalVertices() === 0) continue;
       m.computeWorldMatrix(true);
       const bi = m.getBoundingInfo().boundingBox;
       min = Vector3.Minimize(min, bi.minimumWorld);
       max = Vector3.Maximize(max, bi.maximumWorld);
     }
-    const rawHeight = Math.max(0.1, max.y - min.y);
-    const scale = targetHeight / rawHeight;
+
+    let rawHeight = max.y - min.y;
+    if (!Number.isFinite(rawHeight) || rawHeight <= 0.05) {
+      rawHeight = targetHeight;
+    }
+
+    // Eğer FBX 100x armatür ölçeği yüzünden rawHeight > 20m çıktıysa 100'e bölerek gerçek metre boyunu al
+    if (isSkinned && rawHeight > 20) {
+      const factor = 0.01;
+      rawHeight *= factor;
+      min.scaleInPlace(factor);
+      max.scaleInPlace(factor);
+    }
+
+    const scale = targetHeight / Math.max(0.2, rawHeight);
     modelNode.scaling.setAll(scale);
     modelNode.rotation.y = rotYOffset;
-    const centerX = (min.x + max.x) * 0.5;
-    const centerZ = (min.z + max.z) * 0.5;
-    modelNode.position.set(-centerX * scale, -min.y * scale, -centerZ * scale);
+
+    if (!isSkinned) {
+      const centerX = (min.x + max.x) * 0.5;
+      const centerZ = (min.z + max.z) * 0.5;
+      modelNode.position.set(-centerX * scale, -min.y * scale, -centerZ * scale);
+    } else {
+      modelNode.position.set(0, 0, 0);
+    }
   }
 
   public playState(next: EntityAnimState, force = false): void {

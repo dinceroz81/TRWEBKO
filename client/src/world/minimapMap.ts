@@ -30,11 +30,20 @@ export function renderWorldMap(px = 512): HTMLCanvasElement {
       const shade = Math.min(1.35, Math.max(0.6, 1 - (hx * 0.5 + hz * 0.35) * 0.12));
       const r = Math.hypot(x, z);
       let c: [number, number, number];
-      if (r < WORLD.CITY_RADIUS) c = [138, 128, 112];
-      else if (h > 18) c = [118, 112, 118];
-      else if (h > 6) c = [92, 112, 70];
-      else c = [74, 116, 62];
-      if (worldRoadWeight(x, z) > 0.45 && r > WORLD.CITY_RADIUS) c = [150, 120, 84];
+      if (r < WORLD.CITY_RADIUS) {
+        if (Math.min(Math.abs(x), Math.abs(z)) < 3.1 || r < 11) {
+          c = [208, 194, 168]; // Taş kaldırım yollar ve merkez meydan
+        } else {
+          c = [184, 148, 96]; // Sıcak sarı-kahve toprak/kum meydan
+        }
+      } else if (h > 18) {
+        c = [124, 118, 126];
+      } else if (h > 6) {
+        c = [92, 118, 68];
+      } else {
+        c = [74, 122, 60];
+      }
+      if (worldRoadWeight(x, z) > 0.45 && r > WORLD.CITY_RADIUS) c = [164, 132, 92];
       if (r > WORLD.PLAYABLE_RADIUS) {
         const f = Math.max(0.35, 1 - (r - WORLD.PLAYABLE_RADIUS) * 0.02);
         c = [c[0] * f, c[1] * f, c[2] * f];
