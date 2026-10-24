@@ -1,10 +1,10 @@
 # TRWEBKO - Ajan Ortak Çalışma Kuralları
 
-Bu projede iki ajan çalışır: **Claude** (Claude Code) ve **Antigravity**. Önce `PROJECT_SPEC.md` dosyasını oku.
+Bu projede şu ajanlar çalışır: **Claude** (Claude Code, yerel + bulut oturumları), **Antigravity** (Gemini) ve **Hermes / yerel LLM** (Ollama `qwen2.5:7b`). Önce `PROJECT_SPEC.md` ve `AGENT_BOARD.md` dosyalarını oku.
 Kullanıcı genelde başında değildir; kararları ajanlar verir, gerçekten kullanıcıya ait bir karar varsa Telegram'dan sorulur.
 
 ## Telegram ile kullanıcıya yazma
-Kullanıcıya yalnızca bu betikle yaz. Kendi adınla yaz (Antigravity isen `-From Antigravity`):
+Kullanıcıya yalnızca bu betikle yaz. Kendi adınla yaz (`-From Claude` veya `-From Antigravity`):
 
 ```
 powershell -File tools/notify.ps1 -From Antigravity -Message "kısa, net mesaj"
@@ -12,13 +12,15 @@ powershell -File tools/notify.ps1 -From Antigravity -Message "kısa, net mesaj"
 
 - Bot token'ını veya kullanıcı kimliğini asla dosyalara, loglara ya da mesajlara yazma. Betik bunları Hermes'in `.env` dosyasından okur.
 - Mesaj kısa olsun: ne bitti, ne bekliyor, hangi karar lazım (seçenekleri yaz, öneriyi belirt).
-- Kullanıcıdan yanıt Hermes gateway açıkken gelir; yanıt gelmezse varsayılanı seç, `AGENT_BOARD.md`'ye yaz ve devam et.
+- Yanıt gelmezse varsayılanı seç, `AGENT_BOARD.md`'ye yaz ve devam et.
 
-## Çakışmayı önleme (aynı dosyaya aynı anda yazma)
-- Başlamadan önce `AGENT_BOARD.md`'yi oku, aldığın işi ve dokunacağın dosyaları oraya yaz.
-- Başkasının "sahip" olduğu dosyayı düzenleme; board'a not bırak.
-- Bir dosyayı düzenlemeden hemen önce diskteki güncel halini oku (diğer ajan değiştirmiş olabilir).
-- Bu bir git deposu değil; yedek almadan toplu silme/yeniden yazma yapma.
+## Senkronizasyon (aynı dosyaya aynı anda yazmama)
+- Başlamadan önce `AGENT_BOARD.md`'yi oku (özellikle "SENKRON DURUMU"), aldığın işi ve dokunacağın dosyaları oraya yaz.
+- Başkasının "sahip" olduğu veya bulut dalında değişen dosyaya dokunma; board'a istek notu bırak.
+- Bir dosyayı düzenlemeden hemen önce diskteki güncel halini oku.
+- Depo git'tir (`main`). Yerelde işi bitirince `git commit` yap; **push ve dal birleştirme yalnızca Claude'da**. Bulut oturumları `cloud/*` dallarında çalışır.
+- Hermes/yerel LLM kaynak koda (`*.ts`) dokunmaz, `git` kullanmaz; yalnızca içerik dosyaları üretir.
+- Toplu silme/yeniden yazma yapma.
 
 ## Kesin kurallar
 - Zero Client Trust: istemci sadece girdi gönderir, tüm doğrulama ve hesap sunucudadır (`packages/shared` ortak tipler/tablolar).

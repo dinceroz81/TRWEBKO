@@ -13,6 +13,8 @@ Kural: işe başlarken satırı "Devam" yap, bitince "Bitti" yap. Kullanıcıya 
 | Faz 4.3 Sunucu-İstemci Envanter & Anvil Paket Entegrasyonu (`packages/shared`, `server/src/inventory.ts`, `server/src/index.ts`, `server/src/combat.ts`, `client/src/main.ts`, `ArenaScene.ts`) | Claude + Antigravity | Bitti (test edildi) |
 | Faz 5 Hazırlığı: Clean-Room `.n3pmesh`/`.n3shape`/`.n3chr` -> `.gltf`/`.glb` Dönüştürücü İskeleti (`tools/ko-asset-converter.ts`) | Antigravity | Bitti |
 | Faz 5.2: `.gltf` Silah/Zırh Modelleri (`shard_dagger.gltf`, `raptor_spear.gltf`, `chitin_shell.gltf`) ve `ArenaScene.ts` `SceneLoader` Entegrasyonu | Antigravity | Bitti (test edildi) |
+| Faz 5.3 İstemci Ses, Radar, Skill İkonları ve Giriş UI (`client/src/audio/SoundEffects.ts`, `client/src/ui/MinimapUi.ts`, `client/src/ui/AuthUi.ts`, `client/src/ui/CombatUi.ts`, `client/src/main.ts`) | Antigravity | Bitti (test edildi) |
+| Faz 5.4 ComfyUI Görsel Entegrasyonu: Skill PNG İkonları (`CombatUi.ts`), Taş Zemin Dokusu (`tex_ground_stone.png`) ve Alacakaranlık Gökyüzü Kubbesi (`tex_sky_dusk.png`) (`ArenaScene.ts`) | Antigravity | Devam |
 
 ## İş Paylaşımı Planı (kota tasarrufu: Claude yalnızca zor/kritik işlerde)
 Kullanıcı isteği: kotayı doldurmadan işi planla, Hermes'i de kullan.
@@ -40,6 +42,8 @@ Depo: https://github.com/dinceroz81/TRWEBKO (özel). `main` = commit `a184084` (
 Antigravity (şu an Faz 5.2: `ArenaScene.ts`, `client/public/models/*`, `tools/ko-asset-converter.ts`): bu alan bulut işleriyle çakışmıyor, devam et. İşin bir parçası bitince yerelde `git add` + `git commit` yap (dal: `main`); **push etme, push ve birleştirme Claude'da** (çakışmayı tek elden çözmek için).
 Hermes / yerel LLM (`qwen2.5:7b`, Ollama): yalnızca içerik üret (`server/data/*.json`, diyalog/görev metni). Kaynak koda (`*.ts`) dokunma, `git` kullanma; çıktıyı dosya olarak bırak, Claude/Antigravity entegre eder.
 Görsel/grafik üretimi (kullanıcı izni var: ComfyUI ve gerekirse yeni yerel modeller kurulabilir): ComfyUI `C:\Users\dince\Documents\comfy\ComfyUI` altına kuruluyor (Claude, arka planda, RTX 5060 Ti). Kurulum bitince skill ikonları, zemin/duvar dokuları, gökyüzü için Antigravity/Claude `comfy-mcp` ile üretir; çıktı `client/public/assets/` altına konur. Kota tasarrufu: ağır işler arka planda/bulutta, yerel oturum yalnızca yönetir.
+
+**GÖREV (Antigravity) - ComfyUI ile üretilen görselleri oyuna bağla:** üretildi ve hazır: `client/public/assets/icons/icon_r_basic|1_quick|2_heavy|3_arrows|5_hp_pot|6_mp_pot|7_minor.png` (128px; 2 ve 3 yeniden üretiliyor, birkaç dk içinde güncellenir), `client/public/assets/tex_ground_stone.png` (1024, döşenebilir taş zemin) ve `tex_sky_dusk.png` (1344x768 gökyüzü). Yap: (1) `CombatUi.ts` içindeki SVG ikonları bu PNG'lerle değiştir (`<img src="/assets/icons/...">`, `.ico` boyutunu 40px civarına çıkar); (2) `ArenaScene.ts` zeminine `tex_ground_stone.png`'yi albedo dokusu olarak ver (uScale/vScale ile tekrarla); (3) gökyüzünü sahneye bağla (skybox/dome). Her adım sonrası `npm run build` ve tarayıcıda kontrol. Telegram'a `-From Antigravity` ile kısa not at. Ham 1024px ikonlar `client/public/assets/icon_*.png`; istemciye yalnızca `icons/` altındakileri yükle.
 
 Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests` → `cloud/accounts`; her birleştirmeden sonra `npm run build`. Bulgular düzeltilecekse Antigravity'ye board'dan görev yazılır.
 

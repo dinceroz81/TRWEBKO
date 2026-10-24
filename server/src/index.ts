@@ -80,7 +80,18 @@ function randomSpawn(): { x: number; z: number } {
   return { x: Number((Math.cos(a) * r).toFixed(2)), z: Number((Math.sin(a) * r).toFixed(2)) };
 }
 
-const wss = new WebSocketServer({ port: GAME_CONFIG.SERVER_PORT });
+// Anti-cheat (docs/ANTICHEAT_REVIEW.md Y2): en büyük meşru paket AI_NPC_CHAT (~300 bayt); varsayılan 100 MiB.
+const wss = new WebSocketServer({
+  port: GAME_CONFIG.SERVER_PORT,
+  maxPayload: 2048,
+  perMessageDeflate: false,
+});
+// K1: dinleyicisiz 'error' olayı süreci öldürür (ör. geçersiz UTF-8 çerçevesi).
+wss.on("error", (err) => console.warn("[WSS HATA]", err.message));
+process.on("uncaughtException", (err) => console.error("[KRİTİK] uncaughtException:", err));
+process.on("unhandledRejection", (err) => console.error("[KRİTİK] unhandledRejection:", err));
+// Ollama durumu bağlantı yolunda değil, periyodik olarak yenilenir.
+setInterval(() => void ollama.checkStatus(), 15_000).unref();
 
 function sendPacket(ws: WebSocket, packet: ServerPacket): void {
   if (ws.readyState === WebSocket.OPEN) {
@@ -109,7 +120,10 @@ wss.on("listening", async () => {
   console.log("====================================================");
 });
 
-wss.on("connection", async (ws: WebSocket) => {
+wss.on("connection", (ws: WebSocket) => {
+  // K1: ilk satır, hiçbir await'ten önce. Hatalı bağlantıyı sessizce kes.
+  ws.on("error", () => ws.terminate());
+
   const playerId = `player_${nextPlayerNum++}`;
   const isKarus = nextPlayerNum % 2 === 0;
 
@@ -148,8 +162,8 @@ wss.on("connection", async (ws: WebSocket) => {
   };
 
   connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, initialState);
+  // Y1/O1: bağlantı yolunda await yok; message/close dinleyicileri senkron bağlanır (Ollama durumu önbellekten okunur).
   players.set(playerId, connectedPlayer);
-  await ollama.checkStatus();
 
   console.log(`[BAĞLANTI] ${initialState.name} (${playerId}) Arena'ya katıldı. Toplam: ${players.size}`);
 
