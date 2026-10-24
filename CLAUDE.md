@@ -1,0 +1,22 @@
+# CLAUDE.md — Antigravity IDE & Claude Code Ortak Çalışma Kılavuzu
+
+Bu proje **Antigravity IDE** ve **Claude Code** tarafından ortaklaşa geliştirilmektedir. Her iki yapay zeka ajanı da aynı kurallara uymalı ve her geliştirmeden sonra **`PROJECT_SPEC.md`** dosyasını güncellemelidir.
+
+## 1. Altın Kurallar (Ajan Senkronizasyonu)
+1. **Tek Doğruluk Kaynağı (`PROJECT_SPEC.md`):** İşe başlamadan önce daima `PROJECT_SPEC.md` dosyasındaki **Bölüm 6 (İlerleme Durumu ve Görev Listesi)** kısmını oku. Bir özelliği tamamladığında veya yeni bir dosya eklediğinde `PROJECT_SPEC.md` içindeki görev listesini (`[x]`) ve dosya ağacını güncelle.
+2. **Zero Client Trust (Sıfır İstemci Güveni):** İstemci (`client/`) asla kendi koordinatını, hasarını veya skill sonucunu doğrudan belirleyemez. İstemci sadece girdi (`ClientPacket`) gönderir; tüm doğrulama (menzil, hız, bekleme süresi, mana, arena sınırları) `server/` tarafında yapılır.
+3. **Ortak Tipler (`@trwebko/shared`):** İstemci ve sunucu arasındaki tüm paket ve veri yapılarını `packages/shared/src/index.ts` içinde tanımla. İstemci veya sunucuda kopya tip tanımlama.
+4. **Google Drive (`Y:\GDrive`) Uyumluluğu:** Proje `Y:\GDrive\Projeller\TRWEBKO` üzerinde çalışmaktadır. Vite yapılandırmasında (`client/vite.config.ts`) `resolve: { preserveSymlinks: true }` ayarı kesinlikle korunmalıdır (aksi halde sanal sürücüde `EPERM: realpath` hatası oluşur).
+
+## 2. Sistem ve Yerel Yapay Zeka (Donanım Bilgisi)
+- **GPU:** NVIDIA GeForce RTX 5060 Ti (16 GB VRAM)
+- **Yerel LLM (Ollama):** `C:\Users\dince\AppData\Local\Programs\Ollama\ollama.exe`
+  - **API Adresi:** `http://127.0.0.1:11434`
+  - **Kurulu Model:** `qwen2.5:7b`
+  - Oyun içi NPC diyalogları (`server/src/ai/OllamaService.ts`) ve veritabanı/tablo üretimi (`tools/ko-ai-generator.ts`) için yerel model kullanılır.
+
+## 3. Hızlı Komutlar
+- `npm run build` — `@trwebko/shared`, `@trwebko/server` ve `@trwebko/client` paketlerinin TypeScript ve Vite üretim derlemesini doğrular.
+- `npm run dev:server` — `ws://localhost:8080` üzerinde yetkili WebSocket oyun sunucusunu başlatır.
+- `npm run dev:client` — `http://localhost:5173` üzerinde Babylon.js istemcisini başlatır.
+- `npx tsx tools/ko-ai-generator.ts items` — Yerel Ollama modeliyle KO `ITEM` verisi üretir.

@@ -1,0 +1,128 @@
+# PROJE: Modern Web Tabanlı Knight Online (Clean-Room Remake)
+
+> **ORTAK AJAN BELGESİ (Antigravity IDE & Claude Code Single Source of Truth)**
+> Bu dosya hem **Antigravity** hem de **Claude Code** tarafından okunan ve her adımda güncellenen ortak proje hafızasıdır. Projede herhangi bir değişiklik yapan ajan, yaptığı işlemleri ve bir sonraki adımı **Bölüm 6 (İlerleme Durumu ve Görev Listesi)** ve **Bölüm 7 (Mimari ve Dosya Haritası)** altında güncellemekle yükümlüdür.
+
+---
+
+## 1. Proje Vizyonu ve Amacı
+Klasik Knight Online (1299/1453 dönemi) oyun mekaniklerini, kombo hissiyatını (R-Skill iptalleri, Minor/Pot hızı, Z-Target) ve veritabanı mantığını birebir koruyarak; yüksek grafikli, tarayıcı üzerinden çalışan (WebGL2/WebGPU) ve %100 sunucu yetkili (Server-Authoritative) güvenli bir MMORPG olarak yeniden inşa etmek.
+
+## 2. Teknoloji Yığını (Tech Stack)
+- **Monorepo Yapısı:** `npm workspaces` (`packages/shared`, `server`, `client`, `tools`).
+- **Client (Grafik Motoru):** Babylon.js v7 (TypeScript + Vite) - PBR materyaller, Glow/Parlama (+8/+9 item efektleri), İskelet animasyonları.
+- **UI (Arayüz):** HTML5 / CSS3 (Canvas üzerinde DOM katmanı olarak klasik KO HP/MP bar, Skill Bar, Target Bar ve Inventory).
+- **Server (Backend):** Node.js (TypeScript + `tsx`) + saf WebSockets (`ws`) — 20 Hz (`50ms`) deterministik sunucu döngüsü.
+- **Yerel Yapay Zeka (Local AI):** **Ollama (`qwen2.5:7b`)** — NVIDIA GeForce RTX 5060 Ti (16 GB VRAM) üzerinde çalışır (`http://127.0.0.1:11434`). Oyun içi NPC diyalogları (Demirci Heppa, Kunabarl vb.) ve KO `ITEM`/`MAGIC` tablo verisi üretimi için kullanılır.
+- **Veritabanı:** MySQL (Klasik KO tablo mantığına uygun: `ITEM`, `MAGIC`, `USERDATA`, `K_NPCPOS` modernleştirilmiş şemaları - Faz 4'te bağlanacak).
+- **3D Model Formatı:** `.glb` / `.glTF` (İlk 4 fazda prosedürel/test modelleri, Faz 5'te eski `.n3chr`, `.n3shape` modellerinin dönüştürülmüş halleri).
+
+## 3. Kesin Güvenlik Kuralları (Anti-Cheat Mimarisi)
+- **Asla İstemciye Güvenme (Zero Client Trust):** İstemci (Client) sadece girdi (Input) gönderir (Örn: `{ type: "MOVE_INPUT", targetX, targetZ, seq }`, `{ type: "CAST_SKILL", skillId: 108505, targetId: "player_2" }`).
+- **Sunucu Doğrulaması:** Mesafe kontrolü (Range check), Skill bekleme süresi (Cooldown), Mana/HP kontrolü, yürüme hızı (Speedhack engeli) ve Hasar (AP/AC) hesaplamalarının tamamı sunucuda yapılır.
+- **TBL Hilesi Engeli:** Oyun verileri (Skill cooldownları, silah menzilleri) istemcide sadece görsel (UI) amaçlı tutulur; asıl doğrulama sunucu belleğindeki tablolardan yapılır.
+
+## 4. Temel Oyun Mekanikleri
+- **Kontroller:** W,A,S,D ve Mouse Point-and-Click hareket. 'Z' tuşu ile en yakın düşmanı seçme (Target). 1-8 tuşları ile Skill Bar kullanımı.
+- **Kombo Sistemi:** 'R' (Basic Attack) ve Skill animasyonlarının birbirini kesme (Animation Canceling) süreleri klasik KO milisaniyelerine sadık kalacak.
+
+## 5. Çalışma Metodolojisi (Adım Adım İlerleme)
+Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir. Tek seferde devasa kod blokları yazmak yerine her aşama test edilerek bir sonraki adıma geçilecektir:
+- **Faz 1 (TAMAMLANDI ✅):** Monorepo proje iskeletinin (`packages/shared`, `client` ve `server` klasörleri) kurulması, Babylon.js sahnesinin (Arena zemini, ışıklandırma, kamera), temel WebSocket bağlantısının ve yerel Ollama (`qwen2.5:7b`) entegrasyonunun ayağa kaldırılması.
+- **Faz 2 (TAMAMLANDI ✅):** Karakter kontrolü (WASD + Mouse Click), Z-Target mekaniği, üst orta Target HP Bar, baş üstü Nameplate'ler, test için karşı ırk Dummy/Bot hedefleri ve çok oyunculu (Multiplayer) pozisyon senkronizasyonu.
+- **Faz 3 (TAMAMLANDI ✅):** Sunucu tabanlı Savaş/Kombo sistemi (HP/MP bar, 1-8 Skill Bar, R-Skill kombosu, Minor/Pot sistemi ve üstten çıkan Damage/Hasar yazıları).
+- **Faz 4 (TAMAMLANDI ✅):** Veritabanı entegrasyonu (MySQL şeması + bellek içi otoriter tablolar), Envanter/Item sistemi (`I` tuşu), Magic Anvil (+1..+9 BUS/Trina Upgrade) ve +7/+8/+9 item parlama (Glow/Shader) efektleri.
+- **Faz 5 (SIRADAKİ 🎯):** Orijinal KO varlıklarının (Asset/Model/Harita: `.n3shape`, `.n3chr`, `.dxt` -> `.glb`) dönüştürülüp sahneye aktarılması.
+
+---
+
+## 6. İlerleme Durumu ve Görev Listesi (Canlı Takip)
+
+### ✅ Faz 1: Monorepo, Arena Sahnesi, WebSocket ve Yerel AI (Tamamlandı - 24.10.2026)
+- [x] Root `package.json` (`npm workspaces`) ve `tsconfig.base.json` oluşturuldu.
+- [x] `@trwebko/shared` paketi altında `ClientPacket`, `ServerPacket`, `PlayerPublicState`, `Nation` (Karus / El Morad) ve `CharacterClass` protokol tipleri tanımlandı.
+- [x] `@trwebko/server` altında `ws://localhost:8080` üzerinde çalışan 20 Hz deterministik sunucu döngüsü, Zero-Client-Trust `MOVE_INPUT` doğrulaması (hız + arena yarıçapı sınırı) ve RTT Ping/Pong sistemi yazıldı.
+- [x] `@trwebko/client` altında Babylon.js Moradon Duel Arena (PBR taş zemin, iç/dış düello halkaları, 8 meşaleli sütun, gölge haritası, Magic Anvil anıtı, +8/+9 `GlowLayer` ve klasik KO sağ-tık `ArcRotateCamera`) kuruldu.
+- [x] Google Drive sanal sürücüsü (`Y:\GDrive`) üzerinde Vite `EPERM: realpath` hatasını önlemek için `client/vite.config.ts` içine `resolve: { preserveSymlinks: true }` eklendi.
+- [x] Bilgisayara **Ollama v0.40.10** kuruldu, **RTX 5060 Ti (16 GB VRAM)** üzerinde `qwen2.5:7b` modeli indirildi ve `OllamaService.ts` + `tools/ko-ai-generator.ts` ile oyun içi NPC sohbeti (Demirci Heppa) ve `ITEM` JSON üretimi doğrulandı.
+
+### ✅ Faz 2: WASD + Mouse Hareket, Z-Target ve Multiplayer Senkronizasyon (Tamamlandı - 24.10.2026)
+- [x] **2.1 Girdi Sistemi (WASD + Mouse Click):**
+  - `W, A, S, D` tuşları ile kamera bakış açısına (`arena.getCameraForward()`) göre yön vektörü hesaplanması ve sunucuya `MOVE_DIR` gönderilmesi.
+  - Sunucuda girdi hız sınırı (`MAX_INPUT_PER_SEC: 30`) ve yön vektörü normalizasyonu.
+  - `WASD` basıldığı anda aktif Mouse Click hedefinin ve yeşil zemin işaretçisinin (`hideMoveMarker()`) iptal edilmesi.
+- [x] **2.2 Karşı Irk Test Botları / Kuklaları (Server-Side Entities):**
+  - Sunucu tarafında Arena içine 4 adet hedef kuklası (`dummy_1`, `dummy_2` Karus Mankeni; `dummy_3`, `dummy_4` El Morad Mankeni) eklendi.
+- [x] **2.3 Z-Target ve Mouse Tık ile Hedef Seçimi:**
+  - `Z` tuşuna basıldığında (`SELECT_TARGET: NEAREST`) oyuncuya en yakın karşı ırk varlığının seçilmesi (tekrar basıldığında sıradaki düşmana geçiş) veya doğrudan fare ile karaktere sol tıklama (`SELECT_TARGET: DIRECT`).
+  - Seçilen hedefin ayağının altında kırmızı hedef çemberi (`targetRing`) oluşturulması.
+  - Ekranın üst ortasında klasik KO **Target Bar** (`#hud-target-bar`: Hedef İsmi, Irk Rozeti ve HP Barı) gösterilmesi; `ESC` tuşu ile hedefin bırakılması (`SELECT_TARGET: CLEAR`).
+- [x] **2.4 Karakter Başlıkları (Nameplate):**
+  - Her karakterin/botun baş üstü 3D koordinatının 2D ekrana izdüşürülmesi (`#nameplates-layer`) ve ırk renginde (Karus: Kırmızı/Turuncu, El Morad: Mavi, Seçili Hedef: Altın Sarısı) gösterilmesi.
+
+### ✅ Faz 3: Sunucu Tabanlı Savaş, Kombo (R-Skill) ve Minor/Pot Sistemi (Tamamlandı - 24.10.2026)
+- [x] **3.1 Sunucu Yetkili Skill & Basic Attack (`R`) Tablosu (`@trwebko/shared` & `server/src/combat.ts`):**
+  - Klasik KO kombo zamanlamalarına uygun `R` (Temel Saldırı) ve Skill Bar tanımları (`SKILLS`), R-Skill animasyon kesme (`cancelAtMs`), kombo sayacı (`COMBO_MAX_STACK`), menzil, cooldown ve MP doğrulaması.
+- [x] **3.2 Klasik KO Alt Orta Skill Bar UI & Kısayol Tuşları (`client/src/ui/CombatUi.ts`):**
+  - Alt ortada Skill Bar, cooldown animasyonu, kombo rozeti (`KOMBO x2..x6`) ve reddedilen aksiyon uyarısı (`ACTION_DENIED`).
+- [x] **3.3 Yüzen Hasar / İyileşme Yazıları ve Vuruş Animasyonu:**
+  - `DAMAGE`, `HEAL`, `ENTITY_DIED`, `ENTITY_RESPAWN` paketleri, yükselen hasar/şifa rakamları ve 5 saniyede otomatik yeniden doğma.
+
+### ✅ Faz 4: Veritabanı Şeması, Envanter, Magic Anvil (+1..+9) ve Parlama Efektleri (Tamamlandı - 24.10.2026)
+- [x] **4.1 MySQL Şeması & Otoriter Bellek Tablosu (`Antigravity`):**
+  - `server/db/schema.sql` (`ITEM`, `ITEM_UPGRADE`, `MAGIC`, `MAGIC_TYPE1`, `MAGIC_TYPE3`, `USERDATA`, `K_NPCPOS`) ve `server/db/seed_data.sql` hazırlandı.
+  - `server/src/db/koDatabase.ts` içinde Shard/Raptor/Iron Bow/Mirage Dagger (+1..+9) tabloları ve sunucu yetkili `attemptAnvilUpgrade(itemNum, useTrina)` Magic Anvil motoru yazıldı.
+  - Yerel Ollama (`qwen2.5:7b`) ile `server/data/items.json`, `server/data/magic.json` ve `server/data/quests.json` üretildi.
+- [x] **4.2 İstemci Envanter & Magic Anvil Penceresi (`Antigravity`):**
+  - `client/src/ui/InventoryUi.ts` (`I` tuşu ile açılan Envanter, Silah Kuşanma ve Magic Anvil +1..+9 BUS/Trina basma arayüzü) hazırlandı.
+- [x] **4.3 Sunucu-İstemci Envanter & Anvil Paket Entegrasyonu (`Claude`):**
+  - `server/src/inventory.ts` ile `REQUEST_INVENTORY`, `EQUIP_ITEM` ve `UPGRADE_ITEM` paketleri, kuşanılan silahın AP'sini savaşa yansıtma, +8/+9 sunucu duyurusu ve `ArenaScene.ts` içinde 3D silah parlama (`POISON`, `FLAME`, `GLACIER`, `LIGHTNING`, `REBIRTH`) değişimi bağlandı.
+
+### 🎯 Faz 5: Orijinal KO Varlıklarının (`.n3shape` / `.n3chr` / `.dxt` -> `.glb`) Dönüştürülmesi ve Yüklenmesi (Sıradaki Faz)
+- [ ] **5.1 Dönüştürücü İskeleti (`tools/ko-asset-converter.ts`):**
+  - Kullanıcının yerel KO istemci klasöründeki `.n3pmesh` / `.n3shape` / `.n3chr` ikili (binary) geometrilerini okuyup standart `.gltf` / `.glb` formatına aktaran temiz oda (clean-room) dönüştürücü aracının hazırlanması.
+- [ ] **5.2 Babylon.js `.glb` Model Yükleyici (`client/public/models/`):**
+  - `client/public/models/` altına konulan `.glb` karakter/silah modellerinin `SceneLoader` ile yüklenmesi; dosya yoksa mevcut prosedürel zırh/silah görünümüne otomatik geri düşmesi (fallback).
+
+---
+
+## 7. Mimari ve Dosya Haritası (Antigravity & Claude Code İçin Rehber)
+
+```text
+TRWEBKO/
+├── PROJECT_SPEC.md              # Ana proje spesifikasyonu ve canlı ilerleme durumu (BU DOSYA)
+├── CLAUDE.md                    # Claude Code ve Antigravity için hızlı teknik kurallar ve komut rehberi
+├── package.json                 # Monorepo çalışma alanı (workspaces: packages/shared, server, client)
+├── tsconfig.base.json           # Ortak TypeScript ayarları (ES2022, strict)
+├── packages/
+│   └── shared/                  # @trwebko/shared: Ortak ağ paketleri, sabitler ve tipler
+│       ├── package.json
+│       ├── tsconfig.json
+│       └── src/index.ts         # GAME_CONFIG, Nation, CharacterClass, ClientPacket, ServerPacket
+├── server/                      # @trwebko/server: Node.js + ws sunucu yetkili oyun motoru (Port: 8080)
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── src/
+│       ├── index.ts             # 20Hz Server Tick Loop, bağlantı ve hareket doğrulaması
+│       └── ai/OllamaService.ts  # Yerel Ollama (http://127.0.0.1:11434 - qwen2.5:7b) entegrasyonu
+├── client/                      # @trwebko/client: Vite + Babylon.js 3D istemci (Port: 5173)
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts           # ÖNEMLİ: Google Drive (Y:\) için preserveSymlinks: true içerir!
+│   ├── index.html               # Oyun Canvas'ı ve DOM tabanlı klasik KO HUD katmanı
+│   └── src/
+│       ├── main.ts              # İstemci giriş noktası, HUD güncellemeleri ve ağ bağlantısı
+│       ├── network/
+│       │   └── NetworkClient.ts # WebSocket istemcisi, otomatik yeniden bağlanma ve Ping/Pong
+│       └── scene/
+│           └── ArenaScene.ts    # Babylon.js Moradon Arena sahnesi, kamera, ışıklar ve karakterler
+└── tools/
+    └── ko-ai-generator.ts       # Yerel LLM ile ITEM/MAGIC/NPC verisi üreten yardımcı CLI aracı
+```
+
+## 8. Çalıştırma Komutları ve Portlar
+- **Oyun Sunucusu (Port `8080`):** `npm run dev:server`
+- **Oyun İstemcisi (Port `5173`):** `npm run dev:client` -> Tarayıcıda `http://localhost:5173`
+- **Tüm Projeyi Derleme & Tip Kontrolü:** `npm run build`
+- **Yerel LLM (Ollama Servisi - Port `11434`):** `C:\Users\dince\AppData\Local\Programs\Ollama\ollama.exe serve` (Model: `qwen2.5:7b`)
+- **AI Veri Üretim Aracı:** `npx tsx tools/ko-ai-generator.ts items`

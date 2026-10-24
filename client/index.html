@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRWEBKO - Modern Web Knight Online (Faz 2: Hareket & Z-Target)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #090a0f;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #e6d8a8;
+      }
+
+      #renderCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+      }
+
+      /* Klasik Knight Online Sol Üst HP/MP ve Karakter Çerçevesi */
+      #hud-top-left {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        width: 240px;
+        z-index: 15;
+        background: linear-gradient(180deg, rgba(24, 20, 16, 0.92) 0%, rgba(12, 10, 8, 0.95) 100%);
+        border: 2px solid #8c6f3e;
+        border-radius: 4px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.85), inset 0 0 8px rgba(140, 111, 62, 0.35);
+        padding: 10px 12px;
+        pointer-events: none;
+      }
+
+      .ko-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        color: #ffd97d;
+        text-shadow: 1px 1px 2px #000;
+      }
+
+      .nation-badge {
+        font-size: 11px;
+        padding: 1px 6px;
+        border-radius: 2px;
+        background: #4a1c1c;
+        border: 1px solid #b54545;
+        color: #ffcccc;
+      }
+
+      .bar-container {
+        width: 100%;
+        height: 16px;
+        background: #1a1210;
+        border: 1px solid #594425;
+        margin-bottom: 5px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bar-fill-hp {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, #e03228 0%, #8a0f08 100%);
+        transition: width 0.15s ease-out;
+      }
+
+      .bar-fill-mp {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, #2b7de9 0%, #10357a 100%);
+        transition: width 0.15s ease-out;
+      }
+
+      .bar-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 1px 1px 2px #000;
+      }
+
+      /* Klasik KO Üst Orta Hedef (Target) HP Barı - Sol üst HUD ile çakışmaz */
+      #hud-target-bar {
+        position: absolute;
+        top: 14px;
+        left: clamp(270px, 50%, calc(100vw - 410px));
+        transform: translateX(-50%);
+        width: 260px;
+        z-index: 20;
+        background: linear-gradient(180deg, rgba(28, 16, 16, 0.94) 0%, rgba(12, 8, 8, 0.96) 100%);
+        border: 2px solid #a87932;
+        border-radius: 4px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), inset 0 0 8px rgba(168, 121, 50, 0.35);
+        padding: 8px 12px;
+        display: none;
+        pointer-events: none;
+      }
+
+      #hud-target-bar.active {
+        display: block;
+      }
+
+      /* 3D Karakter Baş Üstü İsim Etiketleri (Nameplate) Katmanı */
+      #nameplates-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .ko-nameplate {
+        position: absolute;
+        transform: translate(-50%, -100%);
+        font-size: 12px;
+        font-weight: 700;
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 4px rgba(0, 0, 0, 0.9);
+        white-space: nowrap;
+        padding: 1px 5px;
+        border-radius: 2px;
+      }
+
+      .ko-nameplate.karus {
+        color: #ff6b5b;
+      }
+
+      .ko-nameplate.elmorad {
+        color: #63b8ff;
+      }
+
+      .ko-nameplate.targeted {
+        color: #ffe066;
+        border-bottom: 1px solid #ff3b30;
+      }
+
+      /* Sağ Üst Sunucu & Telemetri Paneli */
+      #hud-top-right {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: rgba(14, 12, 10, 0.88);
+        border: 1px solid #7a5f32;
+        padding: 10px 14px;
+        border-radius: 4px;
+        font-size: 12px;
+        line-height: 1.6;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+      }
+
+      .status-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #e03228;
+        margin-right: 6px;
+      }
+
+      .status-dot.online {
+        background: #35d461;
+        box-shadow: 0 0 8px #35d461;
+      }
+
+      /* Sol Alt Bilgi / NPC AI Test Kutusu - Dar ekranda Skill Bar ile çakışmaz */
+      #hud-bottom-left {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        width: min(330px, calc(50vw - 235px));
+        min-width: 240px;
+        z-index: 15;
+        background: rgba(10, 10, 12, 0.86);
+        border: 1px solid #6b532b;
+        border-radius: 4px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      @media (max-width: 960px) {
+        #hud-bottom-left {
+          bottom: 80px;
+          width: 310px;
+        }
+      }
+
+      #chat-log {
+        height: 110px;
+        overflow-y: auto;
+        margin-bottom: 8px;
+        padding-right: 4px;
+        color: #dcd2b8;
+        font-size: 12px;
+      }
+
+      .chat-line {
+        margin-bottom: 4px;
+        line-height: 1.35;
+      }
+
+      .chat-sys {
+        color: #f3b644;
+      }
+
+      .chat-npc {
+        color: #63e2ff;
+      }
+
+      #npc-chat-form {
+        display: flex;
+        gap: 6px;
+      }
+
+      #npc-input {
+        flex: 1;
+        background: #141210;
+        border: 1px solid #6b532b;
+        color: #f5ebd6;
+        padding: 5px 8px;
+        font-size: 12px;
+        border-radius: 2px;
+        outline: none;
+      }
+
+      #npc-send-btn {
+        background: linear-gradient(180deg, #8c6f3e 0%, #523d1c 100%);
+        border: 1px solid #c9a35e;
+        color: #fff;
+        font-weight: 600;
+        font-size: 12px;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 2px;
+      }
+
+      #npc-send-btn:hover {
+        filter: brightness(1.15);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="renderCanvas" oncontextmenu="return false;"></canvas>
+
+    <!-- 3D Karakter Baş Üstü İsimleri (Nameplates) -->
+    <div id="nameplates-layer"></div>
+
+    <!-- Üst Orta Klasik KO Target (Hedef) HP Barı -->
+    <div id="hud-target-bar">
+      <div class="ko-header-row">
+        <span id="ui-target-name">Hedef Yok</span>
+        <span id="ui-target-nation" class="nation-badge">KARUS</span>
+      </div>
+      <div class="bar-container" style="margin-bottom: 0;">
+        <div id="ui-target-hp-fill" class="bar-fill-hp"></div>
+        <div id="ui-target-hp-text" class="bar-text">5000 / 5000</div>
+      </div>
+    </div>
+
+    <!-- Sol Üst Klasik KO Durum Barı -->
+    <div id="hud-top-left">
+      <div class="ko-header-row">
+        <span id="ui-player-name">Bağlanıyor...</span>
+        <span id="ui-nation-badge" class="nation-badge">MORADON ARENA</span>
+      </div>
+      <div class="bar-container">
+        <div id="ui-hp-fill" class="bar-fill-hp"></div>
+        <div id="ui-hp-text" class="bar-text">2450 / 2450</div>
+      </div>
+      <div class="bar-container">
+        <div id="ui-mp-fill" class="bar-fill-mp"></div>
+        <div id="ui-mp-text" class="bar-text">1200 / 1200</div>
+      </div>
+    </div>
+
+    <!-- Sağ Üst Sunucu Yetkili Telemetri -->
+    <div id="hud-top-right">
+      <div>
+        <span id="net-dot" class="status-dot"></span>
+        <strong id="net-status">Sunucu Bekleniyor...</strong>
+      </div>
+      <div>Ping (RTT): <span id="ui-ping">--</span> ms | FPS: <span id="ui-fps">--</span></div>
+      <div>Server Tick: <span id="ui-tick">0</span> (<span id="ui-tickrate">20</span> Hz)</div>
+      <div>Konum (Sunucu): <span id="ui-pos">0.0, 0.0</span></div>
+      <div>Yerel LLM (Ollama): <span id="ui-ollama">Kontrol ediliyor...</span></div>
+    </div>
+
+    <!-- Sol Alt Sistem & Demirci Heppa (Yerel LLM) Sohbet Kutusu -->
+    <div id="hud-bottom-left">
+      <div id="chat-log">
+        <div class="chat-line chat-sys">[Sistem]: Moradon Duel Arena (Faz 1) yüklendi.</div>
+        <div class="chat-line chat-sys">[Kontrol]: WASD = Hareket | Z = En Yakın Düşman (tekrar = sonraki) | Esc = Hedefi Bırak | Sağ Tık Basılı Tut = Kamera | Tekerlek = Zoom | Sol Tık Zemin = Git</div>
+      </div>
+      <form id="npc-chat-form">
+        <input
+          id="npc-input"
+          type="text"
+          placeholder="Demirci Heppa'ya sor (Yerel Ollama AI)..."
+          autocomplete="off"
+        />
+        <button id="npc-send-btn" type="submit">Sor</button>
+      </form>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

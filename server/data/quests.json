@@ -1,0 +1,40 @@
+{
+  "npcs": [
+    {
+      "npcId": 19001,
+      "name": "Heppa",
+      "greeting": "Merhaba! Madenlerimden en iyi madenlerimi seninle paylaşmak isterim!",
+      "quests": [
+        {
+          "id": 1,
+          "title": "Madenlerin İhtişamı",
+          "dialog": "Merhaba! Benim Madenlerimden madeni paralar toplayabileceğin bir görevim var. 50 maden bul. Benimle konuşmak ister misin?"
+        }
+      ]
+    },
+    {
+      "npcId": 19002,
+      "name": "Kunabarl",
+      "greeting": "Hoş geldin! Gücüme ihtiyacın olabilir. Sana bir görev veriyorum.",
+      "quests": [
+        {
+          "id": 2,
+          "title": "Yatma Taşları Toplama",
+          "dialog": "Merhaba! Benim için 100 yatma taşını toplayıp bana getir. Bu görevi tamamlayacağın bir sigorta teklifi ile ödüllendirileceksin. Başarılar!"
+        }
+      ]
+    },
+    {
+      "npcId": 19003,
+      "name": "Kaishan",
+      "greeting": "Merhaba! Sana bir özel görev sunacağım. Benim için gerekli olan malları toplayabilir misin?",
+      "quests": [
+        {
+          "id": 3,
+          "title": "Kutup Sığınma Maddeleri Toplama",
+          "dialog": "Merhaba! Benim için 200 kutup sığınma maddeini toplayıp bana getir. Bu görevi tamamlayacağın bir mallar paketi ile ödüllendirileceksin. Başarılar!"
+        }
+      ]
+    }
+  ]
+}

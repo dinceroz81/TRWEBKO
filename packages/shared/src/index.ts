@@ -1,0 +1,240 @@
+/**
+ * @trwebko/shared
+ * Ortak protokol tanımları, veri tipleri ve oyun sabitleri.
+ * KURAL: İstemci (Client) sadece girdi (Input) gönderir; tüm hesaplama ve doğrulama sunucudadır.
+ */
+
+export const GAME_CONFIG = {
+  SERVER_PORT: 8080,
+  TICK_RATE_HZ: 20, // Saniyede 20 paket senkronizasyonu (50ms tick)
+  ARENA_RADIUS: 42, // CZ / Moradon Arena yarıçapı (metre)
+  DEFAULT_MOVE_SPEED: 6.5, // Klasik KO yürüyüş/koşu hızı (birim/sn)
+  TARGET_MAX_RANGE: 40, // Z-Target için en yüksek seçim mesafesi (metre)
+  MAX_INPUT_PER_SEC: 30, // Oyuncu başına saniyede kabul edilen en çok girdi paketi
+} as const;
+
+// =========================================================
+// FAZ 3 - SAVAŞ TABLOSU (Sunucu doğrular; istemci yalnızca UI/ikon için okur)
+// =========================================================
+export type SkillKind = "ATTACK" | "HEAL_HP" | "HEAL_MP";
+
+export interface SkillDef {
+  id: number;
+  name: string;
+  key: string; // Skill bar tuşu (UI)
+  kind: SkillKind;
+  damageMult: number; // ATTACK: AP çarpanı | HEAL: sabit iyileşme miktarı
+  mpCost: number;
+  cooldownMs: number; // Bu skill'in kendi bekleme süresi
+  animMs: number; // Animasyon kilidi (başka aksiyon başlatamazsın)
+  cancelAtMs: number; // Bu süreden sonra R (temel saldırı) animasyonu keser
+  range: number;
+}
+
+export const BASIC_ATTACK_ID = 0;
+
+export const SKILLS: Record<number, SkillDef> = {
+  0: { id: 0, name: "Temel Saldırı", key: "R", kind: "ATTACK", damageMult: 1.0, mpCost: 0, cooldownMs: 700, animMs: 700, cancelAtMs: 700, range: 4 },
+  1: { id: 1, name: "Hızlı Vuruş", key: "1", kind: "ATTACK", damageMult: 1.8, mpCost: 40, cooldownMs: 1500, animMs: 800, cancelAtMs: 350, range: 4 },
+  2: { id: 2, name: "Ağır Darbe", key: "2", kind: "ATTACK", damageMult: 2.8, mpCost: 90, cooldownMs: 3000, animMs: 1100, cancelAtMs: 500, range: 4 },
+  3: { id: 3, name: "Ok Yağmuru", key: "3", kind: "ATTACK", damageMult: 1.5, mpCost: 70, cooldownMs: 2500, animMs: 900, cancelAtMs: 400, range: 15 },
+  5: { id: 5, name: "HP Pot", key: "5", kind: "HEAL_HP", damageMult: 600, mpCost: 0, cooldownMs: 1000, animMs: 150, cancelAtMs: 0, range: 0 },
+  6: { id: 6, name: "MP Pot", key: "6", kind: "HEAL_MP", damageMult: 400, mpCost: 0, cooldownMs: 1000, animMs: 150, cancelAtMs: 0, range: 0 },
+  7: { id: 7, name: "Minor Şifa", key: "7", kind: "HEAL_HP", damageMult: 350, mpCost: 80, cooldownMs: 1500, animMs: 300, cancelAtMs: 0, range: 0 },
+};
+
+export const COMBAT_CONFIG = {
+  COMBO_WINDOW_MS: 1500, // Bu süre içinde ardışık saldırı kombo sayılır
+  COMBO_MAX_STACK: 5,
+  COMBO_BONUS_PER_STACK: 0.08, // Kombo başına +%8 hasar
+  CRIT_CHANCE: 0.1,
+  CRIT_MULT: 1.5,
+  RESPAWN_MS: 5000,
+  BASE_AP: { warrior: 220, rogue: 190 },
+} as const;
+
+// =========================================================
+// FAZ 4 - ENVANTER / MAGIC ANVIL (içerik sunucudan gelir, istemci yalnızca gösterir)
+// =========================================================
+export type GlowType = "NONE" | "FLAME" | "GLACIER" | "LIGHTNING" | "POISON" | "REBIRTH";
+
+export interface InventoryEntry {
+  num: number;
+  strName: string;
+  damage: number;
+  ac: number;
+  upgradeGrade: number;
+  glowType: GlowType;
+  equipped: boolean;
+}
+
+export enum Nation {
+  KARUS = 1,
+  EL_MORAD = 2,
+}
+
+export enum CharacterClass {
+  WARRIOR = 101,
+  ROGUE = 102,
+  MAGE = 103,
+  PRIEST = 104,
+}
+
+export interface Vector3Data {
+  x: number;
+  y: number;
+  z: number;
+}
+
+export interface PlayerPublicState {
+  id: string;
+  name: string;
+  nation: Nation;
+  charClass: CharacterClass;
+  position: Vector3Data;
+  rotationY: number;
+  hp: number;
+  maxHp: number;
+  mp: number;
+  maxMp: number;
+  isNpc?: boolean;
+  dead?: boolean;
+  weaponGrade?: number; // Kuşanılan silahın +seviyesi (herkes görür)
+  weaponGlow?: GlowType; // +7/+8/+9 parlama efekti
+  targetId?: string | null;
+}
+
+// =========================================================
+// İSTEMCİ -> SUNUCU PAKETLERİ (Zero Client Trust: Sadece Girdi)
+// =========================================================
+export type ClientPacket =
+  | {
+      type: "PING";
+      clientTime: number;
+    }
+  | {
+      type: "MOVE_INPUT";
+      targetX: number;
+      targetZ: number;
+      seq: number;
+    }
+  | {
+      // WASD: dünya eksenlerinde istenen yön (sunucu normalize eder, 0,0 = dur)
+      type: "MOVE_DIR";
+      dirX: number;
+      dirZ: number;
+      seq: number;
+    }
+  | {
+      // Z = en yakın düşman (tekrar basınca bir sonrakine geçer), CLEAR = hedefi bırak, DIRECT = tık ile seçim
+      type: "SELECT_TARGET";
+      mode: "NEAREST" | "CLEAR" | "DIRECT";
+      targetId?: string;
+    }
+  | { type: "REQUEST_INVENTORY" }
+  | { type: "EQUIP_ITEM"; itemNum: number }
+  | { type: "UPGRADE_ITEM"; itemNum: number; useTrina: boolean }
+  | {
+      // Hedef sunucudaki seçili hedeftir; istemci hedef/hasar/mesafe bildiremez.
+      type: "USE_SKILL";
+      skillId: number;
+    }
+  | {
+      type: "AI_NPC_CHAT";
+      npcName: string;
+      message: string;
+    };
+
+// =========================================================
+// SUNUCU -> İSTEMCİ PAKETLERİ (Yetkili Durum Güncellemeleri)
+// =========================================================
+export type ServerPacket =
+  | {
+      type: "WELCOME";
+      playerId: string;
+      serverTick: number;
+      tickRateHz: number;
+      selfState: PlayerPublicState;
+      players: PlayerPublicState[];
+      ollamaAvailable: boolean;
+      ollamaModel: string;
+    }
+  | {
+      type: "PONG";
+      clientTime: number;
+      serverTime: number;
+      serverTick: number;
+    }
+  | {
+      type: "WORLD_STATE";
+      serverTick: number;
+      players: PlayerPublicState[];
+    }
+  | {
+      type: "PLAYER_JOINED";
+      player: PlayerPublicState;
+    }
+  | {
+      type: "PLAYER_LEFT";
+      playerId: string;
+    }
+  | {
+      type: "INVENTORY";
+      items: InventoryEntry[];
+      gold: number;
+      busCount: number;
+      trinaCount: number;
+    }
+  | {
+      type: "ANVIL_RESULT";
+      success: boolean;
+      message: string;
+      oldItemNum: number;
+      newItemNum: number | null; // Eşya yandıysa null
+    }
+  | {
+      type: "ACTION";
+      entityId: string;
+      skillId: number;
+      animMs: number;
+      cooldownMs: number;
+      combo: number;
+    }
+  | {
+      type: "ACTION_DENIED";
+      skillId: number;
+      reason: "COOLDOWN" | "BUSY" | "NO_MP" | "NO_TARGET" | "OUT_OF_RANGE" | "DEAD" | "INVALID";
+    }
+  | {
+      type: "DAMAGE";
+      attackerId: string;
+      targetId: string;
+      amount: number;
+      crit: boolean;
+      skillId: number;
+      targetHp: number;
+    }
+  | {
+      type: "HEAL";
+      targetId: string;
+      amount: number;
+      kind: "HP" | "MP";
+    }
+  | {
+      type: "ENTITY_DIED";
+      entityId: string;
+      killerId: string;
+    }
+  | {
+      type: "ENTITY_RESPAWN";
+      entityId: string;
+    }
+  | {
+      type: "TARGET_UPDATE";
+      targetId: string | null;
+    }
+  | {
+      type: "AI_NPC_REPLY";
+      npcName: string;
+      reply: string;
+    };

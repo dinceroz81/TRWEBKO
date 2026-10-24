@@ -1,0 +1,127 @@
+import { ClientPacket, ServerPacket, GAME_CONFIG } from "@trwebko/shared";
+
+export type PacketListener = (packet: ServerPacket) => void;
+
+export class NetworkClient {
+  private ws: WebSocket | null = null;
+  private listeners: PacketListener[] = [];
+  private pingTimer: number | null = null;
+  private seq = 0;
+
+  public isConnected = false;
+  public pingMs = 0;
+  public serverTick = 0;
+  public playerId: string | null = null;
+
+  constructor(private readonly url = `ws://${window.location.hostname || "localhost"}:${GAME_CONFIG.SERVER_PORT}`) {}
+
+  public connect(): void {
+    if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
+      return;
+    }
+
+    this.ws = new WebSocket(this.url);
+
+    this.ws.addEventListener("open", () => {
+      this.isConnected = true;
+      this.startPingLoop();
+    });
+
+    this.ws.addEventListener("message", (event) => {
+      try {
+        const packet = JSON.parse(String(event.data)) as ServerPacket;
+
+        if (packet.type === "WELCOME") {
+          this.playerId = packet.playerId;
+          this.serverTick = packet.serverTick;
+        } else if (packet.type === "PONG") {
+          this.pingMs = Math.max(0, Date.now() - packet.clientTime);
+          this.serverTick = packet.serverTick;
+        } else if (packet.type === "WORLD_STATE") {
+          this.serverTick = packet.serverTick;
+        }
+
+        for (const listener of this.listeners) {
+          listener(packet);
+        }
+      } catch (err) {
+        console.error("[NetworkClient] Paket ayrıştırma hatası:", err);
+      }
+    });
+
+    this.ws.addEventListener("close", () => {
+      this.isConnected = false;
+      this.stopPingLoop();
+      // 2 saniye sonra otomatik yeniden bağlanmayı dene
+      window.setTimeout(() => this.connect(), 2000);
+    });
+  }
+
+  public onPacket(listener: PacketListener): void {
+    this.listeners.push(listener);
+  }
+
+  public send(packet: ClientPacket): void {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+      this.ws.send(JSON.stringify(packet));
+    }
+  }
+
+  public sendMoveInput(targetX: number, targetZ: number): void {
+    this.seq++;
+    this.send({
+      type: "MOVE_INPUT",
+      targetX: Number(targetX.toFixed(2)),
+      targetZ: Number(targetZ.toFixed(2)),
+      seq: this.seq,
+    });
+  }
+
+  public sendMoveDir(dirX: number, dirZ: number): void {
+    this.seq++;
+    this.send({ type: "MOVE_DIR", dirX, dirZ, seq: this.seq });
+  }
+
+  public sendSelectTarget(mode: "NEAREST" | "CLEAR" | "DIRECT", targetId?: string): void {
+    this.send({ type: "SELECT_TARGET", mode, targetId });
+  }
+
+  public requestInventory(): void {
+    this.send({ type: "REQUEST_INVENTORY" });
+  }
+
+  public sendEquip(itemNum: number): void {
+    this.send({ type: "EQUIP_ITEM", itemNum });
+  }
+
+  public sendUpgrade(itemNum: number, useTrina: boolean): void {
+    this.send({ type: "UPGRADE_ITEM", itemNum, useTrina });
+  }
+
+  public sendUseSkill(skillId: number): void {
+    this.send({ type: "USE_SKILL", skillId });
+  }
+
+  public sendNpcChat(npcName: string, message: string): void {
+    this.send({
+      type: "AI_NPC_CHAT",
+      npcName,
+      message,
+    });
+  }
+
+  private startPingLoop(): void {
+    this.stopPingLoop();
+    this.send({ type: "PING", clientTime: Date.now() });
+    this.pingTimer = window.setInterval(() => {
+      this.send({ type: "PING", clientTime: Date.now() });
+    }, 2000);
+  }
+
+  private stopPingLoop(): void {
+    if (this.pingTimer !== null) {
+      clearInterval(this.pingTimer);
+      this.pingTimer = null;
+    }
+  }
+}

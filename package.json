@@ -1,0 +1,16 @@
+{
+  "name": "trwebko",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modern Web-Based Knight Online (Clean-Room Remake) - Server Authoritative MMORPG",
+  "workspaces": [
+    "packages/shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev:server": "npm --workspace=@trwebko/server run dev",
+    "dev:client": "npm --workspace=@trwebko/client run dev",
+    "build": "npm --workspace=@trwebko/shared run build && npm --workspace=@trwebko/server run build && npm --workspace=@trwebko/client run build"
+  }
+}

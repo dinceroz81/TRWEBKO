@@ -1,0 +1,413 @@
+import { WebSocketServer, WebSocket } from "ws";
+import {
+  GAME_CONFIG,
+  Nation,
+  CharacterClass,
+  PlayerPublicState,
+  ClientPacket,
+  ServerPacket,
+} from "@trwebko/shared";
+import { OllamaService } from "./ai/OllamaService.js";
+import { CombatState, createCombatState, useSkill } from "./combat.js";
+import {
+  PlayerInventory,
+  applyEquipment,
+  createInventory,
+  equipItem,
+  inventoryPacket,
+  upgradeItem,
+} from "./inventory.js";
+
+interface ConnectedPlayer {
+  inventory: PlayerInventory;
+  combat: CombatState;
+  ws: WebSocket;
+  state: PlayerPublicState;
+  targetX: number;
+  targetZ: number;
+  lastInputSeq: number;
+  dirX: number;
+  dirZ: number;
+  inputWindowStart: number;
+  inputCount: number;
+}
+
+const ollama = new OllamaService();
+const players = new Map<string, ConnectedPlayer>();
+
+// Faz 2 test hedefleri: sunucu tarafında duran, iki ulustan da düşman manken (dummy) NPC'ler.
+const npcs = new Map<string, PlayerPublicState>();
+function spawnDummy(id: string, name: string, nation: Nation, x: number, z: number): void {
+  npcs.set(id, {
+    id,
+    name,
+    nation,
+    charClass: CharacterClass.WARRIOR,
+    position: { x, y: 0, z },
+    rotationY: 0,
+    hp: 5000,
+    maxHp: 5000,
+    mp: 0,
+    maxMp: 0,
+    isNpc: true,
+    targetId: null,
+  });
+}
+spawnDummy("dummy_1", "Karus Mankeni", Nation.KARUS, 10, 8);
+spawnDummy("dummy_2", "Karus Mankeni", Nation.KARUS, -12, 6);
+spawnDummy("dummy_3", "El Morad Mankeni", Nation.EL_MORAD, 8, -10);
+spawnDummy("dummy_4", "El Morad Mankeni", Nation.EL_MORAD, -9, -12);
+
+function allEntities(): PlayerPublicState[] {
+  return [...Array.from(players.values()).map((p) => p.state), ...npcs.values()];
+}
+
+/** Z-Target: düşman ulustan, menzildeki en yakın varlıkları sıralar. */
+function enemiesInRange(self: PlayerPublicState): PlayerPublicState[] {
+  return allEntities()
+    .filter((e) => e.id !== self.id && e.nation !== self.nation && e.hp > 0)
+    .map((e) => ({ e, d: Math.hypot(e.position.x - self.position.x, e.position.z - self.position.z) }))
+    .filter((x) => x.d <= GAME_CONFIG.TARGET_MAX_RANGE)
+    .sort((a, b) => a.d - b.d)
+    .map((x) => x.e);
+}
+let serverTick = 0;
+let nextPlayerNum = 1;
+
+function randomSpawn(): { x: number; z: number } {
+  const a = Math.random() * Math.PI * 2;
+  const r = 4 + Math.random() * 6;
+  return { x: Number((Math.cos(a) * r).toFixed(2)), z: Number((Math.sin(a) * r).toFixed(2)) };
+}
+
+const wss = new WebSocketServer({ port: GAME_CONFIG.SERVER_PORT });
+
+function sendPacket(ws: WebSocket, packet: ServerPacket): void {
+  if (ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify(packet));
+  }
+}
+
+function broadcast(packet: ServerPacket, excludeId?: string): void {
+  const payload = JSON.stringify(packet);
+  for (const [id, client] of players.entries()) {
+    if (id !== excludeId && client.ws.readyState === WebSocket.OPEN) {
+      client.ws.send(payload);
+    }
+  }
+}
+
+wss.on("listening", async () => {
+  const aiReady = await ollama.checkStatus();
+  console.log("====================================================");
+  console.log("⚔️  TRWEBKO - Server-Authoritative Game Server (Faz 1)");
+  console.log(`📡 WebSocket Dinleniyor : ws://localhost:${GAME_CONFIG.SERVER_PORT}`);
+  console.log(`⏱️  Sunucu Tick Rate     : ${GAME_CONFIG.TICK_RATE_HZ} Hz (${1000 / GAME_CONFIG.TICK_RATE_HZ}ms)`);
+  console.log(
+    `🤖 Yerel AI (Ollama)    : ${aiReady ? `Aktif (${ollama.activeModel})` : "Beklemede (Kurulum sonrası aktifleşir)"}`
+  );
+  console.log("====================================================");
+});
+
+wss.on("connection", async (ws: WebSocket) => {
+  const playerId = `player_${nextPlayerNum++}`;
+  const isKarus = nextPlayerNum % 2 === 0;
+
+  // Arena içinde güvenli başlangıç doğrulaması (Spawn)
+  const spawnAngle = Math.random() * Math.PI * 2;
+  const spawnRadius = 4 + Math.random() * 6;
+  const startX = Number((Math.cos(spawnAngle) * spawnRadius).toFixed(2));
+  const startZ = Number((Math.sin(spawnAngle) * spawnRadius).toFixed(2));
+
+  const initialState: PlayerPublicState = {
+    id: playerId,
+    name: isKarus ? `KarusWarrior_${nextPlayerNum - 1}` : `ElMoradRogue_${nextPlayerNum - 1}`,
+    nation: isKarus ? Nation.KARUS : Nation.EL_MORAD,
+    charClass: isKarus ? CharacterClass.WARRIOR : CharacterClass.ROGUE,
+    position: { x: startX, y: 0, z: startZ },
+    rotationY: 0,
+    hp: 2450,
+    maxHp: 2450,
+    mp: 1200,
+    maxMp: 1200,
+    targetId: null,
+  };
+
+  const connectedPlayer: ConnectedPlayer = {
+    inventory: createInventory(initialState.charClass),
+    combat: createCombatState(),
+    ws,
+    state: initialState,
+    targetX: startX,
+    targetZ: startZ,
+    lastInputSeq: 0,
+    dirX: 0,
+    dirZ: 0,
+    inputWindowStart: Date.now(),
+    inputCount: 0,
+  };
+
+  connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, initialState);
+  players.set(playerId, connectedPlayer);
+  await ollama.checkStatus();
+
+  console.log(`[BAĞLANTI] ${initialState.name} (${playerId}) Arena'ya katıldı. Toplam: ${players.size}`);
+
+  // Yeni bağlanan istemciye WELCOME paketi gönder
+  sendPacket(ws, {
+    type: "WELCOME",
+    playerId,
+    serverTick,
+    tickRateHz: GAME_CONFIG.TICK_RATE_HZ,
+    selfState: initialState,
+    players: allEntities(),
+    ollamaAvailable: ollama.isAvailable,
+    ollamaModel: ollama.activeModel,
+  });
+
+  // Diğer oyunculara yeni oyuncuyu bildir
+  broadcast(
+    {
+      type: "PLAYER_JOINED",
+      player: initialState,
+    },
+    playerId
+  );
+
+  ws.on("message", async (rawData) => {
+    try {
+      // Girdi hız sınırı (flood / speedhack paketi engeli)
+      const now = Date.now();
+      if (now - connectedPlayer.inputWindowStart >= 1000) {
+        connectedPlayer.inputWindowStart = now;
+        connectedPlayer.inputCount = 0;
+      }
+      if (++connectedPlayer.inputCount > GAME_CONFIG.MAX_INPUT_PER_SEC) return;
+
+      const packet = JSON.parse(rawData.toString()) as ClientPacket;
+
+      switch (packet.type) {
+        case "MOVE_DIR": {
+          if (Number.isFinite(packet.dirX) && Number.isFinite(packet.dirZ)) {
+            const len = Math.hypot(packet.dirX, packet.dirZ);
+            // Yön her zaman sunucuda normalize edilir; istemci hızı belirleyemez.
+            connectedPlayer.dirX = len > 0 ? packet.dirX / len : 0;
+            connectedPlayer.dirZ = len > 0 ? packet.dirZ / len : 0;
+            // Tuş bırakılınca (len = 0) karakter bulunduğu yerde durur
+            connectedPlayer.targetX = connectedPlayer.state.position.x;
+            connectedPlayer.targetZ = connectedPlayer.state.position.z;
+            connectedPlayer.lastInputSeq = packet.seq;
+          }
+          break;
+        }
+
+        case "SELECT_TARGET": {
+          const self = connectedPlayer.state;
+          if (packet.mode === "CLEAR") {
+            self.targetId = null;
+          } else if (packet.mode === "DIRECT" && packet.targetId) {
+            const candidate = allEntities().find(
+              (e) => e.id === packet.targetId && e.id !== self.id && e.hp > 0
+            );
+            if (candidate) {
+              const dist = Math.hypot(
+                candidate.position.x - self.position.x,
+                candidate.position.z - self.position.z
+              );
+              if (dist <= GAME_CONFIG.TARGET_MAX_RANGE) {
+                self.targetId = candidate.id;
+              }
+            }
+          } else {
+            const list = enemiesInRange(self);
+            const idx = list.findIndex((e) => e.id === self.targetId);
+            // Aynı hedef seçiliyse listedeki sonrakine geç (Z ile döngü)
+            self.targetId = list.length ? list[(idx + 1) % list.length].id : null;
+          }
+          sendPacket(ws, { type: "TARGET_UPDATE", targetId: self.targetId ?? null });
+          break;
+        }
+
+        case "REQUEST_INVENTORY": {
+          sendPacket(ws, inventoryPacket(connectedPlayer.inventory));
+          break;
+        }
+
+        case "EQUIP_ITEM": {
+          if (equipItem(connectedPlayer.inventory, connectedPlayer.state, packet.itemNum)) {
+            connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, connectedPlayer.state);
+          }
+          sendPacket(ws, inventoryPacket(connectedPlayer.inventory));
+          break;
+        }
+
+        case "UPGRADE_ITEM": {
+          const result = upgradeItem(connectedPlayer.inventory, packet.itemNum, packet.useTrina === true);
+          connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, connectedPlayer.state);
+          sendPacket(ws, result);
+          sendPacket(ws, inventoryPacket(connectedPlayer.inventory));
+          // +8/+9 basıldıysa herkese duyur (klasik KO sunucu mesajı)
+          if (result.success && result.newItemNum !== null) {
+            const grade = result.newItemNum % 10;
+            if (grade >= 8) {
+              broadcast({ type: "AI_NPC_REPLY", npcName: "Sunucu", reply: `${connectedPlayer.state.name}, +${grade} basmayı başardı!` });
+            }
+          }
+          break;
+        }
+
+        case "USE_SKILL": {
+          useSkill(connectedPlayer.state, connectedPlayer.combat, packet.skillId, {
+            find: (id) => allEntities().find((e) => e.id === id),
+            broadcast: (p) => broadcast(p),
+            reply: (p) => sendPacket(ws, p),
+            onRespawn: (e) => {
+              // Oyuncular rastgele noktada, mankenler kendi yerinde dirilir
+              const owner = players.get(e.id);
+              if (owner) {
+                const s = randomSpawn();
+                e.position.x = s.x;
+                e.position.z = s.z;
+                owner.targetX = s.x;
+                owner.targetZ = s.z;
+              }
+            },
+          }, Date.now());
+          break;
+        }
+
+        case "PING": {
+          sendPacket(ws, {
+            type: "PONG",
+            clientTime: packet.clientTime,
+            serverTime: Date.now(),
+            serverTick,
+          });
+          break;
+        }
+
+        case "MOVE_INPUT": {
+          // ZERO CLIENT TRUST: İstemci yalnızca gitmek istediği hedefi bildirir.
+          // Sunucu arena sınırlarını (Clamp) ve hız limitini kendisi uygular.
+          if (
+            typeof packet.targetX === "number" &&
+            typeof packet.targetZ === "number" &&
+            Number.isFinite(packet.targetX) &&
+            Number.isFinite(packet.targetZ)
+          ) {
+            const distFromCenter = Math.hypot(packet.targetX, packet.targetZ);
+            const maxR = GAME_CONFIG.ARENA_RADIUS - 1.5;
+            if (distFromCenter > maxR) {
+              const scale = maxR / distFromCenter;
+              connectedPlayer.targetX = packet.targetX * scale;
+              connectedPlayer.targetZ = packet.targetZ * scale;
+            } else {
+              connectedPlayer.targetX = packet.targetX;
+              connectedPlayer.targetZ = packet.targetZ;
+            }
+            connectedPlayer.dirX = 0;
+            connectedPlayer.dirZ = 0;
+            connectedPlayer.lastInputSeq = packet.seq;
+          }
+          break;
+        }
+
+        case "AI_NPC_CHAT": {
+          const reply = await ollama.generateNpcReply(
+            packet.npcName || "Demirci Heppa",
+            packet.message.slice(0, 250)
+          );
+          sendPacket(ws, {
+            type: "AI_NPC_REPLY",
+            npcName: packet.npcName || "Demirci Heppa",
+            reply,
+          });
+          break;
+        }
+      }
+    } catch (err) {
+      console.warn(`[UYARI] Geçersiz paket (${playerId}):`, err);
+    }
+  });
+
+  ws.on("close", () => {
+    players.delete(playerId);
+    console.log(`[AYRILDI] ${initialState.name} (${playerId}) çıktı. Kalan: ${players.size}`);
+    broadcast({
+      type: "PLAYER_LEFT",
+      playerId,
+    });
+  });
+});
+
+// =========================================================
+// SUNUCU YETKİLİ FİZİK / HAREKET DÖNGÜSÜ (Server Tick Loop)
+// =========================================================
+const tickIntervalMs = 1000 / GAME_CONFIG.TICK_RATE_HZ;
+const dt = 1 / GAME_CONFIG.TICK_RATE_HZ;
+
+setInterval(() => {
+  serverTick++;
+
+  // Pasif yenilenme: saniyede bir (MP %1, HP %0.5)
+  const regenTick = serverTick % GAME_CONFIG.TICK_RATE_HZ === 0;
+
+  for (const player of players.values()) {
+    if (player.state.dead) {
+      player.dirX = 0;
+      player.dirZ = 0;
+      player.targetX = player.state.position.x;
+      player.targetZ = player.state.position.z;
+      continue;
+    }
+    if (regenTick) {
+      player.state.mp = Math.min(player.state.maxMp, player.state.mp + Math.ceil(player.state.maxMp * 0.01));
+      player.state.hp = Math.min(player.state.maxHp, player.state.hp + Math.ceil(player.state.maxHp * 0.005));
+    }
+    // WASD yönü varsa sunucu hedef noktayı yönün ilerisine koyar; hız yine sunucu sabitidir.
+    if (player.dirX !== 0 || player.dirZ !== 0) {
+      const lookAhead = GAME_CONFIG.DEFAULT_MOVE_SPEED * dt * 2;
+      let nx = player.state.position.x + player.dirX * lookAhead;
+      let nz = player.state.position.z + player.dirZ * lookAhead;
+      const maxR = GAME_CONFIG.ARENA_RADIUS - 1.5;
+      const r = Math.hypot(nx, nz);
+      if (r > maxR) {
+        nx *= maxR / r;
+        nz *= maxR / r;
+      }
+      player.targetX = nx;
+      player.targetZ = nz;
+    }
+
+    // Hedef ölürse / menzil dışına çıkarsa bırak
+    const tid = player.state.targetId;
+    if (tid) {
+      const t = allEntities().find((e) => e.id === tid);
+      if (!t || t.hp <= 0) {
+        player.state.targetId = null;
+        sendPacket(player.ws, { type: "TARGET_UPDATE", targetId: null });
+      }
+    }
+
+    const dx = player.targetX - player.state.position.x;
+    const dz = player.targetZ - player.state.position.z;
+    const dist = Math.hypot(dx, dz);
+
+    if (dist > 0.05) {
+      const maxStep = GAME_CONFIG.DEFAULT_MOVE_SPEED * dt;
+      const step = Math.min(dist, maxStep);
+      player.state.position.x = Number((player.state.position.x + (dx / dist) * step).toFixed(3));
+      player.state.position.z = Number((player.state.position.z + (dz / dist) * step).toFixed(3));
+      player.state.rotationY = Number(Math.atan2(dx, dz).toFixed(3));
+    }
+  }
+
+  if (players.size > 0) {
+    const snapshot: ServerPacket = {
+      type: "WORLD_STATE",
+      serverTick,
+      players: allEntities(),
+    };
+    broadcast(snapshot);
+  }
+}, tickIntervalMs);
