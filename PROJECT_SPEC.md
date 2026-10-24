@@ -88,6 +88,16 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 - [x] **5.4 Yerel ComfyUI Görsel Entegrasyonu (`CombatUi.ts`, `ArenaScene.ts`):**
   - ComfyUI (RTX 5060 Ti) ile üretilen 128px skill ikonları (`/assets/icons/icon_*.png`), döşenebilir Moradon taş zemin dokusu (`/assets/tex_ground_stone.png`, `12x12` UV) ve alacakaranlık gökyüzü kubbesi (`/assets/tex_sky_dusk.png`) oyuna entegre edildi.
 
+### ✅ M3: PvE Oynanış Döngüsü (`cloud/pve`, 2026-10-24) — hepsi sunucu yetkili
+- [x] **Yaratıklar** (`server/src/monsters.ts`, `server/data/monsters.json`, `shared/src/monsters.ts`): 5 tür (Kurt, İskelet, Goblin, Dev Örümcek, Ork), 15 yaratık doğma noktası, durum makinesi IDLE→WANDER→CHASE→ATTACK→RETURN, aggro, leash, saldırı bekleme süresi, ölüm/yeniden doğma. `isNpc` varlık, `Nation.MONSTER` (0) → her iki ulusa düşman; mevcut `useSkill` ile vurulur (`CombatHost` opsiyonel `defenseOf/onDamage/onKill` kancaları).
+- [x] **İlerleme** (`server/src/progression.ts`, `shared/src/progression.ts`): XP/seviye eğrisi (`xpToNext`), seviyeyle HP/MP/AP artışı, hasar oranında XP paylaşımı + seviye farkı çarpanı. `PlayerPublicState.level/xp` (opsiyonel); `PLAYER_PROGRESS`, `LEVEL_UP` paketleri.
+- [x] **Ganimet** (`server/src/loot.ts`): Noah + eşya düşer, `LOOT_STATE` ile yayınlanır, `PICKUP_LOOT` (mesafe/sahiplik sunucuda; 30 sn sahibine özel, 60 sn sonra yok olur).
+- [x] **Dükkân** (`server/src/shop.ts`): `NPC_SHOP_LIST/BUY_ITEM/SELL_ITEM`; fiyat `koDatabase.buyPrice`, satış %20; Noah/envanter/sınıf/miktar sunucuda. Tüccar: `SHOP_NPC` (x:0, z:-8, menzil 10) — varlık değil, hedeflenemez.
+- [x] **Güvenlik** (`server/src/validate.ts`): yeni paketlerde şema/aralık doğrulaması (O6) ve ayrı 10 pkt/sn sınırı (O7).
+- [x] **İstemci:** XP çubuğu (HUD), `LootUi` (F tuşu / tıkla), `ShopUi` (B tuşu), yaratık hedef rozeti.
+- [x] **Testler:** `server/test/pve.test.ts` (35 test; toplam 90).
+- [ ] Sonraki: görevler (quest), yaratık 3D modelleri/animasyon, ganimetin 3D işaretleri, kalıcılık (`cloud/accounts`).
+
 ---
 
 ## 7. Mimari ve Dosya Haritası (Antigravity & Claude Code İçin Rehber)
@@ -108,6 +118,12 @@ TRWEBKO/
 │   ├── tsconfig.json
 │   └── src/
 │       ├── index.ts             # 20Hz Server Tick Loop, bağlantı ve hareket doğrulaması
+│       ├── combat.ts / inventory.ts   # Sunucu yetkili savaş; envanter ve Magic Anvil
+│       ├── pve.ts               # M3 yapıştırıcı: yaratık + XP + ganimet + dükkân
+│       ├── monsters.ts          # Yaratık veri yükleme, AI durum makinesi, doğma/ölüm
+│       ├── progression.ts       # XP / seviye
+│       ├── loot.ts, shop.ts     # Ganimet sahipliği/zaman aşımı; NPC dükkânı
+│       ├── itemOps.ts, validate.ts   # Envanter ekle/çıkar; yeni paket şema doğrulaması
 │       └── ai/OllamaService.ts  # Yerel Ollama (http://127.0.0.1:11434 - qwen2.5:7b) entegrasyonu
 ├── client/                      # @trwebko/client: Vite + Babylon.js 3D istemci (Port: 5173)
 │   ├── package.json

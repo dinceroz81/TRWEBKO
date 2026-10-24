@@ -8,7 +8,9 @@ import {
   ServerPacket,
 } from "@trwebko/shared";
 import { OllamaService } from "./ai/OllamaService.js";
-import { CombatState, createCombatState, useSkill } from "./combat.js";
+import { CombatHost, CombatState, createCombatState, kill, useSkill } from "./combat.js";
+import { Pve } from "./pve.js";
+import { createProgress, Progress } from "./progression.js";
 import {
   PlayerInventory,
   applyEquipment,
@@ -30,6 +32,7 @@ interface ConnectedPlayer {
   dirZ: number;
   inputWindowStart: number;
   inputCount: number;
+  progress: Progress;
 }
 
 const ollama = new OllamaService();
@@ -59,7 +62,7 @@ spawnDummy("dummy_3", "El Morad Mankeni", Nation.EL_MORAD, 8, -10);
 spawnDummy("dummy_4", "El Morad Mankeni", Nation.EL_MORAD, -9, -12);
 
 function allEntities(): PlayerPublicState[] {
-  return [...Array.from(players.values()).map((p) => p.state), ...npcs.values()];
+  return [...Array.from(players.values()).map((p) => p.state), ...npcs.values(), ...pve.entities()];
 }
 
 /** Z-Target: düşman ulustan, menzildeki en yakın varlıkları sıralar. */
@@ -79,6 +82,35 @@ function randomSpawn(): { x: number; z: number } {
   const r = 4 + Math.random() * 6;
   return { x: Number((Math.cos(a) * r).toFixed(2)), z: Number((Math.sin(a) * r).toFixed(2)) };
 }
+
+// M3: yaratıklar, XP/seviye, ganimet, dükkân (mantık server/src/pve.ts içinde)
+const pve = new Pve({
+  getPlayer: (id) => players.get(id),
+  players: () => Array.from(players.values()),
+  send: (id, packet) => {
+    const p = players.get(id);
+    if (p) sendPacket(p.ws, packet);
+  },
+  broadcast: (packet) => broadcast(packet),
+  killPlayer: (victim, killerId) => kill(victim, killerId, { ...combatHostBase, reply: () => {} }),
+});
+
+const combatHostBase: Omit<CombatHost, "reply"> = {
+  find: (id) => allEntities().find((e) => e.id === id),
+  broadcast: (p) => broadcast(p),
+  onRespawn: (e) => {
+    // Oyuncular rastgele noktada, mankenler kendi yerinde dirilir
+    const owner = players.get(e.id);
+    if (owner) {
+      const s = randomSpawn();
+      e.position.x = s.x;
+      e.position.z = s.z;
+      owner.targetX = s.x;
+      owner.targetZ = s.z;
+    }
+  },
+  ...pve.hooks,
+};
 
 // Anti-cheat (docs/ANTICHEAT_REVIEW.md Y2): en büyük meşru paket AI_NPC_CHAT (~300 bayt); varsayılan 100 MiB.
 const wss = new WebSocketServer({
@@ -145,6 +177,8 @@ wss.on("connection", (ws: WebSocket) => {
     mp: 1200,
     maxMp: 1200,
     targetId: null,
+    level: 1,
+    xp: 0,
   };
 
   const connectedPlayer: ConnectedPlayer = {
@@ -159,6 +193,7 @@ wss.on("connection", (ws: WebSocket) => {
     dirZ: 0,
     inputWindowStart: Date.now(),
     inputCount: 0,
+    progress: createProgress(),
   };
 
   connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, initialState);
@@ -178,6 +213,8 @@ wss.on("connection", (ws: WebSocket) => {
     ollamaAvailable: ollama.isAvailable,
     ollamaModel: ollama.activeModel,
   });
+
+  pve.onPlayerJoin(connectedPlayer); // seviye/XP ve yerdeki ganimet (WELCOME sonrası)
 
   // Diğer oyunculara yeni oyuncuyu bildir
   broadcast(
@@ -272,20 +309,8 @@ wss.on("connection", (ws: WebSocket) => {
 
         case "USE_SKILL": {
           useSkill(connectedPlayer.state, connectedPlayer.combat, packet.skillId, {
-            find: (id) => allEntities().find((e) => e.id === id),
-            broadcast: (p) => broadcast(p),
+            ...combatHostBase,
             reply: (p) => sendPacket(ws, p),
-            onRespawn: (e) => {
-              // Oyuncular rastgele noktada, mankenler kendi yerinde dirilir
-              const owner = players.get(e.id);
-              if (owner) {
-                const s = randomSpawn();
-                e.position.x = s.x;
-                e.position.z = s.z;
-                owner.targetX = s.x;
-                owner.targetZ = s.z;
-              }
-            },
           }, Date.now());
           break;
         }
@@ -326,6 +351,15 @@ wss.on("connection", (ws: WebSocket) => {
           break;
         }
 
+        // M3: ganimet / dükkân (şema doğrulaması ve hız sınırı pve.ts içinde)
+        case "PICKUP_LOOT":
+        case "NPC_SHOP_LIST":
+        case "BUY_ITEM":
+        case "SELL_ITEM": {
+          pve.handlePacket(playerId, packet);
+          break;
+        }
+
         case "AI_NPC_CHAT": {
           const reply = await ollama.generateNpcReply(
             packet.npcName || "Demirci Heppa",
@@ -346,6 +380,7 @@ wss.on("connection", (ws: WebSocket) => {
 
   ws.on("close", () => {
     players.delete(playerId);
+    pve.onPlayerLeave(playerId);
     console.log(`[AYRILDI] ${initialState.name} (${playerId}) çıktı. Kalan: ${players.size}`);
     broadcast({
       type: "PLAYER_LEFT",
@@ -362,6 +397,7 @@ const dt = 1 / GAME_CONFIG.TICK_RATE_HZ;
 
 setInterval(() => {
   serverTick++;
+  pve.update(dt);
 
   // Pasif yenilenme: saniyede bir (MP %1, HP %0.5)
   const regenTick = serverTick % GAME_CONFIG.TICK_RATE_HZ === 0;

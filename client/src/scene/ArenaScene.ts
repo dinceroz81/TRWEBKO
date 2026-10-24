@@ -460,7 +460,9 @@ export class ArenaScene {
     bodyMesh.isPickable = true;
 
     const armorMat = new PBRMaterial(`armor_${state.id}`, this.scene);
-    if (state.nation === Nation.KARUS) {
+    if (state.nation === Nation.MONSTER) {
+      armorMat.albedoColor = new Color3(0.32, 0.38, 0.14); // PvE yaratığı: ulus renklerinden ayrı
+    } else if (state.nation === Nation.KARUS) {
       armorMat.albedoColor = new Color3(0.68, 0.14, 0.14);
     } else {
       armorMat.albedoColor = new Color3(0.18, 0.45, 0.88);
