@@ -17,6 +17,7 @@ import {
   inventoryPacket,
   upgradeItem,
 } from "./inventory.js";
+import { PlayerStore, createPlayerStoreFromEnv, validateCharacter, validateCredentials } from "./db/storage.js";
 
 interface ConnectedPlayer {
   inventory: PlayerInventory;
@@ -30,10 +31,29 @@ interface ConnectedPlayer {
   dirZ: number;
   inputWindowStart: number;
   inputCount: number;
+  account: string | null; // Girişli hesabın kullanıcı adı (null = misafir)
+  authBusy: boolean;
+  authFailures: number;
 }
 
 const ollama = new OllamaService();
 const players = new Map<string, ConnectedPlayer>();
+
+// M4: hesap deposu (varsayılan bellek; MYSQL_URL ya da PLAYER_STORE=json ile kalıcı) ve hesap -> bağlantı eşlemesi.
+let playerStore: PlayerStore | null = null;
+const storeReady = createPlayerStoreFromEnv().then((s) => {
+  playerStore = s;
+  console.log(`[HESAP] Depo: ${s.kind}`);
+});
+const sessionsByAccount = new Map<string, ConnectedPlayer>();
+const MAX_AUTH_FAILURES = 10;
+
+/** Girişli oyuncunun envanterini kaydeder (kopya alınır; hata oyunu düşürmez). */
+function saveAccount(p: ConnectedPlayer): void {
+  if (!p.account || !playerStore) return;
+  const inv = { ...p.inventory, items: [...p.inventory.items] };
+  playerStore.saveInventory(p.account, inv).catch((err) => console.warn("[HESAP] Kayıt hatası:", (err as Error).message));
+}
 
 // Faz 2 test hedefleri: sunucu tarafında duran, iki ulustan da düşman manken (dummy) NPC'ler.
 const npcs = new Map<string, PlayerPublicState>();
@@ -82,7 +102,7 @@ function randomSpawn(): { x: number; z: number } {
 
 // Anti-cheat (docs/ANTICHEAT_REVIEW.md Y2): en büyük meşru paket AI_NPC_CHAT (~300 bayt); varsayılan 100 MiB.
 const wss = new WebSocketServer({
-  port: GAME_CONFIG.SERVER_PORT,
+  port: Number(process.env.TRWEBKO_PORT) || GAME_CONFIG.SERVER_PORT,
   maxPayload: 2048,
   perMessageDeflate: false,
 });
@@ -159,6 +179,9 @@ wss.on("connection", (ws: WebSocket) => {
     dirZ: 0,
     inputWindowStart: Date.now(),
     inputCount: 0,
+    account: null,
+    authBusy: false,
+    authFailures: 0,
   };
 
   connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, initialState);
@@ -242,6 +265,12 @@ wss.on("connection", (ws: WebSocket) => {
           break;
         }
 
+        case "REGISTER":
+        case "LOGIN": {
+          await handleAuth(connectedPlayer, packet);
+          break;
+        }
+
         case "REQUEST_INVENTORY": {
           sendPacket(ws, inventoryPacket(connectedPlayer.inventory));
           break;
@@ -250,6 +279,7 @@ wss.on("connection", (ws: WebSocket) => {
         case "EQUIP_ITEM": {
           if (equipItem(connectedPlayer.inventory, connectedPlayer.state, packet.itemNum)) {
             connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, connectedPlayer.state);
+            saveAccount(connectedPlayer);
           }
           sendPacket(ws, inventoryPacket(connectedPlayer.inventory));
           break;
@@ -258,6 +288,7 @@ wss.on("connection", (ws: WebSocket) => {
         case "UPGRADE_ITEM": {
           const result = upgradeItem(connectedPlayer.inventory, packet.itemNum, packet.useTrina === true);
           connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, connectedPlayer.state);
+          saveAccount(connectedPlayer);
           sendPacket(ws, result);
           sendPacket(ws, inventoryPacket(connectedPlayer.inventory));
           // +8/+9 basıldıysa herkese duyur (klasik KO sunucu mesajı)
@@ -345,6 +376,10 @@ wss.on("connection", (ws: WebSocket) => {
   });
 
   ws.on("close", () => {
+    saveAccount(connectedPlayer);
+    if (connectedPlayer.account && sessionsByAccount.get(connectedPlayer.account) === connectedPlayer) {
+      sessionsByAccount.delete(connectedPlayer.account);
+    }
     players.delete(playerId);
     console.log(`[AYRILDI] ${initialState.name} (${playerId}) çıktı. Kalan: ${players.size}`);
     broadcast({
@@ -353,6 +388,66 @@ wss.on("connection", (ws: WebSocket) => {
     });
   });
 });
+
+/** REGISTER / LOGIN: parola düz metin olarak asla loglanmaz ya da saklanmaz. */
+async function handleAuth(
+  p: ConnectedPlayer,
+  packet: Extract<ClientPacket, { type: "REGISTER" | "LOGIN" }>
+): Promise<void> {
+  const reply = (success: boolean, message: string, username?: string) =>
+    sendPacket(p.ws, { type: "AUTH_RESULT", success, message, username });
+  if (p.authBusy) return;
+  if (p.account) return reply(false, "Zaten giriş yaptın.");
+  if (p.authFailures >= MAX_AUTH_FAILURES) {
+    p.ws.close(1008, "too many auth attempts");
+    return;
+  }
+  p.authBusy = true;
+  try {
+    await storeReady;
+    const store = playerStore!;
+    const bad = validateCredentials(packet.username, packet.password);
+    if (bad) {
+      p.authFailures++;
+      return reply(false, bad);
+    }
+    let outcome;
+    if (packet.type === "REGISTER") {
+      const badChar = validateCharacter(packet.nation, packet.charClass);
+      if (badChar) return reply(false, badChar);
+      outcome = await store.register(packet.username, packet.password, packet.nation, packet.charClass, createInventory(packet.charClass));
+    } else {
+      outcome = await store.login(packet.username, packet.password);
+    }
+    if (!outcome.ok) {
+      p.authFailures++;
+      return reply(false, outcome.error);
+    }
+    if (p.ws.readyState !== WebSocket.OPEN) return; // Bekleme sırasında koptu
+    const rec = outcome.record;
+    // O4: aynı hesabın ikinci girişi ilkini atar; eski oturum bir daha kaydetmez.
+    const old = sessionsByAccount.get(rec.username.toLowerCase());
+    if (old && old !== p) {
+      old.account = null;
+      old.ws.close(4001, "logged in elsewhere");
+    }
+    p.account = rec.username.toLowerCase();
+    sessionsByAccount.set(p.account, p);
+    p.inventory = rec.inventory;
+    p.state.name = rec.username;
+    p.state.nation = rec.nation;
+    p.state.charClass = rec.charClass;
+    p.combat.weaponDamage = applyEquipment(p.inventory, p.state);
+    console.log(`[HESAP] ${rec.username} giriş yaptı (${p.state.id})`);
+    reply(true, packet.type === "REGISTER" ? "Hesap oluşturuldu." : "Giriş başarılı.", rec.username);
+    sendPacket(p.ws, inventoryPacket(p.inventory));
+  } catch (err) {
+    console.warn("[HESAP] Kimlik doğrulama hatası:", (err as Error).message);
+    reply(false, "Sunucu hatası, daha sonra tekrar dene.");
+  } finally {
+    p.authBusy = false;
+  }
+}
 
 // =========================================================
 // SUNUCU YETKİLİ FİZİK / HAREKET DÖNGÜSÜ (Server Tick Loop)

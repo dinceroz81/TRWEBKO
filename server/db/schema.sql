@@ -140,3 +140,26 @@ CREATE TABLE IF NOT EXISTS K_NPCPOS (
   MaxHp INT UNSIGNED NOT NULL DEFAULT 5000,
   RegTime SMALLINT UNSIGNED NOT NULL DEFAULT 5 COMMENT 'Öldükten sonra yeniden doğma süresi (saniye)'
 ) ENGINE=InnoDB;
+
+-- ============================================================================
+-- M4: Hesap ve envanter kalıcılığı (parola yalnızca scrypt hash'i olarak saklanır)
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS accounts (
+  username_key VARCHAR(16) PRIMARY KEY COMMENT 'Küçük harfe çevrilmiş kullanıcı adı (benzersiz)',
+  username VARCHAR(16) NOT NULL COMMENT 'Gösterim adı',
+  pass_hash VARCHAR(255) NOT NULL COMMENT 'scrypt$tuz$hash (düz metin parola asla saklanmaz)',
+  nation TINYINT UNSIGNED NOT NULL COMMENT '1=Karus, 2=El Morad',
+  char_class SMALLINT UNSIGNED NOT NULL COMMENT '101=Warrior, 102=Rogue',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS player_inventory (
+  username_key VARCHAR(16) PRIMARY KEY,
+  items JSON NOT NULL COMMENT 'Sahip olunan silah numaraları',
+  gold BIGINT NOT NULL DEFAULT 0 COMMENT 'Noah',
+  bus_count INT NOT NULL DEFAULT 0,
+  trina_count INT NOT NULL DEFAULT 0,
+  equipped_num INT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_inv_account FOREIGN KEY (username_key) REFERENCES accounts(username_key) ON DELETE CASCADE
+) ENGINE=InnoDB;

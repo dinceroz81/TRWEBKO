@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 dist/
 *.tsbuildinfo
 .vite/
@@ -9,3 +9,5 @@ dist/
 .claude/
 .agent/
 assets_src/models3d/*_trellis2.glb
+server/data/players.json
+server/data/players.json.*
