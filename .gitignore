@@ -8,3 +8,4 @@ dist/
 *.tmp.mjs
 .claude/
 .agent/
+assets_src/models3d/*_trellis2.glb
