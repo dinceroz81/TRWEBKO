@@ -22,6 +22,7 @@ import {
 } from "@babylonjs/core";
 import "@babylonjs/loaders/glTF";
 import { CharacterClass, GAME_CONFIG, Nation, PlayerPublicState } from "@trwebko/shared";
+import { buildWorld } from "../world/world";
 
 interface PlayerVisual {
   root: TransformNode;
@@ -114,6 +115,7 @@ export class ArenaScene {
 
     // Arena Zemini, Sütunlar, Meşaleler ve Anvil Köşesi İnşası
     this.buildMoradonArena();
+    buildWorld(this.scene);
     this.moveMarker = this.createMoveClickMarker();
     this.setupPointerInput();
 

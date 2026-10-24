@@ -1,4 +1,5 @@
-import { GAME_CONFIG, PlayerPublicState } from "@trwebko/shared";
+import { PlayerPublicState, getWorldZone } from "@trwebko/shared";
+import { MINIMAP_WORLD_EXTENT, renderWorldMap } from "../world/minimapMap";
 
 /**
  * Klasik Knight Online Sağ Üst Dairesel Radar / Mini-Harita.
@@ -42,6 +43,7 @@ export class MinimapUi {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
   private titleEl: HTMLDivElement;
+  private readonly mapCanvas: HTMLCanvasElement = renderWorldMap();
 
   constructor() {
     const style = document.createElement("style");
@@ -71,34 +73,39 @@ export class MinimapUi {
     const H = this.canvas.height;
     const cx = W / 2;
     const cy = H / 2;
-    const scale = (W / 2 - 8) / GAME_CONFIG.ARENA_RADIUS;
+    const self = players.find((p) => p.id === selfId);
+    const viewR = 60; // metre: minimap kendi karakterimiz merkezde bu yarıçapı gösterir
+    const scale = (W / 2) / viewR;
+    const ox = self ? self.position.x : 0;
+    const oz = self ? self.position.z : 0;
+    const toX = (wx: number) => cx + (wx - ox) * scale;
+    const toY = (wz: number) => cy - (wz - oz) * scale; // +Z yukarı
 
     ctx.clearRect(0, 0, W, H);
 
-    // İç düello halkası
-    ctx.strokeStyle = "rgba(201, 163, 94, 0.28)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 12 * scale, 0, Math.PI * 2);
-    ctx.stroke();
+    // Statik dünya haritası (arazi, şehir, bölge sınırları) arka plan olarak çizilir
+    const mpx = this.mapCanvas.width / MINIMAP_WORLD_EXTENT; // harita pikseli / metre
+    const mapHalf = this.mapCanvas.width / 2;
+    ctx.drawImage(
+      this.mapCanvas,
+      mapHalf + (ox - viewR) * mpx,
+      mapHalf - (oz + viewR) * mpx,
+      viewR * 2 * mpx,
+      viewR * 2 * mpx,
+      0,
+      0,
+      W,
+      H
+    );
 
-    // Kuzeydeki Magic Anvil / Demirci Heppa (X: 0, Z: -16)
-    const anvilX = cx + 0 * scale;
-    const anvilY = cy + -16 * scale;
-    ctx.fillStyle = "#5ce1ff";
-    ctx.beginPath();
-    ctx.arc(anvilX, anvilY, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    const self = players.find((p) => p.id === selfId);
     if (self) {
-      this.titleEl.textContent = `Arena (${Math.round(self.position.x)}, ${Math.round(self.position.z)})`;
+      this.titleEl.textContent = `${getWorldZone(self.position.x, self.position.z).name} (${Math.round(self.position.x)}, ${Math.round(self.position.z)})`;
     }
 
     for (const p of players) {
       if (p.dead) continue;
-      const px = cx + p.position.x * scale;
-      const py = cy - p.position.z * scale; // +Z yukarı
+      const px = toX(p.position.x);
+      const py = toY(p.position.z);
 
       if (p.id === selfId) {
         // Kendi karakterimiz: Altın sarısı yön oku

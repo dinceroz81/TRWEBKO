@@ -88,6 +88,13 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 - [x] **5.4 Yerel ComfyUI Görsel Entegrasyonu (`CombatUi.ts`, `ArenaScene.ts`):**
   - ComfyUI (RTX 5060 Ti) ile üretilen 128px skill ikonları (`/assets/icons/icon_*.png`), döşenebilir Moradon taş zemin dokusu (`/assets/tex_ground_stone.png`, `12x12` UV) ve alacakaranlık gökyüzü kubbesi (`/assets/tex_sky_dusk.png`) oyuna entegre edildi.
 
+### 🚧 M1 Dünya (`cloud/world`, 25.10.2026): Moradon benzeri şehir + av alanı
+- [x] **Ortak sabitler (`packages/shared/src/world.ts`):** `WORLD`, `WORLD_BOUNDS`, `WORLD_ZONES`/`getWorldZone`, `WORLD_GATES`, `WORLD_BUILDINGS` (8 bina), `WORLD_SPAWNS`, deterministik `getWorldHeight(x,z)` (FLAT_RADIUS=56 içi tam düz). `index.ts` yalnızca `export * from "./world";`.
+- [x] **İstemci (`client/src/world/*`):** `terrain.ts` (özel mesh arazi + taş meydan), `city.ts` (sur/kule/kapı/bina/meşale; ağaç+kaya `thinInstances`), `sky.ts` (gökyüzü kubbesi + sis), `world.ts` (`buildWorld`, `getGroundHeight`, `WORLD_BOUNDS`), `minimapMap.ts` (statik harita dokusu). Toplam ~42 mesh.
+- [x] **Minimap (`MinimapUi.ts`):** statik harita arka planı, kendi karakter merkezde 60 m görüş, bölge adı başlığı.
+- [x] **Bağlama:** `ArenaScene.ts` yalnızca `buildWorld(this.scene)`; eski `arenaGround`/`skyDome` kaldırılır, sütun/halka/Anvil kalır. Oyuncu y'si `buildWorld` içindeki bir gözlemci ile `getGroundHeight`'e oturtulur.
+- [ ] Sonraki: sunucu hareketi/yaratık bölgeleri `getWorldHeight`/`WORLD_SPAWNS` okusun (`cloud/pve`); bina/sur çarpışması yok (sunucu tarafı); `ARENA_RADIUS` (42) genişletilince oyuncu kapı dışına çıkabilir; ArenaScene'e y ayarı doğrudan taşınabilir (şimdilik `player_*` düğümleri izleniyor).
+
 ---
 
 ## 7. Mimari ve Dosya Haritası (Antigravity & Claude Code İçin Rehber)
@@ -118,8 +125,10 @@ TRWEBKO/
 │       ├── main.ts              # İstemci giriş noktası, HUD güncellemeleri ve ağ bağlantısı
 │       ├── network/
 │       │   └── NetworkClient.ts # WebSocket istemcisi, otomatik yeniden bağlanma ve Ping/Pong
-│       └── scene/
-│           └── ArenaScene.ts    # Babylon.js Moradon Arena sahnesi, kamera, ışıklar ve karakterler
+│       ├── scene/
+│       │   └── ArenaScene.ts    # Babylon.js Moradon Arena sahnesi, kamera, ışıklar ve karakterler
+│       └── world/               # M1: terrain.ts, city.ts, sky.ts, world.ts (buildWorld), minimapMap.ts
+│   (packages/shared/src/world.ts: dünya sabitleri, bölgeler, binalar, getWorldHeight)
 └── tools/
     └── ko-ai-generator.ts       # Yerel LLM ile ITEM/MAGIC/NPC verisi üreten yardımcı CLI aracı
 ```
