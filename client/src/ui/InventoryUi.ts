@@ -72,14 +72,39 @@ const INV_STYLE = `
   margin-bottom: 10px;
 }
 .inv-slot {
-  background: #14110d;
-  border: 1px solid #594425;
+  background: linear-gradient(180deg, #1a1510 0%, #100c08 100%);
+  border: 1px solid #6b532b;
   border-radius: 3px;
   padding: 6px;
   cursor: pointer;
   position: relative;
-  transition: border-color 0.15s;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  transition: border-color 0.15s, transform 0.1s;
 }
+.inv-slot-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  background: #0d0a07;
+  border: 1px solid #594425;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.inv-slot-ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.inv-slot-ico.glow-FLAME { border-color: #ff6b3d; box-shadow: 0 0 8px rgba(255,107,61,.65); }
+.inv-slot-ico.glow-GLACIER { border-color: #5ce1ff; box-shadow: 0 0 8px rgba(92,225,255,.65); }
+.inv-slot-ico.glow-LIGHTNING { border-color: #ffe066; box-shadow: 0 0 8px rgba(255,224,102,.65); }
+.inv-slot-ico.glow-POISON { border-color: #63ff7a; box-shadow: 0 0 8px rgba(99,255,122,.65); }
+.inv-slot-ico.glow-REBIRTH { border-color: #ff42a1; box-shadow: 0 0 12px rgba(255,66,161,.9); }
 .inv-slot:hover {
   border-color: #ffd97d;
 }
@@ -242,6 +267,16 @@ export class InventoryUi {
     this.resultMsgEl.style.color = success ? "#5cff7a" : "#ff5c5c";
   }
 
+  private iconForItem(strName: string): string {
+    const n = strName.toLowerCase();
+    if (n.includes("bow")) return "/assets/icons/icon_3_arrows.png";
+    if (n.includes("raptor")) return "/assets/icons/icon_2_heavy.png";
+    if (n.includes("shard") || n.includes("dagger") || n.includes("mirage")) {
+      return "/assets/icons/icon_1_quick.png";
+    }
+    return "/assets/icons/icon_r_basic.png";
+  }
+
   private renderGrid(): void {
     this.gridEl.innerHTML = "";
     for (const item of this.items) {
@@ -249,15 +284,25 @@ export class InventoryUi {
       slot.className = `inv-slot${item.equipped ? " equipped" : ""}${
         item.num === this.selectedItemNum ? " selected" : ""
       }`;
+      const icoUrl = this.iconForItem(item.strName);
       slot.innerHTML = `
-        <div class="inv-slot-title glow-${item.glowType}">${item.strName}</div>
-        <div class="inv-slot-meta">AP: ${item.damage} | Grade: +${item.upgradeGrade} ${
-        item.equipped ? "• [Kuşanıldı]" : ""
+        <div class="inv-slot-ico glow-${item.glowType}">
+          <img src="${icoUrl}" alt="${item.strName}" draggable="false" />
+        </div>
+        <div style="min-width:0;flex:1;">
+          <div class="inv-slot-title glow-${item.glowType}">${item.strName}</div>
+          <div class="inv-slot-meta">AP: ${item.damage} | +${item.upgradeGrade} ${
+        item.equipped ? "• [E]" : ""
       }</div>
+        </div>
       `;
       slot.addEventListener("click", () => {
         this.selectedItemNum = item.num;
         this.renderGrid();
+      });
+      slot.addEventListener("dblclick", () => {
+        this.selectedItemNum = item.num;
+        this.callbacks.onEquip?.(item.num);
       });
       this.gridEl.appendChild(slot);
     }
