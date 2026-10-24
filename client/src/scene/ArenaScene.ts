@@ -18,6 +18,7 @@ import {
   PointerEventTypes,
   Matrix,
   SceneLoader,
+  Texture,
 } from "@babylonjs/core";
 import "@babylonjs/loaders/glTF";
 import { CharacterClass, GAME_CONFIG, Nation, PlayerPublicState } from "@trwebko/shared";
@@ -134,7 +135,26 @@ export class ArenaScene {
   private buildMoradonArena(): void {
     const R = GAME_CONFIG.ARENA_RADIUS;
 
-    // 1. Ana Arena Taş Zemini (PBR Materyal)
+    // 0. Alacakaranlık Gökyüzü Kubbesi (ComfyUI tex_sky_dusk.png)
+    const skyDome = MeshBuilder.CreateSphere(
+      "skyDome",
+      { diameter: R * 12, segments: 32, sideOrientation: Mesh.BACKSIDE },
+      this.scene
+    );
+    skyDome.isPickable = false;
+    skyDome.infiniteDistance = true;
+
+    const skyMat = new StandardMaterial("skyDomeMat", this.scene);
+    skyMat.backFaceCulling = false;
+    skyMat.disableLighting = true;
+    skyMat.fogEnabled = false;
+    const skyTex = new Texture("/assets/tex_sky_dusk.png", this.scene);
+    skyTex.vScale = -1;
+    skyMat.emissiveTexture = skyTex;
+    skyDome.material = skyMat;
+    this.glowLayer.addExcludedMesh(skyDome);
+
+    // 1. Ana Arena Taş Zemini (PBR Materyal + ComfyUI tex_ground_stone.png)
     const ground = MeshBuilder.CreateCylinder(
       "arenaGround",
       { diameter: R * 2, height: 0.6, tessellation: 64 },
@@ -145,7 +165,11 @@ export class ArenaScene {
     ground.isPickable = true;
 
     const groundMat = new PBRMaterial("groundMat", this.scene);
-    groundMat.albedoColor = new Color3(0.24, 0.21, 0.17);
+    const groundTex = new Texture("/assets/tex_ground_stone.png", this.scene);
+    groundTex.uScale = 12;
+    groundTex.vScale = 12;
+    groundMat.albedoTexture = groundTex;
+    groundMat.albedoColor = new Color3(0.85, 0.8, 0.74);
     groundMat.metallic = 0.08;
     groundMat.roughness = 0.82;
     ground.material = groundMat;

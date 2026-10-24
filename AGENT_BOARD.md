@@ -14,7 +14,7 @@ Kural: işe başlarken satırı "Devam" yap, bitince "Bitti" yap. Kullanıcıya 
 | Faz 5 Hazırlığı: Clean-Room `.n3pmesh`/`.n3shape`/`.n3chr` -> `.gltf`/`.glb` Dönüştürücü İskeleti (`tools/ko-asset-converter.ts`) | Antigravity | Bitti |
 | Faz 5.2: `.gltf` Silah/Zırh Modelleri (`shard_dagger.gltf`, `raptor_spear.gltf`, `chitin_shell.gltf`) ve `ArenaScene.ts` `SceneLoader` Entegrasyonu | Antigravity | Bitti (test edildi) |
 | Faz 5.3 İstemci Ses, Radar, Skill İkonları ve Giriş UI (`client/src/audio/SoundEffects.ts`, `client/src/ui/MinimapUi.ts`, `client/src/ui/AuthUi.ts`, `client/src/ui/CombatUi.ts`, `client/src/main.ts`) | Antigravity | Bitti (test edildi) |
-| Faz 5.4 ComfyUI Görsel Entegrasyonu: Skill PNG İkonları (`CombatUi.ts`), Taş Zemin Dokusu (`tex_ground_stone.png`) ve Alacakaranlık Gökyüzü Kubbesi (`tex_sky_dusk.png`) (`ArenaScene.ts`) | Antigravity | Devam |
+| Faz 5.4 ComfyUI Görsel Entegrasyonu: Skill PNG İkonları (`CombatUi.ts`), Taş Zemin Dokusu (`tex_ground_stone.png`) ve Alacakaranlık Gökyüzü Kubbesi (`tex_sky_dusk.png`) (`ArenaScene.ts`) | Antigravity | Bitti (test edildi) |
 
 ## İş Paylaşımı Planı (kota tasarrufu: Claude yalnızca zor/kritik işlerde)
 Kullanıcı isteği: kotayı doldurmadan işi planla, Hermes'i de kullan.
@@ -55,3 +55,5 @@ Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests
   3. Yerel Ollama (`qwen2.5:7b`) ile `server/data/items.json`, `server/data/magic.json` ve `server/data/quests.json` üretildi.
   4. İzole `client/src/ui/InventoryUi.ts` (I tuşu ile açılan Envanter + Magic Anvil +1..+9 Upgrade penceresi) tamamlandı ve `npm run build` doğrulandı.
   5. **Faz 5.2 Tamamlandı:** `tools/ko-asset-converter.ts` ile `shard_dagger.gltf`, `raptor_spear.gltf`, `chitin_shell.gltf` üretildi; `ArenaScene.ts` içinde `SceneLoader.ImportMeshAsync` ile bağlandı, `npm run build` geçti ve `main` dalına yerel `git commit` yapıldı (bulut dallarıyla çakışan hiçbir dosyaya dokunulmadı).
+  6. **Faz 5.3 Tamamlandı:** Web Audio API prosedürel KO ses motoru (`client/src/audio/SoundEffects.ts`, `M` tuşu sessiz), sağ-üst dairesel Minimap/Radar (`client/src/ui/MinimapUi.ts`) ve `cloud/accounts` birleştiğinde hazır olacak izole Hesap Giriş/Kayıt modalı (`client/src/ui/AuthUi.ts`) eklendi.
+  7. **Faz 5.4 (ComfyUI Görsel Entegrasyonu) Tamamlandı:** `CombatUi.ts` içindeki tüm skill slotları `/assets/icons/icon_*.png` (40x40px) görsellerine geçirildi; `ArenaScene.ts` zeminine `/assets/tex_ground_stone.png` (`uScale=12, vScale=12`) albedo dokusu ve sahneye `/assets/tex_sky_dusk.png` alacakaranlık gökyüzü kubbesi (`skyDome`) bağlandı. `npm run build` ve Vite HTTP 200 doğrulaması yapıldı, yerel `main` dalına commitlendi.

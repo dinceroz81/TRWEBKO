@@ -5,13 +5,24 @@ import { BASIC_ATTACK_ID, SKILLS } from "@trwebko/shared";
 const STYLE = `
 #skill-bar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto;z-index:20}
 .skill-slot{position:relative;width:54px;height:54px;background:linear-gradient(180deg,#2a2218,#120e0a);border:2px solid #8c6f3e;border-radius:4px;color:#ffd97d;font-size:10px;text-align:center;cursor:pointer;overflow:hidden;box-shadow:0 2px 8px #000}
-.skill-slot .k{position:absolute;top:1px;left:4px;font-weight:700;font-size:11px;color:#fff;text-shadow:1px 1px 2px #000}
-.skill-slot .n{position:absolute;bottom:3px;left:0;right:0;line-height:1.05}
-.skill-slot .cd{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.72)}
+.skill-slot .ico{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:3px;object-fit:cover;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.85)}
+.skill-slot .k{position:absolute;top:1px;left:4px;font-weight:700;font-size:11px;color:#fff;text-shadow:1px 1px 2px #000,0 0 4px #000;z-index:2}
+.skill-slot .n{position:absolute;bottom:1px;left:0;right:0;line-height:1.05;font-size:9px;text-shadow:1px 1px 2px #000,0 0 3px #000;background:rgba(10,8,6,.68);padding:1px 0;z-index:2}
+.skill-slot .cd{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.72);z-index:3}
 .skill-slot.denied{border-color:#e03228}
 #combo-badge{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);font-size:22px;font-weight:800;color:#ffb347;text-shadow:2px 2px 4px #000;pointer-events:none;opacity:0;transition:opacity .2s;z-index:20}
 .float-dmg{position:absolute;pointer-events:none;font-weight:800;font-size:20px;text-shadow:2px 2px 3px #000;z-index:25;transform:translate(-50%,-50%);will-change:transform,opacity}
 `;
+
+const SKILL_ICONS: Record<number, string> = {
+  0: "/assets/icons/icon_r_basic.png",
+  1: "/assets/icons/icon_1_quick.png",
+  2: "/assets/icons/icon_2_heavy.png",
+  3: "/assets/icons/icon_3_arrows.png",
+  5: "/assets/icons/icon_5_hp_pot.png",
+  6: "/assets/icons/icon_6_mp_pot.png",
+  7: "/assets/icons/icon_7_minor.png",
+};
 
 const BAR_ORDER = [BASIC_ATTACK_ID, 1, 2, 3, 5, 6, 7];
 
@@ -32,7 +43,8 @@ export class CombatUi {
       const el = document.createElement("div");
       el.className = "skill-slot";
       el.title = def.name;
-      el.innerHTML = `<span class="k">${def.key}</span><span class="n">${def.name}</span><div class="cd"></div>`;
+      const iconSrc = SKILL_ICONS[id] ?? "/assets/icons/icon_r_basic.png";
+      el.innerHTML = `<span class="k">${def.key}</span><img class="ico" src="${iconSrc}" alt="${def.name}" draggable="false" /><span class="n">${def.name}</span><div class="cd"></div>`;
       el.addEventListener("click", () => this.onUse(id));
       bar.appendChild(el);
       this.slots.set(id, { el, cd: el.querySelector(".cd") as HTMLDivElement, until: 0, total: 1 });

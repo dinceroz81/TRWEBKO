@@ -1,12 +1,16 @@
 import { Nation, PlayerPublicState } from "@trwebko/shared";
+import { SoundEffects } from "./audio/SoundEffects";
 import { NetworkClient } from "./network/NetworkClient";
 import { ArenaScene } from "./scene/ArenaScene";
 import { CombatUi } from "./ui/CombatUi";
 import { InventoryUi } from "./ui/InventoryUi";
+import { MinimapUi } from "./ui/MinimapUi";
 
 const canvas = document.getElementById("renderCanvas") as HTMLCanvasElement;
 const arena = new ArenaScene(canvas);
 const net = new NetworkClient();
+const sfx = new SoundEffects();
+const minimap = new MinimapUi();
 
 // UI Elemanları
 const uiPlayerName = document.getElementById("ui-player-name")!;
@@ -136,6 +140,9 @@ window.addEventListener("keydown", (e) => {
   }
   if (k === "z" && !e.repeat) {
     net.sendSelectTarget("NEAREST");
+  } else if (k === "m" && !e.repeat) {
+    const muted = sfx.toggleMute();
+    appendChat(`[Ses]: Ses efektleri ${muted ? "kapatıldı (M)" : "açıldı (M)"}.`, "chat-sys");
   } else if (k === "escape") {
     net.sendSelectTarget("CLEAR");
   } else if ("wasd".includes(k) && k.length === 1) {
@@ -172,6 +179,7 @@ net.onPacket((packet) => {
       net.requestInventory();
       latestWorldPlayers = packet.players;
       arena.syncWorldState(packet.playerId, packet.players);
+      minimap.render(packet.playerId, currentTargetId, packet.players);
       updateTargetHud();
       appendChat(
         `[Sunucu]: Hoş geldin ${packet.selfState.name}! Sunucu Tick: ${packet.serverTick}`,
@@ -183,6 +191,7 @@ net.onPacket((packet) => {
     case "WORLD_STATE": {
       latestWorldPlayers = packet.players;
       arena.syncWorldState(net.playerId, packet.players);
+      minimap.render(net.playerId, currentTargetId, packet.players);
       const me = packet.players.find((p) => p.id === net.playerId);
       if (me) {
         updateSelfHud(me);
@@ -194,6 +203,8 @@ net.onPacket((packet) => {
     case "TARGET_UPDATE": {
       currentTargetId = packet.targetId;
       arena.setTarget(packet.targetId);
+      minimap.render(net.playerId, currentTargetId, latestWorldPlayers);
+      if (packet.targetId) sfx.playTargetLock();
       updateTargetHud();
       const targetObj = latestWorldPlayers.find((p) => p.id === packet.targetId);
       appendChat(
@@ -211,6 +222,7 @@ net.onPacket((packet) => {
     }
 
     case "ANVIL_RESULT": {
+      sfx.playAnvilResult(packet.success);
       inventoryUi.showAnvilMessage(packet.message, packet.success);
       appendChat(packet.message, packet.success ? "chat-npc" : "chat-sys");
       break;
@@ -219,6 +231,7 @@ net.onPacket((packet) => {
     case "ACTION": {
       arena.playAction(packet.entityId, packet.animMs);
       if (packet.entityId === net.playerId) {
+        sfx.playSwing(packet.skillId);
         combatUi.startCooldown(packet.skillId, packet.cooldownMs);
         combatUi.showCombo(packet.combo);
       }
@@ -229,6 +242,9 @@ net.onPacket((packet) => {
       const pos = arena.projectEntity(packet.targetId);
       const mine = packet.attackerId === net.playerId;
       const taken = packet.targetId === net.playerId;
+      if (mine || taken) {
+        sfx.playHit(packet.crit);
+      }
       if (pos) {
         const color = packet.crit ? "#ff7a00" : taken ? "#ff4d4d" : mine ? "#ffe066" : "#ffffff";
         combatUi.floatText(pos.x, pos.y, `${packet.crit ? "💥 " : ""}-${packet.amount}`, color, packet.crit);
@@ -238,6 +254,9 @@ net.onPacket((packet) => {
 
     case "HEAL": {
       const pos = arena.projectEntity(packet.targetId);
+      if (packet.targetId === net.playerId && packet.amount > 0) {
+        sfx.playHeal(packet.kind);
+      }
       if (pos && packet.amount > 0) {
         combatUi.floatText(pos.x, pos.y, `+${packet.amount}`, packet.kind === "HP" ? "#5cff7a" : "#5ca8ff");
       }

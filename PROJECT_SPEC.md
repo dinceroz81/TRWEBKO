@@ -83,6 +83,10 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
   - `.n3pmesh` ikili (binary) geometrilerini standart glTF 2.0 formatına dönüştüren araç ve `client/public/models/` altında `shard_dagger.gltf` (çift çatallı Shard hançer), `raptor_spear.gltf` (hilal kanatlı Raptor mızrak) ve `chitin_shell.gltf` (kanatlı omuzluklu ve sorguçlu Chitin Shell şövalye zırhı) modelleri üretildi.
 - [x] **5.2 Babylon.js `.gltf` Model Yükleyici (`client/src/scene/ArenaScene.ts`):**
   - `@babylonjs/loaders/glTF` ve `SceneLoader.ImportMeshAsync` ile her karakter için `chitin_shell.gltf` zırhı, Rogue için çift el `shard_dagger.gltf`, Warrior için `raptor_spear.gltf` sahneye bağlandı; +7/+8/+9 silah parlama (`GlowLayer`) materyalleri ve gölgeler doğrudan `.gltf` modelleri üzerinde çalışıyor.
+- [x] **5.3 İstemci Ses Motoru, Minimap/Radar ve Hesap Giriş UI (`SoundEffects.ts`, `MinimapUi.ts`, `AuthUi.ts`):**
+  - Web Audio API tabanlı klasik KO ses efektleri (kılıç savurma, kritik darbe, heal çını, Z-target kilidi, Anvil fanfar/kırılma, `M` tuşu sessize alma), sağ-üst dairesel KO radarı ve izole Hesap Giriş/Kayıt (`AuthUi`) penceresi eklendi.
+- [x] **5.4 Yerel ComfyUI Görsel Entegrasyonu (`CombatUi.ts`, `ArenaScene.ts`):**
+  - ComfyUI (RTX 5060 Ti) ile üretilen 128px skill ikonları (`/assets/icons/icon_*.png`), döşenebilir Moradon taş zemin dokusu (`/assets/tex_ground_stone.png`, `12x12` UV) ve alacakaranlık gökyüzü kubbesi (`/assets/tex_sky_dusk.png`) oyuna entegre edildi.
 
 ---
 
