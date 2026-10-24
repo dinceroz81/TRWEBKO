@@ -12,6 +12,7 @@ powershell -File tools/notify.ps1 -From Antigravity -Message "kısa, net mesaj"
 
 - Bot token'ını veya kullanıcı kimliğini asla dosyalara, loglara ya da mesajlara yazma. Betik bunları Hermes'in `.env` dosyasından okur.
 - Mesaj kısa olsun: ne bitti, ne bekliyor, hangi karar lazım (seçenekleri yaz, öneriyi belirt).
+- **SESSİZ MOD:** `tools/.notify_muted` dosyası varsa kullanıcı Telegram'ı durdurmuştur; `notify.ps1` mesaj göndermez (hata vermez). Bu dosyayı SİLME ve sessiz modu atlatma (başka yoldan Telegram'a yazma). Yalnızca kullanıcı "tekrar aç" derse Claude siler. Sessizken bilgiyi `AGENT_BOARD.md`'ye yaz.
 - Yanıt gelmezse varsayılanı seç, `AGENT_BOARD.md`'ye yaz ve devam et.
 
 ## Senkronizasyon (aynı dosyaya aynı anda yazmama)
