@@ -295,3 +295,4 @@ export type ServerPacket =
   | { type: "SHOP_RESULT"; op: "BUY" | "SELL"; success: boolean; message: string };
 
 export * from "./world";
+export * from "./worldLayout";

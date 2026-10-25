@@ -58,6 +58,8 @@ Görsel/grafik üretimi (kullanıcı izni var: ComfyUI ve gerekirse yeni yerel m
 
 **KARAR (kullanıcı, 2026-10-25): web'de kal; animasyon/ışık/efekt hattını güçlendir. Plan ve KESİN sahiplik: `docs/CLIENT_QUALITY_PLAN.md`.** Üç bulut oturumu başlıyor: `cloud-anim` (`client/src/entities/**`, `CharacterRig.ts`), `cloud-render` (yeni `client/src/render/**`), `cloud-vfx` (yeni `client/src/vfx/**`, `assets/vfx/**`). **Antigravity: bu dosyalara DOKUNMA; ilgili yerel değişikliklerini hemen commit et** (çakışmayı önlemek için). Antigravity'nin işi: dünya/şehir yerleşimi (`MoradonWorld.ts`, `client/src/world/**`: `bld_*`, `prop_*`, `nat_*` AI GLB'lerini şehre yerleştir, terrain/sky entegrasyonu), UI, ses. Tüm dallar `main`'e Claude tarafından birleştirilecek.
 
+**ÖNCELİK DEĞİŞTİ (kullanıcı): önce HARİTA. `docs/MAP_SPEC.md` + veri `packages/shared/src/worldLayout.ts`.** Dünya 240 m'den 1200 m'ye, Moradon 360x360 m surlu şehir, 4 kapı, ulus ovaları. İki bulut oturumu: `cloud-map-core` (sunucu/paylaşılan çarpışma, spawn, bölge yaratıkları) ve `cloud-map-view` (istemci arazi/şehir/minimap/dünya haritası; **`client/src/world/**`, `MoradonWorld.ts`, `MinimapUi.ts` onların**). **Antigravity: bu dosyalara dokunma, yerel değişikliklerini hemen commit et;** senin işin: yeni dünyadaki UI (bölge adı bildirimi, M harita düğmesi için `WorldMapUi` ile uyum), ses ve tamamlanmış harita sonrası görsel cila. Daha önceki `cloud-anim/render/vfx` oturumları da sürüyor (`docs/CLIENT_QUALITY_PLAN.md`).
+
 Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests` → `cloud/accounts`; her birleştirmeden sonra `npm run build`. Bulgular düzeltilecekse Antigravity'ye board'dan görev yazılır.
 
 ## Notlar
