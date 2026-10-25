@@ -2,7 +2,7 @@
   "project": "TRWEBKO",
   "status": "IN_PROGRESS",
   "approvalNeeded": false,
-  "lastUpdated": "2026-10-25T22:28:08.922Z",
+  "lastUpdated": "2026-10-25T22:31:33.471Z",
   "agents": {
     "nvidia": {
       "id": "nvidia",
@@ -14,8 +14,8 @@
       "speech": "🧐 [Sürekli Denetim]: 2 görev sırada. En öncelikli: \"PARA SİSTEMİ\". Ekipte boşta ajan yok, tam gaz devam!",
       "x": 960,
       "y": 250,
-      "targetX": 960,
-      "targetY": 250,
+      "targetX": 340,
+      "targetY": 220,
       "color": "#76b900",
       "tokens": 4250,
       "cost": 0.0085,
@@ -45,8 +45,8 @@
       "role": "Baş Yazılımcı & Terminal Testçisi",
       "model": "deepseek-chat (V3 / R1)",
       "status": "coding",
-      "statusText": "Aktif Çalışıyor (%0)",
-      "speech": "Üzerinde çalışıyorum: \"PARA SİSTEMİ\"",
+      "statusText": "Aktif Çalışıyor (24.705 Token Harcandı)",
+      "speech": "DeepSeek API üzerinden 3997 token harcayarak kod ürettim (Maliyet: $0.0010).",
       "x": 240,
       "y": 220,
       "targetX": 220,
@@ -54,8 +54,8 @@
       "color": "#0078d4",
       "currentFile": "server/src/stats.ts (Aktif)",
       "testStatus": "pass",
-      "tokens": 20708,
-      "cost": 0.0233,
+      "tokens": 24705,
+      "cost": 0.02435,
       "activity": "PARA SİSTEMİ"
     },
     "comfyui": {
@@ -103,10 +103,15 @@
       "agent": "deepseek",
       "priority": "HIGH",
       "status": "IN_PROGRESS",
-      "progress": 0,
+      "progress": 75,
       "order": 1,
-      "files": [],
-      "updatedAt": "2026-10-25T22:23:10.667Z"
+      "files": [
+        "packages/shared/src/currency.ts",
+        "packages/shared/src/index.ts",
+        "server/test/currency.test.ts",
+        "tools/deepseek_currency_system.mjs"
+      ],
+      "updatedAt": "2026-10-25T22:31:00.000Z"
     },
     {
       "id": "task_1792966511012",
@@ -352,6 +357,11 @@
   ],
   "logs": [
     {
+      "time": "01:29:36",
+      "agent": "DeepSeek",
+      "text": "⚡ DeepSeek API çalıştı: 3997 token tüketildi ($0.0010 harcandı)."
+    },
+    {
       "time": "01:23:10",
       "agent": "deepseek",
       "text": "Görev güncellendi: \"PARA SİSTEMİ\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
@@ -595,11 +605,6 @@
       "time": "23:55:23",
       "agent": "antigravity",
       "text": "Görev güncellendi: \"📋 Canlı Görev Listesi & Öncelik Yönetim Ekranı\" [Öncelik: URGENT, Durum: IN_PROGRESS]"
-    },
-    {
-      "time": "23:55:22",
-      "agent": "antigravity",
-      "text": "Görev güncellendi: \"📋 Canlı Görev Listesi & Öncelik Yönetim Ekranı\" [Öncelik: URGENT, Durum: COMPLETED]"
     }
   ]
 }

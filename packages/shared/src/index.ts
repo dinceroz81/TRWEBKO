@@ -7,6 +7,7 @@
 export * from "./monsters";
 export * from "./progression";
 export * from "./world";
+export * from "./currency";
 
 export const GAME_CONFIG = {
   SERVER_PORT: 8080,

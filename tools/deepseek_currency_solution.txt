@@ -1,0 +1,437 @@
+# TRWEBKO — 3 Kademeli Para & Banka Sistemi
+
+Aşağıda **server-authoritative**, **zero client trust** prensibiyle yazılmış, üretime hazır TypeScript kodu bulunmaktadır.
+
+---
+
+## 1. Tipler ve Sabitler
+
+```typescript
+// ============================================================
+// types/currency.ts
+// ============================================================
+
+export type CurrencyKind = 'silver' | 'gold' | 'goldBar';
+
+/** Cüzdan: oyuncunun üzerinde taşıdığı para */
+export interface Wallet {
+  silver: number;   // temel birim
+  gold: number;     // 1 gold = 1000 silver
+  goldBar: number;  // 1 goldBar = 1000 gold = 1_000_000 silver
+}
+
+/** Banka kasası */
+export interface BankAccount {
+  bankSilver: number;
+  bankGold: number;
+  bankGoldBar: number;
+  /** 48 slot eşya kasası; null = boş slot */
+  bankSlots: Array<BankSlotItem | null>;
+}
+
+export interface BankSlotItem {
+  itemId: number;
+  count: number;
+  /** Opsiyonel: +basım, süre vb. */
+  meta?: Record<string, unknown>;
+}
+
+export const BANK_SLOT_COUNT = 48;
+
+// ============================================================
+// constants/currency.ts
+// ============================================================
+
+export const CURRENCY_RATES = {
+  SILVER_PER_GOLD: 1_000,
+  GOLD_PER_BAR: 1_000,
+  SILVER_PER_BAR: 1_000_000,
+} as const;
+
+/** Kuyumcu komisyonu (yüzde). 0 = komisyonsuz. */
+export const GOLDSMITH_FEE_PERCENT = 0; // örn. 2 => %2
+
+/** Banka işlem limitleri (anti-exploit) */
+export const BANK_LIMITS = {
+  MAX_SILVER: 2_000_000_000,   // ~2 milyar (int32 güvenli sınır)
+  MAX_GOLD: 2_000_000,
+  MAX_GOLD_BAR: 2_000,
+} as const;
+
+export const WALLET_LIMITS = {
+  MAX_SILVER: 2_000_000_000,
+  MAX_GOLD: 2_000_000,
+  MAX_GOLD_BAR: 2_000,
+} as const;
+```
+
+---
+
+## 2. Yardımcı Doğrulama Fonksiyonları
+
+```typescript
+// ============================================================
+// utils/validate.ts
+// ============================================================
+
+/** Güvenli tam sayı kontrolü — NaN, Infinity, negatif, ondalık reddedilir. */
+export function isSafeCount(n: unknown): n is number {
+  return (
+    typeof n === 'number' &&
+    Number.isFinite(n) &&
+    Number.isInteger(n) &&
+    n > 0 &&
+    n <= Number.MAX_SAFE_INTEGER
+  );
+}
+
+export function assertSafeCount(n: unknown, label = 'count'): asserts n is number {
+  if (!isSafeCount(n)) {
+    throw new CurrencyError('INVALID_COUNT', `${label} geçersiz: ${String(n)}`);
+  }
+}
+
+// ============================================================
+// errors/CurrencyError.ts
+// ============================================================
+
+export type CurrencyErrorCode =
+  | 'INVALID_COUNT'
+  | 'INVALID_CURRENCY'
+  | 'INSUFFICIENT_FUNDS'
+  | 'WALLET_OVERFLOW'
+  | 'BANK_OVERFLOW'
+  | 'BANK_FULL'
+  | 'SAME_CURRENCY'
+  | 'INVALID_CONVERSION'
+  | 'FEE_NOT_COVERED';
+
+export class CurrencyError extends Error {
+  constructor(public readonly code: CurrencyErrorCode, message: string) {
+    super(message);
+    this.name = 'CurrencyError';
+  }
+}
+```
+
+---
+
+## 3. Cüzdan Yardımcıları
+
+```typescript
+// ============================================================
+// wallet/WalletOps.ts
+// ============================================================
+
+import { Wallet, WALLET_LIMITS } from '../types/currency';
+import { CurrencyError } from '../errors/CurrencyError';
+
+export function createEmptyWallet(): Wallet {
+  return { silver: 0, gold: 0, goldBar: 0 };
+}
+
+/** Cüzdanı toplam gümüş değerine çevirir (salt okunur). */
+export function walletToSilver(w: Wallet): number {
+  return (
+    w.silver +
+    w.gold * 1_000 +
+    w.goldBar * 1_000_000
+  );
+}
+
+/** Cüzdan limitlerini kontrol eder. */
+export function assertWalletLimits(w: Wallet): void {
+  if (w.silver < 0 || w.gold < 0 || w.goldBar < 0) {
+    throw new CurrencyError('INVALID_COUNT', 'Negatif bakiye');
+  }
+  if (w.silver > WALLET_LIMITS.MAX_SILVER) {
+    throw new CurrencyError('WALLET_OVERFLOW', 'Gümüş limiti aşıldı');
+  }
+  if (w.gold > WALLET_LIMITS.MAX_GOLD) {
+    throw new CurrencyError('WALLET_OVERFLOW', 'Altın limiti aşıldı');
+  }
+  if (w.goldBar > WALLET_LIMITS.MAX_GOLD_BAR) {
+    throw new CurrencyError('WALLET_OVERFLOW', 'Külçe limiti aşıldı');
+  }
+}
+```
+
+---
+
+## 4. Kuyumcu — Dönüşüm Motoru
+
+```typescript
+// ============================================================
+// goldsmith/Goldsmith.ts
+// ============================================================
+
+import { Wallet, CurrencyKind } from '../types/currency';
+import { CurrencyError } from '../errors/CurrencyError';
+import { assertSafeCount } from '../utils/validate';
+import { assertWalletLimits } from '../wallet/WalletOps';
+import { GOLDSMITH_FEE_PERCENT } from '../constants/currency';
+
+export type ConversionRule =
+  | 'SILVER_TO_GOLD'
+  | 'GOLD_TO_SILVER'
+  | 'GOLD_TO_BAR'
+  | 'BAR_TO_GOLD';
+
+interface RuleDef {
+  from: CurrencyKind;
+  to: CurrencyKind;
+  /** kaç `from` gerekli */
+  cost: number;
+  /** kaç `to` üretilir */
+  gain: number;
+}
+
+const RULES: Record<ConversionRule, RuleDef> = {
+  SILVER_TO_GOLD: { from: 'silver', to: 'gold', cost: 1_000, gain: 1 },
+  GOLD_TO_SILVER: { from: 'gold', to: 'silver', cost: 1, gain: 1_000 },
+  GOLD_TO_BAR: { from: 'gold', to: 'goldBar', cost: 1_000, gain: 1 },
+  BAR_TO_GOLD: { from: 'goldBar', to: 'gold', cost: 1, gain: 1_000 },
+};
+
+/**
+ * Kuyumcu dönüşümü — SERVER AUTHORITATIVE.
+ * Client'tan gelen `wallet` ASLA güvenilmez; çağıran katman
+ * cüzdanı DB'den yükleyip buraya vermelidir.
+ *
+ * @returns yeni cüzdan (immutable — orijinali değiştirmez)
+ */
+export function convertCurrency(
+  wallet: Wallet,
+  rule: ConversionRule,
+  count: number,
+): Wallet {
+  assertSafeCount(count, 'count');
+
+  const def = RULES[rule];
+  if (!def) {
+    throw new CurrencyError('INVALID_CONVERSION', `Bilinmeyen kural: ${rule}`);
+  }
+
+  // Toplam maliyet ve kazanç
+  const totalCost = def.cost * count;
+  const totalGain = def.gain * count;
+
+  // Komisyon: `from` biriminden alınır
+  const fee = Math.ceil((totalCost * GOLDSMITH_FEE_PERCENT) / 100);
+  const totalDebit = totalCost + fee;
+
+  if (!Number.isSafeInteger(totalCost) || !Number.isSafeInteger(totalGain)) {
+    throw new CurrencyError('INVALID_COUNT', 'Taşma riski');
+  }
+
+  // Bakiye kontrolü
+  if (wallet[def.from] < totalDebit) {
+    throw new CurrencyError(
+      'INSUFFICIENT_FUNDS',
+      `Yetersiz ${def.from}: gerekli ${totalDebit}, mevcut ${wallet[def.from]}`,
+    );
+  }
+
+  // Yeni cüzdan (immutable)
+  const next: Wallet = { ...wallet };
+  next[def.from] -= totalDebit;
+  next[def.to] += totalGain;
+
+  assertWalletLimits(next);
+  return next;
+}
+
+/** UI için önizleme — state değiştirmez. */
+export function previewConversion(
+  wallet: Wallet,
+  rule: ConversionRule,
+  count: number,
+): { cost: number; gain: number; fee: number; affordable: boolean } {
+  const def = RULES[rule];
+  const totalCost = def.cost * count;
+  const fee = Math.ceil((totalCost * GOLDSMITH_FEE_PERCENT) / 100);
+  return {
+    cost: totalCost,
+    gain: def.gain * count,
+    fee,
+    affordable: wallet[def.from] >= totalCost + fee,
+  };
+}
+```
+
+---
+
+## 5. Banka Sistemi
+
+```typescript
+// ============================================================
+// bank/Bank.ts
+// ============================================================
+
+import {
+  Wallet,
+  BankAccount,
+  BankSlotItem,
+  CurrencyKind,
+  BANK_SLOT_COUNT,
+} from '../types/currency';
+import { BANK_LIMITS } from '../constants/currency';
+import { CurrencyError } from '../errors/CurrencyError';
+import { assertSafeCount } from '../utils/validate';
+import { assertWalletLimits } from '../wallet/WalletOps';
+
+export function createEmptyBank(): BankAccount {
+  return {
+    bankSilver: 0,
+    bankGold: 0,
+    bankGoldBar: 0,
+    bankSlots: new Array(BANK_SLOT_COUNT).fill(null),
+  };
+}
+
+const BANK_FIELD: Record<CurrencyKind, keyof Pick<BankAccount, 'bankSilver' | 'bankGold' | 'bankGoldBar'>> = {
+  silver: 'bankSilver',
+  gold: 'bankGold',
+  goldBar: 'bankGoldBar',
+};
+
+const BANK_MAX: Record<CurrencyKind, number> = {
+  silver: BANK_LIMITS.MAX_SILVER,
+  gold: BANK_LIMITS.MAX_GOLD,
+  goldBar: BANK_LIMITS.MAX_GOLD_BAR,
+};
+
+/**
+ * Cüzdandan bankaya para yatır.
+ * @returns { wallet, bank } yeni immutable nesneler
+ */
+export function depositCurrency(
+  wallet: Wallet,
+  bank: BankAccount,
+  kind: CurrencyKind,
+  count: number,
+): { wallet: Wallet; bank: BankAccount } {
+  assertSafeCount(count, 'count');
+
+  const field = BANK_FIELD[kind];
+  if (!field) {
+    throw new CurrencyError('INVALID_CURRENCY', `Geçersiz para birimi: ${kind}`);
+  }
+
+  if (wallet[kind] < count) {
+    throw new CurrencyError(
+      'INSUFFICIENT_FUNDS',
+      `Yetersiz ${kind}: mevcut ${wallet[kind]}, istenen ${count}`,
+    );
+  }
+
+  if (bank[field] + count > BANK_MAX[kind]) {
+    throw new CurrencyError('BANK_OVERFLOW', `Banka ${kind} limiti aşıldı`);
+  }
+
+  const nextWallet: Wallet = { ...wallet, [kind]: wallet[kind] - count };
+  const nextBank: BankAccount = { ...bank, [field]: bank[field] + count };
+
+  assertWalletLimits(nextWallet);
+  return { wallet: nextWallet, bank: nextBank };
+}
+
+/**
+ * Bankadan cüzdana para çek.
+ */
+export function withdrawCurrency(
+  wallet: Wallet,
+  bank: BankAccount,
+  kind: CurrencyKind,
+  count: number,
+): { wallet: Wallet; bank: BankAccount } {
+  assertSafeCount(count, 'count');
+
+  const field = BANK_FIELD[kind];
+  if (!field) {
+    throw new CurrencyError('INVALID_CURRENCY', `Geçersiz para birimi: ${kind}`);
+  }
+
+  if (bank[field] < count) {
+    throw new CurrencyError(
+      'INSUFFICIENT_FUNDS',
+      `Bankada yetersiz ${kind}: mevcut ${bank[field]}, istenen ${count}`,
+    );
+  }
+
+  const nextWallet: Wallet = { ...wallet, [kind]: wallet[kind] + count };
+  const nextBank: BankAccount = { ...bank, [field]: bank[field] - count };
+
+  assertWalletLimits(nextWallet);
+  return { wallet: nextWallet, bank: nextBank };
+}
+
+// ------------------------------------------------------------
+// Eşya Kasası (48 slot)
+// ------------------------------------------------------------
+
+export function depositItem(
+  bank: BankAccount,
+  item: BankSlotItem,
+  preferredSlot?: number,
+): BankAccount {
+  if (!Number.isInteger(item.itemId) || item.itemId <= 0) {
+    throw new CurrencyError('INVALID_COUNT', 'Geçersiz itemId');
+  }
+  assertSafeCount(item.count, 'item.count');
+
+  const slots = bank.bankSlots.slice();
+
+  // Tercih edilen slot boşsa oraya koy
+  if (
+    preferredSlot !== undefined &&
+    preferredSlot >= 0 &&
+    preferredSlot < BANK_SLOT_COUNT &&
+    slots[preferredSlot] === null
+  ) {
+    slots[preferredSlot] = { ...item };
+    return { ...bank, bankSlots: slots };
+  }
+
+  // Aksi halde ilk boş slot
+  const idx = slots.findIndex((s) => s === null);
+  if (idx === -1) {
+    throw new CurrencyError('BANK_FULL', 'Banka kasası dolu');
+  }
+  slots[idx] = { ...item };
+  return { ...bank, bankSlots: slots };
+}
+
+export function withdrawItem(
+  bank: BankAccount,
+  slotIndex: number,
+): { bank: BankAccount; item: BankSlotItem } {
+  if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= BANK_SLOT_COUNT) {
+    throw new CurrencyError('INVALID_COUNT', 'Geçersiz slot');
+  }
+  const slots = bank.bankSlots.slice();
+  const item = slots[slotIndex];
+  if (!item) {
+    throw new CurrencyError('INVALID_COUNT', 'Slot boş');
+  }
+  slots[slotIndex] = null;
+  return { bank: { ...bank, bankSlots: slots }, item };
+}
+```
+
+---
+
+## 6. Server-Authoritative Handler (Zero Client Trust)
+
+```typescript
+// ============================================================
+// handlers/CurrencyHandler.ts
+// ============================================================
+
+import { Wallet, BankAccount, CurrencyKind } from '../types/currency';
+import { convertCurrency, ConversionRule } from '../goldsmith/Goldsmith';
+import { depositCurrency, withdrawCurrency } from '../bank/Bank';
+import { CurrencyError } from '../errors/CurrencyError';
+
+/**
+ * Client'tan
