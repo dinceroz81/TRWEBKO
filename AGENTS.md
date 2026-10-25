@@ -20,7 +20,7 @@ powershell -File tools/notify.ps1 -From Antigravity -Message "kısa, net mesaj"
 - Başkasının "sahip" olduğu veya bulut dalında değişen dosyaya dokunma; board'a istek notu bırak.
 - Bir dosyayı düzenlemeden hemen önce diskteki güncel halini oku.
 - Depo git'tir (`main`). Yerelde işi bitirince `git commit` yap; **push ve dal birleştirme yalnızca Claude'da**. Bulut oturumları `cloud/*` dallarında çalışır.
-- Hermes/yerel LLM kaynak koda (`*.ts`) dokunmaz, `git` kullanmaz; yalnızca içerik dosyaları üretir.
+- **Hermes Agent (`hermes chat -q "<görev>" --yolo --in .`)**: İçindeki yerel dil modeli (`qwen2.5:7b` / yerel sağlayıcılar) ile hem izole TypeScript (`*.ts`) modülleri/bileşenleri kodlamak hem de veri/içerik üretmek için aktif olarak kullanılır; çakışmayı önlemek için diğer ajanlarla aynı anda aynı dosyaya yazmaz ve sonrasında `npm run build` ile doğrulanır.
 - Toplu silme/yeniden yazma yapma.
 
 ## Kesin kurallar
