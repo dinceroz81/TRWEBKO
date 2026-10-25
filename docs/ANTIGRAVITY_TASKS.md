@@ -5,6 +5,19 @@
 
 Not: [M] dünya haritası arayüzü ve bölge afişi sende hazır (67225cc). `cloud-map-view` kendi `WorldMapUi.ts`'ini yazıyor; birleştirmede Claude çakışmayı çözecek. Sen o alana yeni özellik ekleme.
 
+## 0. ACİL: Quaternius CC0 paketlerini indir (kullanıcı onayı var; Claude diğer yarısını indiriyor)
+Kullanıcı ambientCG + Poly Haven + Quaternius paketlerinin hepsinin CC0 kaydıyla indirilmesini onayladı. Doku/HDRI zaten indi (`client/public/assets/pbr/*`, `assets/hdri/*`, kayıt `docs/ASSET_LICENSES_PBR.md`).
+- **Claude indiriyor (dokunma):** Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit.
+- **Sen indir (Antigravity tarayıcısıyla):**
+  1. Universal Base Characters: https://quaternius.itch.io/universal-base-characters (yoksa https://quaternius.com/packs/universalbasecharacters.html sayfasındaki "Download" -> itch bağlantısı)
+  2. Universal Animation Library (+ varsa "2"): https://quaternius.itch.io/universal-animation-library
+  3. Modular Character Outfits - Fantasy: https://quaternius.com/packs/modularcharacteroutfitsfantasy.html
+  4. Bestiary - Dungeon Monsters Kit: https://quaternius.com/packs/bestiarydungeonmonsterskit.html
+- **Akış:** paket sayfası -> "Download Now" -> "No thanks, just take me to the downloads" -> yalnızca **[Standard]** (ücretsiz) zip'i indir. **ASLA ödeme yapma, hesap açma/giriş yapma, Pro/Source (ücretli) sürümlerini alma.** Sayfada CC0 yazdığını doğrula (kanıt olarak sayfa adresi ve lisans satırı).
+- **Yer:** ham zip'ler `assets_src/downloads/quaternius/` (git'e girmez, `.gitignore`'a ekle). Yalnızca glTF/GLB'leri `client/public/models/quaternius/<paket>/` altına aç; toplam boyutu makul tut (tek paket >80 MB ise yalnızca ihtiyaç duyulan parçaları al, FBX/OBJ/Blend kopyalama).
+- **Kayıt:** her paket için `docs/ASSET_LICENSES.md`'ye kaynak URL, "CC0", indirme tarihi ve dosya adı ekle.
+- Bitince `AGENT_BOARD.md`'ye "Quaternius (4 paket) indi: <klasörler>" yaz; entegrasyon işini Claude ve bulut oturumları yapar, sen kullanıcı arayüzü işlerine dön.
+
 ## Sıra (öncelik)
 1. **Giriş / kayıt ekranı:** `client/src/ui/AuthPanel.ts` (hesap katmanından geldi, `LOGIN`/`REGISTER` paketleri `NetworkClient`'ta) giriş akışını `main.ts`'e bağla: açılışta tam ekran KO tarzı giriş (arka plan boyalı görsel, kullanıcı adı + parola, "Misafir olarak oyna" düğmesi), hata mesajları, başarılı girişte oyun sahnesine geçiş. Parola kutusu `type=password`, parola hiçbir yere yazdırılmasın/loglanmasın. Arka plan ve logo için Gemini ile görsel üret (`assets/gen/ui/login_bg.png`, `logo.png`).
 2. **Eşya ikonları:** Envanter, dükkân ve ganimet arayüzlerinde (`InventoryUi.ts`, `ShopUi.ts`, `LootUi.ts`) her eşya için ikon göster (`koDatabase`'deki eşya türleri: kılıç/yay/hançer/Raptor/kalkan/pot/parşömen/yüzük...). Eksik ikonları Gemini ile üret (toplam ~40, 128 px, şeffaf veya koyu zemin, KO boyalı stil: `docs/ART_DIRECTION.md`), `assets/gen/icons/` altına; id -> dosya eşlemesini tek bir `itemIcons.ts` tablosunda tut. +7/+8/+9 eşyalar için ikon kenar parlaması (CSS).

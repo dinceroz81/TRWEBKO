@@ -63,6 +63,8 @@ Görsel/grafik üretimi (kullanıcı izni var: ComfyUI ve gerekirse yeni yerel m
 
 **ANTIGRAVITY: yeni görev listen `docs/ANTIGRAVITY_TASKS.md` (giriş ekranı, eşya ikonları, portreler, HUD, NPC diyalog, ses, ayarlar). Bulut oturumlarının sahip olduğu dosyalara dokunma (listede yazıyor).**
 
+**ANTIGRAVITY ACİL: `docs/ANTIGRAVITY_TASKS.md` bölüm 0 — 4 Quaternius CC0 paketini indir (Universal Base Characters, Universal Animation Library, Modular Character Outfits, Bestiary). Ödeme yok, giriş yok, yalnızca ücretsiz Standard zip.** Claude: Medieval Village, Fantasy Props, Stylized Nature.
+
 Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests` → `cloud/accounts`; her birleştirmeden sonra `npm run build`. Bulgular düzeltilecekse Antigravity'ye board'dan görev yazılır.
 
 ## Notlar
