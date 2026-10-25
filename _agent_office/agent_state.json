@@ -2,7 +2,7 @@
   "project": "TRWEBKO",
   "status": "IN_PROGRESS",
   "approvalNeeded": false,
-  "lastUpdated": "2026-10-25T19:22:51.426Z",
+  "lastUpdated": "2026-10-25T19:27:14.588Z",
   "agents": {
     "nvidia": {
       "id": "nvidia",
@@ -28,7 +28,7 @@
       "model": "Gemini 3.8 Flash (DeepMind)",
       "status": "building",
       "statusText": "Görev Panosu & 3D Motor Aktif",
-      "speech": "Görev Listesi ve Öncelik Yönetim Ekranı hazırlandı! Karakter render ve kamera takip stabil, oyun canlı.",
+      "speech": "Üzerinde çalışıyorum: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\"",
       "x": 600,
       "y": 220,
       "targetX": 600,
@@ -37,7 +37,7 @@
       "currentFile": "_agent_office/public/index.html (Aktif)",
       "tokens": 19500,
       "cost": 0.0105,
-      "activity": "Canlı Ajan Ofisi interaktif görev öncelik sıralaması ve 3D motor cilaları üzerinde çalışıyor."
+      "activity": "🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru"
     },
     "deepseek": {
       "id": "deepseek",
@@ -206,15 +206,15 @@
       "id": "task_camera_follow",
       "title": "🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru",
       "agent": "antigravity",
-      "priority": "HIGH",
-      "status": "COMPLETED",
+      "priority": "URGENT",
+      "status": "IN_PROGRESS",
       "progress": 100,
       "order": 8,
       "description": "Tıklanan yere koşan karakterin merkezini yumuşak şekilde takip eden 3D kamera hedefleme sistemi.",
       "files": [
         "client/src/scene/ArenaScene.ts"
       ],
-      "updatedAt": "2026-10-25T21:30:00.000Z"
+      "updatedAt": "2026-10-25T19:27:14.587Z"
     },
     {
       "id": "task_safe_zone",
@@ -320,6 +320,36 @@
     }
   ],
   "logs": [
+    {
+      "time": "22:27:14",
+      "agent": "antigravity",
+      "text": "Görev güncellendi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [Öncelik: URGENT, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "22:27:10",
+      "agent": "antigravity",
+      "text": "Görev güncellendi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [Öncelik: URGENT, Durum: COMPLETED]"
+    },
+    {
+      "time": "22:27:03",
+      "agent": "antigravity",
+      "text": "Görev güncellendi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [Öncelik: URGENT, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "22:26:43",
+      "agent": "antigravity",
+      "text": "Görev güncellendi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "22:26:41",
+      "agent": "antigravity",
+      "text": "Görev güncellendi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [Öncelik: HIGH, Durum: COMPLETED]"
+    },
+    {
+      "time": "22:26:34",
+      "agent": "antigravity",
+      "text": "Görev güncellendi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
     {
       "time": "22:22:51",
       "agent": "Kullanıcı",
@@ -539,36 +569,6 @@
       "time": "15:56:12",
       "agent": "NVIDIA",
       "text": "Kodlama görevleri DeepSeek'e devredildi."
-    },
-    {
-      "time": "15:56:10",
-      "agent": "Kullanıcı",
-      "text": "Tüm görev paketleri ONAYLANDI! Ajanlar sahaya iniyor."
-    },
-    {
-      "time": "15:53:08",
-      "agent": "ComfyUI",
-      "text": "client/public/assets/ui/ altında NPC dükkan çerçeveleri üretiliyor."
-    },
-    {
-      "time": "15:53:05",
-      "agent": "NVIDIA",
-      "text": "Görsel ve 3D üretim görevleri ComfyUI'ye devredildi."
-    },
-    {
-      "time": "15:53:05",
-      "agent": "DeepSeek",
-      "text": "server/src/monsters.ts yazılıyor (Worm/Kecoon/Lycan devriyesi, aggro ve loot sandığı)."
-    },
-    {
-      "time": "15:53:02",
-      "agent": "NVIDIA",
-      "text": "Kodlama görevleri DeepSeek'e devredildi."
-    },
-    {
-      "time": "15:53:00",
-      "agent": "Kullanıcı",
-      "text": "Tüm görev paketleri ONAYLANDI! Ajanlar sahaya iniyor."
     }
   ]
 }

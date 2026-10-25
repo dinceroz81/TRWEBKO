@@ -60,7 +60,10 @@ ws.onmessage = (event) => {
     if (data.type === 'INIT' || data.type === 'STATE_UPDATE') {
       applyState(data.state);
     } else if (data.type === 'LOG') {
-      addLogUI(data.log);
+      if (!state.logs) state.logs = [];
+      state.logs.unshift(data.log);
+      if (state.logs.length > 100) state.logs.pop();
+      renderLogsUI();
     }
   } catch (err) {
     console.error('WS mesaj hatası:', err);
@@ -131,11 +134,7 @@ function applyState(newState) {
   }
 
   // Logları bas
-  if (state.logs) {
-    const logBox = document.getElementById('log-stream');
-    logBox.innerHTML = '';
-    state.logs.forEach(l => addLogUI(l));
-  }
+  renderLogsUI();
 
   // Görev panosu açıksa yeniden çiz
   renderTaskBoard();
@@ -143,14 +142,160 @@ function applyState(newState) {
   updateInspector(selectedAgentKey);
 }
 
-function addLogUI(log) {
-  const logBox = document.getElementById('log-stream');
-  const entry = document.createElement('div');
-  const agentClass = (log.agent || '').toLowerCase().replace(/[^a-z]/g, '');
-  entry.className = `log-entry ${agentClass}`;
-  entry.innerHTML = `<span class="log-time">${log.time}</span><span class="log-author">[${log.agent}]</span><span class="log-text">${log.text}</span>`;
-  logBox.insertBefore(entry, logBox.firstChild);
+// ==========================================
+// 📜 CANLI İŞ AKIŞ LOGLARI VE YAN PANEL YÖNETİMİ
+// ==========================================
+
+let currentLogFilter = 'ALL';
+let currentLogSearch = '';
+let currentSideTab = 'logs'; // 'logs' (varsayılan), 'inspector', 'split'
+
+function switchSideTab(tab) {
+  currentSideTab = tab;
+  const btnLogs = document.getElementById('tab-btn-logs');
+  const btnInsp = document.getElementById('tab-btn-inspector');
+  const btnSplit = document.getElementById('tab-btn-split');
+  const logsCard = document.getElementById('logs-card');
+  const inspCard = document.getElementById('agent-inspector');
+
+  if (btnLogs) btnLogs.classList.toggle('active', tab === 'logs');
+  if (btnInsp) btnInsp.classList.toggle('active', tab === 'inspector');
+  if (btnSplit) btnSplit.classList.toggle('active', tab === 'split');
+
+  if (tab === 'logs') {
+    if (logsCard) logsCard.style.display = 'flex';
+    if (inspCard) inspCard.style.display = 'none';
+  } else if (tab === 'inspector') {
+    if (logsCard) logsCard.style.display = 'none';
+    if (inspCard) inspCard.style.display = 'block';
+  } else if (tab === 'split') {
+    if (logsCard) logsCard.style.display = 'flex';
+    if (inspCard) inspCard.style.display = 'block';
+  }
+  playBeep(520, 'sine', 0.05);
 }
+window.switchSideTab = switchSideTab;
+
+function toggleSidePanelWidth() {
+  const panel = document.getElementById('side-panel');
+  const isExpanded = panel.classList.toggle('expanded');
+  const icon = document.getElementById('expand-icon');
+  const text = document.getElementById('expand-text');
+  if (icon) icon.textContent = isExpanded ? '🗗' : '⛶';
+  if (text) text.textContent = isExpanded ? 'STANDART' : 'GENİŞLET';
+  playBeep(isExpanded ? 640 : 480, 'sine', 0.06);
+}
+window.toggleSidePanelWidth = toggleSidePanelWidth;
+
+function setLogFilter(filter) {
+  currentLogFilter = filter;
+  document.querySelectorAll('.log-filter-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-agent') === filter);
+  });
+  renderLogsUI();
+  playBeep(500, 'sine', 0.05);
+}
+window.setLogFilter = setLogFilter;
+
+function onLogSearchInput(val) {
+  currentLogSearch = (val || '').toLowerCase().trim();
+  renderLogsUI();
+}
+window.onLogSearchInput = onLogSearchInput;
+
+function clearLogsUI() {
+  state.logs = [];
+  renderLogsUI();
+  playBeep(300, 'sawtooth', 0.1);
+}
+window.clearLogsUI = clearLogsUI;
+
+function renderLogsUI() {
+  const logBox = document.getElementById('log-stream');
+  if (!logBox) return;
+
+  const logs = state.logs || [];
+  const badge = document.getElementById('log-count-badge');
+  if (badge) badge.textContent = logs.length;
+
+  let filtered = logs;
+  if (currentLogFilter !== 'ALL') {
+    const f = currentLogFilter.toLowerCase();
+    filtered = filtered.filter(l => {
+      const ag = (l.agent || '').toLowerCase().replace(/[^a-z]/g, '');
+      return ag.includes(f) || (f === 'kullanici' && (ag.includes('kullan') || ag.includes('user')));
+    });
+  }
+
+  if (currentLogSearch) {
+    filtered = filtered.filter(l => 
+      (l.text && l.text.toLowerCase().includes(currentLogSearch)) ||
+      (l.agent && l.agent.toLowerCase().includes(currentLogSearch)) ||
+      (l.time && l.time.includes(currentLogSearch))
+    );
+  }
+
+  logBox.innerHTML = '';
+
+  if (filtered.length === 0) {
+    logBox.innerHTML = `
+      <div style="text-align: center; padding: 48px 16px; color: #64748b; font-size: 13px;">
+        <span style="font-size: 28px; display: block; margin-bottom: 8px;">📜</span>
+        Filtreye uygun log kaydı bulunamadı.
+      </div>
+    `;
+    return;
+  }
+
+  // En yeni loglar en üstte listelenir
+  filtered.forEach(log => {
+    const entry = document.createElement('div');
+    const rawAgent = (log.agent || 'Sistem');
+    const agentClean = rawAgent.toLowerCase().replace(/[^a-z0-9]/g, '');
+    let agentKey = 'sistem';
+    let icon = '⚙️';
+
+    if (agentClean.includes('deepseek')) {
+      agentKey = 'deepseek';
+      icon = '🔵';
+    } else if (agentClean.includes('antigravity') || agentClean.includes('gemini')) {
+      agentKey = 'antigravity';
+      icon = '🚀';
+    } else if (agentClean.includes('nvidia')) {
+      agentKey = 'nvidia';
+      icon = '🟢';
+    } else if (agentClean.includes('comfy')) {
+      agentKey = 'comfyui';
+      icon = '🎨';
+    } else if (agentClean.includes('claude')) {
+      agentKey = 'claude';
+      icon = '💤';
+    } else if (agentClean.includes('kullan') || agentClean.includes('user')) {
+      agentKey = 'kullanici';
+      icon = '👤';
+    }
+
+    entry.className = `log-card-item ${agentKey}`;
+    entry.innerHTML = `
+      <div class="log-item-header">
+        <span class="log-agent-pill ${agentKey}">
+          <span>${icon}</span>
+          <span>${escapeHtml(rawAgent)}</span>
+        </span>
+        <span class="log-item-time">${escapeHtml(log.time || '')}</span>
+      </div>
+      <div class="log-item-text">${escapeHtml(log.text || '')}</div>
+    `;
+
+    logBox.appendChild(entry);
+  });
+
+  const autoScroll = document.getElementById('auto-scroll-check');
+  if (autoScroll && autoScroll.checked) {
+    logBox.scrollTop = 0;
+  }
+}
+window.renderLogsUI = renderLogsUI;
 
 // Inspector Güncelleme
 function updateInspector(key) {
@@ -173,6 +318,9 @@ function updateInspector(key) {
 
 function selectAgent(key) {
   updateInspector(key);
+  if (currentSideTab === 'logs') {
+    switchSideTab('split');
+  }
   playBeep(650, 'sine', 0.08);
 }
 window.selectAgent = selectAgent;

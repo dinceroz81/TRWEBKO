@@ -127,8 +127,69 @@
 
       <!-- Sağ Bilgi & Log Paneli (HUD) -->
       <aside id="side-panel">
+        <!-- Panel Üst Sekmeleri (Loglar / Ajan Detayı) -->
+        <div class="side-panel-tabs">
+          <button id="tab-btn-logs" class="side-tab active" onclick="switchSideTab('logs')">
+            <span class="tab-icon">📜</span>
+            <span>CANLI LOGLAR</span>
+            <span id="log-count-badge" class="mini-badge">50</span>
+          </button>
+          <button id="tab-btn-inspector" class="side-tab" onclick="switchSideTab('inspector')">
+            <span class="tab-icon">🔍</span>
+            <span>AJAN DETAYI</span>
+          </button>
+          <button id="tab-btn-split" class="side-tab" onclick="switchSideTab('split')" title="İki Paneli Böl">
+            <span class="tab-icon">⚡</span>
+            <span>BÖLÜNMÜŞ</span>
+          </button>
+        </div>
+
+        <!-- Canlı Stüdyo Log Akışı -->
+        <div class="hud-card" id="logs-card">
+          <div class="logs-card-header">
+            <div class="logs-title-group">
+              <span class="card-icon">📜</span>
+              <h2 class="card-title-text">CANLI İŞ AKIŞ LOGLARI</h2>
+            </div>
+            <div class="logs-header-actions">
+              <button id="btn-toggle-expand" class="btn-tool" onclick="toggleSidePanelWidth()" title="Paneli Genişlet / Standart Boyut">
+                <span id="expand-icon">⛶</span>
+                <span id="expand-text">GENİŞLET</span>
+              </button>
+              <button class="btn-tool" onclick="clearLogsUI()" title="Ekrandaki Logları Temizle">🧹 TEMİZLE</button>
+            </div>
+          </div>
+
+          <!-- Log Filtreleri -->
+          <div class="log-filter-bar">
+            <button class="log-filter-btn active" data-agent="ALL" onclick="setLogFilter('ALL')">Tümü</button>
+            <button class="log-filter-btn deepseek" data-agent="deepseek" onclick="setLogFilter('deepseek')">DeepSeek</button>
+            <button class="log-filter-btn antigravity" data-agent="antigravity" onclick="setLogFilter('antigravity')">Gemini</button>
+            <button class="log-filter-btn nvidia" data-agent="nvidia" onclick="setLogFilter('nvidia')">NVIDIA</button>
+            <button class="log-filter-btn comfyui" data-agent="comfyui" onclick="setLogFilter('comfyui')">ComfyUI</button>
+            <button class="log-filter-btn user" data-agent="kullanici" onclick="setLogFilter('kullanici')">Kullanıcı</button>
+          </div>
+
+          <!-- Arama ve Canlı Takip -->
+          <div class="log-toolbar-row">
+            <div class="log-search-box">
+              <span class="search-ico">🔍</span>
+              <input type="text" id="log-search-input" placeholder="Loglarda ara..." oninput="onLogSearchInput(this.value)">
+            </div>
+            <label class="auto-scroll-toggle" title="Yeni log geldiğinde otomatik aşağı kaydır">
+              <input type="checkbox" id="auto-scroll-check" checked>
+              <span>Canlı Akış</span>
+            </label>
+          </div>
+
+          <!-- Log Akışı Listesi -->
+          <div id="log-stream">
+            <!-- Log satırları JS ile buraya basılır -->
+          </div>
+        </div>
+
         <!-- Seçili Ajan Kartı -->
-        <div class="hud-card" id="agent-inspector">
+        <div class="hud-card" id="agent-inspector" style="display: none;">
           <h2 class="card-title">🔍 SEÇİLİ AJAN DETAYI</h2>
           <div class="agent-preview">
             <div id="inspector-avatar" class="avatar-box">🟢</div>
@@ -155,14 +216,6 @@
           <div class="agent-activity-box">
             <span class="lbl">Şu An Ne Yapıyor?</span>
             <p id="inspector-activity">Görev listesi hazırlandı, kullanıcıdan onay bekleniyor.</p>
-          </div>
-        </div>
-
-        <!-- Canlı Stüdyo Log Akışı -->
-        <div class="hud-card" id="logs-card">
-          <h2 class="card-title">📜 CANLI İŞ AKIŞ LOGLARI</h2>
-          <div id="log-stream">
-            <!-- Log satırları JS ile buraya basılır -->
           </div>
         </div>
       </aside>
