@@ -487,16 +487,18 @@ export class ArenaScene {
           visual.root.position.z
         );
 
-
         const currentTarget = this.camera.target;
         if (!currentTarget || Vector3.Distance(currentTarget, targetPos) > 25) {
-          this.camera.setTarget(targetPos);
+          this.camera.target.copyFrom(targetPos);
         } else {
-          // Akıcı ve yumuşak kamera takibi
+          // Akıcı ve yumuşak kamera takibi: setTarget yerine target.copyFrom kullanılır;
+          // böylece Babylon'un beta/radius açılarını yeniden hesaplayarak kamerayı zemine çökertmesi önlenir.
           const lerpFactor = Math.min(1.0, dt * 14);
-          this.camera.setTarget(Vector3.Lerp(currentTarget, targetPos, lerpFactor));
+          const nextTarget = Vector3.Lerp(currentTarget, targetPos, lerpFactor);
+          this.camera.target.copyFrom(nextTarget);
         }
       }
+
 
 
       // Baş Üstü Nameplate 2D Projeksiyonu
