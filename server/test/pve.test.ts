@@ -137,6 +137,39 @@ describe("yaratık yapay zekâsı", () => {
     expect(pve.monsters.aiStateOf(mob().id)).toBe("RETURN");
   });
 
+  it("güvenli alan: dış yaratık şehir içindeki (r <= 48m) oyuncuya saldırmaz, şehre kaçınca takibi bırakır", () => {
+    // Dışarıda doğan kurt (spawnX: 65, z: 0; r = 65 > 48)
+    const { add, pve, mob, tick } = setup({ spawns: [{ monsterId: "wolf", x: 65, z: 0, count: 1 }] });
+    // 1. Oyuncu şehir içi güvenli alanda (x = 47, z = 0; mesafe 18m)
+    // Şehir surlarının içi güvenli alandır; yaratık oyuncu ne kadar yaklaşırsa yaklaşsın şehir içine aggro almaz
+    const p = add("p_safe", { position: { x: 47, y: 0, z: 0 } });
+    tick(0.5);
+    expect(pve.monsters.aiStateOf(mob().id)).toBe("IDLE"); // Şehir içindeki oyuncuya aggro alamaz!
+
+    // 2. Oyuncu şehir kapısından dışarı çıkar (x = 58, z = 0; r = 58 > 48, mesafe 7m < 9m aggroRange)
+    p.state.position.x = 58;
+    tick(0.5);
+    expect(pve.monsters.aiStateOf(mob().id)).toBe("CHASE"); // Dışarı çıkınca kovalamaya başlar
+    expect(mob().position.x).toBeLessThan(65); // Doğma noktasından oyuncuya doğru ilerledi
+
+    // 3. Oyuncu şehir kapısından içeri güvenli alana kaçar (x = 40, z = 0; r = 40 <= 48)
+    p.state.position.x = 40;
+    tick(0.05); // İlk tickte hedef güvenli alanda tespit edilir
+    expect(pve.monsters.aiStateOf(mob().id)).toBe("RETURN"); // Şehre giren hedefi kovalamayı bırakıp döner!
+
+    // 4. Doğma noktasına dönünce IDLE olur ve canı yenilenir
+    tick(5);
+    expect(pve.monsters.aiStateOf(mob().id)).toBe("IDLE");
+    expect(mob().position.x).toBeCloseTo(65, 0);
+  });
+
+  it("güvenli alan sınırı: dış yaratığın adımları şehir surları sınırında (r >= 48.5m) engellenir", () => {
+    const { pve, mob, tick } = setup({ spawns: [{ monsterId: "wolf", x: 52, z: 0, count: 1 }] });
+    // Yaratık IDLE iken veya merkeze doğru hareket ettiğinde koordinatı asla surların içine (r < 48.5) inemez
+    const m = mob();
+    expect(Math.hypot(m.position.x, m.position.z)).toBeGreaterThanOrEqual(48.5);
+  });
+
   it("vurulan yaratık aggro menzili dışından bile saldırgana döner", () => {
     const { add, pve, mob, combatHost } = setup();
     const p = add("p1", { position: { x: 10, y: 0, z: 0 }, targetId: "mob_1" }, CharacterClass.ROGUE);

@@ -162,6 +162,11 @@ arena.onEntityClick = (targetId) => {
   net.sendSelectTarget("DIRECT", targetId);
 };
 
+// 3D Ganimet Sandığına Tıklandığında Topla (Zero Client Trust)
+arena.onLootClick = (lootId) => {
+  net.sendPickupLoot(lootId);
+};
+
 // WASD (kamera-göreli) + Z-Target. İstemci yalnızca yön/niyet bildirir; hız ve konum sunucudadır.
 const heldKeys = new Set<string>();
 let lastDirX = 0;
@@ -301,6 +306,7 @@ net.onPacket((packet) => {
     case "LOOT_STATE": {
       lootUi.setSelf(net.playerId);
       lootUi.setLoot(packet.loot);
+      arena.updateLootChests(packet.loot.map((l) => ({ id: l.id, x: l.x, z: l.z })));
       break;
     }
 

@@ -54,9 +54,11 @@ export class ArenaScene {
   private targetRing: Mesh | null = null;
   private actionAnims = new Map<string, { start: number; ms: number }>();
   private weaponGlowKey = new Map<string, string>();
+  private lootChests = new Map<string, { root: TransformNode; box: Mesh; lid: Mesh; lightRing: Mesh }>();
 
   public onGroundClick?: (x: number, z: number) => void;
   public onEntityClick?: (targetId: string) => void;
+  public onLootClick?: (lootId: string) => void;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.engine = new Engine(this.canvas, true, {
@@ -113,6 +115,9 @@ export class ArenaScene {
     this.scene.onBeforeRenderObservable.add(() => {
       const dt = this.engine.getDeltaTime() / 1000;
       this.updatePlayersInterpolation(dt);
+      for (const chest of this.lootChests.values()) {
+        chest.lightRing.rotation.y += dt * 1.8;
+      }
     });
 
     this.engine.runRenderLoop(() => {
@@ -149,6 +154,22 @@ export class ArenaScene {
       if (pointerInfo.type === PointerEventTypes.POINTERDOWN) {
         const evt = pointerInfo.event as PointerEvent;
         if (evt.button === 0) {
+          // 1. Tıklanan nesne bir Ganimet Sandığı mı?
+          const lootPick = this.scene.pick(
+            this.scene.pointerX,
+            this.scene.pointerY,
+            (mesh) => mesh.name.startsWith("loot_")
+          );
+          if (lootPick?.hit && lootPick.pickedMesh) {
+            const raw = lootPick.pickedMesh.name;
+            const match = raw.match(/^loot_(?:box|lid|ring)_(.+)$/);
+            if (match && match[1]) {
+              this.onLootClick?.(match[1]);
+              return;
+            }
+          }
+
+          // 2. Tıklanan nesne bir Karakter / Canavar mı?
           const entityPick = this.scene.pick(
             this.scene.pointerX,
             this.scene.pointerY,
@@ -162,6 +183,7 @@ export class ArenaScene {
             }
           }
 
+          // 3. Zemine tıklama (Hareket)
           const pick = this.scene.pick(
             this.scene.pointerX,
             this.scene.pointerY,
@@ -475,6 +497,61 @@ export class ArenaScene {
       } else {
         visual.nameplateEl.style.display = "none";
       }
+    }
+  }
+
+  /** M3/M5: Yere düşen sarı Knight Online ganimet sandıklarını (Loot Chest) 3D olarak sahnede gösterir */
+  public updateLootChests(lootList: readonly { id: string; x: number; z: number }[]): void {
+    const activeIds = new Set(lootList.map((l) => l.id));
+
+    // Alınmış veya silinmiş sandıkları temizle
+    for (const [id, chest] of this.lootChests) {
+      if (!activeIds.has(id)) {
+        chest.box.dispose();
+        chest.lid.dispose();
+        chest.lightRing.dispose();
+        chest.root.dispose();
+        this.lootChests.delete(id);
+      }
+    }
+
+    // Yeni ganimet sandıklarını sahnede oluştur
+    for (const loot of lootList) {
+      if (this.lootChests.has(loot.id)) continue;
+
+      const root = new TransformNode(`loot_root_${loot.id}`, this.scene);
+      const groundY = getWorldHeight(loot.x, loot.z);
+      root.position.set(loot.x, groundY + 0.22, loot.z);
+
+      // KO Sarı Sandık Gövdesi
+      const box = MeshBuilder.CreateBox(`loot_box_${loot.id}`, { width: 0.65, height: 0.35, depth: 0.45 }, this.scene);
+      box.parent = root;
+      box.position.y = 0;
+
+      const goldMat = new StandardMaterial(`loot_gold_${loot.id}`, this.scene);
+      goldMat.diffuseColor = new Color3(0.95, 0.75, 0.15);
+      goldMat.emissiveColor = new Color3(0.45, 0.32, 0.05);
+      goldMat.specularColor = new Color3(1, 0.9, 0.5);
+      box.material = goldMat;
+
+      // Sandık Kapağı
+      const lid = MeshBuilder.CreateBox(`loot_lid_${loot.id}`, { width: 0.7, height: 0.12, depth: 0.5 }, this.scene);
+      lid.parent = root;
+      lid.position.y = 0.22;
+      const lidMat = new StandardMaterial(`loot_lid_mat_${loot.id}`, this.scene);
+      lidMat.diffuseColor = new Color3(0.8, 0.55, 0.1);
+      lidMat.emissiveColor = new Color3(0.35, 0.22, 0.04);
+      lid.material = lidMat;
+
+      // Parıldayan Işık Halkası
+      const lightRing = MeshBuilder.CreateTorus(`loot_ring_${loot.id}`, { diameter: 0.95, thickness: 0.04, tessellation: 24 }, this.scene);
+      lightRing.parent = root;
+      lightRing.position.y = -0.15;
+      const ringMat = new StandardMaterial(`loot_ring_mat_${loot.id}`, this.scene);
+      ringMat.emissiveColor = new Color3(1, 0.85, 0.2);
+      lightRing.material = ringMat;
+
+      this.lootChests.set(loot.id, { root, box, lid, lightRing });
     }
   }
 }

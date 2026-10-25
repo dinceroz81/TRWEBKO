@@ -9,10 +9,21 @@ import {
   Nation,
   PlayerPublicState,
   ServerPacket,
+  WORLD,
   getWorldHeight,
 } from "@trwebko/shared";
 import { DEFENSE_AC } from "./combat.js";
 import { koDatabase } from "./db/koDatabase.js";
+
+/** Moradon şehir surlarının (r = 48m) dışındaki yaratıklar */
+export function isOutdoorMob(spawnX: number, spawnZ: number): boolean {
+  return Math.hypot(spawnX, spawnZ) >= WORLD.CITY_RADIUS;
+}
+
+/** Moradon şehir içi güvenli alan sınırı (r <= 48m + 1.0m tolerans payı) */
+export function isCitySafeZone(x: number, z: number): boolean {
+  return Math.hypot(x, z) <= WORLD.CITY_RADIUS + 1.0;
+}
 
 /**
  * M3 - Sunucu yetkili yaratıklar: veri tablosu, doğma noktaları ve basit yapay zekâ durum makinesi.
@@ -202,6 +213,10 @@ export class MonsterManager {
     const m = this.monsters.get(target.id);
     if (!m || m.state.dead) return;
     m.threat.set(attacker.id, (m.threat.get(attacker.id) ?? 0) + amount);
+    // Güvenli alandaki saldırgan için kovalama başlatılmaz
+    if (isOutdoorMob(m.spawnX, m.spawnZ) && isCitySafeZone(attacker.position.x, attacker.position.z)) {
+      return;
+    }
     // Vurulan yaratık, aggro menzili dışından bile olsa saldırgana döner (dönüş sırasında değil)
     if (m.ai === "IDLE" || m.ai === "WANDER") {
       m.targetId = attacker.id;
@@ -265,8 +280,18 @@ export class MonsterManager {
           if (now >= m.idleUntil && m.def.wanderRadius > 0) {
             const a = this.rng() * Math.PI * 2;
             const r = this.rng() * m.def.wanderRadius;
-            m.wanderX = m.spawnX + Math.cos(a) * r;
-            m.wanderZ = m.spawnZ + Math.sin(a) * r;
+            let wx = m.spawnX + Math.cos(a) * r;
+            let wz = m.spawnZ + Math.sin(a) * r;
+            if (isOutdoorMob(m.spawnX, m.spawnZ)) {
+              const wr = Math.hypot(wx, wz);
+              const minR = WORLD.CITY_RADIUS + 2.0;
+              if (wr < minR && wr > 1e-4) {
+                wx *= minR / wr;
+                wz *= minR / wr;
+              }
+            }
+            m.wanderX = wx;
+            m.wanderZ = wz;
             m.ai = "WANDER";
           }
         } else if (this.moveToward(m, m.wanderX, m.wanderZ, m.def.moveSpeed * WANDER_SPEED_MULT, dt) <= ARRIVE_DIST) {
@@ -280,7 +305,9 @@ export class MonsterManager {
       case "ATTACK": {
         let target = players.find((p) => p.id === m.targetId);
         if (!alive(target)) target = this.nextThreat(m, players);
-        if (!target || Math.hypot(pos.x - m.spawnX, pos.z - m.spawnZ) > m.def.leashRange) {
+        const outdoor = isOutdoorMob(m.spawnX, m.spawnZ);
+        const targetInSafeZone = outdoor && target && isCitySafeZone(target.position.x, target.position.z);
+        if (!target || targetInSafeZone || Math.hypot(pos.x - m.spawnX, pos.z - m.spawnZ) > m.def.leashRange) {
           this.startReturn(m);
           return;
         }
@@ -324,10 +351,12 @@ export class MonsterManager {
   }
 
   private nearestInRange(m: Monster, players: PlayerPublicState[]): PlayerPublicState | undefined {
+    const outdoor = isOutdoorMob(m.spawnX, m.spawnZ);
     let best: PlayerPublicState | undefined;
     let bestD = m.def.aggroRange;
     for (const p of players) {
       if (p.dead || p.hp <= 0) continue;
+      if (outdoor && isCitySafeZone(p.position.x, p.position.z)) continue;
       const d = Math.hypot(p.position.x - m.state.position.x, p.position.z - m.state.position.z);
       if (d <= bestD) {
         best = p;
@@ -339,10 +368,12 @@ export class MonsterManager {
 
   /** Hedef öldüyse/gittiyse hâlâ geçerli en yüksek tehditli oyuncuyu seçer. */
   private nextThreat(m: Monster, players: PlayerPublicState[]): PlayerPublicState | undefined {
+    const outdoor = isOutdoorMob(m.spawnX, m.spawnZ);
     let best: PlayerPublicState | undefined;
     let bestThreat = 0;
     for (const p of players) {
       if (p.dead || p.hp <= 0) continue;
+      if (outdoor && isCitySafeZone(p.position.x, p.position.z)) continue;
       const t = m.threat.get(p.id) ?? 0;
       const d = Math.hypot(p.position.x - m.state.position.x, p.position.z - m.state.position.z);
       if (t > bestThreat && d <= m.def.aggroRange * 2) {
@@ -353,7 +384,7 @@ export class MonsterManager {
     return best;
   }
 
-  /** Hedefe doğru adım atar (arena sınırında kırpılır); kalan mesafeyi döner. */
+  /** Hedefe doğru adım atar (arena sınırında ve şehir surlarında kırpılır); kalan mesafeyi döner. */
   private moveToward(m: Monster, tx: number, tz: number, speed: number, dt: number): number {
     const pos = m.state.position;
     const dx = tx - pos.x;
@@ -368,6 +399,15 @@ export class MonsterManager {
     if (r > maxR) {
       nx *= maxR / r;
       nz *= maxR / r;
+    }
+    // Dış yaratıklar şehrin surlarının (güvenli alanın) içine ASLA adım atamaz
+    if (isOutdoorMob(m.spawnX, m.spawnZ)) {
+      const minR = WORLD.CITY_RADIUS + 0.5;
+      const curR = Math.hypot(nx, nz);
+      if (curR < minR && curR > 1e-4) {
+        nx *= minR / curR;
+        nz *= minR / curR;
+      }
     }
     pos.x = round(nx);
     pos.z = round(nz);

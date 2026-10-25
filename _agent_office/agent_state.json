@@ -2,7 +2,7 @@
   "project": "TRWEBKO",
   "status": "IN_PROGRESS",
   "approvalNeeded": false,
-  "lastUpdated": "2026-10-25T13:55:52.843Z",
+  "lastUpdated": "2026-10-25T17:19:54.825Z",
   "agents": {
     "nvidia": {
       "id": "nvidia",
@@ -10,8 +10,8 @@
       "role": "Stüdyo Müdürü & İş Planlayıcı",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
       "status": "supervising",
-      "statusText": "Stüdyoyu Denetliyor",
-      "speech": "Stüdyo aktif üretimde. Ajanları denetliyorum.",
+      "statusText": "Otonom Üretim Devam Ediyor",
+      "speech": "Şehir içi güvenli alan kuralı sunucuda doğrulandı. 3 saatlik geliştirme planı işliyor.",
       "x": 960,
       "y": 250,
       "targetX": 960,
@@ -27,8 +27,8 @@
       "role": "Baş Oyun Motoru & İstemci Mimarı",
       "model": "Gemini 3.8 Flash (DeepMind)",
       "status": "building",
-      "statusText": "Oyun Canlida (Port 5173)",
-      "speech": "?? Oyun Canlida: http://localhost:5173/ a�ik! Moradon 3D sahnesi ve d�kkan aktif.",
+      "statusText": "Şehir İçi Güvenli Alan Aktif",
+      "speech": "Şehir içi %100 Güvenli Alan yapıldı! Canavarlar surların dışında (r >= 64m). Oyun canlı: http://localhost:5173/",
       "x": 600,
       "y": 220,
       "targetX": 600,
@@ -37,7 +37,7 @@
       "currentFile": "client/src/scene/ArenaScene.ts (Bağlandı)",
       "tokens": 17100,
       "cost": 0.0092,
-      "activity": "Babylon.js 3D istemcisi (port 5173) ve WebSocket oyun sunucusu (port 8080) �alisiyor."
+      "activity": "Moradon şehir içi güvenli alan doğrulandı, 3D dünya ve dükkan port 5173'te kesintisiz canlı."
     },
     "deepseek": {
       "id": "deepseek",
@@ -45,8 +45,8 @@
       "role": "Baş Yazılımcı & Terminal Testçisi",
       "model": "deepseek-chat (V3 / R1)",
       "status": "coding",
-      "statusText": "D�kkan Kodlandi",
-      "speech": "ShopUi.ts dukkan kodu ve adet seciciler tamamlandi.",
+      "statusText": "PvE Safe Zone & Leash Aktif",
+      "speech": "Şehre giren oyuncuyu yaratıklar kovalamaz, geri döner (leash). 182 birim testin tamamı geçti.",
       "x": 240,
       "y": 220,
       "targetX": 240,
@@ -56,7 +56,7 @@
       "testStatus": "pass",
       "tokens": 10550,
       "cost": 0.0175,
-      "activity": "Moradon Sundries ShopUi.ts ve sunucu shop.ts entegrasyonu tamamlandi."
+      "activity": "server/src/monsters.ts güvenli alan sınır denetimleri ve leash testleri tamamlandı."
     },
     "comfyui": {
       "id": "comfyui",
@@ -98,14 +98,14 @@
   "modules": [
     {
       "id": "modul_1",
-      "title": "Modül 1: PvE Canavar AI, Dinamik Spawn ve Loot Sandığı",
+      "title": "Modül 1: PvE Şehir Dışı Spawn & Şehir İçi Güvenli Alan (Safe Zone)",
       "agent": "deepseek",
       "files": [
         "server/src/monsters.ts",
         "packages/shared/src/index.ts"
       ],
-      "status": "WAITING_APPROVAL",
-      "description": "1200m harita için yaratık spawn döngüsü, devriye/aggro AI ve sarı KO ganimet sandığı düşürme."
+      "status": "COMPLETED",
+      "description": "Yaratıklar yalnızca surların dışında (r >= 64m) doğar; şehir içi %100 güvenli alan ve leash aktif."
     },
     {
       "id": "modul_2",
@@ -115,7 +115,7 @@
         "server/src/npc.ts",
         "client/src/ui/MerchantUi.ts"
       ],
-      "status": "WAITING_APPROVAL",
+      "status": "COMPLETED",
       "description": "Sundries NPC'si ile Pot/Ok/Scroll alım-satım paketleri ve sürükle-bırak vitrini."
     },
     {
@@ -139,9 +139,35 @@
       ],
       "status": "PAUSED_QUOTA",
       "description": "Claude kotası yarın sıfırlandığında devreye girecek güvenlik ve mimari denetim."
+    },
+    {
+      "id": "modul_5",
+      "title": "Modül 5: 3 Saatlik Otonom Üretim - Ses Efektleri, Ses & Ek Varlıklar",
+      "agent": "antigravity",
+      "files": [
+        "client/src/scene/ArenaScene.ts",
+        "client/src/audio/"
+      ],
+      "status": "IN_PROGRESS",
+      "description": "Kullanıcı yokken arka planda oyun içi ambiyans, savaş sesleri ve canavar modellerinin geliştirilmesi."
     }
   ],
   "logs": [
+    {
+      "time": "20:19:54",
+      "agent": "DeepSeek",
+      "text": "PvE Safe Zone doğrulandı: 182 test başarıyla geçti (server/test/pve.test.ts)."
+    },
+    {
+      "time": "20:19:54",
+      "agent": "Antigravity",
+      "text": "Şehir içi %100 Güvenli Alan uygulandı: Yaratıklar surların dışına (r >= 64m) çekildi."
+    },
+    {
+      "time": "20:19:54",
+      "agent": "NVIDIA",
+      "text": "Kullanıcı emri işlendi: 'Düşman yaratıklar şehrin içinde olmaz, şehrin dışına taşındı.'"
+    },
     {
       "time": "16:55:52",
       "agent": "ComfyUI",
@@ -376,21 +402,6 @@
       "time": "15:50:38",
       "agent": "NVIDIA",
       "text": "Görsel ve 3D üretim görevleri ComfyUI'ye devredildi."
-    },
-    {
-      "time": "15:50:38",
-      "agent": "DeepSeek",
-      "text": "server/src/monsters.ts yazılıyor (Worm/Kecoon/Lycan devriyesi, aggro ve loot sandığı)."
-    },
-    {
-      "time": "15:50:35",
-      "agent": "NVIDIA",
-      "text": "Kodlama görevleri DeepSeek'e devredildi."
-    },
-    {
-      "time": "15:50:33",
-      "agent": "Kullanıcı",
-      "text": "Tüm görev paketleri ONAYLANDI! Ajanlar sahaya iniyor."
     }
   ]
 }

@@ -34,23 +34,35 @@ export interface MonsterSpawn {
   count: number;
 }
 
-/** Yaratık doğma noktaları (arena yarıçapı 42; oyuncu başlangıcı merkezde r<=10 olduğundan hepsi dışarıda). */
+/**
+ * Yaratık doğma noktaları (Tümü Moradon şehir surlarının (r = 48m) DIŞINDADIR).
+ * Şehir içi (r <= 50m) tam güvenli alandır; yaratıklar yalnızca dış av alanlarında doğar.
+ */
 export const MONSTER_SPAWNS: readonly MonsterSpawn[] = [
-  // Şehir İçi / Arena Çevresi Antrenman Noktaları
-  { monsterId: "wolf", x: 22, z: 14, count: 2 },
-  { monsterId: "wolf", x: -24, z: 16, count: 2 },
-  { monsterId: "skeleton", x: 26, z: -12, count: 2 },
-  { monsterId: "goblin", x: -26, z: -14, count: 2 },
-  { monsterId: "spider", x: 4, z: 30, count: 2 },
-  { monsterId: "orc", x: -6, z: -32, count: 2 },
+  // 1. Moradon Doğu Çayırları (Doğu Kapısı Dışı - r: 64-75m)
+  { monsterId: "wolf", x: 65, z: 8, count: 3 },       // Çayır Kurtları
+  { monsterId: "wolf", x: 72, z: 20, count: 3 },      // Tepe Eteği Kurt Sürüsü
+  { monsterId: "goblin", x: 68, z: -14, count: 3 },   // Goblin İzcileri
 
-  // Dış Av Alanları (Moradon Çayırları & Kurt Tepeleri)
-  { monsterId: "wolf", x: 66, z: 6, count: 3 },       // Doğu Çayırı (Kurt Sürüsü)
-  { monsterId: "goblin", x: -6, z: 66, count: 3 },     // Kuzey Çayırı (Goblin Kampı)
-  { monsterId: "skeleton", x: -66, z: -8, count: 3 },  // Batı Mezarlığı (İskeletler)
-  { monsterId: "spider", x: 8, z: -66, count: 3 },     // Güney Ormanı (Dev Örümcekler)
-  { monsterId: "wolf", x: 62, z: 62, count: 4 },       // Kurt Tepeleri KD
-  { monsterId: "orc", x: -64, z: -62, count: 3 },      // Kurt Tepeleri GB (Ork İstilası)
+  // 2. Moradon Kuzey Çayırları (Kuzey Kapısı Dışı - r: 65-76m)
+  { monsterId: "wolf", x: -10, z: 66, count: 3 },     // Kuzey Kurtları
+  { monsterId: "goblin", x: 16, z: 70, count: 4 },    // Goblin Kampı
+  { monsterId: "skeleton", x: -20, z: 74, count: 3 }, // Kuzey Harabeleri İskeletleri
+
+  // 3. Moradon Batı Çayırları & Mezarlık (Batı Kapısı Dışı - r: 65-76m)
+  { monsterId: "skeleton", x: -66, z: -6, count: 4 }, // Batı Mezarlığı İskeletleri
+  { monsterId: "skeleton", x: -74, z: 14, count: 3 }, // Kadim İskelet Savaşçıları
+  { monsterId: "goblin", x: -68, z: -22, count: 3 },  // Goblin Yağmacıları
+
+  // 4. Moradon Güney Çayırları & Göl Kenarı (Güney Kapısı Dışı - r: 65-76m)
+  { monsterId: "spider", x: 12, z: -66, count: 4 },   // Güney Ormanı Dev Örümcekleri
+  { monsterId: "spider", x: -16, z: -74, count: 3 },  // Göl Kıyısı Zehirli Örümcekler
+
+  // 5. Kurt Tepeleri (Kuzeydoğu & Güneybatı Dış Dağlık Alan - r: 85-98m)
+  { monsterId: "wolf", x: 62, z: 62, count: 4 },      // Kurt Tepeleri KD - Vahşi Kurt Sürüsü
+  { monsterId: "orc", x: 70, z: 70, count: 3 },       // Kurt Tepeleri KD - Ork Savaşçıları
+  { monsterId: "orc", x: -64, z: -64, count: 4 },     // Kurt Tepeleri GB - Ork Karargahı
+  { monsterId: "spider", x: -72, z: -58, count: 3 },  // Tepe Mağarası Örümcekleri
 ];
 
 /** Yerdeki ganimet kuralları (ms). */
