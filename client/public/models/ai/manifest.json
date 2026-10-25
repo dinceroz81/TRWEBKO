@@ -7,7 +7,7 @@
                    },
     "chr_warrior":  {
                         "faces":  10000,
-                        "mb":  1.05,
+                        "mb":  0.91,
                         "file":  "models/ai/chr_warrior.glb",
                         "kind":  "chr"
                     },
@@ -79,7 +79,7 @@
                 },
     "chr_priest":  {
                        "faces":  10000,
-                       "mb":  0.8,
+                       "mb":  1.01,
                        "file":  "models/ai/chr_priest.glb",
                        "kind":  "chr"
                    },
@@ -91,7 +91,7 @@
                      },
     "chr_mage":  {
                      "faces":  10000,
-                     "mb":  0.83,
+                     "mb":  0.89,
                      "file":  "models/ai/chr_mage.glb",
                      "kind":  "chr"
                  },

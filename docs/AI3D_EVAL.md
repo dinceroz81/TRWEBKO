@@ -21,6 +21,13 @@ Dosyalar: `assets_src/models3d/*_opt.glb`, oyunda `client/public/models/ai/`.
 ## Yeniden üretme
 ComfyUI Desktop açık (port 8000). Şablon JSON: `comfy-mcp` `fetch_template("3d_pixal3d_trellis2_image_to_model")`, slot `122.image` = giriş resmi, `186.target_face_count` = hedef üçgen, `322.filename_prefix`. Konsept resim üretimi: SDXL (`sd_xl_base_1.0`), beyaz arka plan, tek nesne, A-pose/yan görünüş.
 
+## Fabrika sonuçları (gece, 29 model + 4 doku, `tools/asset_factory.ps1`)
+- Hepsi hatasız bitti; model başına ~3-10 dk (bina/karakter daha uzun), toplam 28,7 MB, model başına 0,5-1,4 MB.
+- İnceleme: tapınak (altın kubbe) ve orc (detaylı) çok iyi; kurt ve şövalye iyi.
+- **Hata ve çözüm:** SDXL'e "single" demek yetmedi; `chr_warrior` konsepti çok pozlu "karakter sayfası" çıktı ve TRELLIS 4-5 kopyalık tek bir mesh üretti. Çözüm: prompt'a "exactly one single subject, one view only", negatif prompt'a "character sheet, turnaround, multiple views, collage, duplicate" eklendi; 4 karakter yeniden üretildi (tek figür). **Her yeni modeli oyuna almadan önce gözle kontrol et** (`/_viewer/index.html?m=<ad>.glb`).
+- Betik notu: `-Only a,b,c` `-File` ile tek metin olarak geçer; her id için ayrı çağır.
+- Kalite sınırı değişmedi: iskelet yok, çokgen 9-14 bin (karakter), prosedürel animasyon veya CC0 iskeletli temel gerekir.
+
 ## Sıradaki işler
 1. Yaratık seti: ek 4-5 yaratık (iskelet, goblin, örümcek, ork, ejderha yavrusu) konseptten 3D'ye, LOD'lu.
 2. Silah/kalkan seti (Anvil +7..+9 parlamasıyla uyumlu), şehir süsleri.
