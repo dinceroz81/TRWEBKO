@@ -13,3 +13,4 @@ server/data/players.json
 server/data/players.json.*
 tools/.notify_muted
 assets_src/downloads/
+assets_src/hermes_out/

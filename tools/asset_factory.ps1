@@ -19,6 +19,16 @@ New-Item -ItemType Directory -Force $OutDir, $TexDir, $ConDir, $Raw | Out-Null
 
 function Say($m) { $l = "{0} {1}" -f (Get-Date -Format "HH:mm:ss"), $m; Add-Content $Log $l; Write-Host $l }
 
+# ComfyUI kapaliysa isleri yakma: acilana kadar bekle (en fazla 6 saat), sonra devam et.
+function Wait-Comfy {
+  for ($i = 0; $i -lt 720; $i++) {
+    try { Invoke-RestMethod "$Comfy/system_stats" -TimeoutSec 5 | Out-Null; return $true } catch { }
+    if ($i -eq 0) { Say "BEKLE ComfyUI (8000) kapali; acilana kadar bekleniyor" }
+    Start-Sleep -Seconds 30
+  }
+  return $false
+}
+
 $style = "stylized classic MMORPG game art, hand-painted, saturated warm colors, ornate fantasy design, mid-2000s game concept, clean shapes, even soft lighting, high detail"
 $modelSuffix = "exactly one single isolated subject only, one figure, plain white background, one view only, centered, whole subject visible, no ground shadow"
 $modelNeg = "text, watermark, blurry, lowres, cropped, multiple objects, multiple characters, character sheet, turnaround, multiple views, several poses, collage, duplicate, twins, busy background, floor, ground, photo, frame"
@@ -66,6 +76,14 @@ $Items = @(
   @{ id = "wpn_shield"; kind = "model"; faces = 4000; p = "round steel shield with a red and gold crest, front view" }
 )
 
+# Ek partiler: tools/comfy/items_batch*.json (id, kind, faces, p, w, h). Mevcut id'ler atlanir.
+foreach ($bf in (Get-ChildItem (Join-Path $PSScriptRoot "comfy") -Filter "items_batch*.json" -ErrorAction SilentlyContinue | Sort-Object Name)) {
+  foreach ($e in (Get-Content $bf.FullName -Raw -Encoding UTF8 | ConvertFrom-Json)) {
+    if ($Items | Where-Object { $_.id -eq $e.id }) { continue }
+    $Items += @{ id = $e.id; kind = $e.kind; faces = [int]$e.faces; w = [int]$e.w; h = [int]$e.h; p = $e.p }
+  }
+}
+
 $manifestPath = Join-Path $OutDir "manifest.json"
 $manifest = @{}
 if (Test-Path $manifestPath) { (Get-Content $manifestPath -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $manifest[$_.Name] = $_.Value } }
@@ -76,6 +94,7 @@ foreach ($it in $Items) {
   $final = if ($it.kind -eq "tex") { Join-Path $TexDir "$id.png" } else { Join-Path $OutDir "$id.glb" }
   if ((Test-Path $final) -and -not $Force) { Say "ATLA $id (var)"; continue }
 
+  if (-not (Wait-Comfy)) { Say "VAZGEC ComfyUI 6 saatte acilmadi"; break }
   try {
     if ($it.kind -eq "tex") {
       Say "TEX  $id baslatildi"
