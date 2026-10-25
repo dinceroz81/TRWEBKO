@@ -3,6 +3,7 @@ import {
   AnimationGroup,
   AssetContainer,
   Mesh,
+  PBRMaterial,
   Scene,
   SceneLoader,
   ShadowGenerator,
@@ -298,11 +299,36 @@ export class AnimatedEntityController {
 
     const promise = (async (): Promise<AssetContainer | null> => {
       try {
-        const headRes = await fetch(key, { method: "HEAD" });
+        const bustUrl = `${key}?v=3`;
+        const headRes = await fetch(bustUrl, { method: "HEAD", cache: "no-store" });
         if (!headRes.ok) return null;
         const ct = headRes.headers.get("content-type") ?? "";
         if (ct.includes("text/html")) return null;
-        return await SceneLoader.LoadAssetContainerAsync(folder, file, scene);
+        const container = await SceneLoader.LoadAssetContainerAsync(
+          folder,
+          `${file}?v=3`,
+          scene,
+          null,
+          ".glb"
+        );
+        // gltfpack düz renkli PBR materyallerinde IBL olmadan metalik zırhların simsiyah görünmesini önle
+        for (const mat of container.materials) {
+          if (mat instanceof PBRMaterial) {
+            mat.metallic = Math.min(mat.metallic ?? 0.2, 0.25);
+            mat.roughness = Math.max(mat.roughness ?? 0.65, 0.55);
+            if (!mat.albedoTexture && mat.albedoColor) {
+              const c = mat.albedoColor;
+              if (c.r + c.g + c.b < 0.75) {
+                mat.albedoColor.set(
+                  Math.min(1, Math.pow(Math.max(0.04, c.r), 0.58) * 1.15),
+                  Math.min(1, Math.pow(Math.max(0.04, c.g), 0.58) * 1.15),
+                  Math.min(1, Math.pow(Math.max(0.04, c.b), 0.58) * 1.15)
+                );
+              }
+            }
+          }
+        }
+        return container;
       } catch {
         return null;
       }
