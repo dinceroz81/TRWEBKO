@@ -31,6 +31,7 @@ interface PlayerVisual {
   weaponL: Mesh;
   joints: ArticulatedJoints;
   animCtrl: AnimatedEntityController;
+  auraRoots: number;
   targetPosition: Vector3;
   targetRotationY: number;
   nameplateEl: HTMLDivElement;
@@ -225,6 +226,7 @@ export class ArenaScene {
       POISON: [0.35, 1.0, 0.35],
       REBIRTH: [1.0, 0.82, 0.35],
     };
+    visual.animCtrl.setWeaponGlow(st.weaponGlow, st.weaponGrade);
     const mat = visual.weaponR.material as StandardMaterial | null;
     if (mat) {
       const c = palette[glow];
@@ -234,7 +236,8 @@ export class ArenaScene {
     }
 
     // Canlı Element Partiküllerini Silahlara Bağla
-    this.vfx.updateWeaponAura(st.id, [visual.weaponR, visual.weaponL], glow, grade);
+    const socketed = visual.animCtrl.weaponRoots;
+    this.vfx.updateWeaponAura(st.id, socketed.length > 0 ? socketed : [visual.weaponR, visual.weaponL], glow, grade);
   }
 
   public projectEntity(id: string, heightOffset = 2.6): { x: number; y: number } | null {
@@ -258,8 +261,14 @@ export class ArenaScene {
   }
 
   /** Saldırı animasyonu başlatır */
-  public playAction(id: string, animMs: number): void {
+  public playAction(id: string, animMs: number, skillId = 0): void {
     this.actionAnims.set(id, { start: performance.now(), ms: animMs });
+    this.playerVisuals.get(id)?.animCtrl.onAction(skillId, animMs);
+  }
+
+  /** ENTITY_DIED / ENTITY_RESPAWN: ölüm/spawn animasyonunu hemen sürer (WORLD_STATE `dead` ile uyumlu). */
+  public setEntityDead(id: string, dead: boolean): void {
+    this.playerVisuals.get(id)?.animCtrl.setDead(dead);
   }
 
   /** Vuruş kıvılcımı / kan partikülü */
@@ -267,6 +276,7 @@ export class ArenaScene {
     const visual = this.playerVisuals.get(targetId);
     if (visual) {
       this.vfx.spawnHitImpact(visual.root, crit);
+      visual.animCtrl.onHit(crit);
     }
   }
 
@@ -332,10 +342,12 @@ export class ArenaScene {
           this.targetRing.setEnabled(false);
         }
         this.vfx.removePlayerAura(id);
-        visual.animCtrl.dispose();
         visual.nameplateEl.remove();
-        visual.root.dispose();
         this.playerVisuals.delete(id);
+        visual.animCtrl.despawn(() => {
+          visual.animCtrl.dispose();
+          visual.root.dispose();
+        });
       }
     }
   }
@@ -362,6 +374,7 @@ export class ArenaScene {
       weaponL: rig.weaponL,
       joints: rig.joints,
       animCtrl,
+      auraRoots: 0,
       targetPosition: rig.root.position.clone(),
       targetRotationY: state.rotationY,
       nameplateEl,
@@ -449,19 +462,15 @@ export class ArenaScene {
         j.torso.rotation.y *= 0.85;
       }
 
-      // Ölüm / Yeniden Doğma Yatış Animasyonu, İskelet Durum Geçişi ve TRELLIS.2 Prosedürel Kök Animasyonu
+      // Klip durumu, silah soketi ve prosedürel hareket tek cepheden sürülür (entities/animation)
       const dead = visual.state.dead === true;
-      if (dead) {
-        visual.animCtrl.playState("DEAD");
-      } else if (act) {
-        visual.animCtrl.playState("ATTACK");
-      } else if (isMoving) {
-        visual.animCtrl.playState("RUN");
-      } else {
-        visual.animCtrl.playState("IDLE");
+      visual.animCtrl.update(dt, dead);
+      const socketed = visual.animCtrl.weaponRoots.length;
+      if (socketed !== visual.auraRoots) {
+        visual.auraRoots = socketed;
+        this.weaponGlowKey.delete(id);
+        this.applyWeaponGlow(visual, visual.state);
       }
-
-      visual.animCtrl.updateProceduralMotion(dt, isMoving, attackProgress, dead);
 
       const groundY = getWorldHeight(visual.root.position.x, visual.root.position.z);
       if (!visual.animCtrl.isUsingGlbRig) {
