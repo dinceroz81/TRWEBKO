@@ -30,7 +30,7 @@ function Wait-Llm {
       $m = Invoke-RestMethod "$Base/models" -TimeoutSec 5
       if ($m.data.id -contains $Model) {
         # Model GPU'ya yuklenirse ComfyUI ile VRAM carpisir (10-25 gecesi iki servis birden dustu): her zaman CPU'ya yukle.
-        $ps = (lms ps 2>&1 | Out-String)
+        $ps = if ($Base -match ':1234') { (lms ps 2>&1 | Out-String) } else { $Model }  # Ollama modeli istekte kendisi yuklenir
         if ($ps -notmatch [regex]::Escape($Model)) { Say "Model CPU'ya yukleniyor (GPU kapali)"; lms load $Model --gpu off -c 16384 --ttl 7200 -y 2>&1 | Out-Null }
         return $true
       }
