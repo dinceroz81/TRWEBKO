@@ -1,4 +1,4 @@
-import { Nation, PlayerPublicState, SHOP_NPC, getLayoutZone, xpToNext } from "@trwebko/shared";
+import { CharacterClass, LootView, Nation, PlayerPublicState, SHOP_NPC, getLayoutZone, xpToNext } from "@trwebko/shared";
 import { SoundEffects } from "./audio/SoundEffects";
 import { NetworkClient } from "./network/NetworkClient";
 import { ArenaScene } from "./scene/ArenaScene";
@@ -41,6 +41,7 @@ const uiTargetHpText = document.getElementById("ui-target-hp-text")!;
 
 let currentTargetId: string | null = null;
 let latestWorldPlayers: PlayerPublicState[] = [];
+let latestWorldLoot: readonly LootView[] = [];
 let lastKnownLevel = 0;
 
 const netDot = document.getElementById("net-dot")!;
@@ -153,11 +154,13 @@ const DENY_TEXT: Record<string, string> = {
   NO_STOCK: "Stokta yeterli pot yok!",
 };
 
-// Otomatik 'R' Temel Saldırı Durumu (Düşmana Çift Tıklandığında Başlar)
+// Otomatik 'R' Temel Saldırı Durumu (Düşmana Çift Tıklandığında veya Z ile Seçildiğinde Başlar)
 let autoAttackTargetId: string | null = null;
+let autoAttackOnNextZ = false;
 let lastAutoAttackAt = 0;
 
 function stopAutoAttack(reason?: string): void {
+  autoAttackOnNextZ = false;
   if (autoAttackTargetId) {
     autoAttackTargetId = null;
     if (reason) appendChat(`[Oto-Atak]: ${reason}`, "chat-sys");
@@ -188,6 +191,15 @@ arena.onEntityDoubleClick = (targetId) => {
 
 // 3D Ganimet Sandığına Tıklandığında Topla (Zero Client Trust)
 arena.onLootClick = (lootId) => {
+  const loot = latestWorldLoot.find((l) => l.id === lootId);
+  const me = latestWorldPlayers.find((p) => p.id === net.playerId);
+  if (loot && me) {
+    const dist = Math.hypot(loot.x - me.position.x, loot.z - me.position.z);
+    if (dist > 11.0) {
+      net.sendMoveInput(loot.x, loot.z);
+      appendChat(`[Ganimet]: Sandığa doğru koşuluyor (${dist.toFixed(1)}m)...`, "chat-sys");
+    }
+  }
   net.sendPickupLoot(lootId);
 };
 
@@ -214,11 +226,17 @@ window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
   const skillId = combatUi.skillForKey(k);
   if (skillId !== null) {
-    // R (temel saldırı) basılı tutulunca otomatik tekrar eder; sunucu cooldown'ı zaten sınırlar
+    // R (temel saldırı): hedef seçiliyse otomatik saldırı döngüsünü de başlatır
+    if (skillId === 0 && currentTargetId) {
+      autoAttackTargetId = currentTargetId;
+      const target = latestWorldPlayers.find((p) => p.id === currentTargetId);
+      if (target) appendChat(`[Oto-Atak]: ${target.name} hedefine 'R' saldırısı başlatıldı.`, "chat-npc");
+    }
     net.sendUseSkill(skillId);
     return;
   }
   if (k === "z" && !e.repeat) {
+    autoAttackOnNextZ = true;
     net.sendSelectTarget("NEAREST");
   } else if (((e.ctrlKey || e.metaKey) && k === "m") || (k === "n" && !e.repeat)) {
     const muted = sfx.toggleMute();
@@ -268,15 +286,20 @@ window.setInterval(() => {
   const dz = target.position.z - me.position.z;
   const dist = Math.hypot(dx, dz);
 
-  // Menzil dışındaysa hedefe yaklaş
-  if (dist > 3.0) {
+  // Kural: "okçu yada büyücü değilse yanına koşup ölene kadar saldırmalı"
+  const isMage = me.charClass === CharacterClass.MAGE;
+  const desiredRange = isMage ? 13.5 : 2.5;
+  const hitRange = isMage ? 15.0 : 3.4;
+
+  // Menzil dışındaysa hedefin dibine koş
+  if (dist > desiredRange) {
     net.sendMoveInput(target.position.x, target.position.z);
   }
 
   // Saldırı menzilindeyse 'R' (Temel Saldırı) vur
-  if (dist <= 3.8) {
+  if (dist <= hitRange) {
     const now = performance.now();
-    if (now - lastAutoAttackAt >= 680) {
+    if (now - lastAutoAttackAt >= 650) {
       lastAutoAttackAt = now;
       net.sendUseSkill(0);
     }
@@ -324,6 +347,14 @@ net.onPacket((packet) => {
       currentTargetId = packet.targetId;
       if (!packet.targetId) {
         stopAutoAttack();
+      } else if (autoAttackOnNextZ) {
+        autoAttackOnNextZ = false;
+        autoAttackTargetId = packet.targetId;
+        const targetObj = latestWorldPlayers.find((p) => p.id === packet.targetId);
+        if (targetObj) {
+          appendChat(`[Oto-Atak]: Z ile ${targetObj.name} kilitlendi! Otomatik saldırı ve yaklaşma başladı.`, "chat-npc");
+        }
+        net.sendUseSkill(0);
       }
       arena.setTarget(packet.targetId);
       minimap.render(net.playerId, currentTargetId, latestWorldPlayers);
@@ -372,6 +403,7 @@ net.onPacket((packet) => {
     }
 
     case "LOOT_STATE": {
+      latestWorldLoot = packet.loot;
       lootUi.setSelf(net.playerId);
       lootUi.setLoot(packet.loot);
       arena.updateLootChests(packet.loot.map((l) => ({ id: l.id, x: l.x, z: l.z })));

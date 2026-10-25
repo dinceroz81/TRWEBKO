@@ -208,3 +208,78 @@ export function getWorldHeight(x: number, z: number): number {
   h += smoothstep(WORLD.PLAYABLE_RADIUS - 6, WORLD.PLAYABLE_RADIUS + 28, r) * 34 * ridge;
   return h;
 }
+
+/**
+ * 2D Dünya Çarpışma Engelleyicisi (Binalar, Sur Duvarı, Magic Anvil)
+ * Karakterlerin nesnelerin içinden geçmesini engeller ve duvar boyunca kaymasını sağlar.
+ */
+export function checkWorldCollision(px: number, pz: number, bodyRadius = 0.6): boolean {
+  // 1. Magic Anvil Kontrolü (0, -16)
+  const anvilDist = Math.hypot(px - WORLD_SPAWNS.ANVIL.x, pz - WORLD_SPAWNS.ANVIL.z);
+  if (anvilDist < 1.8 + bodyRadius) return true;
+
+  // 2. 8 Adet Şehir Binası OBB (Oriented Bounding Box) Kontrolü
+  for (const b of WORLD_BUILDINGS) {
+    const cosA = Math.cos(-b.rotY);
+    const sinA = Math.sin(-b.rotY);
+    const dx = px - b.x;
+    const dz = pz - b.z;
+    // Yerel koordinata çevir
+    const localX = dx * cosA - dz * sinA;
+    const localZ = dx * sinA + dz * cosA;
+    const halfW = b.width / 2 + bodyRadius;
+    const halfD = b.depth / 2 + bodyRadius;
+    if (Math.abs(localX) <= halfW && Math.abs(localZ) <= halfD) {
+      return true;
+    }
+  }
+
+  // 3. Sur Duvarı Kontrolü (r ≈ 48m, kalınlık ~2.2m)
+  const r = Math.hypot(px, pz);
+  const wallInner = WORLD.CITY_RADIUS - 1.2 - bodyRadius;
+  const wallOuter = WORLD.CITY_RADIUS + 1.2 + bodyRadius;
+  if (r >= wallInner && r <= wallOuter) {
+    // 4 Kapıdan birinde mi?
+    // Doğu (angle 0, x > 0), Kuzey (angle PI/2, z > 0), Batı (angle PI, x < 0), Güney (angle -PI/2, z < 0)
+    const gateMargin = WORLD.GATE_HALF_WIDTH - bodyRadius;
+    const inEastGate = px > 0 && Math.abs(pz) <= gateMargin;
+    const inWestGate = px < 0 && Math.abs(pz) <= gateMargin;
+    const inNorthGate = pz > 0 && Math.abs(px) <= gateMargin;
+    const inSouthGate = pz < 0 && Math.abs(px) <= gateMargin;
+    if (!inEastGate && !inWestGate && !inNorthGate && !inSouthGate) {
+      return true; // Sura çarptı
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Verilen eski konumdan yeni konuma giderken çarpışmayı çözer (Slide / Kayma ile).
+ */
+export function resolveWorldCollision(
+  oldX: number,
+  oldZ: number,
+  newX: number,
+  newZ: number,
+  bodyRadius = 0.6
+): { x: number; z: number } {
+  // Yeni konum temizse direkt kabul
+  if (!checkWorldCollision(newX, newZ, bodyRadius)) {
+    return { x: newX, z: newZ };
+  }
+
+  // Önce sadece X ekseninde hareket etmeyi dene (Z duvarına sürtünerek kayma)
+  if (!checkWorldCollision(newX, oldZ, bodyRadius)) {
+    return { x: newX, z: oldZ };
+  }
+
+  // Sadece Z ekseninde hareket etmeyi dene (X duvarına sürtünerek kayma)
+  if (!checkWorldCollision(oldX, newZ, bodyRadius)) {
+    return { x: oldX, z: newZ };
+  }
+
+  // Her iki yön de kilitliyse hareketi durdur (eski konumda kal)
+  return { x: oldX, z: oldZ };
+}
+

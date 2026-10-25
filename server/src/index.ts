@@ -7,6 +7,7 @@ import {
   ClientPacket,
   ServerPacket,
   getWorldHeight,
+  resolveWorldCollision,
 } from "@trwebko/shared";
 import { OllamaService } from "./ai/OllamaService.js";
 import { handleNpcChat } from "./ai/npcChat.js";
@@ -120,13 +121,25 @@ function findEntity(id: string): PlayerPublicState | undefined {
   return players.get(id)?.state ?? npcs.get(id) ?? monsterIndex.get(id);
 }
 
-/** Z-Target: düşman ulustan, menzildeki en yakın varlıkları sıralar. */
+/** Z-Target: düşman ulustan veya yaratıklardan, yaşayan ve menzildeki en yakın varlıkları sıralar. */
 function enemiesInRange(self: PlayerPublicState): PlayerPublicState[] {
   return allEntities()
-    .filter((e) => e.id !== self.id && e.nation !== self.nation && e.hp > 0)
-    .map((e) => ({ e, d: Math.hypot(e.position.x - self.position.x, e.position.z - self.position.z) }))
+    .filter((e) => {
+      if (e.id === self.id) return false;
+      if (e.dead === true || e.hp <= 0) return false;
+      if (e.isNpc === true) return false; // Barışçıl dükkân NPC'leri Z ile seçilemez
+      // Düşman ulus oyuncuları veya yaratıklar (Nation.MONSTER) seçilebilir
+      return e.nation !== self.nation;
+    })
+    .map((e) => ({
+      e,
+      d: Math.hypot(e.position.x - self.position.x, e.position.z - self.position.z),
+    }))
     .filter((x) => x.d <= GAME_CONFIG.TARGET_MAX_RANGE)
-    .sort((a, b) => a.d - b.d)
+    .sort((a, b) => {
+      if (a.d !== b.d) return a.d - b.d;
+      return a.e.id.localeCompare(b.e.id);
+    })
     .map((x) => x.e);
 }
 let serverTick = 0;
@@ -347,7 +360,12 @@ wss.on("connection", (ws: WebSocket, req) => {
             self.targetId = null;
           } else if (packet.mode === "DIRECT" && packet.targetId) {
             const candidate = findEntity(packet.targetId);
-            if (candidate && candidate.id !== self.id && candidate.hp > 0) {
+            if (
+              candidate &&
+              candidate.id !== self.id &&
+              candidate.hp > 0 &&
+              candidate.dead !== true
+            ) {
               const dist = Math.hypot(
                 candidate.position.x - self.position.x,
                 candidate.position.z - self.position.z
@@ -358,9 +376,18 @@ wss.on("connection", (ws: WebSocket, req) => {
             }
           } else {
             const list = enemiesInRange(self);
-            const idx = list.findIndex((e) => e.id === self.targetId);
-            // Aynı hedef seçiliyse listedeki sonrakine geç (Z ile döngü)
-            self.targetId = list.length ? list[(idx + 1) % list.length].id : null;
+            if (list.length === 0) {
+              self.targetId = null;
+            } else if (self.targetId === null) {
+              self.targetId = list[0].id;
+            } else {
+              const idx = list.findIndex((e) => e.id === self.targetId);
+              if (idx === -1) {
+                self.targetId = list[0].id;
+              } else {
+                self.targetId = list[(idx + 1) % list.length].id;
+              }
+            }
           }
           sendPacket(ws, { type: "TARGET_UPDATE", targetId: self.targetId ?? null });
           break;
@@ -643,8 +670,20 @@ setInterval(() => {
     if (dist > 0.05) {
       const maxStep = GAME_CONFIG.DEFAULT_MOVE_SPEED * dt;
       const step = Math.min(dist, maxStep);
-      player.state.position.x = Number((player.state.position.x + (dx / dist) * step).toFixed(3));
-      player.state.position.z = Number((player.state.position.z + (dz / dist) * step).toFixed(3));
+      const rawNextX = player.state.position.x + (dx / dist) * step;
+      const rawNextZ = player.state.position.z + (dz / dist) * step;
+
+      // ZERO CLIENT TRUST: Sunucu nesne çarpışmalarını (binalar, sur duvarı, anvil) uygular
+      const resolved = resolveWorldCollision(
+        player.state.position.x,
+        player.state.position.z,
+        rawNextX,
+        rawNextZ,
+        0.6
+      );
+
+      player.state.position.x = Number(resolved.x.toFixed(3));
+      player.state.position.z = Number(resolved.z.toFixed(3));
       player.state.position.y = Number(getWorldHeight(player.state.position.x, player.state.position.z).toFixed(3));
       player.state.rotationY = Number(Math.atan2(dx, dz).toFixed(3));
     }

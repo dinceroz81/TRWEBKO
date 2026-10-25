@@ -2,7 +2,7 @@
   "project": "TRWEBKO",
   "status": "IN_PROGRESS",
   "approvalNeeded": false,
-  "lastUpdated": "2026-10-25T21:21:33.052Z",
+  "lastUpdated": "2026-10-25T22:28:08.922Z",
   "agents": {
     "nvidia": {
       "id": "nvidia",
@@ -10,8 +10,8 @@
       "role": "Stüdyo Müdürü & İş Planlayıcı",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
       "status": "supervising",
-      "statusText": "Öncelik Kuyruğu Yönetiliyor",
-      "speech": "Kullanıcı öncelik sırasına harfiyen uyuldu: 1. Sol tık kayma, 2. Çift tık saldırı, 6. Stat dağıtımı tamamlandı!",
+      "statusText": "🚨 Denetim Aktif: 2 Görev / 1 Ajan Sahada",
+      "speech": "🧐 [Sürekli Denetim]: 2 görev sırada. En öncelikli: \"PARA SİSTEMİ\". Ekipte boşta ajan yok, tam gaz devam!",
       "x": 960,
       "y": 250,
       "targetX": 960,
@@ -19,7 +19,7 @@
       "color": "#76b900",
       "tokens": 4250,
       "cost": 0.0085,
-      "activity": "Stüdyo görev öncelik sırasını ve DeepSeek / Gemini iş dağılımını koordine ediyor."
+      "activity": "Denetim: PARA SİSTEMİ"
     },
     "antigravity": {
       "id": "antigravity",
@@ -28,7 +28,7 @@
       "model": "Gemini 3.8 Flash (DeepMind)",
       "status": "building",
       "statusText": "3D Motor & Savaş Aktif",
-      "speech": "Öncelikli görevler tamamlandı: Sol tıkla sürekli hareket, çift tıkla düşmana kilitlenme ve Stat [U] paneli aktif!",
+      "speech": "Üzerinde çalışıyorum: \"📊 Karakter Stat & Skill Puanı Dağıtım Sistemi (STR/DEX/HP/INT/MP)\"",
       "x": 600,
       "y": 220,
       "targetX": 600,
@@ -37,7 +37,7 @@
       "currentFile": "client/src/main.ts (Aktif)",
       "tokens": 19500,
       "cost": 0.0105,
-      "activity": "Karakter Stat Dağıtımı ve Düşmana Otomatik Saldırı Motoru"
+      "activity": "📊 Karakter Stat & Skill Puanı Dağıtım Sistemi (STR/DEX/HP/INT/MP)"
     },
     "deepseek": {
       "id": "deepseek",
@@ -45,18 +45,18 @@
       "role": "Baş Yazılımcı & Terminal Testçisi",
       "model": "deepseek-chat (V3 / R1)",
       "status": "coding",
-      "statusText": "Aktif Çalışıyor (20.708 Token Harcandı)",
-      "speech": "Sunucu tarafı stat hesapları, Zero Client Trust doğrulaması ve hold-to-move mantığı 193 testten geçti.",
+      "statusText": "Aktif Çalışıyor (%0)",
+      "speech": "Üzerinde çalışıyorum: \"PARA SİSTEMİ\"",
       "x": 240,
       "y": 220,
-      "targetX": 240,
+      "targetX": 220,
       "targetY": 220,
       "color": "#0078d4",
       "currentFile": "server/src/stats.ts (Aktif)",
       "testStatus": "pass",
       "tokens": 20708,
       "cost": 0.0233,
-      "activity": "server/src/stats.ts ve matematik modelleri geliştirildi."
+      "activity": "PARA SİSTEMİ"
     },
     "comfyui": {
       "id": "comfyui",
@@ -97,16 +97,63 @@
   },
   "tasks": [
     {
+      "id": "task_1792966989025",
+      "title": "PARA SİSTEMİ",
+      "description": "gümüş ve altın olmalı, noah değil, 1000 gümüş 1 altın gibi, altı çok ender çıkmalı. gümüşleri eritip altın yapan kuyumcu olabilir.1000 altında bir külçe altın olabilir, yine eritebilir. banka sistemi olacak oraya koyup saklayabilecek.",
+      "agent": "deepseek",
+      "priority": "HIGH",
+      "status": "IN_PROGRESS",
+      "progress": 0,
+      "order": 1,
+      "files": [],
+      "updatedAt": "2026-10-25T22:23:10.667Z"
+    },
+    {
+      "id": "task_1792966511012",
+      "title": "SANDIK",
+      "description": "OLEN YARATIKLARDAN DÜŞEN SANDIKLAR DAHA UZAKTANDA TIKLANARAK TOPLANABİLMELİ",
+      "agent": "deepseek",
+      "priority": "HIGH",
+      "status": "COMPLETED",
+      "progress": 100,
+      "order": 2,
+      "files": [
+        "packages/shared/src/monsters.ts",
+        "client/src/scene/ArenaScene.ts",
+        "client/src/main.ts"
+      ],
+      "updatedAt": "2026-10-25T22:27:00.000Z"
+    },
+    {
+      "id": "task_1792966409250",
+      "title": "nesnelerin içinden geçilmemelii",
+      "description": "nesnelerin içinden geçilmemeli,",
+      "agent": "antigravity",
+      "priority": "HIGH",
+      "status": "COMPLETED",
+      "progress": 100,
+      "order": 3,
+      "files": [
+        "packages/shared/src/world.ts",
+        "packages/shared/src/index.ts",
+        "server/src/index.ts",
+        "server/test/collision.test.ts"
+      ],
+      "updatedAt": "2026-10-25T22:27:00.000Z"
+    },
+    {
       "id": "task_1792963061217",
       "title": "z düşman seçme",
       "description": "z ile yakın nesneyi yada düşmanı seçmeli",
       "agent": "deepseek",
       "priority": "HIGH",
-      "status": "TODO",
-      "progress": 0,
-      "order": 1,
-      "files": [],
-      "updatedAt": "2026-10-25T21:17:41.217Z"
+      "status": "COMPLETED",
+      "progress": 100,
+      "order": 4,
+      "files": [
+        "server/src/index.ts"
+      ],
+      "updatedAt": "2026-10-25T22:27:00.000Z"
     },
     {
       "id": "task_1792962926316",
@@ -114,66 +161,68 @@
       "description": "z ile düşman seçince r ile otomatik atak yapmalı, okçu yada büyücü değilse yanına koşup ölene kadar saldırmalı",
       "agent": "antigravity",
       "priority": "URGENT",
-      "status": "TODO",
-      "progress": 0,
-      "order": 2,
-      "files": [],
-      "updatedAt": "2026-10-25T21:15:26.316Z"
+      "status": "COMPLETED",
+      "progress": 100,
+      "order": 5,
+      "files": [
+        "client/src/main.ts"
+      ],
+      "updatedAt": "2026-10-25T22:27:00.000Z"
     },
     {
       "id": "task_engine_vfx",
       "title": "⚡ 3D Motor & Görsel İyileştirmeler (VFX Parlamaları, +8 Işıltı, Post-Process)",
-      "agent": "antigravity",
+      "agent": "deepseek",
       "priority": "HIGH",
       "status": "IN_PROGRESS",
       "progress": 70,
-      "order": 3,
+      "order": 6,
       "description": "Babylon.js ACES Tone Mapping, bloom, silah +7/+8 Rebirth alev ve şimşek partikülleri, akıcı kamera yumuşatma.",
       "files": [
         "client/src/scene/ArenaScene.ts",
         "client/src/scene/VfxManager.ts"
       ],
-      "updatedAt": "2026-10-25T22:05:00.000Z"
+      "updatedAt": "2026-10-25T22:15:47.746Z"
     },
     {
       "id": "task_sundries_shop",
       "title": "🛒 Moradon Sundries NPC Dükkan & Alışveriş Sistemi",
       "agent": "deepseek",
       "priority": "MEDIUM",
-      "status": "COMPLETED",
+      "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 4,
+      "order": 7,
       "description": "Sundries NPC'si ile Pot/Ok/Scroll alım-satım paketleri, x1/x10/x50/x200 adet seçimi ve altın KO vitrini.",
       "files": [
         "server/src/npc.ts",
         "client/src/ui/ShopUi.ts"
       ],
-      "updatedAt": "2026-10-25T19:40:00.000Z"
+      "updatedAt": "2026-10-25T22:15:19.921Z"
     },
     {
       "id": "task_pve_drops",
       "title": "🐺 PvE Canavar Çeşitliliği & Drop Oranları (Lycan, Kecoon, Worm, Sarı Sandık)",
       "agent": "deepseek",
       "priority": "HIGH",
-      "status": "COMPLETED",
+      "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 5,
+      "order": 8,
       "description": "DeepSeek API tarafından Worm, Kecoon ve Lycan drop tabloları, Noah oranları ve kapı dışı spawnları kodlandı (3297 token harcandı, 182 test geçti).",
       "files": [
         "server/src/monsters.ts",
         "server/src/combat.ts",
         "packages/shared/src/index.ts"
       ],
-      "updatedAt": "2026-10-25T22:10:00.000Z"
+      "updatedAt": "2026-10-25T22:15:20.541Z"
     },
     {
       "id": "task_stat_dist",
       "title": "📊 Karakter Stat & Skill Puanı Dağıtım Sistemi (STR/DEX/HP/INT/MP)",
       "agent": "antigravity",
       "priority": "HIGH",
-      "status": "COMPLETED",
+      "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 6,
+      "order": 9,
       "description": "Seviye atlayınca verilen 3 stat puanı ve 2 skill puanı dağıtımı, sunucu onaylı stat hesabı (AP/AC/HP/MP artışı) ve [U] penceresi altın [+] dağıtım butonları tamamlandı (193 birim test geçti).",
       "files": [
         "server/src/stats.ts",
@@ -184,7 +233,7 @@
         "client/src/main.ts",
         "packages/shared/src/index.ts"
       ],
-      "updatedAt": "2026-10-25T21:23:45.000Z"
+      "updatedAt": "2026-10-25T22:15:23.453Z"
     },
     {
       "id": "task_player_model",
@@ -193,7 +242,7 @@
       "priority": "URGENT",
       "status": "COMPLETED",
       "progress": 100,
-      "order": 7,
+      "order": 10,
       "description": "Karus (kırmızı zırh) ve El Morad (kraliyet mavisi zırh) savaşçı ve okçu modelleri, Raptor/Shard kuşanımları, zemin hizası düzeltildi.",
       "files": [
         "client/src/scene/CharacterRig.ts",
@@ -208,7 +257,7 @@
       "priority": "LOW",
       "status": "PAUSED",
       "progress": 80,
-      "order": 8,
+      "order": 11,
       "description": "Kuyruktaki takı, kalkan ve iki elli balta/çekiç ikonları (Iron Impact, Mirage Dagger, Chitin Shield) 128x128 şeffaf PNG üretimi.",
       "files": [
         "client/public/assets/icons/",
@@ -223,7 +272,7 @@
       "priority": "LOW",
       "status": "PAUSED",
       "progress": 20,
-      "order": 9,
+      "order": 12,
       "description": "Claude kotası (%95) sıfırlandığında devreye girecek olan genel güvenlik, anti-cheat doğrulaması ve MySQL entegrasyon incelemesi.",
       "files": [
         "docs/ANTICHEAT_REVIEW.md",
@@ -239,7 +288,7 @@
       "priority": "LOW",
       "status": "PAUSED",
       "progress": 0,
-      "order": 10,
+      "order": 13,
       "files": [],
       "updatedAt": "2026-10-25T20:56:31.731Z"
     }
@@ -302,6 +351,86 @@
     }
   ],
   "logs": [
+    {
+      "time": "01:23:10",
+      "agent": "deepseek",
+      "text": "Görev güncellendi: \"PARA SİSTEMİ\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:23:09",
+      "agent": "Kullanıcı",
+      "text": "➕ Yeni görev eklendi: \"PARA SİSTEMİ\" [Ajan: deepseek, Öncelik: HIGH]"
+    },
+    {
+      "time": "01:17:07",
+      "agent": "NVIDIA (Müdür)",
+      "text": "🚨 \"SANDIK\" görevi için DEEPSEEK uyandırıldı ve göreve sevk edildi!"
+    },
+    {
+      "time": "01:15:52",
+      "agent": "deepseek",
+      "text": "Görev güncellendi: \"z ve r saldırısı\" [Öncelik: URGENT, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:15:47",
+      "agent": "deepseek",
+      "text": "Görev güncellendi: \"⚡ 3D Motor & Görsel İyileştirmeler (VFX Parlamaları, +8 Işıltı, Post-Process)\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:15:23",
+      "agent": "antigravity",
+      "text": "Görev güncellendi: \"📊 Karakter Stat & Skill Puanı Dağıtım Sistemi (STR/DEX/HP/INT/MP)\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:15:20",
+      "agent": "deepseek",
+      "text": "Görev güncellendi: \"🐺 PvE Canavar Çeşitliliği & Drop Oranları (Lycan, Kecoon, Worm, Sarı Sandık)\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:15:19",
+      "agent": "deepseek",
+      "text": "Görev güncellendi: \"🛒 Moradon Sundries NPC Dükkan & Alışveriş Sistemi\" [Öncelik: MEDIUM, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:15:16",
+      "agent": "deepseek",
+      "text": "Görev güncellendi: \"SANDIK\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:15:16",
+      "agent": "deepseek",
+      "text": "Görev güncellendi: \"nesnelerin içinden geçilmemelii\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:15:11",
+      "agent": "Kullanıcı",
+      "text": "➕ Yeni görev eklendi: \"SANDIK\" [Ajan: deepseek, Öncelik: HIGH]"
+    },
+    {
+      "time": "01:13:29",
+      "agent": "Kullanıcı",
+      "text": "➕ Yeni görev eklendi: \"nesnelerin içinden geçilmemelii\" [Ajan: deepseek, Öncelik: HIGH]"
+    },
+    {
+      "time": "01:09:11",
+      "agent": "DeepSeek",
+      "text": "✅ 180 Vitest testi başarıyla geçti!"
+    },
+    {
+      "time": "01:09:08",
+      "agent": "DeepSeek",
+      "text": "Terminal testi başlatıldı (vitest run)..."
+    },
+    {
+      "time": "01:06:44",
+      "agent": "antigravity",
+      "text": "Görev güncellendi: \"z ve r saldırısı\" [Öncelik: URGENT, Durum: IN_PROGRESS]"
+    },
+    {
+      "time": "01:06:43",
+      "agent": "deepseek",
+      "text": "Görev güncellendi: \"z düşman seçme\" [Öncelik: HIGH, Durum: IN_PROGRESS]"
+    },
     {
       "time": "00:21:33",
       "agent": "antigravity",
@@ -471,86 +600,6 @@
       "time": "23:55:22",
       "agent": "antigravity",
       "text": "Görev güncellendi: \"📋 Canlı Görev Listesi & Öncelik Yönetim Ekranı\" [Öncelik: URGENT, Durum: COMPLETED]"
-    },
-    {
-      "time": "23:55:13",
-      "agent": "Kullanıcı",
-      "text": "🗑️ Görev silindi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\""
-    },
-    {
-      "time": "23:14:23",
-      "agent": "DeepSeek",
-      "text": "⚡ DeepSeek API çalıştı: 3297 token tüketildi ($0.0007 harcandı)."
-    },
-    {
-      "time": "23:09:00",
-      "agent": "Antigravity",
-      "text": "Kamera takip mesafesi düzeltildi: 21m uzak açı yerine 7.2m otantik KO yakın takip açısı ve akıcı Lerp takibi uygulandı. Görev #1 tamamlandı."
-    },
-    {
-      "time": "22:32:32",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [▲ Yukarı]"
-    },
-    {
-      "time": "22:32:30",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [▲ Yukarı]"
-    },
-    {
-      "time": "22:32:29",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [▲ Yukarı]"
-    },
-    {
-      "time": "22:32:27",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [▲ Yukarı]"
-    },
-    {
-      "time": "22:32:26",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [▲ Yukarı]"
-    },
-    {
-      "time": "22:32:25",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru\" [▲ Yukarı]"
-    },
-    {
-      "time": "22:32:23",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi\" [▼ Aşağı]"
-    },
-    {
-      "time": "22:32:22",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi\" [▼ Aşağı]"
-    },
-    {
-      "time": "22:32:20",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi\" [▼ Aşağı]"
-    },
-    {
-      "time": "22:32:19",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi\" [▼ Aşağı]"
-    },
-    {
-      "time": "22:32:17",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi\" [▼ Aşağı]"
-    },
-    {
-      "time": "22:32:16",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi\" [▼ Aşağı]"
-    },
-    {
-      "time": "22:32:14",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi\" [▼ Aşağı]"
     }
   ]
 }

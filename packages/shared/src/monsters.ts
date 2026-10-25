@@ -84,7 +84,7 @@ export const MONSTER_SPAWNS: readonly MonsterSpawn[] = [
 export const LOOT_CONFIG = {
   OWNER_ONLY_MS: 30_000, // Bu süre yalnızca en çok hasar veren alabilir
   EXPIRE_MS: 60_000, // Sonra yok olur
-  PICKUP_RANGE: 3.5,
+  PICKUP_RANGE: 12.0,
   MAX_ON_GROUND: 200,
 } as const;
 

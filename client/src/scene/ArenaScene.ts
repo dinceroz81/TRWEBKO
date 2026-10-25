@@ -54,7 +54,7 @@ export class ArenaScene {
   private targetRing: Mesh | null = null;
   private actionAnims = new Map<string, { start: number; ms: number }>();
   private weaponGlowKey = new Map<string, string>();
-  private lootChests = new Map<string, { root: TransformNode; box: Mesh; lid: Mesh; lightRing: Mesh }>();
+  private lootChests = new Map<string, { root: TransformNode; box: Mesh; lid: Mesh; lightRing: Mesh; hit: Mesh }>();
 
   // --- Hold-to-Move (Sol Tık Basılı Tutarak Sürekli Hareket) & Çift Tık Hedef Saldırı ---
   private isHoldingLeft: boolean = false;
@@ -189,7 +189,7 @@ export class ArenaScene {
           if (lootPick?.hit && lootPick.pickedMesh) {
             this.isHoldingLeft = false;
             const raw = lootPick.pickedMesh.name;
-            const match = raw.match(/^loot_(?:box|lid|ring)_(.+)$/);
+            const match = raw.match(/^loot_(?:box|lid|ring|hit)_(.+)$/);
             if (match && match[1]) {
               this.onLootClick?.(match[1]);
               return;
@@ -603,6 +603,7 @@ export class ArenaScene {
         chest.box.dispose();
         chest.lid.dispose();
         chest.lightRing.dispose();
+        chest.hit.dispose();
         chest.root.dispose();
         this.lootChests.delete(id);
       }
@@ -644,7 +645,14 @@ export class ArenaScene {
       ringMat.emissiveColor = new Color3(1, 0.85, 0.2);
       lightRing.material = ringMat;
 
-      this.lootChests.set(loot.id, { root, box, lid, lightRing });
+      // Genişletilmiş Tıklama Alanı (Uzaktan ve tepeden kolay tıklanabilmesi için)
+      const hit = MeshBuilder.CreateCylinder(`loot_hit_${loot.id}`, { diameter: 2.2, height: 1.6 }, this.scene);
+      hit.parent = root;
+      hit.position.y = 0.5;
+      hit.visibility = 0;
+      hit.isPickable = true;
+
+      this.lootChests.set(loot.id, { root, box, lid, lightRing, hit });
     }
   }
 }

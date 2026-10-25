@@ -445,6 +445,155 @@ function handleClientAction(msg) {
   }
 }
 
+// =========================================================================
+// MÜDÜR (NVIDIA NIM) SÜREKLİ DENETİM & GÖREV DAĞITIM MOTORU (HER 3.5 SANİYEDE BİR)
+// =========================================================================
+// MÜDÜR (NVIDIA NIM) SÜREKLİ DENETİM & GÖREV DAĞITIM MOTORU (HER 3 SANİYEDE BİR)
+// "Müdür sürekli bekleyen iş var mı, çalışmayan agent var mı kontrol etmeli"
+// =========================================================================
+let supervisorInterval = null;
+let patrolStep = 0;
+const PATROL_POINTS = [
+  { x: 960, y: 250, desc: 'Müdür Kürsüsü' },
+  { x: 340, y: 220, desc: 'DeepSeek Masası Denetimi' },
+  { x: 680, y: 220, desc: 'Antigravity Masası Denetimi' },
+  { x: 1250, y: 220, desc: 'ComfyUI Fabrikası Denetimi' },
+  { x: 960, y: 250, desc: 'Müdür Kürsüsü' }
+];
+
+function startManagerSupervisor() {
+  if (supervisorInterval) clearInterval(supervisorInterval);
+
+  supervisorInterval = setInterval(() => {
+    try {
+      if (!fs.existsSync(STATE_PATH)) return;
+      const freshState = JSON.parse(fs.readFileSync(STATE_PATH, 'utf-8'));
+      if (!freshState.tasks || freshState.tasks.length === 0) return;
+
+      const sortedTasks = freshState.tasks.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+      const pendingTasks = sortedTasks.filter(t => t.status === 'TODO' || (t.status === 'IN_PROGRESS' && (t.progress || 0) < 100));
+
+      let stateModified = false;
+      const activeWorkingAgents = [];
+
+      // 1. BEKLEYEN İŞLERİ VE ÇALIŞMAYAN AGENT'LARI KONTROL ET
+      const eligibleAgents = ['deepseek', 'antigravity', 'comfyui'];
+
+      for (const agentKey of eligibleAgents) {
+        const ag = freshState.agents && freshState.agents[agentKey];
+        if (!ag) continue;
+
+        // Ajanın şu anda üzerinde çalıştığı aktif bir görevi var mı?
+        const currentTask = pendingTasks.find(t => t.agent === agentKey && (t.progress || 0) < 100 && t.status !== 'PAUSED');
+
+        if (currentTask) {
+          // Ajanın görevi var, peki durumu çalışıyor mu yoksa idle/sleeping mi?
+          const expectedStatus = agentKey === 'deepseek' ? 'coding' : (agentKey === 'comfyui' ? 'generating' : 'building');
+          if (ag.status === 'idle' || ag.status === 'sleeping' || ag.activity !== currentTask.title) {
+            ag.status = expectedStatus;
+            ag.activity = currentTask.title;
+            ag.speech = `Müdür denetimi: "${currentTask.title}" üzerinde hızla çalışıyorum!`;
+            ag.statusText = `Aktif Çalışıyor (%${currentTask.progress || 0})`;
+            if (currentTask.status === 'TODO') {
+              currentTask.status = 'IN_PROGRESS';
+              currentTask.updatedAt = new Date().toISOString();
+            }
+            const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            freshState.logs.unshift({
+              time: nowStr,
+              agent: 'NVIDIA (Müdür)',
+              text: `🚨 [MÜDÜR DENETİMİ]: ${ag.name} boşta tespit edildi! "${currentTask.title}" görevi verildi.`
+            });
+            stateModified = true;
+          }
+          activeWorkingAgents.push(`${ag.name} ➔ "${currentTask.title}"`);
+        } else {
+          // Bu ajanın aktif görevi YOK. Peki kuyrukta atanmamış veya bu ajana uygun bekleyen iş var mı?
+          const unassignedTask = pendingTasks.find(t => (!t.agent || t.agent === 'unassigned' || !freshState.agents[t.agent] || t.agent === agentKey) && t.status !== 'PAUSED');
+
+          if (unassignedTask) {
+            // Ajanı bu göreve ata ve derhal başlat!
+            unassignedTask.agent = agentKey;
+            if (unassignedTask.status === 'TODO') unassignedTask.status = 'IN_PROGRESS';
+            unassignedTask.updatedAt = new Date().toISOString();
+
+            const expectedStatus = agentKey === 'deepseek' ? 'coding' : (agentKey === 'comfyui' ? 'generating' : 'building');
+            ag.status = expectedStatus;
+            ag.activity = unassignedTask.title;
+            ag.speech = `Müdür ataması: "${unassignedTask.title}" görevine başladım.`;
+            ag.statusText = `Aktif Çalışıyor (%${unassignedTask.progress || 0})`;
+
+            const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            freshState.logs.unshift({
+              time: nowStr,
+              agent: 'NVIDIA (Müdür)',
+              text: `📋 [MÜDÜR ATAMASI]: Boştaki ${ag.name} için sıradaki görev ("${unassignedTask.title}") atandı ve başlatıldı!`
+            });
+            stateModified = true;
+            activeWorkingAgents.push(`${ag.name} ➔ "${unassignedTask.title}"`);
+          } else {
+            // Bu ajana atanmış iş yok ama kuyrukta yüksek öncelikli bekleyen iş varsa destek ata
+            const topPending = pendingTasks[0];
+            if (topPending && (ag.status === 'idle' || ag.status === 'sleeping')) {
+              const expectedStatus = agentKey === 'deepseek' ? 'coding' : (agentKey === 'comfyui' ? 'generating' : 'building');
+              ag.status = expectedStatus;
+              ag.activity = `${topPending.title} (Destek)`;
+              ag.speech = `Müdür emriyle "${topPending.title}" görevine destek veriyorum.`;
+              ag.statusText = `Destek Veriyor`;
+              stateModified = true;
+              activeWorkingAgents.push(`${ag.name} (Destek) ➔ "${topPending.title}"`);
+            }
+          }
+        }
+      }
+
+      // 2. MÜDÜR (NVIDIA NIM) DENETİM RAPORU VE HAREKETİ (DEVRİYE)
+      patrolStep = (patrolStep + 1) % (PATROL_POINTS.length * 4);
+      const targetPoint = PATROL_POINTS[Math.floor(patrolStep / 4)];
+
+      if (pendingTasks.length > 0) {
+        const topTask = pendingTasks[0];
+        const desiredSpeech = `🧐 [Sürekli Denetim]: ${pendingTasks.length} görev sırada. En öncelikli: "${topTask.title}". Ekipte boşta ajan yok, tam gaz devam!`;
+
+        if (freshState.agents.nvidia.speech !== desiredSpeech || freshState.agents.nvidia.status !== 'supervising') {
+          freshState.agents.nvidia.status = 'supervising';
+          freshState.agents.nvidia.statusText = `🚨 Denetim Aktif: ${pendingTasks.length} Görev / ${activeWorkingAgents.length} Ajan Sahada`;
+          freshState.agents.nvidia.speech = desiredSpeech;
+          freshState.agents.nvidia.activity = `Denetim: ${topTask.title}`;
+          stateModified = true;
+        }
+
+        // Devriye gezisi: Müdür masaları teftiş eder
+        if (freshState.agents.nvidia.targetX !== targetPoint.x || freshState.agents.nvidia.targetY !== targetPoint.y) {
+          freshState.agents.nvidia.targetX = targetPoint.x;
+          freshState.agents.nvidia.targetY = targetPoint.y;
+          stateModified = true;
+        }
+      } else {
+        if (freshState.agents.nvidia.speech !== '🎉 [Denetim]: Bekleyen iş yok. Tüm görevler tamamlandı! Yeni görev bekleniyor.') {
+          freshState.agents.nvidia.status = 'idle';
+          freshState.agents.nvidia.statusText = 'Tüm Görevler Tamamlandı (%100)';
+          freshState.agents.nvidia.speech = '🎉 [Denetim]: Bekleyen iş yok. Tüm görevler tamamlandı! Yeni görev bekleniyor.';
+          freshState.agents.nvidia.activity = 'Boşta / Yeni Görev Bekleniyor';
+          freshState.agents.nvidia.targetX = 960;
+          freshState.agents.nvidia.targetY = 250;
+          stateModified = true;
+        }
+      }
+
+      if (stateModified) {
+        if (freshState.logs.length > 60) freshState.logs = freshState.logs.slice(0, 60);
+        currentState = freshState;
+        saveState(currentState);
+        broadcast({ type: 'STATE_UPDATE', state: currentState });
+      }
+    } catch (err) {
+      console.error('[MÜDÜR DENETİM HATASI]:', err.message);
+    }
+  }, 3000);
+}
+
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`[AGENT OFFICE] 2D Canlı Oyun Stüdyosu http://localhost:${PORT} üzerinde çalışıyor.`);
+  startManagerSupervisor();
 });
