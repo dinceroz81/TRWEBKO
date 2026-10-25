@@ -101,10 +101,10 @@
       "title": "🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru",
       "agent": "antigravity",
       "priority": "URGENT",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "progress": 100,
       "order": 1,
-      "description": "Tıklanan yere koşan karakterin merkezini yumuşak şekilde takip eden 3D kamera hedefleme sistemi.",
+      "description": "Kamera mesafesi 21m yerine otantik KO yakın takip mesafesi 7.2m yapıldı; akıcı yumuşak takip tamamlandı.",
       "files": [
         "client/src/scene/ArenaScene.ts"
       ],
@@ -320,6 +320,11 @@
     }
   ],
   "logs": [
+    {
+      "time": "23:09:00",
+      "agent": "Antigravity",
+      "text": "Kamera takip mesafesi düzeltildi: 21m uzak açı yerine 7.2m otantik KO yakın takip açısı ve akıcı Lerp takibi uygulandı. Görev #1 tamamlandı."
+    },
     {
       "time": "22:32:32",
       "agent": "Kullanıcı",

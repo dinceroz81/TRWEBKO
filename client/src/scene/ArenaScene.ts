@@ -76,18 +76,21 @@ export class ArenaScene {
     this.camera = new ArcRotateCamera(
       "koCamera",
       -Math.PI / 2,
-      Math.PI / 3.05,
-      21,
-      new Vector3(0, 1.6, 0),
+      Math.PI / 2.52,
+      7.2,
+      new Vector3(0, 1.35, 0),
       this.scene
     );
-    this.camera.lowerRadiusLimit = 6.5;
-    this.camera.upperRadiusLimit = 52;
-    this.camera.lowerBetaLimit = 0.32;
-    this.camera.upperBetaLimit = Math.PI / 2.12;
-    this.camera.wheelPrecision = 16;
+
+    this.camera.lowerRadiusLimit = 2.0;
+    this.camera.upperRadiusLimit = 18.0;
+    this.camera.lowerBetaLimit = 0.22;
+    this.camera.upperBetaLimit = Math.PI / 2.08;
+    this.camera.wheelPrecision = 24;
     this.camera.panningSensibility = 0;
+    this.camera.inertia = 0.72;
     this.camera.attachControl(this.canvas, true, false);
+
     if (this.camera.inputs.attached.pointers) {
       const ptrInput = this.camera.inputs.attached.pointers as unknown as { buttons: number[] };
       ptrInput.buttons = [2]; // Sadece Sağ Mouse Tuşu kamerayı döndürür
@@ -478,14 +481,23 @@ export class ArenaScene {
       }
 
       if (id === this.selfPlayerId) {
-        this.camera.setTarget(
-          new Vector3(
-            visual.root.position.x,
-            visual.root.position.y + 1.35,
-            visual.root.position.z
-          )
+        const targetPos = new Vector3(
+          visual.root.position.x,
+          visual.root.position.y + 1.35,
+          visual.root.position.z
         );
+
+
+        const currentTarget = this.camera.target;
+        if (!currentTarget || Vector3.Distance(currentTarget, targetPos) > 25) {
+          this.camera.setTarget(targetPos);
+        } else {
+          // Akıcı ve yumuşak kamera takibi
+          const lerpFactor = Math.min(1.0, dt * 14);
+          this.camera.setTarget(Vector3.Lerp(currentTarget, targetPos, lerpFactor));
+        }
       }
+
 
       // Baş Üstü Nameplate 2D Projeksiyonu
       const headPos = new Vector3(
