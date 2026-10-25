@@ -39,6 +39,22 @@ export function groundHeight(x: number, z: number): number {
   const dl = Math.hypot(x - LAYOUT_LAKE.x, z - LAYOUT_LAKE.z);
   const basin = 1 - smoothstep(LAYOUT_LAKE.r - 12, LAYOUT_LAKE.r + 28, dl);
   if (basin > 0) h = h + (-4.5 - h) * basin;
+
+  // Moradon Meydan Çeşmesi (fountain: x=0, z=0, r=7.2m mermer kaide):
+  // Oyuncular veya NPC'ler çeşme üzerindeyken mermerin içine batmamalı, mermerin üstüne basmalı
+  const df = Math.hypot(x, z);
+  if (df < 7.8) {
+    if (df < 3.2) {
+      h = Math.max(h, 2.2); // Merkez fıskiye haznesi
+    } else if (df < 6.8) {
+      h = Math.max(h, 1.38); // Geniş mermer havuz tabanı
+    } else {
+      // Dış mermer basamak eğimi
+      const step = (7.8 - df) / 1.0;
+      h = Math.max(h, step * 1.38);
+    }
+  }
+
   return h;
 }
 

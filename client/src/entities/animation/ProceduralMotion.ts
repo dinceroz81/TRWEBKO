@@ -58,10 +58,10 @@ export class ProceduralMotion {
   public respawn(): void {
     this.dead = false;
     this.deadTime = 0;
-    this.spawnT = 0;
+    this.spawnT = -1;
     this.pivot.rotation.set(0, 0, 0);
     this.pivot.position.set(0, 0, 0);
-    this.setVisibility(0);
+    this.setVisibility(1);
   }
 
   public update(dt: number, moving: boolean, speed: number): void {

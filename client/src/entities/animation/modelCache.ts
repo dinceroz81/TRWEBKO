@@ -47,7 +47,8 @@ export function loadCachedContainer(
         }
       }
       return container;
-    } catch {
+    } catch (e) {
+      console.error(`[MODEL_CACHE_ERR] Failed loading ${key}:`, e);
       return null;
     }
   })();

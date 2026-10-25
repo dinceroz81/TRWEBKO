@@ -218,9 +218,9 @@ wss.on("connection", (ws: WebSocket, req) => {
   const playerId = `player_${nextPlayerNum++}`;
   const isKarus = nextPlayerNum % 2 === 0;
 
-  // Arena içinde güvenli başlangıç doğrulaması (Spawn)
+  // Arena içinde güvenli başlangıç doğrulaması (Spawn: havuz dışı açık meydan)
   const spawnAngle = Math.random() * Math.PI * 2;
-  const spawnRadius = 4 + Math.random() * 6;
+  const spawnRadius = 14 + Math.random() * 6;
   const startX = Number((Math.cos(spawnAngle) * spawnRadius).toFixed(2));
   const startZ = Number((Math.sin(spawnAngle) * spawnRadius).toFixed(2));
 

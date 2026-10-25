@@ -174,14 +174,19 @@ export class AnimatedEntityController {
       this.modelPivot = pivot;
       this.hasGlbModel = true;
 
-      // Prosedürel yedek gövde ve silah meshlerini gizle
+      // Prosedürel yedek gövde, kask, zırh ve silah meshlerini tamamen gizle
       this.root.metadata = { glbActive: true };
       this.fallbackRoot.metadata = { glbActive: true };
-      for (const tn of this.fallbackRoot.getChildTransformNodes(false)) {
-        tn.metadata = { glbActive: true };
+      for (const tn of this.root.getChildTransformNodes(false)) {
+        if (tn !== pivot && !tn.isDescendantOf(pivot)) {
+          tn.metadata = { glbActive: true };
+        }
       }
-      for (const fm of this.fallbackRoot.getChildMeshes(false)) {
-        fm.isVisible = false;
+      for (const fm of this.root.getChildMeshes(false)) {
+        if (fm !== pivot && !fm.isDescendantOf(pivot)) {
+          fm.isVisible = false;
+          fm.setEnabled(false);
+        }
       }
 
       // Silah soketi (yalnızca iskeletli insansı karakterler)
@@ -216,8 +221,6 @@ export class AnimatedEntityController {
   ): void {
     if (meshes.length === 0) return;
 
-    // İskeletli CC0 Quaternius modellerinde `gltfpack` her parçanın (`Feet`, `Legs`, `Body`, `Head`)
-    // konum/ölçeğini `inverseBindMatrices` içine gömdüğü için GPU'da tam `approxHeightMeters` boyunda çizilir.
     if (isSkinned && nativeSkinnedHeight && nativeSkinnedHeight > 0) {
       const scale = targetHeight / nativeSkinnedHeight;
       modelNode.scaling.setAll(scale);

@@ -26,8 +26,8 @@ const ROGUE: CandidateModel = { folder: CHR, file: "rogue.glb", targetHeight: 1.
 export const CLASS_MODEL_MAP: Record<CharacterClass, ClassLook> = {
   [CharacterClass.WARRIOR]: {
     models: [
-      MONARCH,
       ADVENTURER,
+      MONARCH,
       { folder: AI, file: "chr_warrior.glb", targetHeight: 2.05, rotYOffset: Math.PI },
       { folder: AI, file: "knight.glb", targetHeight: 2.05, rotYOffset: Math.PI },
     ],
@@ -37,7 +37,12 @@ export const CLASS_MODEL_MAP: Record<CharacterClass, ClassLook> = {
     ],
   },
   [CharacterClass.ROGUE]: {
-    models: [ROGUE, { folder: AI, file: "chr_rogue.glb", targetHeight: 1.95, rotYOffset: Math.PI }],
+    models: [
+      HOODED,
+      ADVENTURER,
+      ROGUE,
+      { folder: AI, file: "chr_rogue.glb", targetHeight: 1.95, rotYOffset: Math.PI },
+    ],
     weapons: [
       { id: "dagger", hand: "right", lengthM: 0.85 },
       { id: "dagger", hand: "left", lengthM: 0.85 },
