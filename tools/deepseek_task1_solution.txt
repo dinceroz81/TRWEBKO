@@ -1,0 +1,179 @@
+# TRWEBKO — Sol Tık Basılı Tutarak Sürekli Hareket (Hold-to-Move)
+
+Aşağıda `ArenaScene.ts` içine eklemen gereken değişkenler ve `setupPointerInput` metodunun tamamı var. Mevcut `POINTERDOWN` tek-tık mantığını **koruyarak** üstüne "hold-to-move" katmanı ekliyoruz.
+
+## 1. Sınıf seviyesinde eklenecek değişkenler
+
+```ts
+// --- Hold-to-move state ---
+private isHoldingLeft: boolean = false;
+private holdTargetX: number = 0;
+private holdTargetZ: number = 0;
+private lastMoveSentAt: number = 0;
+private readonly MOVE_THROTTLE_MS = 55; // ~18 paket/sn (15-20 aralığında)
+private readonly HOLD_MIN_DIST = 0.15;   // hedefe bu kadar yaklaşınca dur
+private readonly HOLD_DEADZONE = 0.05;   // küçük titremeleri yut
+```
+
+## 2. `setupPointerInput` metodu
+
+```ts
+private setupPointerInput(): void {
+  const scene = this.scene;
+  const canvas = this.engine.getRenderingCanvas();
+  if (!canvas) return;
+
+  // --- POINTER DOWN: sol tık ise hold başlat ---
+  scene.onPointerObservable.add((pi) => {
+    const evt = pi.event as PointerEvent;
+
+    // Sadece sol tuş
+    if (evt.button !== 0) return;
+
+    // Canavar / ganimet üzerindeyse hold'u iptal et (pick sonucu kontrol)
+    if (pi.pickInfo?.pickedMesh) {
+      const mesh = pi.pickInfo.pickedMesh;
+      if (this.isInteractableMesh(mesh)) {
+        this.isHoldingLeft = false;
+        return;
+      }
+    }
+
+    // Zemine basıldıysa hold başlat
+    if (pi.pickInfo?.hit && pi.pickInfo.pickedPoint) {
+      this.isHoldingLeft = true;
+      this.holdTargetX = pi.pickInfo.pickedPoint.x;
+      this.holdTargetZ = pi.pickInfo.pickedPoint.z;
+
+      // İlk paketi hemen gönder (gecikme hissi olmasın)
+      this.lastMoveSentAt = 0;
+      this.sendHoldMove(true);
+    }
+  }, PointerEventTypes.POINTERDOWN);
+
+  // --- POINTER MOVE: hold aktifse hedefi güncelle ---
+  scene.onPointerObservable.add((pi) => {
+    if (!this.isHoldingLeft) return;
+
+    // Canavar/ganimet üzerine gelindiyse hedefi güncelleme (iptal)
+    if (pi.pickInfo?.pickedMesh && this.isInteractableMesh(pi.pickInfo.pickedMesh)) {
+      return;
+    }
+
+    if (pi.pickInfo?.hit && pi.pickInfo.pickedPoint) {
+      this.holdTargetX = pi.pickInfo.pickedPoint.x;
+      this.holdTargetZ = pi.pickInfo.pickedPoint.z;
+    }
+  }, PointerEventTypes.POINTERMOVE);
+
+  // --- POINTER UP: hold bitir ---
+  scene.onPointerObservable.add((pi) => {
+    const evt = pi.event as PointerEvent;
+    if (evt.button === 0) {
+      this.isHoldingLeft = false;
+    }
+  }, PointerEventTypes.POINTERUP);
+
+  // --- Pencere dışına çıkınca / blur olunca hold'u bitir ---
+  const stopHold = () => { this.isHoldingLeft = false; };
+  canvas.addEventListener("pointerleave", stopHold);
+  canvas.addEventListener("pointercancel", stopHold);
+  window.addEventListener("blur", stopHold);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopHold();
+  });
+}
+```
+
+## 3. Her render döngüsünde çağrılacak `updateHoldMove`
+
+`ArenaScene`'in `onBeforeRenderObservable` (veya `scene.registerBeforeRender`) içine bağla:
+
+```ts
+private updateHoldMove(): void {
+  if (!this.isHoldingLeft) return;
+
+  const player = this.localPlayer; // mevcut oyuncu referansın
+  if (!player) return;
+
+  const dx = this.holdTargetX - player.position.x;
+  const dz = this.holdTargetZ - player.position.z;
+  const distSq = dx * dx + dz * dz;
+
+  // Hedefe ulaştık → dur
+  if (distSq < this.HOLD_MIN_DIST * this.HOLD_MIN_DIST) {
+    return;
+  }
+
+  // Çok küçük titremeleri yut
+  if (distSq < this.HOLD_DEADZONE * this.HOLD_DEADZONE) return;
+
+  this.sendHoldMove(false);
+}
+
+private sendHoldMove(force: boolean): void {
+  const now = performance.now();
+  if (!force && now - this.lastMoveSentAt < this.MOVE_THROTTLE_MS) return;
+  this.lastMoveSentAt = now;
+
+  // Sunucuya MOVE_INPUT gönder (mevcut ağ katmanını kullan)
+  this.network.sendMoveInput(this.holdTargetX, this.holdTargetZ);
+}
+```
+
+## 4. Yardımcı: `isInteractableMesh`
+
+```ts
+private isInteractableMesh(mesh: AbstractMesh): boolean {
+  // Mesh metadata'nda "monster" / "loot" / "npc" gibi etiket varsa true
+  const tag = (mesh.metadata as any)?.tag as string | undefined;
+  return tag === "monster" || tag === "loot" || tag === "npc";
+}
+```
+
+## 5. `main.ts` (ağ katmanı) — throttle güvencesi
+
+`ArenaScene` içinde throttle var ama ağ katmanında da **ikinci bir emniyet** iyi olur:
+
+```ts
+// main.ts içinde NetworkClient sınıfına:
+private lastMoveSentAt = 0;
+private readonly MOVE_MIN_INTERVAL = 50; // ms
+
+public sendMoveInput(tx: number, tz: number): void {
+  const now = performance.now();
+  if (now - this.lastMoveSentAt < this.MOVE_MIN_INTERVAL) return;
+  this.lastMoveSentAt = now;
+
+  if (this.ws?.readyState !== WebSocket.OPEN) return;
+  this.ws.send(JSON.stringify({
+    type: "MOVE_INPUT",
+    tx: Math.round(tx * 100) / 100, // 2 ondalık → paket boyutu küçülür
+    tz: Math.round(tz * 100) / 100,
+  }));
+}
+```
+
+## 6. Bağlama (constructor / init içinde)
+
+```ts
+// ArenaScene içinde, sahne kurulumundan sonra:
+this.setupPointerInput();
+this.scene.onBeforeRenderObservable.add(() => this.updateHoldMove());
+```
+
+---
+
+## Önemli notlar / tasarım kararları
+
+| Konu | Karar | Neden |
+|---|---|---|
+| **Throttle** | 55ms (~18/sn) | 15-20 aralığında, akıcı his + spam yok |
+| **İlk paket** | `force=true` | Basar basmaz gecikme olmasın |
+| **Hedefe yaklaşma** | `HOLD_MIN_DIST=0.15` | Sunucu zaten varınca durur, gereksiz paket yok |
+| **Deadzone** | `0.05` | Fare titremesi paket üretmesin |
+| **Canavar/ganimet** | `isInteractableMesh` | POINTERDOWN'da hold başlamaz, POINTERMOVE'da hedef güncellenmez |
+| **Pencere dışı** | `pointerleave` + `blur` + `visibilitychange` | Sekme değişince karakter sonsuza kadar koşmasın |
+| **Koordinat yuvarlama** | 2 ondalık | Paket boyutu ~%40 küçülür, ağ optimizasyonu |
+
+> **Not:** `this.localPlayer`, `this.network` ve `this.engine` referanslarının senin mevcut sınıf yapına göre isimlendirildiğini varsaydım — kendi property adlarınla eşleştir. `sendMoveInput` imzası da mevcut ağ katmanına göre uyarlanmalı (ör. `{x, z}` objesi yerine ayrı argümanlar kullanıyorsan ona göre).

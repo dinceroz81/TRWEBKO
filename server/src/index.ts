@@ -34,6 +34,12 @@ import {
   upgradeItem,
 } from "./inventory.js";
 import { PlayerStore, createPlayerStoreFromEnv, validateCharacter, validateCredentials } from "./db/storage.js";
+import {
+  PlayerStats,
+  createDefaultStats,
+  distributeStat,
+  calculateStatBonuses,
+} from "./stats.js";
 
 interface ConnectedPlayer {
   inventory: PlayerInventory;
@@ -51,6 +57,7 @@ interface ConnectedPlayer {
   authBusy: boolean;
   authFailures: number;
   progress: Progress;
+  stats: PlayerStats;
 }
 
 const ollama = new OllamaService();
@@ -257,6 +264,7 @@ wss.on("connection", (ws: WebSocket, req) => {
     authBusy: false,
     authFailures: 0,
     progress: createProgress(),
+    stats: createDefaultStats(initialState.charClass),
   };
 
   connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, initialState);
@@ -275,6 +283,15 @@ wss.on("connection", (ws: WebSocket, req) => {
     players: allEntities(),
     ollamaAvailable: ollama.isAvailable,
     ollamaModel: ollama.activeModel,
+  });
+
+  const initBonuses = calculateStatBonuses(connectedPlayer.stats, initialState.charClass);
+  sendPacket(ws, {
+    type: "STAT_UPDATE",
+    stats: {
+      ...connectedPlayer.stats,
+      ...initBonuses,
+    },
   });
 
   pve.onPlayerJoin(connectedPlayer); // seviye/XP ve yerdeki ganimet (WELCOME sonrası)
@@ -437,6 +454,41 @@ wss.on("connection", (ws: WebSocket, req) => {
         case "BUY_ITEM":
         case "SELL_ITEM": {
           pve.handlePacket(playerId, packet);
+          break;
+        }
+
+        case "REQUEST_STATS": {
+          const bonuses = calculateStatBonuses(connectedPlayer.stats, connectedPlayer.state.charClass);
+          sendPacket(ws, {
+            type: "STAT_UPDATE",
+            stats: {
+              ...connectedPlayer.stats,
+              ...bonuses,
+            },
+          });
+          break;
+        }
+
+        case "DISTRIBUTE_STAT": {
+          const res = distributeStat(
+            connectedPlayer.stats,
+            connectedPlayer.state.charClass,
+            packet.stat,
+            packet.amount || 1
+          );
+          const bonuses = calculateStatBonuses(connectedPlayer.stats, connectedPlayer.state.charClass);
+          if (res.success) {
+            connectedPlayer.state.maxHp = 2450 + Math.round(bonuses.maxHpBonus);
+            connectedPlayer.state.maxMp = 1200 + Math.round(bonuses.maxMpBonus);
+          }
+          sendPacket(ws, {
+            type: "STAT_UPDATE",
+            stats: {
+              ...connectedPlayer.stats,
+              ...bonuses,
+            },
+            message: res.message,
+          });
           break;
         }
 

@@ -6,6 +6,7 @@ import { MonsterDeath, MonsterManager } from "./monsters.js";
 import { Progress, applyProgress, grantXp, progressPacket } from "./progression.js";
 import { buyItem, sellItem, shopListPacket } from "./shop.js";
 import { isPveType, parsePvePacket } from "./validate.js";
+import { PlayerStats, onLevelUpStats, calculateStatBonuses } from "./stats.js";
 
 /**
  * M3 - Oynanış döngüsü yapıştırıcısı: yaratıklar + XP/seviye + ganimet + dükkân.
@@ -17,6 +18,7 @@ export interface PvePlayer {
   inventory: PlayerInventory;
   combat: CombatState;
   progress: Progress;
+  stats?: PlayerStats;
 }
 
 export interface PveHost {
@@ -96,7 +98,21 @@ export class Pve {
       const xp = d.def.xp * xpModifier(p.progress.level, d.def.level) * (dmg / total);
       const res = grantXp(p.state, p.combat, p.progress, xp);
       if (res.gained > 0) this.host.send(id, progressPacket(p.progress, res.gained));
-      if (res.levelsGained > 0) this.host.broadcast({ type: "LEVEL_UP", entityId: id, level: p.progress.level });
+      if (res.levelsGained > 0) {
+        this.host.broadcast({ type: "LEVEL_UP", entityId: id, level: p.progress.level });
+        if (p.stats) {
+          onLevelUpStats(p.stats, res.levelsGained);
+          const bonuses = calculateStatBonuses(p.stats, p.state.charClass);
+          this.host.send(id, {
+            type: "STAT_UPDATE",
+            stats: {
+              ...p.stats,
+              ...bonuses,
+            },
+            message: `Tebrikler! Seviye ${p.progress.level} oldun (+${3 * res.levelsGained} Stat, +${2 * res.levelsGained} Skill Puanı)!`,
+          });
+        }
+      }
     }
     this.drop(d, top);
   }

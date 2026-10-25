@@ -1,4 +1,4 @@
-import { CharacterClass, Nation, PlayerPublicState, getLayoutZone } from "@trwebko/shared";
+import { CharacterClass, Nation, PlayerPublicState, PlayerStatsData, getLayoutZone } from "@trwebko/shared";
 
 /**
  * Klasik Knight Online Karakter Durum Penceresi ([U]) & Moradon Görev Günlüğü ([Q]).
@@ -113,6 +113,7 @@ export interface CharacterQuestUiCallbacks {
   onToggleInventory?: () => void;
   onToggleWorldMap?: () => void;
   onQuestCompleteSound?: () => void;
+  onDistributeStat?: (stat: "STR" | "HP" | "DEX" | "INT" | "MP", amount: number) => void;
 }
 
 const CHAR_QUEST_STYLE = `
@@ -209,6 +210,43 @@ const CHAR_QUEST_STYLE = `
 }
 .cq-stat-box strong {
   color: #ffd97d;
+}
+.cq-stat-points-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(30, 22, 12, 0.9);
+  border: 1px solid #c9a35e;
+  border-radius: 3px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: #ffd97d;
+  font-weight: 700;
+}
+.cq-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cq-stat-plus-btn {
+  background: linear-gradient(180deg, #ffd700 0%, #b8860b 100%);
+  border: 1px solid #ffe89e;
+  color: #1a0f00;
+  font-size: 11px;
+  font-weight: 900;
+  width: 17px;
+  height: 17px;
+  line-height: 15px;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(255, 215, 0, 0.6);
+  padding: 0;
+  text-align: center;
+}
+.cq-stat-plus-btn:hover {
+  filter: brightness(1.25);
+  transform: scale(1.1);
 }
 .cq-quest-list {
   display: flex;
@@ -507,6 +545,15 @@ export class CharacterQuestUi {
     this.modal.classList.remove("open");
   }
 
+  private latestStats: PlayerStatsData | null = null;
+
+  public setStats(stats: PlayerStatsData): void {
+    this.latestStats = stats;
+    if (this.modal.classList.contains("open") && this.activeTab === "CHAR" && this.latestSelf) {
+      this.renderChar(this.latestSelf);
+    }
+  }
+
   public updateSelf(self: PlayerPublicState): void {
     this.latestSelf = self;
     if (this.modal.classList.contains("open") && this.activeTab === "CHAR") {
@@ -524,31 +571,82 @@ export class CharacterQuestUi {
     const grade = self.weaponGrade ?? 1;
     const glow = self.weaponGlow ?? "NONE";
     const baseAp = isRogue ? 215 : 245;
-    const totalAp = baseAp + grade * 22;
-    const totalAc = (isRogue ? 310 : 420) + grade * 12;
+    const statAp = this.latestStats ? Math.round(this.latestStats.apBonus) : 0;
+    const statAc = this.latestStats ? Math.round(this.latestStats.defBonus) : 0;
+    const totalAp = baseAp + grade * 22 + statAp;
+    const totalAc = (isRogue ? 310 : 420) + grade * 12 + statAc;
     const zone = getLayoutZone(self.position.x, self.position.z);
+
+    const s = this.latestStats ?? {
+      str: isRogue ? 50 : 60,
+      hp: 55,
+      dex: isRogue ? 60 : 50,
+      int: 50,
+      mp: 50,
+      statPoints: 0,
+      skillPoints: 0,
+      apBonus: 0,
+      defBonus: 0,
+      maxHpBonus: 0,
+      maxMpBonus: 0,
+    };
+
+    const hasPoints = s.statPoints > 0;
+    const plusBtn = (statKey: "STR" | "HP" | "DEX" | "INT" | "MP") =>
+      hasPoints ? `<button class="cq-stat-plus-btn" data-stat="${statKey}" title="${statKey} +1 Ver">+</button>` : "";
 
     this.charPane.innerHTML = `
       <div class="cq-hero">
         <img class="cq-portrait" src="${portrait}" alt="${classTitle}" />
         <div>
           <div style="font-size:14px;font-weight:700;color:#ffd97d;">${self.name}</div>
-          <div style="font-size:11px;color:#d6b87c;">${classTitle}</div>
+          <div style="font-size:11px;color:#d6b87c;">${classTitle} • Sv. ${self.level ?? 1}</div>
           <div style="font-size:11px;color:#8fd16a;">Ulus: ${nationTitle}</div>
           <div style="font-size:10px;color:#bfb293;">Bölge: ${zone.name} (${Math.round(self.position.x)}, ${Math.round(self.position.z)})</div>
         </div>
+      </div>
+      <div class="cq-stat-points-bar">
+        <span>Kullanılabilir Stat Puanı:</span>
+        <span style="color:${hasPoints ? '#ffd700' : '#888'};font-size:13px;font-weight:800;">${s.statPoints} Puan</span>
       </div>
       <div class="cq-stats-grid">
         <div class="cq-stat-box"><span>Saldırı Gücü (AP)</span><strong>${totalAp}</strong></div>
         <div class="cq-stat-box"><span>Savunma (AC)</span><strong>${totalAc}</strong></div>
         <div class="cq-stat-box"><span>HP</span><strong>${self.hp} / ${self.maxHp}</strong></div>
         <div class="cq-stat-box"><span>MP</span><strong>${self.mp} / ${self.maxMp}</strong></div>
-        <div class="cq-stat-box"><span>STR (Güç)</span><strong>${isRogue ? "90 (+15)" : "160 (+35)"}</strong></div>
-        <div class="cq-stat-box"><span>DEX (Çeviklik)</span><strong>${isRogue ? "165 (+40)" : "85 (+10)"}</strong></div>
+        <div class="cq-stat-box">
+          <span>STR (Güç)</span>
+          <div class="cq-stat-row"><strong>${s.str}</strong>${plusBtn("STR")}</div>
+        </div>
+        <div class="cq-stat-box">
+          <span>HP (Sağlık)</span>
+          <div class="cq-stat-row"><strong>${s.hp}</strong>${plusBtn("HP")}</div>
+        </div>
+        <div class="cq-stat-box">
+          <span>DEX (Çeviklik)</span>
+          <div class="cq-stat-row"><strong>${s.dex}</strong>${plusBtn("DEX")}</div>
+        </div>
+        <div class="cq-stat-box">
+          <span>INT (Zeka)</span>
+          <div class="cq-stat-row"><strong>${s.int}</strong>${plusBtn("INT")}</div>
+        </div>
+        <div class="cq-stat-box">
+          <span>MP (Büyü Gücü)</span>
+          <div class="cq-stat-row"><strong>${s.mp}</strong>${plusBtn("MP")}</div>
+        </div>
         <div class="cq-stat-box"><span>Silah Seviyesi</span><strong>+${grade} (${glow})</strong></div>
-        <div class="cq-stat-box"><span>Element Direnci</span><strong>Flame 45 / Buz 40</strong></div>
       </div>
     `;
+
+    // [+] butonlarına tıklama olaylarını bağla
+    this.charPane.querySelectorAll<HTMLButtonElement>(".cq-stat-plus-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stat = btn.getAttribute("data-stat") as "STR" | "HP" | "DEX" | "INT" | "MP" | null;
+        if (stat) {
+          this.callbacks.onDistributeStat?.(stat, 1);
+        }
+      });
+    });
   }
 
   private renderQuests(): void {

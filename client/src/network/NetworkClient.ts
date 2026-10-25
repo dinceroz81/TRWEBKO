@@ -135,6 +135,14 @@ export class NetworkClient {
     });
   }
 
+  public sendRequestStats(): void {
+    this.send({ type: "REQUEST_STATS" });
+  }
+
+  public sendDistributeStat(stat: "STR" | "HP" | "DEX" | "INT" | "MP", amount = 1): void {
+    this.send({ type: "DISTRIBUTE_STAT", stat, amount });
+  }
+
   private startPingLoop(): void {
     this.stopPingLoop();
     this.send({ type: "PING", clientTime: Date.now() });

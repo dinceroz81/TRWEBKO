@@ -185,11 +185,14 @@ export type ClientPacket =
       npcName: string;
       message: string;
     }
-  // M3: ganimet ve dükkân. Sunucu mesafe, sahiplik, Noah ve envanteri kendisi doğrular.
   | { type: "PICKUP_LOOT"; lootId: string }
   | { type: "NPC_SHOP_LIST"; npcId: string }
   | { type: "BUY_ITEM"; npcId: string; itemNum: number; qty: number }
-  | { type: "SELL_ITEM"; npcId: string; itemNum: number; qty: number };
+  | { type: "SELL_ITEM"; npcId: string; itemNum: number; qty: number }
+  // M3.5: Stat ve Yetenek Puanı Dağıtımı
+  | { type: "REQUEST_STATS" }
+  | { type: "DISTRIBUTE_STAT"; stat: "STR" | "HP" | "DEX" | "INT" | "MP"; amount: number };
+
 
 // =========================================================
 // SUNUCU -> İSTEMCİ PAKETLERİ (Yetkili Durum Güncellemeleri)
@@ -300,7 +303,26 @@ export type ServerPacket =
   | { type: "LOOT_STATE"; loot: LootView[] }
   | { type: "LOOT_RESULT"; success: boolean; message: string }
   | { type: "SHOP_LIST"; npcId: string; name: string; sellRatePct: number; items: ShopItemView[] }
-  | { type: "SHOP_RESULT"; op: "BUY" | "SELL"; success: boolean; message: string };
+  | { type: "SHOP_RESULT"; op: "BUY" | "SELL"; success: boolean; message: string }
+  | {
+      type: "STAT_UPDATE";
+      stats: PlayerStatsData;
+      message?: string;
+    };
+
+export interface PlayerStatsData {
+  str: number;
+  hp: number;
+  dex: number;
+  int: number;
+  mp: number;
+  statPoints: number;
+  skillPoints: number;
+  apBonus: number;
+  defBonus: number;
+  maxHpBonus: number;
+  maxMpBonus: number;
+}
 
 export * from "./world";
 export * from "./worldLayout";

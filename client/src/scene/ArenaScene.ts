@@ -56,8 +56,17 @@ export class ArenaScene {
   private weaponGlowKey = new Map<string, string>();
   private lootChests = new Map<string, { root: TransformNode; box: Mesh; lid: Mesh; lightRing: Mesh }>();
 
+  // --- Hold-to-Move (Sol Tık Basılı Tutarak Sürekli Hareket) & Çift Tık Hedef Saldırı ---
+  private isHoldingLeft: boolean = false;
+  private holdTargetX: number = 0;
+  private holdTargetZ: number = 0;
+  private lastHoldMoveSentAt: number = 0;
+  private lastClickedEntityId: string | null = null;
+  private lastEntityClickTime: number = 0;
+
   public onGroundClick?: (x: number, z: number) => void;
   public onEntityClick?: (targetId: string) => void;
+  public onEntityDoubleClick?: (targetId: string) => void;
   public onLootClick?: (lootId: string) => void;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
@@ -124,6 +133,15 @@ export class ArenaScene {
       for (const chest of this.lootChests.values()) {
         chest.lightRing.rotation.y += dt * 1.8;
       }
+
+      // Sol tık basılı tutularak sürekli kayma (Hold-to-move): ~18 pkt/sn (55ms)
+      if (this.isHoldingLeft) {
+        const now = performance.now();
+        if (now - this.lastHoldMoveSentAt >= 55) {
+          this.lastHoldMoveSentAt = now;
+          this.onGroundClick?.(this.holdTargetX, this.holdTargetZ);
+        }
+      }
     });
 
     this.engine.runRenderLoop(() => {
@@ -156,6 +174,8 @@ export class ArenaScene {
   }
 
   private setupPointerInput(): void {
+    const canvas = this.canvas;
+
     this.scene.onPointerObservable.add((pointerInfo) => {
       if (pointerInfo.type === PointerEventTypes.POINTERDOWN) {
         const evt = pointerInfo.event as PointerEvent;
@@ -167,6 +187,7 @@ export class ArenaScene {
             (mesh) => mesh.name.startsWith("loot_")
           );
           if (lootPick?.hit && lootPick.pickedMesh) {
+            this.isHoldingLeft = false;
             const raw = lootPick.pickedMesh.name;
             const match = raw.match(/^loot_(?:box|lid|ring)_(.+)$/);
             if (match && match[1]) {
@@ -182,14 +203,24 @@ export class ArenaScene {
             (mesh) => mesh.name.startsWith("body_")
           );
           if (entityPick?.hit && entityPick.pickedMesh) {
+            this.isHoldingLeft = false;
             const targetId = entityPick.pickedMesh.name.replace("body_", "");
             if (targetId && targetId !== this.selfPlayerId) {
-              this.onEntityClick?.(targetId);
+              const now = performance.now();
+              const isDoubleClick =
+                targetId === this.lastClickedEntityId && now - this.lastEntityClickTime < 380;
+              this.lastClickedEntityId = targetId;
+              this.lastEntityClickTime = now;
+              if (isDoubleClick) {
+                this.onEntityDoubleClick?.(targetId);
+              } else {
+                this.onEntityClick?.(targetId);
+              }
               return;
             }
           }
 
-          // 3. Zemine tıklama (Hareket)
+          // 3. Zemine tıklama (Hareket ve Basılı Tutarak Kayma)
           const pick = this.scene.pick(
             this.scene.pointerX,
             this.scene.pointerY,
@@ -198,12 +229,55 @@ export class ArenaScene {
           if (pick?.hit && pick.pickedPoint) {
             const tx = pick.pickedPoint.x;
             const tz = pick.pickedPoint.z;
+            this.isHoldingLeft = true;
+            this.holdTargetX = tx;
+            this.holdTargetZ = tz;
             this.moveMarker.position.set(tx, getWorldHeight(tx, tz) + 0.06, tz);
             this.moveMarker.isVisible = true;
+            this.lastHoldMoveSentAt = performance.now();
             this.onGroundClick?.(tx, tz);
           }
         }
+      } else if (pointerInfo.type === PointerEventTypes.POINTERMOVE) {
+        if (this.isHoldingLeft) {
+          const pick = this.scene.pick(
+            this.scene.pointerX,
+            this.scene.pointerY,
+            (mesh) => mesh.name === "arenaGround"
+          );
+          if (pick?.hit && pick.pickedPoint) {
+            this.holdTargetX = pick.pickedPoint.x;
+            this.holdTargetZ = pick.pickedPoint.z;
+            this.moveMarker.position.set(
+              this.holdTargetX,
+              getWorldHeight(this.holdTargetX, this.holdTargetZ) + 0.06,
+              this.holdTargetZ
+            );
+            this.moveMarker.isVisible = true;
+            const now = performance.now();
+            if (now - this.lastHoldMoveSentAt >= 55) {
+              this.lastHoldMoveSentAt = now;
+              this.onGroundClick?.(this.holdTargetX, this.holdTargetZ);
+            }
+          }
+        }
+      } else if (pointerInfo.type === PointerEventTypes.POINTERUP) {
+        const evt = pointerInfo.event as PointerEvent;
+        if (evt.button === 0) {
+          this.isHoldingLeft = false;
+        }
       }
+    });
+
+    // Pencere dışına çıkıldığında veya blur olunca hold-to-move durdur
+    const stopHold = () => {
+      this.isHoldingLeft = false;
+    };
+    canvas.addEventListener("pointerleave", stopHold);
+    canvas.addEventListener("pointercancel", stopHold);
+    window.addEventListener("blur", stopHold);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopHold();
     });
   }
 

@@ -133,6 +133,7 @@ const charQuestUi = new CharacterQuestUi({
   onToggleInventory: () => inventoryUi.toggle(),
   onToggleWorldMap: () => worldMapUi.toggle(),
   onQuestCompleteSound: () => sfx.playLevelUp(),
+  onDistributeStat: (stat, amount) => net.sendDistributeStat(stat, amount),
 });
 
 // M3: ganimet ve dükkân (yalnızca niyet gönderir; sonuçlar sunucudan gelir)
@@ -152,14 +153,37 @@ const DENY_TEXT: Record<string, string> = {
   NO_STOCK: "Stokta yeterli pot yok!",
 };
 
+// Otomatik 'R' Temel Saldırı Durumu (Düşmana Çift Tıklandığında Başlar)
+let autoAttackTargetId: string | null = null;
+let lastAutoAttackAt = 0;
+
+function stopAutoAttack(reason?: string): void {
+  if (autoAttackTargetId) {
+    autoAttackTargetId = null;
+    if (reason) appendChat(`[Oto-Atak]: ${reason}`, "chat-sys");
+  }
+}
+
 // Zemine Sol Tıklandığında Sunucuya Girdi Gönder (Zero Client Trust)
 arena.onGroundClick = (x, z) => {
+  stopAutoAttack("Yere tıklandı, otomatik saldırı iptal.");
   net.sendMoveInput(x, z);
 };
 
-// Doğrudan Karakter/Bot Üzerine Sol Tıklandığında Hedef Seç
+// Doğrudan Karakter/Bot Üzerine Tek Tıklandığında Hedef Seç
 arena.onEntityClick = (targetId) => {
   net.sendSelectTarget("DIRECT", targetId);
+};
+
+// Doğrudan Düşmana Çift Tıklandığında Hedef Seç ve Karakter Ölene Kadar Otomatik 'R' Başlat
+arena.onEntityDoubleClick = (targetId) => {
+  net.sendSelectTarget("DIRECT", targetId);
+  const target = latestWorldPlayers.find((p) => p.id === targetId);
+  if (target && !target.dead && target.hp > 0) {
+    autoAttackTargetId = targetId;
+    appendChat(`[Oto-Atak]: ${target.name} hedefine kilitlenildi! Otomatik 'R' saldırısı devrede.`, "chat-npc");
+    net.sendUseSkill(0);
+  }
 };
 
 // 3D Ganimet Sandığına Tıklandığında Topla (Zero Client Trust)
@@ -202,12 +226,14 @@ window.addEventListener("keydown", (e) => {
   } else if (k === "m" && !e.repeat && !e.ctrlKey && !e.metaKey) {
     worldMapUi.toggle();
   } else if (k === "escape") {
+    stopAutoAttack("Hedef ve otomatik saldırı iptal edildi.");
     if (worldMapUi.isOpen()) {
       worldMapUi.hide();
     } else {
       net.sendSelectTarget("CLEAR");
     }
   } else if ("wasd".includes(k) && k.length === 1) {
+    stopAutoAttack();
     heldKeys.add(k);
     arena.hideMoveMarker();
     pushMoveDir();
@@ -225,6 +251,37 @@ window.addEventListener("blur", () => {
 window.setInterval(() => {
   if (heldKeys.size > 0) pushMoveDir();
 }, 100);
+
+// Otomatik 'R' Takip ve Saldırı Döngüsü (~150ms)
+window.setInterval(() => {
+  if (!autoAttackTargetId) return;
+
+  const target = latestWorldPlayers.find((p) => p.id === autoAttackTargetId);
+  const me = latestWorldPlayers.find((p) => p.id === net.playerId);
+
+  if (!target || target.dead || target.hp <= 0 || !me || me.dead) {
+    stopAutoAttack("Hedef öldü veya menzilden çıktı.");
+    return;
+  }
+
+  const dx = target.position.x - me.position.x;
+  const dz = target.position.z - me.position.z;
+  const dist = Math.hypot(dx, dz);
+
+  // Menzil dışındaysa hedefe yaklaş
+  if (dist > 3.0) {
+    net.sendMoveInput(target.position.x, target.position.z);
+  }
+
+  // Saldırı menzilindeyse 'R' (Temel Saldırı) vur
+  if (dist <= 3.8) {
+    const now = performance.now();
+    if (now - lastAutoAttackAt >= 680) {
+      lastAutoAttackAt = now;
+      net.sendUseSkill(0);
+    }
+  }
+}, 150);
 
 // Sunucudan Gelen Paketleri Dinle
 net.onPacket((packet) => {
@@ -265,6 +322,9 @@ net.onPacket((packet) => {
 
     case "TARGET_UPDATE": {
       currentTargetId = packet.targetId;
+      if (!packet.targetId) {
+        stopAutoAttack();
+      }
       arena.setTarget(packet.targetId);
       minimap.render(net.playerId, currentTargetId, latestWorldPlayers);
       if (packet.targetId) sfx.playTargetLock();
@@ -299,6 +359,14 @@ net.onPacket((packet) => {
       if (packet.entityId === net.playerId) {
         sfx.playLevelUp();
         appendChat(`[Seviye]: TEBRİKLER! Seviye ${packet.level} oldun!`, "chat-npc");
+      }
+      break;
+    }
+
+    case "STAT_UPDATE": {
+      charQuestUi.setStats(packet.stats);
+      if (packet.message) {
+        appendChat(`[Stat]: ${packet.message}`, "chat-npc");
       }
       break;
     }
@@ -392,6 +460,9 @@ net.onPacket((packet) => {
     }
 
     case "ENTITY_DIED": {
+      if (autoAttackTargetId === packet.entityId) {
+        stopAutoAttack("Hedef öldürüldü!");
+      }
       VfxManager.current?.playDeath(packet.entityId);
       arena.setEntityDead(packet.entityId, true);
       const victim = latestWorldPlayers.find((p) => p.id === packet.entityId);
