@@ -153,6 +153,7 @@ CREATE TABLE IF NOT EXISTS accounts (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+-- Mevcut kurulumlar için: ALTER TABLE player_inventory ADD COLUMN hp_pots INT NULL, ADD COLUMN mp_pots INT NULL, ADD COLUMN minor_pots INT NULL;
 CREATE TABLE IF NOT EXISTS player_inventory (
   username_key VARCHAR(16) PRIMARY KEY,
   items JSON NOT NULL COMMENT 'Sahip olunan silah numaraları',
@@ -160,6 +161,9 @@ CREATE TABLE IF NOT EXISTS player_inventory (
   bus_count INT NOT NULL DEFAULT 0,
   trina_count INT NOT NULL DEFAULT 0,
   equipped_num INT NULL,
+  hp_pots INT NULL COMMENT 'HP Pot stoğu (NULL = başlangıç stoğu)',
+  mp_pots INT NULL,
+  minor_pots INT NULL,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_inv_account FOREIGN KEY (username_key) REFERENCES accounts(username_key) ON DELETE CASCADE
 ) ENGINE=InnoDB;

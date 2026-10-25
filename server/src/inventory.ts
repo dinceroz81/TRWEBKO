@@ -21,6 +21,39 @@ export interface PlayerInventory {
   busCount: number;
   trinaCount: number;
   equippedNum: number | null;
+  // O3: sarf stoğu; pot kullanımında sunucuda düşer, 0 ise skill reddedilir
+  hpPots: number;
+  mpPots: number;
+  minorPots: number;
+}
+
+export const START_POTIONS = { hpPots: 100, mpPots: 100, minorPots: 50 } as const;
+const MAX_POTS = 9999;
+
+/** skillId -> stok alanı (yalnızca sarf skill'leri). */
+const POTION_FIELD = { 5: "hpPots", 6: "mpPots", 7: "minorPots" } as const;
+
+export function isPotionSkill(skillId: number): boolean {
+  return Object.hasOwn(POTION_FIELD, skillId);
+}
+
+/** Pot stoğundan 1 adet düşer. Stok yoksa (ya da pot olmayan skill) false döner ve hiçbir şeyi değiştirmez. */
+export function takePotion(inv: PlayerInventory, skillId: number): boolean {
+  if (!isPotionSkill(skillId)) return true;
+  const field = POTION_FIELD[skillId as 5 | 6 | 7];
+  if (inv[field] < 1) return false;
+  inv[field] -= 1;
+  return true;
+}
+
+/** Kayıttan gelen (eski ya da bozuk) envanterde eksik pot alanlarını güvenli değerlerle tamamlar. */
+export function normalizeInventory(inv: PlayerInventory): PlayerInventory {
+  const fix = (v: unknown, def: number) =>
+    typeof v === "number" && Number.isInteger(v) && v >= 0 ? Math.min(v, MAX_POTS) : def;
+  inv.hpPots = fix(inv.hpPots, START_POTIONS.hpPots);
+  inv.mpPots = fix(inv.mpPots, START_POTIONS.mpPots);
+  inv.minorPots = fix(inv.minorPots, START_POTIONS.minorPots);
+  return inv;
 }
 
 export function createInventory(charClass: CharacterClass): PlayerInventory {
@@ -28,7 +61,7 @@ export function createInventory(charClass: CharacterClass): PlayerInventory {
     charClass === CharacterClass.ROGUE
       ? [111150004, 168210003] // Mirage Dagger +4, Iron Bow +3
       : [156210005, 156210003]; // Raptor +5, Raptor +3
-  return { items, gold: START_GOLD, busCount: 10, trinaCount: 3, equippedNum: items[0] };
+  return { items, gold: START_GOLD, busCount: 10, trinaCount: 3, equippedNum: items[0], ...START_POTIONS };
 }
 
 export function inventoryPacket(inv: PlayerInventory): ServerPacket {
@@ -46,7 +79,16 @@ export function inventoryPacket(inv: PlayerInventory): ServerPacket {
       equipped: inv.equippedNum === num,
     });
   }
-  return { type: "INVENTORY", items: entries, gold: inv.gold, busCount: inv.busCount, trinaCount: inv.trinaCount };
+  return {
+    type: "INVENTORY",
+    items: entries,
+    gold: inv.gold,
+    busCount: inv.busCount,
+    trinaCount: inv.trinaCount,
+    hpPotCount: inv.hpPots,
+    mpPotCount: inv.mpPots,
+    minorCount: inv.minorPots,
+  };
 }
 
 /** Kuşanılan silahı herkese görünen duruma ve savaş hasarına yansıtır. */

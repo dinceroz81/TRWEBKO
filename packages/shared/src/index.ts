@@ -16,6 +16,19 @@ export const GAME_CONFIG = {
   MAX_INPUT_PER_SEC: 30, // Oyuncu başına saniyede kabul edilen en çok girdi paketi
 } as const;
 
+export enum Nation {
+  MONSTER = 0, // PvE yaratıkları: her iki ulusa da düşman
+  KARUS = 1,
+  EL_MORAD = 2,
+}
+
+export enum CharacterClass {
+  WARRIOR = 101,
+  ROGUE = 102,
+  MAGE = 103,
+  PRIEST = 104,
+}
+
 // =========================================================
 // FAZ 3 - SAVAŞ TABLOSU (Sunucu doğrular; istemci yalnızca UI/ikon için okur)
 // =========================================================
@@ -32,18 +45,22 @@ export interface SkillDef {
   animMs: number; // Animasyon kilidi (başka aksiyon başlatamazsın)
   cancelAtMs: number; // Bu süreden sonra R (temel saldırı) animasyonu keser
   range: number;
+  classes: readonly CharacterClass[]; // Skill'i kullanabilen sınıflar (sunucu useSkill içinde zorlar)
 }
+
+const ALL_CLASSES = [CharacterClass.WARRIOR, CharacterClass.ROGUE, CharacterClass.MAGE, CharacterClass.PRIEST] as const;
+const ROGUE_ONLY = [CharacterClass.ROGUE] as const;
 
 export const BASIC_ATTACK_ID = 0;
 
 export const SKILLS: Record<number, SkillDef> = {
-  0: { id: 0, name: "Temel Saldırı", key: "R", kind: "ATTACK", damageMult: 1.0, mpCost: 0, cooldownMs: 700, animMs: 700, cancelAtMs: 700, range: 4 },
-  1: { id: 1, name: "Hızlı Vuruş", key: "1", kind: "ATTACK", damageMult: 1.8, mpCost: 40, cooldownMs: 1500, animMs: 800, cancelAtMs: 350, range: 4 },
-  2: { id: 2, name: "Ağır Darbe", key: "2", kind: "ATTACK", damageMult: 2.8, mpCost: 90, cooldownMs: 3000, animMs: 1100, cancelAtMs: 500, range: 4 },
-  3: { id: 3, name: "Ok Yağmuru", key: "3", kind: "ATTACK", damageMult: 1.5, mpCost: 70, cooldownMs: 2500, animMs: 900, cancelAtMs: 400, range: 15 },
-  5: { id: 5, name: "HP Pot", key: "5", kind: "HEAL_HP", damageMult: 600, mpCost: 0, cooldownMs: 1000, animMs: 150, cancelAtMs: 0, range: 0 },
-  6: { id: 6, name: "MP Pot", key: "6", kind: "HEAL_MP", damageMult: 400, mpCost: 0, cooldownMs: 1000, animMs: 150, cancelAtMs: 0, range: 0 },
-  7: { id: 7, name: "Minor Şifa", key: "7", kind: "HEAL_HP", damageMult: 350, mpCost: 80, cooldownMs: 1500, animMs: 300, cancelAtMs: 0, range: 0 },
+  0: { id: 0, name: "Temel Saldırı", key: "R", kind: "ATTACK", damageMult: 1.0, mpCost: 0, cooldownMs: 700, animMs: 700, cancelAtMs: 700, range: 4, classes: ALL_CLASSES },
+  1: { id: 1, name: "Hızlı Vuruş", key: "1", kind: "ATTACK", damageMult: 1.8, mpCost: 40, cooldownMs: 1500, animMs: 800, cancelAtMs: 350, range: 4, classes: ALL_CLASSES },
+  2: { id: 2, name: "Ağır Darbe", key: "2", kind: "ATTACK", damageMult: 2.8, mpCost: 90, cooldownMs: 3000, animMs: 1100, cancelAtMs: 500, range: 4, classes: ALL_CLASSES },
+  3: { id: 3, name: "Ok Yağmuru", key: "3", kind: "ATTACK", damageMult: 1.5, mpCost: 70, cooldownMs: 2500, animMs: 900, cancelAtMs: 400, range: 15, classes: ROGUE_ONLY },
+  5: { id: 5, name: "HP Pot", key: "5", kind: "HEAL_HP", damageMult: 600, mpCost: 0, cooldownMs: 1000, animMs: 150, cancelAtMs: 0, range: 0, classes: ALL_CLASSES },
+  6: { id: 6, name: "MP Pot", key: "6", kind: "HEAL_MP", damageMult: 400, mpCost: 0, cooldownMs: 1000, animMs: 150, cancelAtMs: 0, range: 0, classes: ALL_CLASSES },
+  7: { id: 7, name: "Minor Şifa", key: "7", kind: "HEAL_HP", damageMult: 350, mpCost: 80, cooldownMs: 1500, animMs: 300, cancelAtMs: 0, range: 0, classes: ALL_CLASSES },
 };
 
 export const COMBAT_CONFIG = {
@@ -69,19 +86,6 @@ export interface InventoryEntry {
   upgradeGrade: number;
   glowType: GlowType;
   equipped: boolean;
-}
-
-export enum Nation {
-  MONSTER = 0, // PvE yaratıkları: her iki ulusa da düşman
-  KARUS = 1,
-  EL_MORAD = 2,
-}
-
-export enum CharacterClass {
-  WARRIOR = 101,
-  ROGUE = 102,
-  MAGE = 103,
-  PRIEST = 104,
 }
 
 export interface Vector3Data {
@@ -232,6 +236,10 @@ export type ServerPacket =
       gold: number;
       busCount: number;
       trinaCount: number;
+      // O3: pot stoğu (HP Pot / MP Pot / Minor Şifa); kullanımda sunucuda düşer
+      hpPotCount: number;
+      mpPotCount: number;
+      minorCount: number;
     }
   | {
       type: "ANVIL_RESULT";
@@ -251,7 +259,7 @@ export type ServerPacket =
   | {
       type: "ACTION_DENIED";
       skillId: number;
-      reason: "COOLDOWN" | "BUSY" | "NO_MP" | "NO_TARGET" | "OUT_OF_RANGE" | "DEAD" | "INVALID";
+      reason: "COOLDOWN" | "BUSY" | "NO_MP" | "NO_TARGET" | "OUT_OF_RANGE" | "DEAD" | "INVALID" | "NOT_ALLOWED" | "NO_STOCK";
     }
   | {
       type: "DAMAGE";
