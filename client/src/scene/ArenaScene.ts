@@ -18,10 +18,11 @@ import {
   Vector3,
 } from "@babylonjs/core";
 import "@babylonjs/loaders/glTF";
-import { Nation, PlayerPublicState, getWorldHeight } from "@trwebko/shared";
+import { Nation, PlayerPublicState } from "@trwebko/shared";
 import { AnimatedEntityController } from "../entities/AnimatedEntityController";
 import { ArticulatedJoints, CharacterRigBuilder } from "./CharacterRig";
-import { MoradonWorld } from "./MoradonWorld";
+import { groundHeight as getWorldHeight } from "../world/heightFallback";
+import { buildWorld } from "../world/world";
 import { VfxManager } from "./VfxManager";
 
 interface PlayerVisual {
@@ -126,9 +127,8 @@ export class ArenaScene {
     pipeline.bloomKernel = 32;
     pipeline.imageProcessingEnabled = false;
 
-    // Birleştirilmiş Moradon Haritası, İskelet/AI Karakter Yükleyici ve Canlı Partikül Motoru
-    const world = new MoradonWorld(this.scene, this.shadowGenerator, this.glowLayer);
-    world.build();
+    // KO ölçekli dünya (client/src/world): arazi, şehir, dış dünya, göl, dağlar, sis
+    buildWorld(this.scene, this.shadowGenerator, this.glowLayer);
 
     this.rigBuilder = new CharacterRigBuilder(this.scene, this.shadowGenerator);
     this.vfx = new VfxManager(this.scene);

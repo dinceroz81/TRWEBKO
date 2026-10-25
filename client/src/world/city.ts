@@ -1,344 +1,312 @@
 import {
   Color3,
-  Matrix,
+  DynamicTexture,
   Mesh,
   MeshBuilder,
-  Quaternion,
   Scene,
   StandardMaterial,
-  TransformNode,
-  Vector3,
-  VertexBuffer,
+  Texture,
   VertexData,
 } from "@babylonjs/core";
 import {
-  WORLD,
-  WORLD_BUILDINGS,
-  WORLD_GATES,
-  WorldBuilding,
-  getWorldHeight,
-  worldFbm,
-  worldRng,
-  worldRoadWeight,
+  LAYOUT,
+  LAYOUT_ARENA,
+  LAYOUT_BUILDINGS,
+  LAYOUT_GATES,
+  LAYOUT_TOWERS,
+  LAYOUT_WALLS,
+  LayoutBuilding,
+  Rect,
 } from "@trwebko/shared";
+import { CullManager } from "./cull";
+import { groundHeight } from "./heightFallback";
+import { BatchStats, Placement, Template, createBatches, getTemplate, mergeColored } from "./models";
 
-function mat(scene: Scene, name: string, color: Color3, emissive?: Color3, fill = false): StandardMaterial {
-  const m = new StandardMaterial(name, scene);
-  m.diffuseColor = color;
-  m.specularColor = new Color3(0.04, 0.04, 0.04);
-  if (emissive) m.emissiveColor = emissive;
-  else if (fill) m.emissiveColor = color.scale(0.18); // meşale ışıklarından hariç tutulan taşlara ortam aydınlığı
-  return m;
-}
+/** Modelin dünyadaki hedef yüksekliği (m). Ayak izi (w,d) worldLayout verisinden gelir. */
+const MODEL_HEIGHT: Record<string, number> = {
+  bld_house: 11,
+  bld_inn: 15,
+  bld_blacksmith: 11,
+  bld_temple: 24,
+  bld_tower: 24,
+  bld_gate: 19,
+  prop_stall: 4.6,
+  prop_fountain: 6,
+  prop_lantern: 4.6,
+  prop_banner: 6.5,
+  prop_well: 3.2,
+};
 
-function tint(mesh: Mesh, c: Color3): Mesh {
-  const count = mesh.getTotalVertices();
-  const col = new Float32Array(count * 4);
-  for (let i = 0; i < count; i++) {
-    col[i * 4] = c.r;
-    col[i * 4 + 1] = c.g;
-    col[i * 4 + 2] = c.b;
-    col[i * 4 + 3] = 1;
+function brickTexture(scene: Scene): DynamicTexture {
+  const size = 256;
+  const tex = new DynamicTexture("cityBrickTex", size, scene, true);
+  const ctx = tex.getContext() as CanvasRenderingContext2D;
+  ctx.fillStyle = "#b99d76";
+  ctx.fillRect(0, 0, size, size);
+  const rows = 8;
+  const rh = size / rows;
+  for (let r = 0; r < rows; r++) {
+    const off = (r % 2) * 32;
+    for (let c = -1; c < 5; c++) {
+      const w = 64;
+      const shade = 0.86 + (((r * 7 + c * 13) % 5) / 5) * 0.22;
+      ctx.fillStyle = `rgb(${Math.round(190 * shade)},${Math.round(160 * shade)},${Math.round(120 * shade)})`;
+      ctx.fillRect(c * w + off + 1.5, r * rh + 1.5, w - 3, rh - 3);
+    }
   }
-  mesh.setVerticesData(VertexBuffer.ColorKind, col);
-  return mesh;
+  tex.update();
+  tex.wrapU = Texture.WRAP_ADDRESSMODE;
+  tex.wrapV = Texture.WRAP_ADDRESSMODE;
+  tex.anisotropicFilteringLevel = 8;
+  return tex;
 }
 
-/** Çatılı (beşik) çatı: taban ±w/2, ±d/2 (+çıkıntı), sırt x ekseni boyunca. */
-function createGableRoof(name: string, w: number, d: number, h: number, scene: Scene): Mesh {
-  const hw = w / 2 + 0.5;
-  const hd = d / 2 + 0.5;
-  const P = (x: number, y: number, z: number) => [x, y, z];
-  const quads: number[][][] = [
-    [P(-hw, 0, -hd), P(-hw, h, 0), P(hw, h, 0), P(hw, 0, -hd)], // arka yamaç
-    [P(hw, 0, hd), P(hw, h, 0), P(-hw, h, 0), P(-hw, 0, hd)], // ön yamaç
+interface GeomBuf {
+  p: number[];
+  n: number[];
+  uv: number[];
+  i: number[];
+}
+
+/** Eksene hizalı kutuyu ekler; uv dünya metresi / tile (tek dokulu tiling). */
+function addBox(g: GeomBuf, minX: number, maxX: number, y0: number, y1: number, minZ: number, maxZ: number, tile = 8): void {
+  const faces: Array<{ n: [number, number, number]; v: number[][]; uv: (p: number[]) => [number, number] }> = [
+    { n: [0, 0, 1], v: [[minX, y0, maxZ], [maxX, y0, maxZ], [maxX, y1, maxZ], [minX, y1, maxZ]], uv: (p) => [p[0] / tile, p[1] / tile] },
+    { n: [0, 0, -1], v: [[maxX, y0, minZ], [minX, y0, minZ], [minX, y1, minZ], [maxX, y1, minZ]], uv: (p) => [p[0] / tile, p[1] / tile] },
+    { n: [1, 0, 0], v: [[maxX, y0, maxZ], [maxX, y0, minZ], [maxX, y1, minZ], [maxX, y1, maxZ]], uv: (p) => [p[2] / tile, p[1] / tile] },
+    { n: [-1, 0, 0], v: [[minX, y0, minZ], [minX, y0, maxZ], [minX, y1, maxZ], [minX, y1, minZ]], uv: (p) => [p[2] / tile, p[1] / tile] },
+    { n: [0, 1, 0], v: [[minX, y1, maxZ], [maxX, y1, maxZ], [maxX, y1, minZ], [minX, y1, minZ]], uv: (p) => [p[0] / tile, p[2] / tile] },
   ];
-  const tris: number[][][] = [
-    [P(-hw, 0, hd), P(-hw, h, 0), P(-hw, 0, -hd)], // sol alın
-    [P(hw, 0, -hd), P(hw, h, 0), P(hw, 0, hd)], // sağ alın
-  ];
-  const positions: number[] = [];
-  const indices: number[] = [];
-  const push = (pts: number[][]) => {
-    const base = positions.length / 3;
-    for (const p of pts) positions.push(...p);
-    for (let i = 1; i < pts.length - 1; i++) indices.push(base, base + i, base + i + 1);
-  };
-  quads.forEach(push);
-  tris.forEach(push);
-  const normals: number[] = [];
-  VertexData.ComputeNormals(positions, indices, normals);
+  for (const f of faces) {
+    const base = g.p.length / 3;
+    for (const v of f.v) {
+      g.p.push(v[0], v[1], v[2]);
+      g.n.push(...f.n);
+      g.uv.push(...f.uv(v));
+    }
+    g.i.push(base, base + 2, base + 1, base, base + 3, base + 2);
+  }
+}
+
+function geomToMesh(scene: Scene, name: string, g: GeomBuf, mat: StandardMaterial): Mesh {
   const mesh = new Mesh(name, scene);
   const vd = new VertexData();
-  vd.positions = positions;
-  vd.indices = indices;
-  vd.normals = normals;
-  vd.uvs = new Array((positions.length / 3) * 2).fill(0);
+  vd.positions = g.p;
+  vd.normals = g.n;
+  vd.uvs = g.uv;
+  vd.indices = g.i;
   vd.applyToMesh(mesh);
+  mesh.material = mat;
+  mesh.isPickable = false;
+  mesh.freezeWorldMatrix();
   return mesh;
 }
 
-function buildHouse(scene: Scene, b: WorldBuilding, wall: Mesh[], glow: Mesh[]): void {
-  const root = new TransformNode(`bld_${b.id}`, scene);
-  root.position.set(b.x, 0, b.z);
-  root.rotation.y = b.rotY;
-  const base = new Color3(b.tint[0], b.tint[1], b.tint[2]);
-  const roofC = new Color3(0.42, 0.2, 0.15).scale(0.8 + 0.4 * worldFbm(b.x, b.z, 1, 3));
-
-  const add = (list: Mesh[], m: Mesh, x: number, y: number, z: number, c: Color3) => {
-    m.parent = root;
-    m.position.set(x, y, z);
-    tint(m, c);
-    list.push(m);
-  };
-
-  add(wall, MeshBuilder.CreateBox(`${b.id}_body`, { width: b.width, height: b.height, depth: b.depth }, scene), 0, b.height / 2, 0, base);
-  add(wall, MeshBuilder.CreateBox(`${b.id}_plinth`, { width: b.width + 0.4, height: 0.5, depth: b.depth + 0.4 }, scene), 0, 0.25, 0, base.scale(0.55));
-  const roof = createGableRoof(`${b.id}_roof`, b.width, b.depth, Math.max(2.2, b.width * 0.22), scene);
-  add(wall, roof, 0, b.height, 0, roofC);
-  // Kapı + pencereler (ön yüz +z)
-  add(wall, MeshBuilder.CreateBox(`${b.id}_door`, { width: 1.4, height: 2.3, depth: 0.2 }, scene), 0, 1.15, b.depth / 2 + 0.02, new Color3(0.24, 0.14, 0.08));
-  const winCount = Math.max(1, Math.floor(b.width / 4));
-  for (let i = 0; i < winCount; i++) {
-    const wx = (i - (winCount - 1) / 2) * 3.4 + (winCount === 1 ? 2.6 : 0);
-    if (Math.abs(wx) < 1.3) continue;
-    add(glow, MeshBuilder.CreateBox(`${b.id}_win${i}`, { width: 0.9, height: 1.1, depth: 0.15 }, scene), wx, b.height * 0.62, b.depth / 2 + 0.03, new Color3(1, 0.78, 0.4));
-  }
-  // Tapınak ve Demirci'ye ayırt edici öğe
-  if (b.kind === "SMITH") {
-    add(wall, MeshBuilder.CreateCylinder(`${b.id}_chimney`, { diameter: 1.0, height: 3.5, tessellation: 8 }, scene), b.width * 0.3, b.height + 2.2, -b.depth * 0.2, new Color3(0.35, 0.33, 0.32));
-  } else if (b.kind === "TEMPLE") {
-    add(wall, MeshBuilder.CreateCylinder(`${b.id}_spire`, { diameterTop: 0.1, diameterBottom: 2.2, height: 5, tessellation: 8 }, scene), 0, b.height + 4.6, 0, new Color3(0.8, 0.72, 0.4));
-  }
-}
-
-function matrixFrom(pos: Vector3, rotY: number, scale: Vector3): Matrix {
-  return Matrix.Compose(scale, Quaternion.RotationAxis(Vector3.Up(), rotY), pos);
-}
-
-function setInstances(mesh: Mesh, matrices: Matrix[], colors?: number[]): void {
-  const buf = new Float32Array(matrices.length * 16);
-  matrices.forEach((m, i) => m.copyToArray(buf, i * 16));
-  mesh.thinInstanceSetBuffer("matrix", buf, 16, true);
-  if (colors) mesh.thinInstanceSetBuffer("color", new Float32Array(colors), 4, true);
-  mesh.thinInstanceRefreshBoundingInfo(true);
-  mesh.alwaysSelectAsActiveMesh = true;
-  mesh.isPickable = false;
-}
-
-/** Torch listesi: dünya konumu → kök ve alev. Alev emissive malzemesi titreşir. */
-export interface CityHandle {
-  /** Meşale ışıklarının ezici parlaması istenmeyen büyük taş yüzeyler. */
-  litSensitive: Mesh[];
-  update: (timeSec: number) => void;
-}
-
-export function buildCity(scene: Scene): CityHandle {
-  const R = WORLD.CITY_RADIUS;
-  const stoneC = new Color3(0.52, 0.48, 0.44);
-  const darkStone = new Color3(0.38, 0.35, 0.33);
-
-  // --- Sur halkası (thin instances: 1 çizim) ---
-  const wallSeg = MeshBuilder.CreateBox("wallSeg", { width: 1, height: 1, depth: 1 }, scene);
-  wallSeg.material = mat(scene, "wallMat", stoneC, undefined, true);
-  const merlon = MeshBuilder.CreateBox("merlon", { width: 1, height: 1, depth: 1 }, scene);
-  merlon.material = mat(scene, "merlonMat", darkStone, undefined, true);
-  const segCount = 72;
-  const segLen = (2 * Math.PI * R) / segCount + 0.05;
-  const wallM: Matrix[] = [];
-  const merlonM: Matrix[] = [];
-  const gateClear = Math.atan2(WORLD.GATE_HALF_WIDTH + 2.6, R); // açısal yarı açıklık (kule payı)
-  const angDist = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
-  for (let i = 0; i < segCount; i++) {
-    const a = ((i + 0.5) / segCount) * Math.PI * 2;
-    if (WORLD_GATES.some((g) => angDist(a, g.angle) < gateClear)) continue;
-    const rotY = -a + Math.PI / 2;
-    const pos = new Vector3(Math.cos(a) * R, WORLD.WALL_HEIGHT / 2, Math.sin(a) * R);
-    wallM.push(matrixFrom(pos, rotY, new Vector3(segLen, WORLD.WALL_HEIGHT, 2.4)));
-    for (const off of [-0.25, 0.25]) {
-      const ao = a + (off * segLen) / R;
-      merlonM.push(
-        matrixFrom(
-          new Vector3(Math.cos(ao) * R, WORLD.WALL_HEIGHT + 0.5, Math.sin(ao) * R),
-          rotY,
-          new Vector3(segLen * 0.32, 1, 2.6)
-        )
-      );
+/** LAYOUT_WALLS dikdörtgenleri: tuğla doku + mazgal (merlon) + mor sırlı üst kuşak. */
+function buildWalls(scene: Scene): void {
+  const H = LAYOUT.WALL_HEIGHT;
+  const wallG: GeomBuf = { p: [], n: [], uv: [], i: [] };
+  const merlonG: GeomBuf = { p: [], n: [], uv: [], i: [] };
+  for (const r of LAYOUT_WALLS) {
+    addBox(wallG, r.minX, r.maxX, 0, H, r.minZ, r.maxZ);
+    const alongX = r.maxX - r.minX > r.maxZ - r.minZ;
+    const len = alongX ? r.maxX - r.minX : r.maxZ - r.minZ;
+    const count = Math.floor(len / 3.6);
+    for (let k = 0; k < count; k++) {
+      const t = (k + 0.5) * (len / count);
+      for (const side of [-1, 1]) {
+        if (alongX) {
+          const cx = r.minX + t;
+          const cz = (r.minZ + r.maxZ) / 2 + side * (LAYOUT.WALL_THICK / 2 - 0.7);
+          addBox(merlonG, cx - 0.9, cx + 0.9, H, H + 1.7, cz - 0.7, cz + 0.7, 4);
+        } else {
+          const cz = r.minZ + t;
+          const cx = (r.minX + r.maxX) / 2 + side * (LAYOUT.WALL_THICK / 2 - 0.7);
+          addBox(merlonG, cx - 0.7, cx + 0.7, H, H + 1.7, cz - 0.9, cz + 0.9, 4);
+        }
+      }
     }
   }
-  // Kapı lentoları
-  for (const g of WORLD_GATES) {
-    const pos = new Vector3(Math.cos(g.angle) * R, WORLD.WALL_HEIGHT - 0.9, Math.sin(g.angle) * R);
-    wallM.push(matrixFrom(pos, -g.angle + Math.PI / 2, new Vector3((WORLD.GATE_HALF_WIDTH + 1) * 2, 2.2, 2.8)));
-  }
-  setInstances(wallSeg, wallM);
-  setInstances(merlon, merlonM);
+  const mat = new StandardMaterial("cityWallMat", scene);
+  mat.diffuseTexture = brickTexture(scene);
+  mat.specularColor = new Color3(0.03, 0.03, 0.03);
+  geomToMesh(scene, "city_walls", wallG, mat);
+  geomToMesh(scene, "city_merlons", merlonG, mat);
 
-  // --- Kuleler (silindir + koni çatı): kapı yanları + köşe kuleleri ---
-  const tower = MeshBuilder.CreateCylinder("tower", { diameter: 1, height: 1, tessellation: 14 }, scene);
-  tower.material = mat(scene, "towerMat", stoneC.scale(1.08), undefined, true);
-  const towerRoof = MeshBuilder.CreateCylinder("towerRoof", { diameterTop: 0, diameterBottom: 1, height: 1, tessellation: 14 }, scene);
-  towerRoof.material = mat(scene, "towerRoofMat", new Color3(0.4, 0.17, 0.14), undefined, true);
-  const towerM: Matrix[] = [];
-  const roofM: Matrix[] = [];
-  const towerSpots: number[] = [];
-  for (const g of WORLD_GATES) {
-    const off = Math.atan2(WORLD.GATE_HALF_WIDTH + 2.4, R);
-    towerSpots.push(g.angle - off, g.angle + off);
+  // mor/turkuaz sırlı üst kuşak (sanat yönü): ince bant
+  const parts: Mesh[] = [];
+  const bandColor = new Color3(0.4, 0.22, 0.58);
+  for (const r of LAYOUT_WALLS) {
+    const b = MeshBuilder.CreateBox("band", { width: r.maxX - r.minX + 0.4, height: 0.7, depth: r.maxZ - r.minZ + 0.4 }, scene);
+    b.position.set((r.minX + r.maxX) / 2, H - 0.35, (r.minZ + r.maxZ) / 2);
+    b.bakeCurrentTransformIntoVertices();
+    const n = b.getTotalVertices();
+    const col = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) col.set([bandColor.r, bandColor.g, bandColor.b, 1], i * 4);
+    b.setVerticesData("color", col);
+    parts.push(b);
   }
+  const band = mergeColored(scene, "city_wall_band", parts);
+  band.isPickable = false;
+  band.freezeWorldMatrix();
+}
+
+function quarterSwap(b: LayoutBuilding): { w: number; d: number } {
+  const q = Math.round(b.rotY / (Math.PI / 2));
+  return Math.abs(q) % 2 === 1 ? { w: b.d, d: b.w } : { w: b.w, d: b.d };
+}
+
+async function tryTemplate(scene: Scene, name: string): Promise<Template> {
+  return getTemplate(scene, name);
+}
+
+/** Düello arenası: kum zemin + sütunlu alçak taş halka (4 girişli). Prosedürel. */
+function buildArena(scene: Scene): void {
+  const a = LAYOUT_ARENA;
+  const floor = MeshBuilder.CreateDisc("arena_floor", { radius: a.r - 1, tessellation: 64 }, scene);
+  floor.rotation.x = Math.PI / 2;
+  floor.position.set(a.x, 0.06, a.z);
+  const mat = new StandardMaterial("arenaFloorMat", scene);
+  const t = new Texture("/assets/tex_dirt.png", scene);
+  t.uScale = 6;
+  t.vScale = 6;
+  mat.diffuseTexture = t;
+  mat.diffuseColor = new Color3(1.05, 0.95, 0.8);
+  mat.specularColor = new Color3(0, 0, 0);
+  floor.material = mat;
+  floor.isPickable = false;
+  floor.freezeWorldMatrix();
+
+  const stone = new Color3(0.72, 0.64, 0.52);
+  const gold = new Color3(0.9, 0.72, 0.28);
+  const parts: Mesh[] = [];
+  const paint = (m: Mesh, c: Color3) => {
+    const n = m.getTotalVertices();
+    const col = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b, 1], i * 4);
+    m.setVerticesData("color", col);
+    m.bakeCurrentTransformIntoVertices();
+    parts.push(m);
+  };
+  const seg = 40;
+  for (let k = 0; k < seg; k++) {
+    const ang = (k / seg) * Math.PI * 2;
+    // 4 giriş: eksen yönlerinde boşluk
+    const nearAxis = Math.abs(Math.sin(ang * 2)) < 0.14;
+    if (nearAxis) continue;
+    const w = MeshBuilder.CreateBox("w", { width: (2 * Math.PI * a.r) / seg + 0.3, height: 3.2, depth: 2.2 }, scene);
+    w.position.set(a.x + Math.cos(ang) * a.r, 1.6, a.z + Math.sin(ang) * a.r);
+    w.rotation.y = -ang + Math.PI / 2;
+    paint(w, stone);
+  }
+  for (let k = 0; k < 16; k++) {
+    const ang = ((k + 0.5) / 16) * Math.PI * 2;
+    if (Math.abs(Math.sin(ang * 2)) < 0.3) continue;
+    const p = MeshBuilder.CreateCylinder("p", { diameter: 2.4, height: 7, tessellation: 10 }, scene);
+    p.position.set(a.x + Math.cos(ang) * a.r, 3.5, a.z + Math.sin(ang) * a.r);
+    paint(p, stone);
+    const cap = MeshBuilder.CreateSphere("cap", { diameter: 2.8, segments: 6 }, scene);
+    cap.position.set(a.x + Math.cos(ang) * a.r, 7.4, a.z + Math.sin(ang) * a.r);
+    paint(cap, gold);
+  }
+  const ring = mergeColored(scene, "arena_ring", parts);
+  ring.isPickable = false;
+  ring.freezeWorldMatrix();
+}
+
+interface RoadSpot {
+  x: number;
+  z: number;
+}
+
+/** Yol boyu fener ve bayrak konumları (iç şehirde 30 m, dışarıda 60 m aralık). */
+function roadProps(): { lanterns: RoadSpot[]; banners: Array<RoadSpot & { rot: number }> } {
+  const lanterns: RoadSpot[] = [];
+  const banners: Array<RoadSpot & { rot: number }> = [];
+  const off = LAYOUT.ROAD_WIDTH / 2 + 1.6;
+  const C = LAYOUT.CITY_HALF;
+  for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    const px = -dz;
+    const pz = dx; // yola dik
+    const rot = Math.atan2(px, pz);
+    for (let t = 60; t <= C - 8; t += 30) {
+      for (const s of [-1, 1]) lanterns.push({ x: dx * t + px * off * s, z: dz * t + pz * off * s });
+    }
+    for (let t = C + 30; t <= LAYOUT.PLAYABLE_HALF - 20; t += 60) {
+      for (const s of [-1, 1]) lanterns.push({ x: dx * t + px * off * s, z: dz * t + pz * off * s });
+    }
+    for (let t = 75; t <= C - 20; t += 30) {
+      for (const s of [-1, 1]) banners.push({ x: dx * t + px * (off + 2.4) * s, z: dz * t + pz * (off + 2.4) * s, rot });
+    }
+  }
+  // çember yol
+  const R = LAYOUT.RING_ROAD_RADIUS + LAYOUT.RING_ROAD_WIDTH / 2 + 1.6;
+  const n = Math.round((2 * Math.PI * R) / 30);
+  for (let k = 0; k < n; k++) {
+    const a = ((k + 0.5) / n) * Math.PI * 2;
+    const x = Math.cos(a) * R;
+    const z = Math.sin(a) * R;
+    if (Math.abs(x) < 14 || Math.abs(z) < 14) continue; // eksen yolları kesişimi
+    lanterns.push({ x, z });
+  }
+  // meydan çevresi bayrakları
   for (let k = 0; k < 8; k++) {
-    const a = ((k + 0.5) / 8) * Math.PI * 2;
-    if (!WORLD_GATES.some((g) => angDist(a, g.angle) < 0.35)) towerSpots.push(a);
+    const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+    banners.push({ x: Math.cos(a) * 41, z: Math.sin(a) * 41, rot: -a + Math.PI / 2 });
   }
-  for (const a of towerSpots) {
-    const p = new Vector3(Math.cos(a) * R, 0, Math.sin(a) * R);
-    towerM.push(matrixFrom(p.add(new Vector3(0, 5.5, 0)), 0, new Vector3(4.2, 11, 4.2)));
-    roofM.push(matrixFrom(p.add(new Vector3(0, 12.6, 0)), 0, new Vector3(5.2, 4.4, 5.2)));
-  }
-  setInstances(tower, towerM);
-  setInstances(towerRoof, roofM);
+  return { lanterns, banners };
+}
 
-  // --- Binalar (renkler köşe renginde; ikiye birleştirilir) ---
-  const wallParts: Mesh[] = [];
-  const glowParts: Mesh[] = [];
-  for (const b of WORLD_BUILDINGS) buildHouse(scene, b, wallParts, glowParts);
-  const houses = Mesh.MergeMeshes(wallParts, true, true, undefined, false, false);
-  if (houses) {
-    houses.name = "city_buildings";
-    houses.material = mat(scene, "houseMat", new Color3(1, 1, 1), undefined, true);
-    houses.material.backFaceCulling = false; // çatı alınları tek yüzlü
-    houses.isPickable = false;
-    houses.freezeWorldMatrix();
-  }
-  const windows = Mesh.MergeMeshes(glowParts, true, true, undefined, false, false);
-  const winMat = mat(scene, "windowMat", new Color3(1, 0.8, 0.45), new Color3(0.9, 0.62, 0.25));
-  if (windows) {
-    windows.name = "city_windows";
-    windows.material = winMat;
-    windows.isPickable = false;
-  }
-  scene.transformNodes.filter((n) => n.name.startsWith("bld_")).forEach((n) => n.dispose());
+export async function buildCity(scene: Scene, cull: CullManager, stats: BatchStats): Promise<void> {
+  buildWalls(scene);
+  buildArena(scene);
 
-  // --- Meşaleler: kapılarda ve sur boyunca (direk + alev, ikiye birleştirilir) ---
-  const poles: Mesh[] = [];
-  const flames: Mesh[] = [];
-  const torchAt = (x: number, z: number, h: number) => {
-    const pole = MeshBuilder.CreateCylinder("pole", { diameter: 0.22, height: h, tessellation: 6 }, scene);
-    pole.position.set(x, h / 2, z);
-    tint(pole, new Color3(0.2, 0.13, 0.08));
-    poles.push(pole);
-    const fl = MeshBuilder.CreateSphere("flame", { diameterX: 0.55, diameterY: 0.95, diameterZ: 0.55, segments: 6 }, scene);
-    fl.position.set(x, h + 0.35, z);
-    tint(fl, new Color3(1, 0.7, 0.25));
-    flames.push(fl);
+  const byModel = new Map<string, Placement[]>();
+  const add = (model: string, p: Placement) => {
+    let l = byModel.get(model);
+    if (!l) byModel.set(model, (l = []));
+    l.push(p);
   };
-  for (const g of WORLD_GATES) {
-    const tx = -Math.sin(g.angle);
-    const tz = Math.cos(g.angle);
-    for (const side of [-1, 1]) {
-      const d = WORLD.GATE_HALF_WIDTH - 0.8;
-      torchAt(Math.cos(g.angle) * (R - 3.2) + tx * d * side, Math.sin(g.angle) * (R - 3.2) + tz * d * side, 3.4);
+
+  // Binalar (ayak izine göre ölçek, model rotY)
+  for (const b of LAYOUT_BUILDINGS) {
+    if (!b.model || b.kind === "ARENA") continue;
+    const fp = quarterSwap(b);
+    const h = MODEL_HEIGHT[b.model] ?? 10;
+    add(b.model, {
+      x: b.x, y: groundHeight(b.x, b.z), z: b.z, rotY: b.rotY,
+      w: b.kind === "FOUNTAIN" ? 12 : fp.w * 0.96,
+      d: b.kind === "FOUNTAIN" ? 12 : fp.d * 0.96,
+      h: b.kind === "TEMPLE" ? h * 1.0 : h,
+    });
+  }
+  // Kuleler
+  for (const t of LAYOUT_TOWERS) {
+    add("bld_tower", { x: t.x, y: 0, z: t.z, rotY: Math.atan2(t.x, t.z), w: t.r * 2.3, d: t.r * 2.3, h: t.r > 8 ? 27 : 22 });
+  }
+  // Kapılar (model-yerel x ekseni = açıklık)
+  for (const g of LAYOUT_GATES) {
+    add("bld_gate", { x: g.x, y: 0, z: g.z, rotY: g.rotY, w: LAYOUT.GATE_HALF * 2 + 10, d: LAYOUT.WALL_THICK + 4, h: MODEL_HEIGHT.bld_gate });
+  }
+  // Kuyular (meydan çevresi)
+  for (const [x, z] of [[40, 40], [-40, 40]]) add("prop_well", { x, y: 0, z, rotY: 0, w: 5, d: 5, h: MODEL_HEIGHT.prop_well });
+  // Fener ve bayraklar
+  const rp = roadProps();
+  for (const l of rp.lanterns) add("prop_lantern", { x: l.x, y: groundHeight(l.x, l.z), z: l.z, rotY: 0, w: 1.9, d: 1.9, h: MODEL_HEIGHT.prop_lantern });
+  for (const b of rp.banners) add("prop_banner", { x: b.x, y: groundHeight(b.x, b.z), z: b.z, rotY: b.rot, w: 3.4, d: 1.2, h: MODEL_HEIGHT.prop_banner });
+  // Kapı yanı bayrakları
+  for (const g of LAYOUT_GATES) {
+    const tx = Math.cos(g.rotY);
+    const tz = -Math.sin(g.rotY);
+    for (const s of [-1, 1]) {
+      add("prop_banner", { x: g.x + tx * 21 * s + Math.sin(g.rotY) * -4, z: g.z + tz * 21 * s + Math.cos(g.rotY) * -4, y: 0, rotY: g.rotY, w: 3.8, d: 1.3, h: 8 });
     }
   }
-  for (let k = 0; k < 24; k++) {
-    const a = ((k + 0.25) / 24) * Math.PI * 2;
-    if (WORLD_GATES.some((g) => angDist(a, g.angle) < 0.3)) continue;
-    torchAt(Math.cos(a) * (R - 2.2), Math.sin(a) * (R - 2.2), 2.4);
-  }
-  // Meydan merkezine yakın dört meşale
-  for (const [x, z] of [[-6, -6], [6, -6], [-6, 6], [6, 6]]) torchAt(x * 1.6, z * 1.6, 2.4);
-  const poleMesh = Mesh.MergeMeshes(poles, true, true, undefined, false, false);
-  if (poleMesh) {
-    poleMesh.name = "torch_poles";
-    poleMesh.material = mat(scene, "poleMat", new Color3(1, 1, 1));
-    poleMesh.isPickable = false;
-  }
-  const flameMesh = Mesh.MergeMeshes(flames, true, true, undefined, false, false);
-  const flameMat = mat(scene, "cityFlameMat", new Color3(1, 0.6, 0.2), new Color3(1, 0.5, 0.12));
-  if (flameMesh) {
-    flameMesh.name = "torch_flames";
-    flameMesh.material = flameMat;
-    flameMesh.isPickable = false;
-  }
 
-  // --- Ağaçlar ve kayalar (thin instances) ---
-  const rng = worldRng(WORLD.SEED + 9);
-  const trunk = MeshBuilder.CreateCylinder("treeTrunk", { diameterTop: 0.25, diameterBottom: 0.45, height: 2.2, tessellation: 6 }, scene);
-  trunk.material = mat(scene, "trunkMat", new Color3(0.32, 0.2, 0.12));
-  trunk.position.y = 1.1;
-  trunk.bakeCurrentTransformIntoVertices();
-  const cones: Mesh[] = [];
-  [[3.4, 3.2, 1.6], [2.7, 2.8, 3.4], [1.8, 2.4, 5.0]].forEach(([dia, h, y], i) => {
-    const c = MeshBuilder.CreateCylinder(`cone${i}`, { diameterTop: 0, diameterBottom: dia, height: h, tessellation: 7 }, scene);
-    c.position.y = y;
-    tint(c, new Color3(1, 1, 1));
-    cones.push(c);
-  });
-  const crown = Mesh.MergeMeshes(cones, true, true, undefined, false, false)!;
-  crown.name = "treeCrown";
-  const crownMat = mat(scene, "crownMat", new Color3(1, 1, 1));
-  crown.material = crownMat;
-
-  const rockMesh = MeshBuilder.CreateIcoSphere("rock", { radius: 1, subdivisions: 1, flat: true }, scene);
-  {
-    const pos = rockMesh.getVerticesData(VertexBuffer.PositionKind)!;
-    for (let i = 0; i < pos.length; i += 3) {
-      const k = 0.75 + 0.5 * worldFbm(pos[i] * 1.7 + 5, pos[i + 2] * 1.7 + pos[i + 1], 2, 55);
-      pos[i] *= k;
-      pos[i + 1] *= k * 0.8;
-      pos[i + 2] *= k;
-    }
-    rockMesh.setVerticesData(VertexBuffer.PositionKind, pos);
-    const nrm: number[] = [];
-    VertexData.ComputeNormals(pos, rockMesh.getIndices()!, nrm);
-    rockMesh.setVerticesData(VertexBuffer.NormalKind, nrm);
-  }
-  rockMesh.material = mat(scene, "rockMat", new Color3(0.55, 0.53, 0.52));
-
-  const trunkM: Matrix[] = [];
-  const crownM: Matrix[] = [];
-  const crownCol: number[] = [];
-  const rockM: Matrix[] = [];
-  const rockCol: number[] = [];
-  const nearAnvil = (x: number, z: number) => Math.hypot(x, z + 16) < 3;
-  for (let tries = 0; tries < 6000 && trunkM.length < 520; tries++) {
-    const a = rng() * Math.PI * 2;
-    const r = WORLD.CITY_RADIUS + 5 + rng() * (WORLD.PLAYABLE_RADIUS + 20 - WORLD.CITY_RADIUS - 5);
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r;
-    const h = getWorldHeight(x, z);
-    if (worldRoadWeight(x, z, 4.5) > 0.05 || h > 22) continue;
-    if (worldFbm(x * 0.045, z * 0.045, 3, 77) < 0.46) continue; // koruluk kümeleri
-    const s = 0.8 + rng() * 1.1;
-    const p = new Vector3(x, h - 0.1, z);
-    const rot = rng() * Math.PI * 2;
-    trunkM.push(matrixFrom(p, rot, new Vector3(s, s, s)));
-    crownM.push(matrixFrom(p, rot, new Vector3(s, s * (0.9 + rng() * 0.3), s)));
-    const g = 0.7 + rng() * 0.5;
-    crownCol.push(0.2 * g, 0.42 * g, 0.2 * g, 1);
-  }
-  for (let tries = 0; tries < 3000 && rockM.length < 170; tries++) {
-    const a = rng() * Math.PI * 2;
-    const r = 8 + rng() * (WORLD.PLAYABLE_RADIUS + 18 - 8);
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r;
-    // Şehir içinde yalnızca sur dışına kaya konur; içeride sadece meydan dışı serpiştirme yok
-    if (r < WORLD.CITY_RADIUS + 4 || worldRoadWeight(x, z, 4.5) > 0.05 || nearAnvil(x, z)) continue;
-    const h = getWorldHeight(x, z);
-    const s = 0.5 + rng() * 1.6 + h * 0.03;
-    rockM.push(matrixFrom(new Vector3(x, h + s * 0.2, z), rng() * 6.28, new Vector3(s * (0.8 + rng() * 0.6), s, s * (0.8 + rng() * 0.6))));
-    const g = 0.75 + rng() * 0.4;
-    rockCol.push(0.55 * g, 0.53 * g, 0.52 * g, 1);
-  }
-  setInstances(trunk, trunkM);
-  setInstances(crown, crownM, crownCol);
-  setInstances(rockMesh, rockM, rockCol);
-
-  return {
-    litSensitive: [wallSeg, merlon, tower, towerRoof, ...(houses ? [houses] : [])],
-    update: (t: number) => {
-      const f = 0.85 + 0.15 * Math.sin(t * 9) * Math.sin(t * 5.3 + 1);
-      flameMat.emissiveColor.set(1 * f, 0.5 * f, 0.12 * f);
-    },
-  };
+  await Promise.all(
+    [...byModel.entries()].map(async ([model, list]) => {
+      const tpl = await tryTemplate(scene, model);
+      createBatches(scene, cull, model, [{ tpl, minDist: 0, maxDist: model.startsWith("prop_l") || model === "prop_banner" ? 300 : 900 }], list, 140, stats);
+    })
+  );
 }

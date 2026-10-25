@@ -97,6 +97,18 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 
 ---
 
+### ✅ Harita İŞ 2 – `cloud/map-view` (25.10.2026): KO ölçekli 1200 m dünya görünümü (`docs/MAP_SPEC.md`)
+- [x] **Arazi (`world/terrain.ts`):** 1800 m (±900) alan 150 m'lik 144 chunk, her biri 3 LOD (40/20/10 segment) + LOD etekleri (skirt); kare başı 6 ms bütçeyle kademeli kurulur. Splat malzemesi `StandardMaterial` + `MaterialPluginBase` (sis/ışık korunur): meydan/çember yol taş (`tex_path`), şehir içi/yol toprak (`tex_dirt`), çevre çim (`tex_grass`, bölgeye göre ton), eğim/yükseklikte kaya (`tex_ground_stone`), tepede kar; her katman iki ölçekli. LOD0 chunk'lar `arenaGround` adını taşır (tıklama pick'i).
+- [x] **Yükseklik (`world/heightFallback.ts`):** GEÇİCİ `groundHeight(x,z)` (`worldLayout.ts` verisine dayalı; düz şehir, tepeler 0-25 m, dağ halkası, göl çukuru). İstemcideki TEK import noktası: `worldQuery.ts` gelince bu dosya `export { groundHeight } from "@trwebko/shared"` olur. `ArenaScene.ts`'te `getWorldHeight` bu dosyadan alias'lanır.
+- [x] **Şehir (`world/city.ts`):** `LAYOUT_WALLS` boyunca tuğla dokulu sur + mazgal + mor kuşak, `LAYOUT_TOWERS` (`bld_tower`), kapılar (`bld_gate`), `LAYOUT_BUILDINGS` AI modelleriyle (ayak izine ölçekli, `rotY`), tezgâh/çeşme/kuyu, prosedürel düello arenası, yol boyu fener (30 m) ve bayrak. Her model `manifest.json`'da doğrulanır; yoksa prosedürel yedek (`world/models.ts`).
+- [x] **Instancing (`world/models.ts`, `world/cull.ts`):** model başına hücre (100-140 m) × kademe thin-instance mesh'leri (her hücre kendi geometrisine sahip: paylaşılan geometri thin-instance tamponlarını bozuyordu); `CullManager` mesafeyle aç/kapa, yakın (GLB) / uzak (düşük çokgen) kademe. Toplam ~1100 mesh kayıtlı, aktif ~50-150.
+- [x] **Dış dünya (`world/outskirts.ts`):** `LAYOUT_DECOR` yoğunluklu ağaç (`nat_tree_oak/pine`) ve kaya (`nat_rocks`), çalı, çim tutamı, animasyonlu göl, düşük çokgen dağ halkası (`mountain_ring`), sis (`world.ts`).
+- [x] **Harita (`world/mapDraw.ts`, `world/minimapMap.ts`, `ui/MinimapUi.ts`, `ui/WorldMapUi.ts`):** `LAYOUT_*` verisinden vektör çizim; minimap oyuncuyu merkezler ve baktığı yöne döner (110 m görüş, oyuncu/NPC/yaratık noktaları); `M` tuşu tam ekran dünya haritasını açar (bölge adları, seviye aralıkları, imleç koordinatı). **Not:** `M` artık harita; eski "ses aç/kapa" `M` kısayolu `WorldMapUi` tarafından bastırılır (main.ts'te başka tuşa taşınmalı).
+- [x] **Demo:** `client/public/_viewer/map.html` (`npm run dev:client` ile `/_viewer/map.html`): ağsız serbest kamera, bölge ışınlama düğmeleri, `M` haritası.
+- [ ] Sonraki: `heightFallback.ts` → `worldQuery.ts` birleştirmesi; gölge alma (arazi malzemesi gölge alıyor, dünya modelleri gölge atmıyor: `cloud-render`); GPU'da gerçek 60 fps ölçümü (bu oturumda yalnızca yazılım render ile görsel/konsol doğrulaması yapıldı).
+
+---
+
 ### 🎯 Faz 6 – Faz 10: Prototipten Gerçek Knight Online Dünyasına Geçiş Planı (Master Roadmap)
 Şu anki yapı yalnızca **Faz 1–5 Çekirdek Motor Prototipi**dir (küçük yuvarlak arena + ilkel prosedürel şekiller). Gerçek bir Knight Online deneyimi için sıradaki 5 ana faz:
 
@@ -147,7 +159,8 @@ TRWEBKO/
 │       │   └── NetworkClient.ts # WebSocket istemcisi, otomatik yeniden bağlanma ve Ping/Pong
 │       ├── scene/
 │       │   └── ArenaScene.ts    # Babylon.js Moradon Arena sahnesi, kamera, ışıklar ve karakterler
-│       └── world/               # M1: terrain.ts, city.ts, sky.ts, world.ts (buildWorld), minimapMap.ts
+│       └── world/               # KO ölçekli dünya: terrain.ts (chunk/LOD+splat), city.ts, outskirts.ts, models.ts (instancing), cull.ts, heightFallback.ts, mapDraw.ts, minimapMap.ts, world.ts (buildWorld), mapViewer.ts
+│       └── ui/{MinimapUi,WorldMapUi}.ts   # radar + M tam ekran dünya haritası
 │   (packages/shared/src/world.ts: dünya sabitleri, bölgeler, binalar, getWorldHeight)
 └── tools/
     └── ko-ai-generator.ts       # Yerel LLM ile ITEM/MAGIC/NPC verisi üreten yardımcı CLI aracı

@@ -1,4 +1,4 @@
-import { Color3, GlowLayer, Mesh, MeshBuilder, Scene, StandardMaterial, Texture } from "@babylonjs/core";
+import { GlowLayer, Mesh, MeshBuilder, Scene, StandardMaterial, Texture } from "@babylonjs/core";
 
 /** Parlak mavi-beyaz bulutlu Moradon gökyüzü ve karlı dağ panoraması (tex_sky_mountains.png) + sıcak gün ışığı sisi. */
 export function buildSky(scene: Scene): Mesh {
@@ -24,10 +24,6 @@ export function buildSky(scene: Scene): Mesh {
     if (layer instanceof GlowLayer) layer.addExcludedMesh(dome);
   }
 
-  // Sıcak gün ışığı ufuk sisi (ART_DIRECTION.md)
-  scene.fogMode = Scene.FOGMODE_EXP2;
-  scene.fogDensity = 0.002;
-  scene.fogColor = new Color3(0.58, 0.56, 0.64);
   scene.clearColor.set(0.45, 0.56, 0.74, 1);
   return dome;
 }
