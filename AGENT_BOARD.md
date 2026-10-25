@@ -102,3 +102,9 @@ Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests
       - 1200m KO dünyasına uygun 6 görev tanımlandı: Karus Ovası Kurt Tehdidi (5 Kurt), El Morad Ovası Kemik Tehdidi (5 İskelet), Goblin Pusucuları (5 Goblin), Karanlık Orman Örümcek Yuvası (3 Dev Örümcek), Dağ Geçidi Ork Akıncıları (3 Ork) ve Magic Anvil Silah Geliştirme.
       - Canlı Görev Takibi: ENTITY_DIED ve ANVIL_RESULT paketlerine bağlanarak avlanan yaratıklar otomatik sayılır; ilerleme çubuğu ve [Tamamlandı] rozeti güncellenir; tamamlanınca seviye fanfarı ve sohbette ödül tebriki patlar.
       - İlerleme localStorage ile kalıcı hale getirildi. Hızlı menüye Harita [M] düğmesi eklendi.
+  13. **Karakter Görseli/Kamera Takibi ve Canlı Ajan Ofisi Görev & Öncelik Yönetim Ekranı Tamamlandı:**
+      - **Ana Karakter 3D Render & Zırh Kaplaması:** `classModelMap.ts` düşük poligonlu köylü modellerinden arındırıldı; Karus Savaşçı (koyu kırmızı plaka zırh + Raptor) ve El Morad Rogue (kraliyet mavisi + Shard) otantik KO zırh rigger'ı (`CharacterRig.ts`) ile zeminde doğrudan isimliğin altında canlandırıldı. Tıklanan hedefe koşarken kameranın yumuşak takibi (`setTarget`) sağlandı.
+      - **Canlı Görev & Öncelik Yönetim Panosu (`http://localhost:3333/`):** Üst çubuğa `[📋 GÖREV LİSTESİ & ÖNCELİKLER]` düğmesi ve aktif görev sayacı rozeti eklendi.
+      - **Öncelik Sıralaması & Reorder:** Görev kartlarında `▲` ve `▼` butonları ile görevlerin sırası anında değiştirilebilir; `🔥 ACİL`, `⚡ YÜKSEK`, `🔹 NORMAL`, `☕ DÜŞÜK` öncelik seviyeleri ve `⏳ Yapılacak`, `⚡ Çalışılıyor`, `✅ Tamamlandı` durumları canlı WebSocket senkronizasyonu ile güncellenir.
+      - **İş Dağılımı & Yeni Görev Ekleme:** DeepSeek (kodlama & backend PvE AI), Antigravity/Gemini (3D motor, kamera, VFX), ComfyUI (2D/3D varlık) ve Claude arasında görev ataması yapılabilir; `➕ YENİ GÖREV EKLE` modalı ile anında yeni görevler kuyruğa sokulabilir.
+      - 182 Vitest testi ve `npm run build` hatasız doğrulandı.
