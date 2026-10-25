@@ -61,6 +61,8 @@ Görsel/grafik üretimi (kullanıcı izni var: ComfyUI ve gerekirse yeni yerel m
 
 **ÖNCELİK DEĞİŞTİ (kullanıcı): önce HARİTA. `docs/MAP_SPEC.md` + veri `packages/shared/src/worldLayout.ts`.** Dünya 240 m'den 1200 m'ye, Moradon 360x360 m surlu şehir, 4 kapı, ulus ovaları. İki bulut oturumu: `cloud-map-core` (sunucu/paylaşılan çarpışma, spawn, bölge yaratıkları) ve `cloud-map-view` (istemci arazi/şehir/minimap/dünya haritası; **`client/src/world/**`, `MoradonWorld.ts`, `MinimapUi.ts` onların**). **Antigravity: bu dosyalara dokunma, yerel değişikliklerini hemen commit et;** senin işin: yeni dünyadaki UI (bölge adı bildirimi, M harita düğmesi için `WorldMapUi` ile uyum), ses ve tamamlanmış harita sonrası görsel cila. Daha önceki `cloud-anim/render/vfx` oturumları da sürüyor (`docs/CLIENT_QUALITY_PLAN.md`).
 
+**ANTIGRAVITY: yeni görev listen `docs/ANTIGRAVITY_TASKS.md` (giriş ekranı, eşya ikonları, portreler, HUD, NPC diyalog, ses, ayarlar). Bulut oturumlarının sahip olduğu dosyalara dokunma (listede yazıyor).**
+
 Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests` → `cloud/accounts`; her birleştirmeden sonra `npm run build`. Bulgular düzeltilecekse Antigravity'ye board'dan görev yazılır.
 
 ## Notlar
