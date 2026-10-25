@@ -14,3 +14,6 @@
 - Parça listesi: `client/public/models/quaternius/index.json`.
 - Ham zip'ler `assets_src/downloads/quaternius/` altında (git'e girmez).
 - Diğer Quaternius paketleri (Universal Base Characters, Universal Animation Library, Modular Character Outfits, Bestiary) Antigravity tarafından indiriliyor, bkz. `docs/ANTIGRAVITY_TASKS.md`; geldiklerinde bu dosyaya eklenecek.
+
+## Web için türetilmiş kopya (2026-10-25)
+`tools/pack_quaternius.py`, kaynak kodda adı geçen parçaları (şu an ~60) **değiştirmeden** `client/public/models/qweb/<grup>/` altına kopyalar: `.gltf` yalnızca doku uzantılarını `.webp`'ye çevirir, geometri `.bin` birebirdir, dokular en fazla 1024 px'e küçültülüp WebP yapılır (ilk yükleme ~12 MB). Lisans aynıdır (CC0 1.0); kullanılan parçalar `client/src/world/town.ts`, `outskirts.ts`, `quaternius.ts` içinde isimle geçer. Orijinal `quaternius/` klasörü dokunulmadan kalır.

@@ -1,9 +1,7 @@
 import {
-  Color3,
+  ArcRotateCamera,
   Color4,
-  DirectionalLight,
   Engine,
-  HemisphericLight,
   Scene,
   UniversalCamera,
   Vector3,
@@ -12,6 +10,7 @@ import "@babylonjs/loaders/glTF";
 import { LAYOUT, LAYOUT_GATES, LAYOUT_LAKE, LAYOUT_ZONES } from "@trwebko/shared";
 import { groundHeight } from "./heightFallback";
 import { buildWorld } from "./world";
+import { initRender } from "../render";
 import { WorldMapUi } from "../ui/WorldMapUi";
 
 /** Ağsız harita demosu (`/_viewer/map.html`): serbest kamera + bölge ışınlama düğmeleri. WASD/QE uçuş, Shift hızlı, sağ fare bakış, M harita. */
@@ -36,15 +35,12 @@ cam.keysUpward = [69];
 cam.keysDownward = [81];
 cam.attachControl(canvas, true);
 
-const hemi = new HemisphericLight("hemiLight", new Vector3(0, 1, 0), scene);
-hemi.intensity = 0.92;
-hemi.diffuse = new Color3(1.0, 0.96, 0.88);
-hemi.groundColor = new Color3(0.48, 0.4, 0.3);
-const sun = new DirectionalLight("sunLight", new Vector3(-0.5, -1.1, -0.45), scene);
-sun.intensity = 1.65;
-sun.diffuse = new Color3(1.0, 0.94, 0.82);
+// Oyundaki ile aynı ışık/IBL/HDRI/post-process hattı (render/index.ts). Lighting ArcRotateCamera.target bekler.
+Object.defineProperty(cam, "target", { get: () => cam.getTarget() });
+const render = initRender(scene, cam as unknown as ArcRotateCamera, { quality: "auto", startHour: 12 });
+(window as unknown as Record<string, unknown>).__render = render;
 
-const world = buildWorld(scene);
+const world = buildWorld(scene, render.shadowGenerator);
 new WorldMapUi();
 
 /** Işınlan: (x, z), kamera yüksekliği (zemin üstü), bakış açısı (yaw rad, 0 = +Z kuzey), eğim (pitch rad). */
@@ -75,6 +71,12 @@ const spots: Array<[string, number, number, number, number, number]> = [
   ["Dağlar", 430, 0, 60, Math.PI / 2, 0.15],
   ["Tüm şehir", 0, -330, 150, 0, 0.55],
 ];
+for (const [name, hour] of [["Gündüz", 12], ["Akşam", 17.8], ["Alacakaranlık", 19.5], ["Gece", 23]] as const) {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.onclick = () => render.setTimeOfDay(hour);
+  buttons.appendChild(b);
+}
 for (const [name, x, z, h, yaw, pitch] of spots) {
   const b = document.createElement("button");
   b.textContent = name;
@@ -91,7 +93,7 @@ engine.runRenderLoop(() => {
   if (infoAcc > 500) {
     infoAcc = 0;
     const p = cam.position;
-    info.textContent = `${engine.getFps().toFixed(0)} fps | aktif mesh ${scene.getActiveMeshes().length} | x ${p.x.toFixed(0)} y ${p.y.toFixed(0)} z ${p.z.toFixed(0)} | örnek ${world.stats.instances} / mesh ${world.stats.meshes} | dünya ±${LAYOUT.WORLD_HALF}`;
+    info.textContent = `${engine.getFps().toFixed(0)} fps | aktif mesh ${scene.getActiveMeshes().length} | x ${p.x.toFixed(0)} y ${p.y.toFixed(0)} z ${p.z.toFixed(0)} | örnek ${world.stats.instances} (akış ${world.streamer.instanceCount}) / mesh ${world.stats.meshes} | dünya ±${LAYOUT.WORLD_HALF}`;
   }
 });
 window.addEventListener("resize", () => engine.resize());

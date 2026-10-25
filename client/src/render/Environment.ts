@@ -13,6 +13,7 @@ import {
   Texture,
   Vector3,
 } from "@babylonjs/core";
+import { HdriSky } from "./Hdri";
 import type { TimeOfDayState } from "./Lighting";
 
 const SIZE = 32;
@@ -22,6 +23,8 @@ export interface EnvironmentOptions {
   skybox?: boolean;
   /** Ortam yansıma/difüz şiddeti çarpanı. */
   intensity?: number;
+  /** Poly Haven HDRI gökyüzü + IBL (varsayılan: açık; dosya okunamazsa prosedürel yedek). */
+  hdri?: boolean;
 }
 
 /**
@@ -36,6 +39,8 @@ export class Environment {
   private readonly baseIntensity: number;
   private lastStamp = -1;
   private externalUrl: string | null = null;
+  private hdri: HdriSky | null = null;
+  private lastState: TimeOfDayState | null = null;
   private readonly faces: Uint8Array[] = Array.from({ length: 6 }, () => new Uint8Array(SIZE * SIZE * 4));
   private readonly sunDir = new Vector3();
 
@@ -59,10 +64,27 @@ export class Environment {
     scene.environmentIntensity = this.baseIntensity;
 
     if (opts.skybox) this.createSkybox();
+    if (opts.hdri !== false) {
+      this.hdri = new HdriSky(
+        scene,
+        (t) => {
+          scene.environmentTexture = t;
+        },
+        () => {
+          if (this.lastState) this.onTimeChange(this.lastState);
+        }
+      );
+    }
   }
 
   /** Lighting.onTimeChange'e bağlanır. */
   onTimeChange(s: TimeOfDayState): void {
+    this.lastState = s;
+    if (this.hdri?.active) {
+      this.hdri.onTimeChange(s);
+      this.scene.environmentIntensity = this.baseIntensity * (1 - 0.6 * s.night);
+      return;
+    }
     if (this.externalUrl) return;
     const stamp = Math.round(s.hour * 6); // 10 dakikalık oyun adımı
     if (stamp === this.lastStamp) return;
@@ -170,6 +192,7 @@ export class Environment {
   }
 
   dispose(): void {
+    this.hdri?.dispose();
     this.skyMesh?.dispose();
     this.texture.dispose();
   }

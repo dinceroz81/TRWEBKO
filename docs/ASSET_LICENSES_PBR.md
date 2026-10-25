@@ -28,3 +28,7 @@ Tarih: 2026-10-25. Kaynaklar CC0 1.0 Universal: ambientCG (https://docs.ambientc
 | belfast_sunset | https://polyhaven.com/a/belfast_sunset |
 | golden_gate_hills | https://polyhaven.com/a/golden_gate_hills |
 | aarfontein_dusk | https://polyhaven.com/a/aarfontein_dusk |
+
+## Türetilmiş paketler (2026-10-25)
+- `client/public/assets/pbr_packed/` (`tools/pack_pbr.py` ile üretilir): ambientCG CC0 dokularının 512 px'e küçültülüp paketlenmiş hali. `terrain_<katman>_cr.webp` = renk (RGB) + pürüzlülük (A); `terrain_<katman>_na.webp` = normal.xy (RG) + AO (B); `orm_<ad>.jpg` = AO (R) + pürüzlülük (G); `<ad>_color.jpg`, `<ad>_normal.jpg`. Katman eşlemesi: stone=PavingStones150, dirt=Ground109, grass=Grass005, mud=Ground110, rock=Rock058, snow=Snow015; wall=Bricks113A, wall2=Bricks106A, roof=RoofingTiles014A, roofdark=RoofingTiles013A, plank=Planks037A. Lisans değişmez (CC0).
+- HDRI kullanımı: `golden_gate_hills` (gündüz), `belfast_sunset` (sabah/akşam), `aarfontein_dusk` (alacakaranlık/gece) — `client/src/render/Hdri.ts` (gökyüzü kutusu + IBL).

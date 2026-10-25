@@ -1,6 +1,6 @@
 import {
   Color3,
-  DynamicTexture,
+  Material,
   Mesh,
   MeshBuilder,
   Scene,
@@ -19,6 +19,8 @@ import {
   Rect,
 } from "@trwebko/shared";
 import { CullManager } from "./cull";
+import { pbrPacked } from "./pbr";
+import { anchored, getDressTemplate, getHouseTemplate, getStallTemplate, localToWorld } from "./town";
 import { groundHeight } from "./heightFallback";
 import { BatchStats, Placement, Template, createBatches, getTemplate, mergeColored } from "./models";
 
@@ -36,30 +38,6 @@ const MODEL_HEIGHT: Record<string, number> = {
   prop_banner: 6.5,
   prop_well: 3.2,
 };
-
-function brickTexture(scene: Scene): DynamicTexture {
-  const size = 256;
-  const tex = new DynamicTexture("cityBrickTex", size, scene, true);
-  const ctx = tex.getContext() as CanvasRenderingContext2D;
-  ctx.fillStyle = "#b99d76";
-  ctx.fillRect(0, 0, size, size);
-  const rows = 8;
-  const rh = size / rows;
-  for (let r = 0; r < rows; r++) {
-    const off = (r % 2) * 32;
-    for (let c = -1; c < 5; c++) {
-      const w = 64;
-      const shade = 0.86 + (((r * 7 + c * 13) % 5) / 5) * 0.22;
-      ctx.fillStyle = `rgb(${Math.round(190 * shade)},${Math.round(160 * shade)},${Math.round(120 * shade)})`;
-      ctx.fillRect(c * w + off + 1.5, r * rh + 1.5, w - 3, rh - 3);
-    }
-  }
-  tex.update();
-  tex.wrapU = Texture.WRAP_ADDRESSMODE;
-  tex.wrapV = Texture.WRAP_ADDRESSMODE;
-  tex.anisotropicFilteringLevel = 8;
-  return tex;
-}
 
 interface GeomBuf {
   p: number[];
@@ -88,7 +66,7 @@ function addBox(g: GeomBuf, minX: number, maxX: number, y0: number, y1: number, 
   }
 }
 
-function geomToMesh(scene: Scene, name: string, g: GeomBuf, mat: StandardMaterial): Mesh {
+function geomToMesh(scene: Scene, name: string, g: GeomBuf, mat: Material): Mesh {
   const mesh = new Mesh(name, scene);
   const vd = new VertexData();
   vd.positions = g.p;
@@ -108,7 +86,7 @@ function buildWalls(scene: Scene): void {
   const wallG: GeomBuf = { p: [], n: [], uv: [], i: [] };
   const merlonG: GeomBuf = { p: [], n: [], uv: [], i: [] };
   for (const r of LAYOUT_WALLS) {
-    addBox(wallG, r.minX, r.maxX, 0, H, r.minZ, r.maxZ);
+    addBox(wallG, r.minX, r.maxX, 0, H, r.minZ, r.maxZ, 5);
     const alongX = r.maxX - r.minX > r.maxZ - r.minZ;
     const len = alongX ? r.maxX - r.minX : r.maxZ - r.minZ;
     const count = Math.floor(len / 3.6);
@@ -127,9 +105,8 @@ function buildWalls(scene: Scene): void {
       }
     }
   }
-  const mat = new StandardMaterial("cityWallMat", scene);
-  mat.diffuseTexture = brickTexture(scene);
-  mat.specularColor = new Color3(0.03, 0.03, 0.03);
+  const mat = pbrPacked(scene, "cityWallMat", "wall");
+  mat.albedoColor = new Color3(1.02, 0.97, 0.94); // açık gri-sıcak taş (zeminden ayrışsın)
   geomToMesh(scene, "city_walls", wallG, mat);
   geomToMesh(scene, "city_merlons", merlonG, mat);
 
@@ -257,6 +234,28 @@ function roadProps(): { lanterns: RoadSpot[]; banners: Array<RoadSpot & { rot: n
   return { lanterns, banners };
 }
 
+function hash(n: number): number {
+  const s = Math.sin(n * 91.345 + 17.17) * 43758.5453;
+  return s - Math.floor(s);
+}
+
+/** Bir şablonu (yoksa yedek model adını) alıp yerleşimleri üretir ve batch'ler. */
+async function batchTemplate(
+  scene: Scene,
+  cull: CullManager,
+  stats: BatchStats,
+  tag: string,
+  tplP: Promise<Template | null>,
+  fallback: string | null,
+  list: (tpl: Template) => Placement[],
+  maxDist: number
+): Promise<void> {
+  let tpl = await tplP;
+  if (!tpl && fallback) tpl = await getTemplate(scene, fallback);
+  if (!tpl) return;
+  createBatches(scene, cull, tag, [{ tpl, minDist: 0, maxDist }], list(tpl), 140, stats);
+}
+
 export async function buildCity(scene: Scene, cull: CullManager, stats: BatchStats): Promise<void> {
   buildWalls(scene);
   buildArena(scene);
@@ -267,19 +266,133 @@ export async function buildCity(scene: Scene, cull: CullManager, stats: BatchSta
     if (!l) byModel.set(model, (l = []));
     l.push(p);
   };
+  const jobs: Promise<void>[] = [];
 
-  // Binalar (ayak izine göre ölçek, model rotY)
+  // Quaternius modüler evler (çatı mor/turkuaz/kırmızı, zemin kat tuğla/sıva); yüklenemezse bld_house'a düşer
+  const houseGroups = new Map<string, { W: 2 | 3 | 4; L: number; tint: number; brick: boolean; items: LayoutBuilding[] }>();
+  const stallItems: LayoutBuilding[] = [];
+  const dress: Array<{ kind: "SMITH" | "INN" | "TEMPLE" | "PLAZA"; b: LayoutBuilding; front: number }> = [];
+
   for (const b of LAYOUT_BUILDINGS) {
     if (!b.model || b.kind === "ARENA") continue;
     const fp = quarterSwap(b);
+    if (b.kind === "HOUSE") {
+      const k = hash(b.x * 3.1 + b.z * 7.7);
+      const W: 2 | 3 | 4 = k < 0.28 ? 3 : 4;
+      const L = Math.max(W === 4 ? 4 : 3, Math.min(5, Math.round((fp.d / 1.8 - 2.3) / 2)));
+      const tint = Math.floor(hash(b.x + b.z * 13.3) * 3);
+      const brick = hash(b.z * 5.1 - b.x) < 0.5;
+      const key = `${W}_${L}_${tint}_${brick}`;
+      let g = houseGroups.get(key);
+      if (!g) houseGroups.set(key, (g = { W, L, tint, brick, items: [] }));
+      g.items.push(b);
+      continue;
+    }
+    if (b.kind === "MARKET_STALL") {
+      stallItems.push(b);
+      continue;
+    }
     const h = MODEL_HEIGHT[b.model] ?? 10;
     add(b.model, {
       x: b.x, y: groundHeight(b.x, b.z), z: b.z, rotY: b.rotY,
       w: b.kind === "FOUNTAIN" ? 12 : fp.w * 0.96,
       d: b.kind === "FOUNTAIN" ? 12 : fp.d * 0.96,
-      h: b.kind === "TEMPLE" ? h * 1.0 : h,
+      h,
     });
+    if (b.kind === "SMITH") dress.push({ kind: "SMITH", b, front: fp.d / 2 + 2.8 });
+    else if (b.kind === "INN") dress.push({ kind: "INN", b, front: fp.d / 2 + 2.8 });
+    else if (b.kind === "TEMPLE") dress.push({ kind: "TEMPLE", b, front: fp.d / 2 + 3 });
   }
+
+  for (const [key, g] of houseGroups) {
+    jobs.push(
+      batchTemplate(scene, cull, stats, `house_${key}`, getHouseTemplate(scene, g.W, g.L, g.tint, g.brick), "bld_house", (tpl) => {
+        const aiFallback = tpl.source === "ai" && tpl.name === "bld_house";
+        return g.items.map((b) => {
+          const fp = quarterSwap(b);
+          if (aiFallback) return { x: b.x, y: groundHeight(b.x, b.z), z: b.z, rotY: b.rotY, w: fp.w * 0.96, d: fp.d * 0.96, h: MODEL_HEIGHT.bld_house };
+          const bx = tpl.max.x - tpl.min.x;
+          const bz = tpl.max.z - tpl.min.z;
+          const s = Math.min(1.85, (fp.w * 0.98) / bx, (fp.d * 0.98) / bz);
+          return anchored(tpl, { x: b.x, y: groundHeight(b.x, b.z), z: b.z, rotY: b.rotY }, s);
+        });
+      }, 700)
+    );
+  }
+
+  const stallGroups: LayoutBuilding[][] = [[], [], []];
+  stallItems.forEach((b, i) => stallGroups[(Math.floor(i / 3) + (i % 3)) % 3].push(b));
+  stallGroups.forEach((items, v) => {
+    if (!items.length) return;
+    jobs.push(
+      batchTemplate(scene, cull, stats, `stall_${v}`, getStallTemplate(scene, v), "prop_stall", (tpl) =>
+        items.map((b) =>
+          tpl.name.startsWith("stall")
+            ? anchored(tpl, { x: b.x, y: groundHeight(b.x, b.z), z: b.z, rotY: b.rotY }, 1.22)
+            : { x: b.x, y: groundHeight(b.x, b.z), z: b.z, rotY: b.rotY, w: b.w, d: b.d, h: MODEL_HEIGHT.prop_stall }
+        ), 500)
+    );
+  });
+
+  for (const kind of ["SMITH", "INN", "TEMPLE"] as const) {
+    const list = dress.filter((d) => d.kind === kind);
+    if (!list.length) continue;
+    jobs.push(
+      batchTemplate(scene, cull, stats, `dress_${kind}`, getDressTemplate(scene, kind), null, (tpl) =>
+        list.map(({ b, front }) => {
+          const p = localToWorld(b, 0, front);
+          return anchored(tpl, { x: p.x, y: groundHeight(p.x, p.z), z: p.z, rotY: b.rotY }, 1.6);
+        }), 400)
+    );
+  }
+  // meydan kenarı bank/fıçı/sandık
+  {
+    const spots: Array<{ x: number; z: number; rotY: number }> = [];
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+      spots.push({ x: Math.cos(a) * 33, z: Math.sin(a) * 33, rotY: -a + Math.PI / 2 });
+    }
+    jobs.push(
+      batchTemplate(scene, cull, stats, "dress_PLAZA", getDressTemplate(scene, "PLAZA"), null, (tpl) =>
+        spots.map((p) => anchored(tpl, { x: p.x, y: groundHeight(p.x, p.z), z: p.z, rotY: p.rotY }, 1.5)), 350)
+    );
+  }
+
+  // Sur payandaları: wall_segment.glb (AI) 24 m'de bir, duvarın iki yüzünde yinelenen örnekler
+  {
+    const H = LAYOUT.WALL_HEIGHT;
+    const th = LAYOUT.WALL_THICK;
+    const bm = new Map<string, Placement[]>();
+    for (const r of LAYOUT_WALLS) {
+      const alongX = r.maxX - r.minX > r.maxZ - r.minZ;
+      const len = alongX ? r.maxX - r.minX : r.maxZ - r.minZ;
+      const cnt = Math.max(1, Math.floor(len / 24));
+      for (let k = 0; k < cnt; k++) {
+        const t = (k + 0.5) * (len / cnt);
+        const cx = alongX ? r.minX + t : (r.minX + r.maxX) / 2;
+        const cz = alongX ? (r.minZ + r.maxZ) / 2 : r.minZ + t;
+        if (Math.abs(cx) < 30 && Math.abs(cz) < 30) continue;
+        for (const side of [-1, 1]) {
+          const ox = alongX ? 0 : side * (th / 2 + 0.4);
+          const oz = alongX ? side * (th / 2 + 0.4) : 0;
+          const p: Placement = { x: cx + ox, y: 0, z: cz + oz, rotY: alongX ? 0 : Math.PI / 2, w: 6, d: 3.4, h: H + 2.4 };
+          const key = "wall_segment";
+          let l = bm.get(key);
+          if (!l) bm.set(key, (l = []));
+          l.push(p);
+        }
+      }
+    }
+    for (const [key, list] of bm) {
+      jobs.push(
+        (async () => {
+          const tpl = await tryTemplate(scene, key);
+          if (tpl.source === "ai") createBatches(scene, cull, key, [{ tpl, minDist: 0, maxDist: 520 }], list, 140, stats);
+        })()
+      );
+    }
+  }
+
   // Kuleler
   for (const t of LAYOUT_TOWERS) {
     add("bld_tower", { x: t.x, y: 0, z: t.z, rotY: Math.atan2(t.x, t.z), w: t.r * 2.3, d: t.r * 2.3, h: t.r > 8 ? 27 : 22 });
@@ -303,10 +416,13 @@ export async function buildCity(scene: Scene, cull: CullManager, stats: BatchSta
     }
   }
 
-  await Promise.all(
-    [...byModel.entries()].map(async ([model, list]) => {
-      const tpl = await tryTemplate(scene, model);
-      createBatches(scene, cull, model, [{ tpl, minDist: 0, maxDist: model.startsWith("prop_l") || model === "prop_banner" ? 300 : 900 }], list, 140, stats);
-    })
-  );
+  for (const [model, list] of byModel) {
+    jobs.push(
+      (async () => {
+        const tpl = await tryTemplate(scene, model);
+        createBatches(scene, cull, model, [{ tpl, minDist: 0, maxDist: model.startsWith("prop_l") || model === "prop_banner" ? 300 : 900 }], list, 140, stats);
+      })()
+    );
+  }
+  await Promise.all(jobs);
 }
