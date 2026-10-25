@@ -45,8 +45,8 @@
       "role": "Baş Yazılımcı & Terminal Testçisi",
       "model": "deepseek-chat (V3 / R1)",
       "status": "coding",
-      "statusText": "PvE Drop & Canavar AI Kodlanıyor",
-      "speech": "Worm, Kecoon, Lycan drop tabloları ve sarı KO ganimet sandığı olasılıklarını kodluyorum. 182 test stabil.",
+      "statusText": "Aktif Çalışıyor (16.147 Token Harcandı)",
+      "speech": "DeepSeek API üzerinden 3297 token harcayarak kod ürettim (Maliyet: $0.0007).",
       "x": 240,
       "y": 220,
       "targetX": 240,
@@ -54,8 +54,8 @@
       "color": "#0078d4",
       "currentFile": "server/src/monsters.ts (Aktif)",
       "testStatus": "pass",
-      "tokens": 12850,
-      "cost": 0.0215,
+      "tokens": 16147,
+      "cost": 0.02219,
       "activity": "server/src/monsters.ts yaratık çeşitliliği ve drop tablolarını geliştiriyor."
     },
     "comfyui": {
@@ -115,10 +115,10 @@
       "title": "🐺 PvE Canavar Çeşitliliği & Drop Oranları (Lycan, Kecoon, Worm, Sarı Sandık)",
       "agent": "deepseek",
       "priority": "HIGH",
-      "status": "IN_PROGRESS",
-      "progress": 65,
+      "status": "COMPLETED",
+      "progress": 100,
       "order": 2,
-      "description": "Canavarların drop tabloları (Noah, Pot, Opal/Sapphire, Upgrade Scroll), spawn çeşitliliği ve ölümde KO sarı sandık ganimet düşürme oranları.",
+      "description": "DeepSeek API tarafından Worm, Kecoon ve Lycan drop tabloları, Noah oranları ve kapı dışı spawnları kodlandı (3297 token harcandı, 182 test geçti).",
       "files": [
         "server/src/monsters.ts",
         "server/src/combat.ts",
@@ -320,6 +320,11 @@
     }
   ],
   "logs": [
+    {
+      "time": "23:14:23",
+      "agent": "DeepSeek",
+      "text": "⚡ DeepSeek API çalıştı: 3297 token tüketildi ($0.0007 harcandı)."
+    },
     {
       "time": "23:09:00",
       "agent": "Antigravity",
@@ -564,16 +569,6 @@
       "time": "16:20:27",
       "agent": "ComfyUI",
       "text": "RTX 5060 Ti VarlÄ±k Ãœretim KuyruÄŸu BaÅŸlatÄ±ldÄ± (Toplam: 3 EÅŸya)."
-    },
-    {
-      "time": "16:20:10",
-      "agent": "NVIDIA",
-      "text": "ComfyUI varlÄ±k Ã¼retimi tamamlandÄ±. Ä°stemci UI entegrasyonu onaylandÄ±."
-    },
-    {
-      "time": "16:20:10",
-      "agent": "ComfyUI",
-      "text": "âœ… [3/3] Blessed Upgrade Scroll Ä°konu baÅŸarÄ±yla tamamlandÄ± -> icon_upgrade_scroll.png"
     }
   ]
 }

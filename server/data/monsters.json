@@ -1,39 +1,252 @@
 {
   "monsters": [
     {
-      "id": "wolf", "name": "Kurt", "level": 1, "hp": 400, "ap": 35, "defense": 20,
-      "moveSpeed": 4.5, "aggroRange": 9, "attackRange": 2.2, "attackCooldownMs": 1800,
-      "leashRange": 28, "wanderRadius": 5, "respawnMs": 15000, "xp": 40,
-      "noah": { "min": 800, "max": 2500 },
-      "loot": [ { "itemNum": 111210001, "chancePct": 6 }, { "itemNum": 111150001, "chancePct": 6 } ]
+      "id": "worm",
+      "name": "Solucan",
+      "level": 1,
+      "hp": 80,
+      "ap": 12,
+      "defense": 4,
+      "moveSpeed": 2.2,
+      "aggroRange": 0,
+      "attackRange": 1.5,
+      "attackCooldownMs": 2500,
+      "leashRange": 15,
+      "wanderRadius": 4,
+      "respawnMs": 10000,
+      "xp": 15,
+      "noah": {
+        "min": 20,
+        "max": 80
+      },
+      "loot": [
+        {
+          "itemNum": 111210001,
+          "chancePct": 1.5
+        },
+        {
+          "itemNum": 111150001,
+          "chancePct": 1.5
+        }
+      ]
     },
     {
-      "id": "skeleton", "name": "İskelet", "level": 5, "hp": 900, "ap": 70, "defense": 40,
-      "moveSpeed": 3.8, "aggroRange": 10, "attackRange": 2.4, "attackCooldownMs": 2000,
-      "leashRange": 30, "wanderRadius": 5, "respawnMs": 18000, "xp": 120,
-      "noah": { "min": 2000, "max": 6000 },
-      "loot": [ { "itemNum": 156210001, "chancePct": 5 }, { "itemNum": 111210002, "chancePct": 4 } ]
+      "id": "wolf",
+      "name": "Kurt",
+      "level": 1,
+      "hp": 400,
+      "ap": 35,
+      "defense": 20,
+      "moveSpeed": 4.5,
+      "aggroRange": 9,
+      "attackRange": 2.2,
+      "attackCooldownMs": 1800,
+      "leashRange": 28,
+      "wanderRadius": 5,
+      "respawnMs": 15000,
+      "xp": 40,
+      "noah": {
+        "min": 800,
+        "max": 2500
+      },
+      "loot": [
+        {
+          "itemNum": 111210001,
+          "chancePct": 6
+        },
+        {
+          "itemNum": 111150001,
+          "chancePct": 6
+        }
+      ]
     },
     {
-      "id": "goblin", "name": "Goblin", "level": 8, "hp": 1500, "ap": 110, "defense": 70,
-      "moveSpeed": 4.2, "aggroRange": 10, "attackRange": 2.3, "attackCooldownMs": 1900,
-      "leashRange": 30, "wanderRadius": 6, "respawnMs": 20000, "xp": 220,
-      "noah": { "min": 4000, "max": 11000 },
-      "loot": [ { "itemNum": 168210001, "chancePct": 5 }, { "itemNum": 379021000, "chancePct": 1.5 } ]
+      "id": "kecoon",
+      "name": "Kecoon",
+      "level": 3,
+      "hp": 180,
+      "ap": 25,
+      "defense": 12,
+      "moveSpeed": 3.4,
+      "aggroRange": 7,
+      "attackRange": 1.8,
+      "attackCooldownMs": 2000,
+      "leashRange": 22,
+      "wanderRadius": 5,
+      "respawnMs": 12000,
+      "xp": 45,
+      "noah": {
+        "min": 80,
+        "max": 350
+      },
+      "loot": [
+        {
+          "itemNum": 111210001,
+          "chancePct": 2.5
+        },
+        {
+          "itemNum": 168210001,
+          "chancePct": 1.8
+        }
+      ]
     },
     {
-      "id": "spider", "name": "Dev Örümcek", "level": 12, "hp": 2400, "ap": 160, "defense": 100,
-      "moveSpeed": 5.0, "aggroRange": 12, "attackRange": 2.6, "attackCooldownMs": 1600,
-      "leashRange": 32, "wanderRadius": 6, "respawnMs": 25000, "xp": 400,
-      "noah": { "min": 8000, "max": 20000 },
-      "loot": [ { "itemNum": 156210002, "chancePct": 4 }, { "itemNum": 379021000, "chancePct": 2.5 } ]
+      "id": "skeleton",
+      "name": "İskelet",
+      "level": 5,
+      "hp": 900,
+      "ap": 70,
+      "defense": 40,
+      "moveSpeed": 3.8,
+      "aggroRange": 10,
+      "attackRange": 2.4,
+      "attackCooldownMs": 2000,
+      "leashRange": 30,
+      "wanderRadius": 5,
+      "respawnMs": 18000,
+      "xp": 120,
+      "noah": {
+        "min": 2000,
+        "max": 6000
+      },
+      "loot": [
+        {
+          "itemNum": 156210001,
+          "chancePct": 5
+        },
+        {
+          "itemNum": 111210002,
+          "chancePct": 4
+        }
+      ]
     },
     {
-      "id": "orc", "name": "Ork Savaşçı", "level": 18, "hp": 4000, "ap": 260, "defense": 150,
-      "moveSpeed": 3.6, "aggroRange": 11, "attackRange": 2.8, "attackCooldownMs": 2200,
-      "leashRange": 34, "wanderRadius": 7, "respawnMs": 40000, "xp": 800,
-      "noah": { "min": 15000, "max": 40000 },
-      "loot": [ { "itemNum": 156210003, "chancePct": 3 }, { "itemNum": 379021000, "chancePct": 4 }, { "itemNum": 700002000, "chancePct": 0.5 } ]
+      "id": "lycan",
+      "name": "Lycan",
+      "level": 6,
+      "hp": 700,
+      "ap": 65,
+      "defense": 35,
+      "moveSpeed": 4.8,
+      "aggroRange": 11,
+      "attackRange": 2.4,
+      "attackCooldownMs": 1700,
+      "leashRange": 32,
+      "wanderRadius": 6,
+      "respawnMs": 18000,
+      "xp": 150,
+      "noah": {
+        "min": 500,
+        "max": 2200
+      },
+      "loot": [
+        {
+          "itemNum": 111210001,
+          "chancePct": 4
+        },
+        {
+          "itemNum": 156210001,
+          "chancePct": 3
+        },
+        {
+          "itemNum": 379021000,
+          "chancePct": 1.2
+        }
+      ]
+    },
+    {
+      "id": "goblin",
+      "name": "Goblin",
+      "level": 8,
+      "hp": 1500,
+      "ap": 110,
+      "defense": 70,
+      "moveSpeed": 4.2,
+      "aggroRange": 10,
+      "attackRange": 2.3,
+      "attackCooldownMs": 1900,
+      "leashRange": 30,
+      "wanderRadius": 6,
+      "respawnMs": 20000,
+      "xp": 220,
+      "noah": {
+        "min": 4000,
+        "max": 11000
+      },
+      "loot": [
+        {
+          "itemNum": 168210001,
+          "chancePct": 5
+        },
+        {
+          "itemNum": 379021000,
+          "chancePct": 1.5
+        }
+      ]
+    },
+    {
+      "id": "spider",
+      "name": "Dev Örümcek",
+      "level": 12,
+      "hp": 2400,
+      "ap": 160,
+      "defense": 100,
+      "moveSpeed": 5,
+      "aggroRange": 12,
+      "attackRange": 2.6,
+      "attackCooldownMs": 1600,
+      "leashRange": 32,
+      "wanderRadius": 6,
+      "respawnMs": 25000,
+      "xp": 400,
+      "noah": {
+        "min": 8000,
+        "max": 20000
+      },
+      "loot": [
+        {
+          "itemNum": 156210002,
+          "chancePct": 4
+        },
+        {
+          "itemNum": 379021000,
+          "chancePct": 2.5
+        }
+      ]
+    },
+    {
+      "id": "orc",
+      "name": "Ork Savaşçı",
+      "level": 18,
+      "hp": 4000,
+      "ap": 260,
+      "defense": 150,
+      "moveSpeed": 3.6,
+      "aggroRange": 11,
+      "attackRange": 2.8,
+      "attackCooldownMs": 2200,
+      "leashRange": 34,
+      "wanderRadius": 7,
+      "respawnMs": 40000,
+      "xp": 800,
+      "noah": {
+        "min": 15000,
+        "max": 40000
+      },
+      "loot": [
+        {
+          "itemNum": 156210003,
+          "chancePct": 3
+        },
+        {
+          "itemNum": 379021000,
+          "chancePct": 4
+        },
+        {
+          "itemNum": 700002000,
+          "chancePct": 0.5
+        }
+      ]
     }
   ]
 }
