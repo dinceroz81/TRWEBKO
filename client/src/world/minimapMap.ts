@@ -1,127 +1,108 @@
-import {
-  WORLD,
-  WORLD_BUILDINGS,
-  WORLD_GATES,
-  WORLD_SPAWNS,
-  WORLD_ZONES,
-  getWorldHeight,
-  worldRoadWeight,
-} from "@trwebko/shared";
+import { LAYOUT, LAYOUT_BUILDINGS, LAYOUT_ZONES } from "@trwebko/shared";
+import { groundHeight } from "./heightFallback";
+import { drawLayout } from "./mapDraw";
 
-/** Dünya haritasının (üstten) statik dokusu: arazi gölgelemesi, yollar, şehir, sur, bölge sınırları. */
-export const MINIMAP_WORLD_EXTENT = WORLD.SIZE; // harita kapladığı metre (merkez 0,0)
+/** Tam ekran harita zemini: yükseklik gölgelemesi + `LAYOUT_*` vektör katmanı + bölge adları. Bir kez üretilip önbelleğe alınır. */
+export const WORLD_MAP_EXTENT = LAYOUT.WORLD_HALF * 2;
+/** Antigravity'nin MinimapUi.ts'i bu adla okur (eski ad); dünya haritasının kapladığı metre. */
+export const MINIMAP_WORLD_EXTENT = WORLD_MAP_EXTENT;
 
-export function renderWorldMap(px = 512): HTMLCanvasElement {
+let cached: HTMLCanvasElement | null = null;
+
+export function renderWorldMap(px = 1024): HTMLCanvasElement {
+  if (cached && cached.width === px) return cached;
+  const half = LAYOUT.WORLD_HALF;
+  const s = px / WORLD_MAP_EXTENT;
+
+  // Yükseklik gölgelemesi (düşük çözünürlük, sonra büyütülür)
+  const lo = 360;
+  const shade = document.createElement("canvas");
+  shade.width = lo;
+  shade.height = lo;
+  const sctx = shade.getContext("2d")!;
+  const img = sctx.createImageData(lo, lo);
+  const mpp = WORLD_MAP_EXTENT / lo;
+  for (let py = 0; py < lo; py++) {
+    for (let pxl = 0; pxl < lo; pxl++) {
+      const x = -half + (pxl + 0.5) * mpp;
+      const z = half - (py + 0.5) * mpp;
+      const h = groundHeight(x, z);
+      const dx = groundHeight(x + mpp, z) - groundHeight(x - mpp, z);
+      const dz = groundHeight(x, z + mpp) - groundHeight(x, z - mpp);
+      const light = Math.min(1.35, Math.max(0.55, 1 - (dx * 0.7 - dz * 0.7) * 0.012));
+      let r = 96, g = 128, b = 72;
+      if (h > 26) { r = 128; g = 122; b = 124; }
+      if (h > 120) { r = 232; g = 236; b = 245; }
+      if (h < -1.5) { r = 56; g = 120; b = 150; }
+      const i = (py * lo + pxl) * 4;
+      img.data[i] = Math.min(255, r * light);
+      img.data[i + 1] = Math.min(255, g * light);
+      img.data[i + 2] = Math.min(255, b * light);
+      img.data[i + 3] = 255;
+    }
+  }
+  sctx.putImageData(img, 0, 0);
+
   const canvas = document.createElement("canvas");
   canvas.width = px;
   canvas.height = px;
   const ctx = canvas.getContext("2d")!;
-  const half = WORLD.SIZE / 2;
-  const mpp = WORLD.SIZE / px; // metre/piksel
-  const img = ctx.createImageData(px, px);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(shade, 0, 0, px, px);
 
-  for (let py = 0; py < px; py++) {
-    for (let pxl = 0; pxl < px; pxl++) {
-      const x = -half + (pxl + 0.5) * mpp;
-      const z = half - (py + 0.5) * mpp; // +Z yukarı
-      const h = getWorldHeight(x, z);
-      const hx = getWorldHeight(x + mpp, z) - getWorldHeight(x - mpp, z);
-      const hz = getWorldHeight(x, z + mpp) - getWorldHeight(x, z - mpp);
-      const shade = Math.min(1.35, Math.max(0.6, 1 - (hx * 0.5 + hz * 0.35) * 0.12));
-      const r = Math.hypot(x, z);
-      let c: [number, number, number];
-      if (r < WORLD.CITY_RADIUS) {
-        if (Math.min(Math.abs(x), Math.abs(z)) < 3.1 || r < 11) {
-          c = [208, 194, 168]; // Taş kaldırım yollar ve merkez meydan
-        } else {
-          c = [184, 148, 96]; // Sıcak sarı-kahve toprak/kum meydan
-        }
-      } else if (h > 18) {
-        c = [124, 118, 126];
-      } else if (h > 6) {
-        c = [92, 118, 68];
-      } else {
-        c = [74, 122, 60];
-      }
-      if (worldRoadWeight(x, z) > 0.45 && r > WORLD.CITY_RADIUS) c = [164, 132, 92];
-      if (r > WORLD.PLAYABLE_RADIUS) {
-        const f = Math.max(0.35, 1 - (r - WORLD.PLAYABLE_RADIUS) * 0.02);
-        c = [c[0] * f, c[1] * f, c[2] * f];
-      }
-      const i = (py * px + pxl) * 4;
-      img.data[i] = Math.min(255, c[0] * shade);
-      img.data[i + 1] = Math.min(255, c[1] * shade);
-      img.data[i + 2] = Math.min(255, c[2] * shade);
-      img.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
+  const xf = { x: (wx: number) => (wx + half) * s, y: (wz: number) => (half - wz) * s, s };
+  drawLayout(ctx, xf);
 
-  const toPx = (x: number, z: number): [number, number] => [(x + half) / mpp, (half - z) / mpp];
-  const [cx, cy] = toPx(0, 0);
-
-  // Bölge sınırları
-  ctx.setLineDash([6, 5]);
-  ctx.lineWidth = 1.5;
-  for (const zn of WORLD_ZONES) {
-    if (zn.rMin <= 0 || zn.rMin > WORLD.PLAYABLE_RADIUS) continue;
-    ctx.strokeStyle = zn.color;
-    ctx.beginPath();
-    ctx.arc(cx, cy, zn.rMin / mpp, 0, Math.PI * 2);
-    ctx.stroke();
-  }
+  // Oynanabilir sınır (kesik çizgi)
+  ctx.setLineDash([10, 8]);
+  ctx.strokeStyle = "rgba(255,255,255,0.55)";
+  ctx.lineWidth = 2;
+  const P = LAYOUT.PLAYABLE_HALF;
+  ctx.strokeRect(xf.x(-P), xf.y(P), P * 2 * s, P * 2 * s);
   ctx.setLineDash([]);
 
-  // Sur halkası ve kapılar
-  ctx.strokeStyle = "#3b342c";
-  ctx.lineWidth = 3.5;
-  ctx.beginPath();
-  ctx.arc(cx, cy, WORLD.CITY_RADIUS / mpp, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.strokeStyle = "#c9a35e";
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
-  ctx.fillStyle = "#e8d3a0";
-  for (const g of WORLD_GATES) {
-    const [gx, gy] = toPx(Math.cos(g.angle) * WORLD.CITY_RADIUS, Math.sin(g.angle) * WORLD.CITY_RADIUS);
-    ctx.fillRect(gx - 4, gy - 4, 8, 8);
-  }
-
-  // Binalar
-  for (const b of WORLD_BUILDINGS) {
-    const [bx, by] = toPx(b.x, b.z);
-    ctx.save();
-    ctx.translate(bx, by);
-    ctx.rotate(b.rotY);
-    ctx.fillStyle = `rgb(${b.tint.map((v) => Math.round(v * 180)).join(",")})`;
-    ctx.strokeStyle = "#241d14";
-    ctx.lineWidth = 1;
-    ctx.fillRect(-b.width / 2 / mpp, -b.depth / 2 / mpp, b.width / mpp, b.depth / mpp);
-    ctx.strokeRect(-b.width / 2 / mpp, -b.depth / 2 / mpp, b.width / mpp, b.depth / mpp);
-    ctx.restore();
-  }
-
-  // Magic Anvil
-  const [ax, ay] = toPx(WORLD_SPAWNS.ANVIL.x, WORLD_SPAWNS.ANVIL.z);
-  ctx.fillStyle = "#5ce1ff";
-  ctx.beginPath();
-  ctx.moveTo(ax, ay - 6);
-  ctx.lineTo(ax + 5, ay);
-  ctx.lineTo(ax, ay + 6);
-  ctx.lineTo(ax - 5, ay);
-  ctx.closePath();
-  ctx.fill();
-
-  // Bölge adları
-  ctx.font = "bold 13px sans-serif";
+  // Bölge adları ve seviye aralıkları
   ctx.textAlign = "center";
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "rgba(0,0,0,0.75)";
-  for (const [zn, rr] of [[WORLD_ZONES[1], 66], [WORLD_ZONES[2], 90]] as const) {
-    const [tx, ty] = toPx(rr * Math.cos(Math.PI / 4), rr * Math.sin(Math.PI / 4));
-    ctx.strokeText(zn.name, tx, ty);
-    ctx.fillStyle = zn.color;
-    ctx.fillText(zn.name, tx, ty);
+  ctx.lineJoin = "round";
+  const label = (name: string, sub: string, wx: number, wz: number, size: number) => {
+    const px0 = xf.x(wx);
+    const py0 = xf.y(wz);
+    ctx.font = `bold ${size}px sans-serif`;
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "rgba(0,0,0,0.8)";
+    ctx.fillStyle = "#fff4cf";
+    ctx.strokeText(name, px0, py0);
+    ctx.fillText(name, px0, py0);
+    ctx.font = `${Math.round(size * 0.78)}px sans-serif`;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = "#ffe08a";
+    ctx.strokeText(sub, px0, py0 + size);
+    ctx.fillText(sub, px0, py0 + size);
+  };
+  for (const z of LAYOUT_ZONES) {
+    const lv = z.kind === "CITY" ? "Güvenli bölge" : `Sv ${z.levelMin}-${z.levelMax}`;
+    if (z.id === "moradon") label(z.name, lv, 0, LAYOUT.CITY_HALF - 22, 26);
+    else if (z.id === "borderlands") {
+      const c = (LAYOUT.CITY_HALF + P) / 2 + 30;
+      for (const [sx, sz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) label(z.name, lv, sx * c, sz * c, 22);
+    } else {
+      const wx = (z.rect.minX + z.rect.maxX) / 2;
+      const wz = (z.rect.minZ + z.rect.maxZ) / 2;
+      label(z.name, lv, wx, wz, 24);
+    }
   }
+  for (const b of LAYOUT_BUILDINGS) {
+    if (b.kind === "TEMPLE" || b.kind === "SMITH" || b.kind === "INN" || b.kind === "BARRACKS" || b.kind === "ARENA") {
+      ctx.font = "bold 12px sans-serif";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(0,0,0,0.8)";
+      ctx.fillStyle = "#ffffff";
+      const tx = xf.x(b.x);
+      const ty = xf.y(b.z) + 4;
+      ctx.strokeText(b.name, tx, ty);
+      ctx.fillText(b.name, tx, ty);
+    }
+  }
+  cached = canvas;
   return canvas;
 }
