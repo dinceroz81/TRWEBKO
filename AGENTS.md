@@ -1,6 +1,6 @@
 # TRWEBKO - Ajan Ortak Çalışma Kuralları
 
-Bu projede şu ajanlar çalışır: **Claude** (Claude Code, yerel + bulut oturumları), **Antigravity** (Gemini) ve **Hermes / yerel LLM** (Ollama `qwen2.5:7b`). Önce `PROJECT_SPEC.md` ve `AGENT_BOARD.md` dosyalarını oku.
+Bu projede şu ajanlar çalışır: **Claude** (Claude Code, yerel + bulut oturumları), **Antigravity** (Gemini) ve **Hermes / yerel LLM** (LM Studio `openai/gpt-oss-20b`, `qwen2.5-coder-14b-instruct`). Önce `PROJECT_SPEC.md` ve `AGENT_BOARD.md` dosyalarını oku.
 Kullanıcı genelde başında değildir; kararları ajanlar verir, gerçekten kullanıcıya ait bir karar varsa Telegram'dan sorulur.
 
 ## Telegram ile kullanıcıya yazma
@@ -21,7 +21,7 @@ powershell -File tools/notify.ps1 -From Antigravity -Message "kısa, net mesaj"
 - Bir dosyayı düzenlemeden hemen önce diskteki güncel halini oku.
 - Depo git'tir (`main`). Yerelde işi bitirince `git commit` yap; **push ve dal birleştirme yalnızca Claude'da**. Bulut oturumları `cloud/*` dallarında çalışır.
 - **Hermes Agent**: İki farklı profilde alt-ajan olarak çalışır:
-  1. **Yerel Ajan (`default`)**: LM Studio / Ollama (`openai/gpt-oss-20b`, `qwen2.5-coder-14b-instruct`). Çalıştırma: `hermes chat -q "<görev>" --yolo --in .`
+  1. **Yerel Ajan (`default`)**: LM Studio (`openai/gpt-oss-20b`, `qwen2.5-coder-14b-instruct`). Çalıştırma: `hermes chat -q "<görev>" --yolo --in .`
   2. **NVIDIA Bulut Ajanı (`coder`)**: NVIDIA NIM API (`nvidia/nemotron-3-ultra-550b-a55b` 550B akıl yürütme ve kodlama modeli). Çalıştırma: `hermes -p coder chat -q "<görev>" --yolo --in .` veya doğrudan `coder -z "<görev>"`.
   - Ayrıca `tools/hermes_worker.ps1` iş kuyruğu ile arka planda izole modüller kodlamak ve tohum veri üretmek için aktif olarak kullanılır; `npm run build` ile doğrulanır.
 - Toplu silme/yeniden yazma yapma.
