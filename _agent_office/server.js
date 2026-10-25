@@ -57,6 +57,79 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // GET /api/tasks
+  if (reqPath === '/api/tasks' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    const tasks = (currentState.tasks || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+    res.end(JSON.stringify(tasks));
+    return;
+  }
+
+  // POST /api/tasks (Ekle veya Güncelle)
+  if (reqPath === '/api/tasks' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const taskData = JSON.parse(body);
+        if (!currentState.tasks) currentState.tasks = [];
+        
+        let existing = currentState.tasks.find(t => t.id === taskData.id);
+        if (existing) {
+          Object.assign(existing, taskData, { updatedAt: new Date().toISOString() });
+          addLog(existing.agent || 'Sistem', `Görev güncellendi: "${existing.title}" [${existing.priority}]`);
+        } else {
+          const newTask = {
+            id: taskData.id || `task_${Date.now()}`,
+            title: taskData.title || 'Yeni Görev',
+            description: taskData.description || '',
+            agent: taskData.agent || 'antigravity',
+            priority: taskData.priority || 'MEDIUM',
+            status: taskData.status || 'TODO',
+            progress: taskData.progress || 0,
+            order: (currentState.tasks.length > 0 ? Math.max(...currentState.tasks.map(t => t.order || 0)) + 1 : 1),
+            files: taskData.files || [],
+            updatedAt: new Date().toISOString()
+          };
+          currentState.tasks.push(newTask);
+          addLog(newTask.agent || 'Sistem', `Yeni görev eklendi: "${newTask.title}" [${newTask.priority}]`);
+        }
+        saveState(currentState);
+        broadcast({ type: 'STATE_UPDATE', state: currentState });
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: true, tasks: currentState.tasks }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+    });
+    return;
+  }
+
+  // POST /api/tasks/reorder (Öncelik / Sıra Değiştirme)
+  if (reqPath === '/api/tasks/reorder' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const { taskId, direction } = JSON.parse(body);
+        if (reorderTask(taskId, direction)) {
+          saveState(currentState);
+          broadcast({ type: 'STATE_UPDATE', state: currentState });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: true, tasks: currentState.tasks }));
+        } else {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Task not found or already at boundary' }));
+        }
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+    });
+    return;
+  }
+
   // POST /api/log
   if (reqPath === '/api/log' && req.method === 'POST') {
     let body = '';
@@ -158,9 +231,103 @@ wss.on('connection', (ws) => {
   });
 });
 
+// Görev sıralama yardımcısı
+function reorderTask(taskId, direction) {
+  if (!currentState.tasks || currentState.tasks.length === 0) return false;
+  currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+  const idx = currentState.tasks.findIndex(t => t.id === taskId);
+  if (idx === -1) return false;
+
+  if (direction === 'UP' && idx > 0) {
+    const prev = currentState.tasks[idx - 1];
+    const curr = currentState.tasks[idx];
+    const tempOrder = prev.order;
+    prev.order = curr.order;
+    curr.order = tempOrder;
+  } else if (direction === 'DOWN' && idx < currentState.tasks.length - 1) {
+    const next = currentState.tasks[idx + 1];
+    const curr = currentState.tasks[idx];
+    const tempOrder = next.order;
+    next.order = curr.order;
+    curr.order = tempOrder;
+  } else {
+    return false;
+  }
+
+  currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+  currentState.tasks.forEach((t, i) => { t.order = i + 1; });
+  return true;
+}
+
 // Ajan aksiyonlarını işlet
 function handleClientAction(msg) {
-  if (msg.action === 'APPROVE_TASKS') {
+  if (msg.action === 'REORDER_TASKS') {
+    if (reorderTask(msg.taskId, msg.direction)) {
+      const task = (currentState.tasks || []).find(t => t.id === msg.taskId);
+      const title = task ? task.title : 'Görev';
+      addLog('Kullanıcı', `Görev sırası değiştirildi: "${title}" [${msg.direction === 'UP' ? '▲ Yukarı' : '▼ Aşağı'}]`);
+      saveState(currentState);
+      broadcast({ type: 'STATE_UPDATE', state: currentState });
+    }
+  }
+
+  else if (msg.action === 'UPDATE_TASK') {
+    if (!currentState.tasks) currentState.tasks = [];
+    const taskData = msg.task;
+    let existing = currentState.tasks.find(t => t.id === taskData.id);
+    if (existing) {
+      Object.assign(existing, taskData, { updatedAt: new Date().toISOString() });
+      if (taskData.status === 'IN_PROGRESS' && currentState.agents[existing.agent]) {
+        currentState.agents[existing.agent].activity = existing.title;
+        currentState.agents[existing.agent].speech = `Üzerinde çalışıyorum: "${existing.title}"`;
+      }
+      addLog(existing.agent || 'Kullanıcı', `Görev güncellendi: "${existing.title}" [Öncelik: ${existing.priority}, Durum: ${existing.status}]`);
+      saveState(currentState);
+      broadcast({ type: 'STATE_UPDATE', state: currentState });
+    }
+  }
+
+  else if (msg.action === 'ADD_TASK') {
+    if (!currentState.tasks) currentState.tasks = [];
+    const taskData = msg.task || {};
+    const newTask = {
+      id: taskData.id || `task_${Date.now()}`,
+      title: taskData.title || 'Yeni Görev',
+      description: taskData.description || '',
+      agent: taskData.agent || 'antigravity',
+      priority: taskData.priority || 'MEDIUM',
+      status: taskData.status || 'TODO',
+      progress: taskData.progress || 0,
+      order: 1, // En tepeye ekle
+      files: taskData.files || [],
+      updatedAt: new Date().toISOString()
+    };
+    // Diğerlerinin sırasını 1 kaydır
+    currentState.tasks.forEach(t => { t.order = (t.order || 0) + 1; });
+    currentState.tasks.unshift(newTask);
+    currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+    currentState.tasks.forEach((t, i) => { t.order = i + 1; });
+
+    addLog('Kullanıcı', `➕ Yeni görev eklendi: "${newTask.title}" [Ajan: ${newTask.agent}, Öncelik: ${newTask.priority}]`);
+    saveState(currentState);
+    broadcast({ type: 'STATE_UPDATE', state: currentState });
+  }
+
+  else if (msg.action === 'DELETE_TASK') {
+    if (currentState.tasks) {
+      const idx = currentState.tasks.findIndex(t => t.id === msg.taskId);
+      if (idx !== -1) {
+        const removed = currentState.tasks.splice(idx, 1)[0];
+        currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+        currentState.tasks.forEach((t, i) => { t.order = i + 1; });
+        addLog('Kullanıcı', `🗑️ Görev silindi: "${removed.title}"`);
+        saveState(currentState);
+        broadcast({ type: 'STATE_UPDATE', state: currentState });
+      }
+    }
+  }
+
+  else if (msg.action === 'APPROVE_TASKS') {
     currentState.status = 'IN_PROGRESS';
     currentState.approvalNeeded = false;
     currentState.agents.nvidia.status = 'dispatching';

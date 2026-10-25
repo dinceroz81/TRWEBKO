@@ -30,6 +30,13 @@
       </div>
 
       <div class="top-right-actions">
+        <!-- Görev Listesi & Öncelik Yönetim Düğmesi -->
+        <button id="btn-open-tasks" class="tasks-nav-btn" onclick="openTaskBoard()" title="Ajan Görev Listesi ve Öncelik Sıralamasını Aç">
+          <span class="btn-icon">📋</span>
+          <span class="btn-title">GÖREV LİSTESİ & ÖNCELİKLER</span>
+          <span id="tasks-badge" class="counter-badge">10</span>
+        </button>
+
         <!-- Oyunu Aç Düğmesi -->
         <a href="http://localhost:5173" target="_blank" class="game-link-btn" title="Oyunu Yeni Sekmede Aç">
           <span>🎮</span>
@@ -196,6 +203,128 @@
         </div>
       </div>
     </footer>
+
+    <!-- 📋 Görev Listesi & Öncelik Yönetim Modalı (Tam Ekran Panel) -->
+    <div id="task-board-modal" class="modal-overlay hidden" onclick="onModalOverlayClick(event)">
+      <div class="task-modal-container" onclick="event.stopPropagation()">
+        <!-- Modal Başlık Çubuğu -->
+        <div class="task-modal-header">
+          <div class="header-left">
+            <span class="modal-icon">📋</span>
+            <div>
+              <h2>TRWEBKO OTONOM AJAN GÖREV LİSTESİ & ÖNCELİK YÖNETİMİ</h2>
+              <p class="modal-subtitle">Görevleri yukarı/aşağı taşıyarak öncelik sırasını anında değiştirebilir, DeepSeek ve Gemini'ye iş atayabilirsiniz.</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <button id="btn-add-task-open" class="btn-primary-action" onclick="openAddTaskModal()">
+              <span>➕</span>
+              <span>YENİ GÖREV EKLE</span>
+            </button>
+            <button class="btn-close-modal" onclick="closeTaskBoard()" title="Kapat (ESC)">✕</button>
+          </div>
+        </div>
+
+        <!-- Özet Sayaçlar -->
+        <div class="task-stats-bar">
+          <div class="stat-pill">
+            <span class="pill-lbl">TOPLAM GÖREV</span>
+            <span id="stat-total-tasks" class="pill-val">0</span>
+          </div>
+          <div class="stat-pill active">
+            <span class="pill-lbl">⚡ ÇALIŞILIYOR</span>
+            <span id="stat-active-tasks" class="pill-val">0</span>
+          </div>
+          <div class="stat-pill pending">
+            <span class="pill-lbl">⏳ YAPILACAK</span>
+            <span id="stat-todo-tasks" class="pill-val">0</span>
+          </div>
+          <div class="stat-pill completed">
+            <span class="pill-lbl">✅ TAMAMLANDI</span>
+            <span id="stat-done-tasks" class="pill-val">0</span>
+          </div>
+          <div class="stat-pill urgent">
+            <span class="pill-lbl">🔥 ACİL / YÜKSEK</span>
+            <span id="stat-urgent-tasks" class="pill-val">0</span>
+          </div>
+        </div>
+
+        <!-- Filtre ve Arama Çubuğu -->
+        <div class="task-filter-bar">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="ALL" onclick="setTaskFilter('ALL')">Tümü</button>
+            <button class="filter-tab" data-filter="ACTIVE" onclick="setTaskFilter('ACTIVE')">⚡ Aktifler</button>
+            <button class="filter-tab" data-filter="URGENT" onclick="setTaskFilter('URGENT')">🔥 Acil / Yüksek</button>
+            <button class="filter-tab" data-filter="deepseek" onclick="setTaskFilter('deepseek')">🔵 DeepSeek</button>
+            <button class="filter-tab" data-filter="antigravity" onclick="setTaskFilter('antigravity')">🚀 Antigravity (Gemini)</button>
+            <button class="filter-tab" data-filter="nvidia" onclick="setTaskFilter('nvidia')">🟢 NVIDIA</button>
+            <button class="filter-tab" data-filter="comfyui" onclick="setTaskFilter('comfyui')">🎨 ComfyUI</button>
+            <button class="filter-tab" data-filter="claude" onclick="setTaskFilter('claude')">💤 Claude</button>
+            <button class="filter-tab" data-filter="COMPLETED" onclick="setTaskFilter('COMPLETED')">✅ Tamamlananlar</button>
+          </div>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="task-search-input" placeholder="Görev veya dosya ara..." oninput="onTaskSearch(this.value)">
+          </div>
+        </div>
+
+        <!-- Görev Listesi Kartları -->
+        <div class="task-list-scroll">
+          <div id="task-list-cards" class="task-cards-wrapper">
+            <!-- JavaScript ile dinamik kartlar basılır -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ➕ Yeni Görev Ekleme Modalı -->
+    <div id="add-task-modal" class="modal-overlay sub-modal hidden" onclick="onSubModalOverlayClick(event)">
+      <div class="add-task-form-box" onclick="event.stopPropagation()">
+        <div class="sub-modal-header">
+          <h3>➕ YENİ GÖREV OLUŞTUR & ÖNCELİĞE AL</h3>
+          <button class="btn-close-modal" onclick="closeAddTaskModal()">✕</button>
+        </div>
+        <form id="add-task-form" onsubmit="handleAddTaskSubmit(event)">
+          <div class="form-group">
+            <label for="new-task-title">Görev Başlığı *</label>
+            <input type="text" id="new-task-title" required placeholder="Örn: Karakter Stat & Skill Puanı Dağıtım Sistemi">
+          </div>
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label for="new-task-agent">Sorumlu Ajan *</label>
+              <select id="new-task-agent" required>
+                <option value="deepseek">🔵 DeepSeek (Kodlama & Backend AI)</option>
+                <option value="antigravity">🚀 Antigravity / Gemini (3D Motor & VFX)</option>
+                <option value="nvidia">🟢 NVIDIA NIM (Planlayıcı & Denetçi)</option>
+                <option value="comfyui">🎨 ComfyUI Desktop (2D/3D Varlık Fabrikası)</option>
+                <option value="claude">💤 Claude (Mimari & Güvenlik)</option>
+              </select>
+            </div>
+            <div class="form-group col-half">
+              <label for="new-task-priority">Öncelik Seviyesi *</label>
+              <select id="new-task-priority" required>
+                <option value="URGENT">🔥 Acil (Kuyruğun Başı)</option>
+                <option value="HIGH" selected>⚡ Yüksek</option>
+                <option value="MEDIUM">🔹 Normal</option>
+                <option value="LOW">☕ Düşük</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="new-task-desc">Açıklama / Hedef Detayı</label>
+            <textarea id="new-task-desc" rows="3" placeholder="Görevin amacı, beklenen sonuç ve yapılacak iş detayları..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="new-task-files">İlgili Dosyalar (Virgülle ayırın)</label>
+            <input type="text" id="new-task-files" placeholder="server/src/stats.ts, packages/shared/src/index.ts">
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeAddTaskModal()">İptal</button>
+            <button type="submit" class="btn-submit">✅ Görevi Kaydet ve Listeye Ekle</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script src="office.js"></script>

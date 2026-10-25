@@ -163,17 +163,12 @@ export function getDressTemplate(scene: Scene, kind: "SMITH" | "INN" | "PLAZA" |
   });
 }
 
-/** Şablonun YEREL orijini taban noktasına (base) denk gelecek yerleşim; boyut: tekdüze ölçek s. */
+/** Şablonun taban noktasını (base.y) zemin yüksekliğine oturtan yerleşim; boyut: tekdüze ölçek s. */
 export function anchored(tpl: Template, base: { x: number; y: number; z: number; rotY: number }, s: number): Placement {
-  const cx = (tpl.min.x + tpl.max.x) / 2;
-  const cz = (tpl.min.z + tpl.max.z) / 2;
-  const off = new Vector3(s * cx, s * tpl.min.y, s * cz);
-  const r = Matrix.Compose(Vector3.One(), Quaternion.RotationAxis(Vector3.Up(), base.rotY), Vector3.Zero());
-  const o = Vector3.TransformCoordinates(off, r);
   return {
-    x: base.x + o.x,
-    y: base.y + o.y,
-    z: base.z + o.z,
+    x: base.x,
+    y: base.y,
+    z: base.z,
     rotY: base.rotY,
     w: s * (tpl.max.x - tpl.min.x),
     h: s * (tpl.max.y - tpl.min.y),

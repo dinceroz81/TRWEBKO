@@ -69,11 +69,18 @@ ws.onmessage = (event) => {
 
 function applyState(newState) {
   state = newState;
+  if (!state.tasks) state.tasks = [];
   
   // UI Rozetleri & Buton Durumu
   const statusEl = document.getElementById('studio-status');
   const btnApprove = document.getElementById('btn-approve');
   const dialogMsg = document.getElementById('dialog-message');
+  const tasksBadge = document.getElementById('tasks-badge');
+
+  const activeTasks = (state.tasks || []).filter(t => t.status === 'IN_PROGRESS');
+  if (tasksBadge) {
+    tasksBadge.textContent = `${activeTasks.length}/${state.tasks.length}`;
+  }
 
   if (state.approvalNeeded) {
     statusEl.textContent = '❓ ONAY BEKLENİYOR';
@@ -84,7 +91,17 @@ function applyState(newState) {
     statusEl.className = 'val live';
     if (btnApprove) btnApprove.style.display = 'none';
     if (dialogMsg) {
-      dialogMsg.innerHTML = state.activeTaskText || '<strong style="color:#76b900;">NVIDIA (Müdür):</strong> "Görevler onaylandı! <strong>DeepSeek</strong> PvE AI & Dükkan kodluyor, <strong>ComfyUI</strong> 2D/3D varlıkları üretiyor."';
+      if (activeTasks.length > 0) {
+        let taskHtml = '<strong style="color:#76b900;">⚡ AKTİF ÖNCELİKLİ GÖREVLER:</strong><br>';
+        activeTasks.slice(0, 3).forEach((t, i) => {
+          const agIcon = t.agent === 'deepseek' ? '🔵 DeepSeek' : t.agent === 'antigravity' ? '🚀 Gemini (Antigravity)' : t.agent === 'comfyui' ? '🎨 ComfyUI' : t.agent === 'nvidia' ? '🟢 NVIDIA' : '💤 Claude';
+          taskHtml += `<strong>${i + 1}. [${agIcon}]:</strong> ${escapeHtml(t.title)} <em>(%${t.progress || 0})</em><br>`;
+        });
+        taskHtml += '<span style="color:#38bdf8; font-weight:bold;">👉 Öncelikleri yukarı/aşağı taşımak veya görev atamak için üstteki [📋 GÖREV LİSTESİ] butonuna tıklayın.</span>';
+        dialogMsg.innerHTML = taskHtml;
+      } else {
+        dialogMsg.innerHTML = state.activeTaskText || '<strong style="color:#76b900;">NVIDIA (Müdür):</strong> "Stüdyo aktif üretimde. DeepSeek kodluyor, Gemini 3D motoru yönetiyor."';
+      }
     }
   }
 
@@ -119,6 +136,9 @@ function applyState(newState) {
     logBox.innerHTML = '';
     state.logs.forEach(l => addLogUI(l));
   }
+
+  // Görev panosu açıksa yeniden çiz
+  renderTaskBoard();
 
   updateInspector(selectedAgentKey);
 }
@@ -766,6 +786,352 @@ function drawSpeechBubble(agent, x, y) {
     ctx.fillText(line, bx + paddingX, by + paddingY + (idx + 1) * lineHeight - 3);
   });
 }
+
+// ==========================================
+// 📋 GÖREV LİSTESİ VE ÖNCELİK YÖNETİMİ MOTORU
+// ==========================================
+
+let currentTaskFilter = 'ALL';
+let currentTaskSearch = '';
+
+function openTaskBoard() {
+  const modal = document.getElementById('task-board-modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    renderTaskBoard();
+    playBeep(580, 'sine', 0.08);
+  }
+}
+window.openTaskBoard = openTaskBoard;
+
+function closeTaskBoard() {
+  const modal = document.getElementById('task-board-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    playBeep(380, 'sine', 0.06);
+  }
+}
+window.closeTaskBoard = closeTaskBoard;
+
+function openAddTaskModal() {
+  const modal = document.getElementById('add-task-modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    const titleInput = document.getElementById('new-task-title');
+    if (titleInput) {
+      titleInput.value = '';
+      setTimeout(() => titleInput.focus(), 60);
+    }
+    playBeep(620, 'sine', 0.08);
+  }
+}
+window.openAddTaskModal = openAddTaskModal;
+
+function closeAddTaskModal() {
+  const modal = document.getElementById('add-task-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+  }
+}
+window.closeAddTaskModal = closeAddTaskModal;
+
+function setTaskFilter(filter) {
+  currentTaskFilter = filter;
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.getAttribute('data-filter') === filter);
+  });
+  renderTaskBoard();
+  playBeep(520, 'sine', 0.05);
+}
+window.setTaskFilter = setTaskFilter;
+
+function onTaskSearch(query) {
+  currentTaskSearch = (query || '').toLowerCase().trim();
+  renderTaskBoard();
+}
+window.onTaskSearch = onTaskSearch;
+
+function onModalOverlayClick(e) {
+  if (e.target.id === 'task-board-modal') closeTaskBoard();
+}
+window.onModalOverlayClick = onModalOverlayClick;
+
+function onSubModalOverlayClick(e) {
+  if (e.target.id === 'add-task-modal') closeAddTaskModal();
+}
+window.onSubModalOverlayClick = onSubModalOverlayClick;
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const addModal = document.getElementById('add-task-modal');
+    if (addModal && !addModal.classList.contains('hidden')) {
+      closeAddTaskModal();
+      return;
+    }
+    const boardModal = document.getElementById('task-board-modal');
+    if (boardModal && !boardModal.classList.contains('hidden')) {
+      closeTaskBoard();
+    }
+  }
+});
+
+function renderTaskBoard() {
+  const container = document.getElementById('task-list-cards');
+  if (!container) return;
+
+  const tasks = (state.tasks || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+
+  // Sayaçları güncelle
+  const totalCount = tasks.length;
+  const activeCount = tasks.filter(t => t.status === 'IN_PROGRESS').length;
+  const todoCount = tasks.filter(t => t.status === 'TODO').length;
+  const doneCount = tasks.filter(t => t.status === 'COMPLETED').length;
+  const urgentCount = tasks.filter(t => t.priority === 'URGENT' || t.priority === 'HIGH').length;
+
+  const totalEl = document.getElementById('stat-total-tasks');
+  const activeEl = document.getElementById('stat-active-tasks');
+  const todoEl = document.getElementById('stat-todo-tasks');
+  const doneEl = document.getElementById('stat-done-tasks');
+  const urgentEl = document.getElementById('stat-urgent-tasks');
+  const badgeEl = document.getElementById('tasks-badge');
+
+  if (totalEl) totalEl.textContent = totalCount;
+  if (activeEl) activeEl.textContent = activeCount;
+  if (todoEl) todoEl.textContent = todoCount;
+  if (doneEl) doneEl.textContent = doneCount;
+  if (urgentEl) urgentEl.textContent = urgentCount;
+  if (badgeEl) badgeEl.textContent = `${activeCount}/${totalCount}`;
+
+  // Filtreleme
+  let filtered = tasks;
+  if (currentTaskFilter === 'ACTIVE') {
+    filtered = filtered.filter(t => t.status === 'IN_PROGRESS');
+  } else if (currentTaskFilter === 'URGENT') {
+    filtered = filtered.filter(t => t.priority === 'URGENT' || t.priority === 'HIGH');
+  } else if (currentTaskFilter === 'COMPLETED') {
+    filtered = filtered.filter(t => t.status === 'COMPLETED');
+  } else if (['deepseek', 'antigravity', 'nvidia', 'comfyui', 'claude'].includes(currentTaskFilter)) {
+    filtered = filtered.filter(t => t.agent === currentTaskFilter);
+  }
+
+  // Arama filtreleme
+  if (currentTaskSearch) {
+    filtered = filtered.filter(t => 
+      (t.title && t.title.toLowerCase().includes(currentTaskSearch)) ||
+      (t.description && t.description.toLowerCase().includes(currentTaskSearch)) ||
+      (t.files && t.files.some(f => f.toLowerCase().includes(currentTaskSearch)))
+    );
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 48px; color: #64748b; font-size: 15px;">
+        <span style="font-size: 32px; display: block; margin-bottom: 12px;">🔍</span>
+        Filtreye uygun görev bulunamadı.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = '';
+  filtered.forEach((task, index) => {
+    const isFirst = index === 0;
+    const isLast = index === filtered.length - 1;
+
+    const card = document.createElement('div');
+    card.className = `task-card priority-${task.priority || 'MEDIUM'} status-${task.status || 'TODO'}`;
+    card.id = `card_${task.id}`;
+
+    // Dosya rozetleri
+    const filesHtml = (task.files || []).map(f => `<span class="file-badge">${escapeHtml(f)}</span>`).join('');
+
+    card.innerHTML = `
+      <div class="task-order-col">
+        <span class="task-order-num">#${task.order || (index + 1)}</span>
+        <button class="btn-order btn-order-up" onclick="reorderTaskItem('${task.id}', 'UP')" ${isFirst ? 'disabled' : ''} title="Önceliği Yukarı Taşı (Daha Acil Yap)">▲</button>
+        <button class="btn-order btn-order-down" onclick="reorderTaskItem('${task.id}', 'DOWN')" ${isLast ? 'disabled' : ''} title="Önceliği Aşağı Taşı">▼</button>
+      </div>
+
+      <div class="task-main-col">
+        <div class="task-title-row">
+          <span class="task-title-text">${escapeHtml(task.title)}</span>
+          
+          <!-- Öncelik Seçici -->
+          <select class="task-select priority-select ${task.priority || 'MEDIUM'}" onchange="changeTaskPriority('${task.id}', this.value)" title="Öncelik Seviyesi">
+            <option value="URGENT" ${task.priority === 'URGENT' ? 'selected' : ''}>🔥 ACİL</option>
+            <option value="HIGH" ${task.priority === 'HIGH' ? 'selected' : ''}>⚡ YÜKSEK</option>
+            <option value="MEDIUM" ${task.priority === 'MEDIUM' ? 'selected' : ''}>🔹 NORMAL</option>
+            <option value="LOW" ${task.priority === 'LOW' ? 'selected' : ''}>☕ DÜŞÜK</option>
+          </select>
+
+          <!-- Durum Seçici -->
+          <select class="task-select status-select ${task.status || 'TODO'}" onchange="changeTaskStatus('${task.id}', this.value)" title="İşlem Durumu">
+            <option value="TODO" ${task.status === 'TODO' ? 'selected' : ''}>⏳ Yapılacak</option>
+            <option value="IN_PROGRESS" ${task.status === 'IN_PROGRESS' ? 'selected' : ''}>⚡ Çalışılıyor</option>
+            <option value="COMPLETED" ${task.status === 'COMPLETED' ? 'selected' : ''}>✅ Tamamlandı</option>
+            <option value="PAUSED" ${task.status === 'PAUSED' ? 'selected' : ''}>⏸️ Duraklatıldı</option>
+          </select>
+
+          <!-- Sorumlu Ajan Seçici -->
+          <select class="task-select agent-select" onchange="changeTaskAgent('${task.id}', this.value)" title="Sorumlu Ajan">
+            <option value="deepseek" ${task.agent === 'deepseek' ? 'selected' : ''}>🔵 DeepSeek (Kod)</option>
+            <option value="antigravity" ${task.agent === 'antigravity' ? 'selected' : ''}>🚀 Antigravity (Gemini 3D)</option>
+            <option value="nvidia" ${task.agent === 'nvidia' ? 'selected' : ''}>🟢 NVIDIA (Planlama)</option>
+            <option value="comfyui" ${task.agent === 'comfyui' ? 'selected' : ''}>🎨 ComfyUI (Varlık)</option>
+            <option value="claude" ${task.agent === 'claude' ? 'selected' : ''}>💤 Claude (Denetçi)</option>
+          </select>
+        </div>
+
+        <p class="task-desc">${escapeHtml(task.description || '')}</p>
+
+        <div class="task-meta-row">
+          <div class="task-progress-box">
+            <div class="task-progress-track">
+              <div class="task-progress-bar" style="width: ${task.progress || 0}%;"></div>
+            </div>
+            <span class="task-progress-text">${task.progress || 0}%</span>
+          </div>
+
+          <div class="task-files-list">
+            ${filesHtml}
+          </div>
+        </div>
+      </div>
+
+      <div class="task-actions-col">
+        ${task.status !== 'IN_PROGRESS' ? `
+          <button class="btn-task-action start" onclick="quickStartTask('${task.id}')" title="Bu Görevi Hemen Başlat">
+            <span>▶</span>
+            <span>BAŞLAT</span>
+          </button>
+        ` : `
+          <button class="btn-task-action complete" onclick="quickCompleteTask('${task.id}')" title="Görevi Tamamla">
+            <span>✅</span>
+            <span>TAMAMLA</span>
+          </button>
+        `}
+        <button class="btn-task-delete" onclick="deleteTaskItem('${task.id}')" title="Görevi Sil">
+          <span>🗑️ Sil</span>
+        </button>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+window.renderTaskBoard = renderTaskBoard;
+
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function reorderTaskItem(taskId, direction) {
+  playBeep(700, 'sine', 0.08);
+  ws.send(JSON.stringify({
+    action: 'REORDER_TASKS',
+    taskId,
+    direction
+  }));
+}
+window.reorderTaskItem = reorderTaskItem;
+
+function changeTaskPriority(taskId, newPriority) {
+  playBeep(650, 'sine', 0.08);
+  ws.send(JSON.stringify({
+    action: 'UPDATE_TASK',
+    task: { id: taskId, priority: newPriority }
+  }));
+}
+window.changeTaskPriority = changeTaskPriority;
+
+function changeTaskStatus(taskId, newStatus) {
+  if (newStatus === 'COMPLETED') {
+    playApprovalChime();
+  } else {
+    playBeep(600, 'sine', 0.08);
+  }
+  const updateObj = { id: taskId, status: newStatus };
+  if (newStatus === 'COMPLETED') updateObj.progress = 100;
+  ws.send(JSON.stringify({
+    action: 'UPDATE_TASK',
+    task: updateObj
+  }));
+}
+window.changeTaskStatus = changeTaskStatus;
+
+function changeTaskAgent(taskId, newAgent) {
+  playBeep(550, 'sine', 0.08);
+  ws.send(JSON.stringify({
+    action: 'UPDATE_TASK',
+    task: { id: taskId, agent: newAgent }
+  }));
+}
+window.changeTaskAgent = changeTaskAgent;
+
+function quickStartTask(taskId) {
+  playBeep(800, 'triangle', 0.12);
+  ws.send(JSON.stringify({
+    action: 'UPDATE_TASK',
+    task: { id: taskId, status: 'IN_PROGRESS' }
+  }));
+}
+window.quickStartTask = quickStartTask;
+
+function quickCompleteTask(taskId) {
+  playApprovalChime();
+  ws.send(JSON.stringify({
+    action: 'UPDATE_TASK',
+    task: { id: taskId, status: 'COMPLETED', progress: 100 }
+  }));
+}
+window.quickCompleteTask = quickCompleteTask;
+
+function deleteTaskItem(taskId) {
+  const task = (state.tasks || []).find(t => t.id === taskId);
+  const name = task ? task.title : 'Bu görev';
+  if (confirm(`"${name}" görevini silmek istediğinize emin misiniz?`)) {
+    playBeep(250, 'sawtooth', 0.15);
+    ws.send(JSON.stringify({
+      action: 'DELETE_TASK',
+      taskId
+    }));
+  }
+}
+window.deleteTaskItem = deleteTaskItem;
+
+function handleAddTaskSubmit(e) {
+  e.preventDefault();
+  const title = document.getElementById('new-task-title').value.trim();
+  const agent = document.getElementById('new-task-agent').value;
+  const priority = document.getElementById('new-task-priority').value;
+  const description = document.getElementById('new-task-desc').value.trim();
+  const filesRaw = document.getElementById('new-task-files').value.trim();
+  const files = filesRaw ? filesRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+  if (!title) return;
+
+  playApprovalChime();
+  ws.send(JSON.stringify({
+    action: 'ADD_TASK',
+    task: {
+      title,
+      agent,
+      priority,
+      status: 'TODO',
+      progress: 0,
+      description,
+      files
+    }
+  }));
+
+  closeAddTaskModal();
+}
+window.handleAddTaskSubmit = handleAddTaskSubmit;
 
 // Başlat
 drawStudio();

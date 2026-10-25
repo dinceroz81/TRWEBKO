@@ -1,5 +1,6 @@
 import {
   Color3,
+  Material,
   Mesh,
   MeshBuilder,
   PBRMaterial,
@@ -555,25 +556,31 @@ export class CharacterRigBuilder {
     bodyMesh.visibility = 0;
     bodyMesh.isPickable = true;
 
-    const armorMat = new PBRMaterial(`armor_${state.id}`, this.scene);
+    const armorMat = new StandardMaterial(`armor_${state.id}`, this.scene);
     if (isBossDummy) {
-      armorMat.albedoColor = new Color3(0.45, 0.08, 0.14);
+      armorMat.diffuseColor = new Color3(0.65, 0.12, 0.18);
+      armorMat.emissiveColor = new Color3(0.2, 0.04, 0.06);
     } else if (state.nation === Nation.KARUS) {
-      armorMat.albedoColor = new Color3(0.72, 0.14, 0.14);
+      armorMat.diffuseColor = new Color3(0.88, 0.16, 0.16);
+      armorMat.emissiveColor = new Color3(0.24, 0.04, 0.04);
     } else {
-      armorMat.albedoColor = new Color3(0.18, 0.46, 0.88);
+      armorMat.diffuseColor = new Color3(0.2, 0.48, 0.96);
+      armorMat.emissiveColor = new Color3(0.05, 0.12, 0.28);
     }
-    armorMat.metallic = 0.72;
-    armorMat.roughness = 0.26;
+    armorMat.specularColor = new Color3(0.85, 0.9, 0.98);
+    armorMat.specularPower = 32;
 
-    const darkSteelMat = new PBRMaterial(`steel_${state.id}`, this.scene);
-    darkSteelMat.albedoColor = new Color3(0.24, 0.26, 0.3);
-    darkSteelMat.metallic = 0.82;
-    darkSteelMat.roughness = 0.32;
+    const darkSteelMat = new StandardMaterial(`steel_${state.id}`, this.scene);
+    darkSteelMat.diffuseColor = new Color3(0.36, 0.4, 0.48);
+    darkSteelMat.emissiveColor = new Color3(0.1, 0.11, 0.14);
+    darkSteelMat.specularColor = new Color3(0.8, 0.85, 0.95);
+    darkSteelMat.specularPower = 48;
 
     const goldMat = new StandardMaterial(`gold_${state.id}`, this.scene);
-    goldMat.diffuseColor = new Color3(0.92, 0.74, 0.24);
-    goldMat.emissiveColor = new Color3(0.25, 0.18, 0.04);
+    goldMat.diffuseColor = new Color3(0.96, 0.82, 0.26);
+    goldMat.emissiveColor = new Color3(0.35, 0.28, 0.08);
+    goldMat.specularColor = new Color3(1, 0.95, 0.7);
+    goldMat.specularPower = 64;
 
     const pelvis = new TransformNode(`pelvis_${state.id}`, this.scene);
     pelvis.parent = root;
@@ -734,8 +741,8 @@ export class CharacterRigBuilder {
     name: string,
     pelvis: TransformNode,
     offsetX: number,
-    armorMat: PBRMaterial,
-    steelMat: PBRMaterial
+    armorMat: Material,
+    steelMat: Material
   ): TransformNode {
     const hip = new TransformNode(name, this.scene);
     hip.parent = pelvis;
@@ -778,9 +785,9 @@ export class CharacterRigBuilder {
     name: string,
     torso: TransformNode,
     offsetX: number,
-    armorMat: PBRMaterial,
-    steelMat: PBRMaterial,
-    goldMat: StandardMaterial
+    armorMat: Material,
+    steelMat: Material,
+    goldMat: Material
   ): TransformNode {
     const shoulder = new TransformNode(name, this.scene);
     shoulder.parent = torso;
@@ -825,7 +832,7 @@ export class CharacterRigBuilder {
     torso: TransformNode,
     weaponR: Mesh,
     weaponL: Mesh,
-    armorMat: PBRMaterial,
+    armorMat: Material,
     weaponMat: StandardMaterial,
     charClass: CharacterClass
   ): Promise<void> {

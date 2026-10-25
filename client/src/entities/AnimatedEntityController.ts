@@ -145,6 +145,8 @@ export class AnimatedEntityController {
       for (const m of childMeshes) {
         m.isPickable = false;
         m.alwaysSelectAsActiveMesh = true;
+        m.isVisible = true;
+        m.visibility = 1;
         if (m instanceof Mesh && m.getTotalVertices() > 0) {
           this.shadowGenerator.addShadowCaster(m);
         }
@@ -174,18 +176,20 @@ export class AnimatedEntityController {
       this.modelPivot = pivot;
       this.hasGlbModel = true;
 
-      // Prosedürel yedek gövde, kask, zırh ve silah meshlerini tamamen gizle
-      this.root.metadata = { glbActive: true };
-      this.fallbackRoot.metadata = { glbActive: true };
-      for (const tn of this.root.getChildTransformNodes(false)) {
-        if (tn !== pivot && !tn.isDescendantOf(pivot)) {
-          tn.metadata = { glbActive: true };
+      // Prosedürel yedek gövde/meshleri yalnızca yaratıklar için gizle; oyuncu zırhı her zaman korunur
+      if (this.state.nation === Nation.MONSTER) {
+        this.root.metadata = { glbActive: true };
+        this.fallbackRoot.metadata = { glbActive: true };
+        for (const tn of this.root.getChildTransformNodes(false)) {
+          if (tn !== pivot && !tn.isDescendantOf(pivot)) {
+            tn.metadata = { glbActive: true };
+          }
         }
-      }
-      for (const fm of this.root.getChildMeshes(false)) {
-        if (fm !== pivot && !fm.isDescendantOf(pivot)) {
-          fm.isVisible = false;
-          fm.setEnabled(false);
+        for (const fm of this.root.getChildMeshes(false)) {
+          if (fm !== pivot && !fm.isDescendantOf(pivot)) {
+            fm.isVisible = false;
+            fm.setEnabled(false);
+          }
         }
       }
 
@@ -207,6 +211,7 @@ export class AnimatedEntityController {
       });
       this.animator.setDead(this.pendingDead || this.state.dead === true);
       this.animator.appear();
+      console.log(`[ANIM_LOADED] ${this.state.id} GLB model ${cand.file} loaded! Child meshes under root:`, this.root.getChildMeshes(false).map(m => m.name));
       return;
     }
   }
@@ -219,7 +224,7 @@ export class AnimatedEntityController {
     rotYOffset: number,
     isSkinned: boolean
   ): void {
-    if (meshes.length === 0) return;
+
 
     if (isSkinned && nativeSkinnedHeight && nativeSkinnedHeight > 0) {
       const scale = targetHeight / nativeSkinnedHeight;
@@ -229,15 +234,20 @@ export class AnimatedEntityController {
       return;
     }
 
-    modelNode.computeWorldMatrix(true);
+    // Yerel sınırlar: minimum/maximum kullanarak modelin kendi yerel boyutlarını ölçüyoruz
+    // bi.minimumWorld / maximumWorld kullanılırsa, oyuncunun dünya koordinatı yerel konuma eklenir ve karakter uçar!
     let min = new Vector3(Infinity, Infinity, Infinity);
     let max = new Vector3(-Infinity, -Infinity, -Infinity);
     for (const m of meshes) {
       if (m.getTotalVertices() === 0) continue;
-      m.computeWorldMatrix(true);
       const bi = m.getBoundingInfo().boundingBox;
-      min = Vector3.Minimize(min, bi.minimumWorld);
-      max = Vector3.Maximize(max, bi.maximumWorld);
+      min = Vector3.Minimize(min, bi.minimum);
+      max = Vector3.Maximize(max, bi.maximum);
+    }
+
+    if (!Number.isFinite(min.y) || !Number.isFinite(max.y)) {
+      min = new Vector3(-0.5, 0, -0.5);
+      max = new Vector3(0.5, targetHeight, 0.5);
     }
 
     const rawHeight = Math.max(0.1, max.y - min.y);

@@ -38,8 +38,8 @@ export const CLASS_MODEL_MAP: Record<CharacterClass, ClassLook> = {
   },
   [CharacterClass.ROGUE]: {
     models: [
-      HOODED,
       ADVENTURER,
+      HOODED,
       ROGUE,
       { folder: AI, file: "chr_rogue.glb", targetHeight: 1.95, rotYOffset: Math.PI },
     ],
@@ -249,12 +249,10 @@ export function resolveModelCandidates(state: PlayerPublicState): CandidateModel
     ];
   }
 
-  // NPC: El Morad → maceracı, Karus → ork gibi yaratık modeli (yukarıda yakalanır)
-  if (state.isNpc && state.nation === Nation.EL_MORAD) {
-    return [
-      { ...ADVENTURER, targetHeight: 1.92 },
-      MONARCH,
-    ];
+  // Oyuncu karakterleri: Klasik Knight Online eklemli şövalye zırhı ve silahları (CharacterRig)
+  // GLB model eşlemesi yalnızca yaratıklar ve harici NPC'ler için kullanılır.
+  if (!state.isNpc && (state.nation === Nation.KARUS || state.nation === Nation.EL_MORAD)) {
+    return [];
   }
 
   return (CLASS_MODEL_MAP[state.charClass] ?? CLASS_MODEL_MAP[CharacterClass.WARRIOR]).models;

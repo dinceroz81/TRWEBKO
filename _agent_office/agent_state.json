@@ -2,7 +2,7 @@
   "project": "TRWEBKO",
   "status": "IN_PROGRESS",
   "approvalNeeded": false,
-  "lastUpdated": "2026-10-25T17:19:54.825Z",
+  "lastUpdated": "2026-10-25T19:22:51.426Z",
   "agents": {
     "nvidia": {
       "id": "nvidia",
@@ -10,8 +10,8 @@
       "role": "Stüdyo Müdürü & İş Planlayıcı",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
       "status": "supervising",
-      "statusText": "Otonom Üretim Devam Ediyor",
-      "speech": "Şehir içi güvenli alan kuralı sunucuda doğrulandı. 3 saatlik geliştirme planı işliyor.",
+      "statusText": "Öncelik Kuyruğu Yönetiliyor",
+      "speech": "Canlı Görev Listesi devrede! Öncelikleri yukarı/aşağı taşıyabilir, DeepSeek ve Gemini'ye görev dağıtabilirsiniz.",
       "x": 960,
       "y": 250,
       "targetX": 960,
@@ -19,7 +19,7 @@
       "color": "#76b900",
       "tokens": 4250,
       "cost": 0.0085,
-      "activity": "Görev listesi analiz edildi, üretim denetleniyor."
+      "activity": "Stüdyo görev öncelik sırasını ve DeepSeek / Gemini iş dağılımını koordine ediyor."
     },
     "antigravity": {
       "id": "antigravity",
@@ -27,17 +27,17 @@
       "role": "Baş Oyun Motoru & İstemci Mimarı",
       "model": "Gemini 3.8 Flash (DeepMind)",
       "status": "building",
-      "statusText": "Şehir İçi Güvenli Alan Aktif",
-      "speech": "Şehir içi %100 Güvenli Alan yapıldı! Canavarlar surların dışında (r >= 64m). Oyun canlı: http://localhost:5173/",
+      "statusText": "Görev Panosu & 3D Motor Aktif",
+      "speech": "Görev Listesi ve Öncelik Yönetim Ekranı hazırlandı! Karakter render ve kamera takip stabil, oyun canlı.",
       "x": 600,
       "y": 220,
       "targetX": 600,
       "targetY": 220,
       "color": "#06b6d4",
-      "currentFile": "client/src/scene/ArenaScene.ts (Bağlandı)",
-      "tokens": 17100,
-      "cost": 0.0092,
-      "activity": "Moradon şehir içi güvenli alan doğrulandı, 3D dünya ve dükkan port 5173'te kesintisiz canlı."
+      "currentFile": "_agent_office/public/index.html (Aktif)",
+      "tokens": 19500,
+      "cost": 0.0105,
+      "activity": "Canlı Ajan Ofisi interaktif görev öncelik sıralaması ve 3D motor cilaları üzerinde çalışıyor."
     },
     "deepseek": {
       "id": "deepseek",
@@ -45,18 +45,18 @@
       "role": "Baş Yazılımcı & Terminal Testçisi",
       "model": "deepseek-chat (V3 / R1)",
       "status": "coding",
-      "statusText": "PvE Safe Zone & Leash Aktif",
-      "speech": "Şehre giren oyuncuyu yaratıklar kovalamaz, geri döner (leash). 182 birim testin tamamı geçti.",
+      "statusText": "PvE Drop & Canavar AI Kodlanıyor",
+      "speech": "Worm, Kecoon, Lycan drop tabloları ve sarı KO ganimet sandığı olasılıklarını kodluyorum. 182 test stabil.",
       "x": 240,
       "y": 220,
       "targetX": 240,
       "targetY": 220,
       "color": "#0078d4",
-      "currentFile": "client/src/ui/ShopUi.ts (Aktif)",
+      "currentFile": "server/src/monsters.ts (Aktif)",
       "testStatus": "pass",
-      "tokens": 10550,
-      "cost": 0.0175,
-      "activity": "server/src/monsters.ts güvenli alan sınır denetimleri ve leash testleri tamamlandı."
+      "tokens": 12850,
+      "cost": 0.0215,
+      "activity": "server/src/monsters.ts yaratık çeşitliliği ve drop tablolarını geliştiriyor."
     },
     "comfyui": {
       "id": "comfyui",
@@ -64,17 +64,17 @@
       "role": "2D/3D Sanat Tasarımcısı",
       "model": "RTX 5060 Ti (Port 8000)",
       "status": "generating",
-      "statusText": "3 Yeni Varlik Uretildi",
-      "speech": "Chitin Shell Zirhi SDXL ile �iziliyor...",
+      "statusText": "Takı & Silah İkonları Üretiliyor",
+      "speech": "Rolled Ring, Iron Impact ve kalkan ikonları SDXL ile çiziliyor...",
       "x": 1350,
       "y": 220,
       "targetX": 1350,
       "targetY": 220,
       "color": "#9b51e0",
-      "latestAsset": "/assets/ui_sundries_banner.png",
-      "tokens": 10850,
-      "cost": 0.018500000000000006,
-      "activity": "RTX 5060 Ti: Chitin Plate Armor KSampler 22 adim."
+      "latestAsset": "/assets/icons/icon_arrow_bundle.png",
+      "tokens": 11500,
+      "cost": 0.0195,
+      "activity": "RTX 5060 Ti: 128x128 şeffaf PNG eşya ikonları üretim kuyruğu."
     },
     "claude": {
       "id": "claude",
@@ -95,6 +95,173 @@
       "activity": "Dinlenme kanepesinde uyuyor. Yarın şalter açıldığında devreye girecek."
     }
   },
+  "tasks": [
+    {
+      "id": "task_1792956171425",
+      "title": "Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi",
+      "description": "",
+      "agent": "deepseek",
+      "priority": "HIGH",
+      "status": "TODO",
+      "progress": 0,
+      "order": 1,
+      "files": [],
+      "updatedAt": "2026-10-25T19:22:51.425Z"
+    },
+    {
+      "id": "task_pve_drops",
+      "title": "🐺 PvE Canavar Çeşitliliği & Drop Oranları (Lycan, Kecoon, Worm, Sarı Sandık)",
+      "agent": "deepseek",
+      "priority": "HIGH",
+      "status": "IN_PROGRESS",
+      "progress": 65,
+      "order": 2,
+      "description": "Canavarların drop tabloları (Noah, Pot, Opal/Sapphire, Upgrade Scroll), spawn çeşitliliği ve ölümde KO sarı sandık ganimet düşürme oranları.",
+      "files": [
+        "server/src/monsters.ts",
+        "server/src/combat.ts",
+        "packages/shared/src/index.ts"
+      ],
+      "updatedAt": "2026-10-25T22:10:00.000Z"
+    },
+    {
+      "id": "task_office_tasks",
+      "title": "📋 Canlı Görev Listesi & Öncelik Yönetim Ekranı",
+      "agent": "antigravity",
+      "priority": "URGENT",
+      "status": "IN_PROGRESS",
+      "progress": 95,
+      "order": 3,
+      "description": "Canlı Ajan Ofisinde (localhost:3333) interaktif görev panosu, yukarı/aşağı öncelik değiştirme, acil/yüksek/orta/düşük seviyeleri, anlık WebSocket senkronizasyonu ve yeni görev ekleme.",
+      "files": [
+        "_agent_office/server.js",
+        "_agent_office/public/index.html",
+        "_agent_office/public/office.js",
+        "_agent_office/public/office.css"
+      ],
+      "updatedAt": "2026-10-25T22:15:00.000Z"
+    },
+    {
+      "id": "task_engine_vfx",
+      "title": "⚡ 3D Motor & Görsel İyileştirmeler (VFX Parlamaları, +8 Işıltı, Post-Process)",
+      "agent": "antigravity",
+      "priority": "HIGH",
+      "status": "IN_PROGRESS",
+      "progress": 70,
+      "order": 4,
+      "description": "Babylon.js ACES Tone Mapping, bloom, silah +7/+8 Rebirth alev ve şimşek partikülleri, akıcı kamera yumuşatma.",
+      "files": [
+        "client/src/scene/ArenaScene.ts",
+        "client/src/scene/VfxManager.ts"
+      ],
+      "updatedAt": "2026-10-25T22:05:00.000Z"
+    },
+    {
+      "id": "task_stat_dist",
+      "title": "📊 Karakter Stat & Skill Puanı Dağıtım Sistemi (STR/DEX/HP/INT/MP)",
+      "agent": "deepseek",
+      "priority": "MEDIUM",
+      "status": "TODO",
+      "progress": 0,
+      "order": 5,
+      "description": "Seviye atlayınca verilen 3 stat puanı ve 2 skill puanı dağıtımı, sunucu onaylı stat hesabı (AP/AC/HP/MP artışı) ve arayüz penceresi.",
+      "files": [
+        "server/src/stats.ts",
+        "packages/shared/src/index.ts",
+        "client/src/ui/StatsUi.ts"
+      ],
+      "updatedAt": "2026-10-25T22:00:00.000Z"
+    },
+    {
+      "id": "task_comfy_assets",
+      "title": "🎨 ComfyUI RTX 5060 Ti: Yeni Takı ve Silah İkonları (Rolled Ring, Iron Impact)",
+      "agent": "comfyui",
+      "priority": "MEDIUM",
+      "status": "IN_PROGRESS",
+      "progress": 80,
+      "order": 6,
+      "description": "Kuyruktaki takı, kalkan ve iki elli balta/çekiç ikonları (Iron Impact, Mirage Dagger, Chitin Shield) 128x128 şeffaf PNG üretimi.",
+      "files": [
+        "client/public/assets/icons/",
+        "tools/asset_factory.ps1"
+      ],
+      "updatedAt": "2026-10-25T21:55:00.000Z"
+    },
+    {
+      "id": "task_player_model",
+      "title": "🛡️ Karakter 3D Modelleri & Otantik Knight Armor Rig Kaplamaları",
+      "agent": "antigravity",
+      "priority": "URGENT",
+      "status": "COMPLETED",
+      "progress": 100,
+      "order": 7,
+      "description": "Karus (kırmızı zırh) ve El Morad (kraliyet mavisi zırh) savaşçı ve okçu modelleri, Raptor/Shard kuşanımları, zemin hizası düzeltildi.",
+      "files": [
+        "client/src/scene/CharacterRig.ts",
+        "client/src/entities/animation/classModelMap.ts"
+      ],
+      "updatedAt": "2026-10-25T21:40:00.000Z"
+    },
+    {
+      "id": "task_camera_follow",
+      "title": "🎥 Kamera Takip & Akıcı Oyuncu İzleme Motoru",
+      "agent": "antigravity",
+      "priority": "HIGH",
+      "status": "COMPLETED",
+      "progress": 100,
+      "order": 8,
+      "description": "Tıklanan yere koşan karakterin merkezini yumuşak şekilde takip eden 3D kamera hedefleme sistemi.",
+      "files": [
+        "client/src/scene/ArenaScene.ts"
+      ],
+      "updatedAt": "2026-10-25T21:30:00.000Z"
+    },
+    {
+      "id": "task_safe_zone",
+      "title": "🏰 PvE Şehir Dışı Spawn & Şehir İçi Güvenli Alan (Safe Zone & Leash)",
+      "agent": "deepseek",
+      "priority": "HIGH",
+      "status": "COMPLETED",
+      "progress": 100,
+      "order": 9,
+      "description": "Yaratıklar yalnızca surların dışında (r >= 64m) doğar; şehir içi %100 güvenli alan ve leash aktif (182 birim test geçti).",
+      "files": [
+        "server/src/monsters.ts",
+        "server/test/pve.test.ts"
+      ],
+      "updatedAt": "2026-10-25T20:20:00.000Z"
+    },
+    {
+      "id": "task_sundries_shop",
+      "title": "🛒 Moradon Sundries NPC Dükkan & Alışveriş Sistemi",
+      "agent": "deepseek",
+      "priority": "MEDIUM",
+      "status": "COMPLETED",
+      "progress": 100,
+      "order": 10,
+      "description": "Sundries NPC'si ile Pot/Ok/Scroll alım-satım paketleri, x1/x10/x50/x200 adet seçimi ve altın KO vitrini.",
+      "files": [
+        "server/src/npc.ts",
+        "client/src/ui/ShopUi.ts"
+      ],
+      "updatedAt": "2026-10-25T19:40:00.000Z"
+    },
+    {
+      "id": "task_claude_audit",
+      "title": "💤 Claude Mimari, Güvenlik ve Anti-Cheat Denetimi",
+      "agent": "claude",
+      "priority": "LOW",
+      "status": "PAUSED",
+      "progress": 20,
+      "order": 11,
+      "description": "Claude kotası (%95) sıfırlandığında devreye girecek olan genel güvenlik, anti-cheat doğrulaması ve MySQL entegrasyon incelemesi.",
+      "files": [
+        "docs/ANTICHEAT_REVIEW.md",
+        "server/src/**"
+      ],
+      "updatedAt": "2026-10-25T18:00:00.000Z"
+    }
+  ],
   "modules": [
     {
       "id": "modul_1",
@@ -153,6 +320,16 @@
     }
   ],
   "logs": [
+    {
+      "time": "22:22:51",
+      "agent": "Kullanıcı",
+      "text": "➕ Yeni görev eklendi: \"Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi\" [Ajan: deepseek, Öncelik: HIGH]"
+    },
+    {
+      "time": "22:22:18",
+      "agent": "Kullanıcı",
+      "text": "Görev sırası değiştirildi: \"📋 Canlı Görev Listesi & Öncelik Yönetim Ekranı\" [▼ Aşağı]"
+    },
     {
       "time": "20:19:54",
       "agent": "DeepSeek",
@@ -392,16 +569,6 @@
       "time": "15:53:00",
       "agent": "Kullanıcı",
       "text": "Tüm görev paketleri ONAYLANDI! Ajanlar sahaya iniyor."
-    },
-    {
-      "time": "15:50:41",
-      "agent": "ComfyUI",
-      "text": "client/public/assets/ui/ altında NPC dükkan çerçeveleri üretiliyor."
-    },
-    {
-      "time": "15:50:38",
-      "agent": "NVIDIA",
-      "text": "Görsel ve 3D üretim görevleri ComfyUI'ye devredildi."
     }
   ]
 }

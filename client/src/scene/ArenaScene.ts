@@ -69,6 +69,8 @@ export class ArenaScene {
     this.nameplatesLayer = document.getElementById("nameplates-layer");
 
     this.scene = new Scene(this.engine);
+    (window as any).__SCENE = this.scene;
+    (window as any).__ARENA = this;
 
     // Klasik KO Kamera Açısı (Karakteri üst-arkadan takip eden ArcRotateCamera)
     this.camera = new ArcRotateCamera(
@@ -101,6 +103,7 @@ export class ArenaScene {
     // Işık döngüsü, gölge, IBL, post-process ve kalite: client/src/render/** (tek giriş noktası)
     this.render = initRender(this.scene, this.camera, { quality: "auto" });
     this.shadowGenerator = this.render.shadowGenerator;
+
 
     // KO ölçekli dünya (client/src/world): arazi, şehir, dış dünya, göl, dağlar, sis
     buildWorld(this.scene, this.shadowGenerator, this.glowLayer);
@@ -475,10 +478,12 @@ export class ArenaScene {
       }
 
       if (id === this.selfPlayerId) {
-        this.camera.target.set(
-          visual.root.position.x,
-          visual.root.position.y + 1.35,
-          visual.root.position.z
+        this.camera.setTarget(
+          new Vector3(
+            visual.root.position.x,
+            visual.root.position.y + 1.35,
+            visual.root.position.z
+          )
         );
       }
 

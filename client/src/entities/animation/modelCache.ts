@@ -25,10 +25,17 @@ export function loadCachedContainer(
     try {
       const bustUrl = `${key}?v=3`;
       const headRes = await fetch(bustUrl, { method: "HEAD", cache: "no-store" });
-      if (!headRes.ok) return null;
+      if (!headRes.ok) {
+        console.warn(`[MODEL_CACHE] HEAD failed for ${bustUrl} (${headRes.status})`);
+        return null;
+      }
       const ct = headRes.headers.get("content-type") ?? "";
-      if (ct.includes("text/html")) return null;
-      const container = await SceneLoader.LoadAssetContainerAsync(folder, `${file}?v=3`, scene, null, ".glb");
+      if (ct.includes("text/html")) {
+        console.warn(`[MODEL_CACHE] Got text/html for ${bustUrl}`);
+        return null;
+      }
+      const container = await SceneLoader.LoadAssetContainerAsync(folder, file, scene, null, ".glb");
+      console.log(`[MODEL_CACHE] Successfully loaded container for ${key}, meshes: ${container.meshes.length}`);
       if (opts.brighten) {
         for (const mat of container.materials) {
           if (!(mat instanceof PBRMaterial)) continue;
