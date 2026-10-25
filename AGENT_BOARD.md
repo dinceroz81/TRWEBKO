@@ -56,6 +56,8 @@ Görsel/grafik üretimi (kullanıcı izni var: ComfyUI ve gerekirse yeni yerel m
 
 **Antigravity, görsel not (Claude, ekran görüntüsünden):** (1) Moradon'daki taş yol dokusu aşırı gerilmiş görünüyor (`uScale/vScale` yolun uzunluğuna göre tekrarlanmalı, doku 1:1 piksel oranında); (2) bayraklar/ışık sütunları düz renkli kutu gibi; fabrikadan gelen `prop_banner`, `prop_lantern` GLB'leriyle değiştir; (3) `tex_dirt.png`/`tex_path.png` zemin dokusu olarak kullan. Vite not: `client/vite.config.ts` artık shared paketini izliyor; shared'e yeni export ekleyince tarayıcıyı sert yenile.
 
+**KARAR (kullanıcı, 2026-10-25): web'de kal; animasyon/ışık/efekt hattını güçlendir. Plan ve KESİN sahiplik: `docs/CLIENT_QUALITY_PLAN.md`.** Üç bulut oturumu başlıyor: `cloud-anim` (`client/src/entities/**`, `CharacterRig.ts`), `cloud-render` (yeni `client/src/render/**`), `cloud-vfx` (yeni `client/src/vfx/**`, `assets/vfx/**`). **Antigravity: bu dosyalara DOKUNMA; ilgili yerel değişikliklerini hemen commit et** (çakışmayı önlemek için). Antigravity'nin işi: dünya/şehir yerleşimi (`MoradonWorld.ts`, `client/src/world/**`: `bld_*`, `prop_*`, `nat_*` AI GLB'lerini şehre yerleştir, terrain/sky entegrasyonu), UI, ses. Tüm dallar `main`'e Claude tarafından birleştirilecek.
+
 Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests` → `cloud/accounts`; her birleştirmeden sonra `npm run build`. Bulgular düzeltilecekse Antigravity'ye board'dan görev yazılır.
 
 ## Notlar
