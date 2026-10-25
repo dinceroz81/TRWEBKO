@@ -1,10 +1,22 @@
 ﻿{
-    "bld_house_b":  {
-                        "faces":  12000,
-                        "mb":  1.31,
-                        "file":  "models/ai/bld_house_b.glb",
-                        "kind":  "bld"
-                    },
+    "prop_well":  {
+                      "faces":  6000,
+                      "mb":  0.79,
+                      "file":  "models/ai/prop_well.glb",
+                      "kind":  "prop"
+                  },
+    "wpn_shield":  {
+                       "faces":  4000,
+                       "mb":  0.51,
+                       "file":  "models/ai/wpn_shield.glb",
+                       "kind":  "wpn"
+                   },
+    "mon_troll":  {
+                      "faces":  9000,
+                      "mb":  0.82,
+                      "file":  "models/ai/mon_troll.glb",
+                      "kind":  "mon"
+                  },
     "mon_goblin":  {
                        "faces":  9000,
                        "mb":  0.87,
@@ -17,6 +29,24 @@
                         "file":  "models/ai/chr_warrior.glb",
                         "kind":  "chr"
                     },
+    "nat_bush":  {
+                     "faces":  2500,
+                     "mb":  0.6,
+                     "file":  "models/ai/nat_bush.glb",
+                     "kind":  "nat"
+                 },
+    "prop_campfire":  {
+                          "faces":  3000,
+                          "mb":  0.5,
+                          "file":  "models/ai/prop_campfire.glb",
+                          "kind":  "prop"
+                      },
+    "bld_warehouse":  {
+                          "faces":  11000,
+                          "mb":  1.02,
+                          "file":  "models/ai/bld_warehouse.glb",
+                          "kind":  "bld"
+                      },
     "nat_rocks":  {
                       "faces":  4000,
                       "mb":  0.63,
@@ -41,6 +71,24 @@
                     "file":  "models/ai/mon_orc.glb",
                     "kind":  "mon"
                 },
+    "bld_windmill":  {
+                         "faces":  10000,
+                         "mb":  1.06,
+                         "file":  "models/ai/bld_windmill.glb",
+                         "kind":  "bld"
+                     },
+    "prop_statue":  {
+                        "faces":  7000,
+                        "mb":  0.8,
+                        "file":  "models/ai/prop_statue.glb",
+                        "kind":  "prop"
+                    },
+    "bld_ruins":  {
+                      "faces":  9000,
+                      "mb":  1.13,
+                      "file":  "models/ai/bld_ruins.glb",
+                      "kind":  "bld"
+                  },
     "wpn_scythe":  {
                        "faces":  4000,
                        "mb":  0.52,
@@ -59,11 +107,29 @@
                       "file":  "models/ai/mon_ghoul.glb",
                       "kind":  "mon"
                   },
+    "bld_guild":  {
+                      "faces":  13000,
+                      "mb":  1.26,
+                      "file":  "models/ai/bld_guild.glb",
+                      "kind":  "bld"
+                  },
     "bld_tower":  {
                       "faces":  14000,
                       "mb":  1.35,
                       "file":  "models/ai/bld_tower.glb",
                       "kind":  "bld"
+                  },
+    "nat_tree_dead":  {
+                          "faces":  5000,
+                          "mb":  0.86,
+                          "file":  "models/ai/nat_tree_dead.glb",
+                          "kind":  "nat"
+                      },
+    "prop_cart":  {
+                      "faces":  6000,
+                      "mb":  0.93,
+                      "file":  "models/ai/prop_cart.glb",
+                      "kind":  "prop"
                   },
     "prop_banner":  {
                         "faces":  5000,
@@ -95,11 +161,23 @@
                          "file":  "models/ai/wall_segment.glb",
                          "kind":  "wall"
                      },
-    "prop_lantern":  {
-                         "faces":  5000,
-                         "mb":  0.75,
-                         "file":  "models/ai/prop_lantern.glb",
-                         "kind":  "prop"
+    "bld_woodtower":  {
+                          "faces":  9000,
+                          "mb":  1,
+                          "file":  "models/ai/bld_woodtower.glb",
+                          "kind":  "bld"
+                      },
+    "bld_house_b":  {
+                        "faces":  12000,
+                        "mb":  1.31,
+                        "file":  "models/ai/bld_house_b.glb",
+                        "kind":  "bld"
+                    },
+    "mon_skeleton":  {
+                         "faces":  9000,
+                         "mb":  0.92,
+                         "file":  "models/ai/mon_skeleton.glb",
+                         "kind":  "mon"
                      },
     "chr_mage":  {
                      "faces":  10000,
@@ -107,24 +185,36 @@
                      "file":  "models/ai/chr_mage.glb",
                      "kind":  "chr"
                  },
-    "mon_skeleton":  {
-                         "faces":  9000,
-                         "mb":  0.92,
-                         "file":  "models/ai/mon_skeleton.glb",
-                         "kind":  "mon"
-                     },
     "mon_boar":  {
                      "faces":  8000,
                      "mb":  0.87,
                      "file":  "models/ai/mon_boar.glb",
                      "kind":  "mon"
                  },
-    "wpn_shield":  {
-                       "faces":  4000,
-                       "mb":  0.51,
-                       "file":  "models/ai/wpn_shield.glb",
-                       "kind":  "wpn"
-                   },
+    "nat_tree_birch":  {
+                           "faces":  5000,
+                           "mb":  0.88,
+                           "file":  "models/ai/nat_tree_birch.glb",
+                           "kind":  "nat"
+                       },
+    "bld_tent":  {
+                     "faces":  6000,
+                     "mb":  0.67,
+                     "file":  "models/ai/bld_tent.glb",
+                     "kind":  "bld"
+                 },
+    "mon_demon":  {
+                      "faces":  9000,
+                      "mb":  0.88,
+                      "file":  "models/ai/mon_demon.glb",
+                      "kind":  "mon"
+                  },
+    "prop_gravestone":  {
+                            "faces":  3000,
+                            "mb":  0.71,
+                            "file":  "models/ai/prop_gravestone.glb",
+                            "kind":  "prop"
+                        },
     "mon_spider":  {
                        "faces":  9000,
                        "mb":  0.87,
@@ -143,52 +233,124 @@
                     "file":  "models/ai/wpn_bow.glb",
                     "kind":  "wpn"
                 },
-    "bld_temple":  {
-                       "faces":  14000,
-                       "mb":  1.19,
-                       "file":  "models/ai/bld_temple.glb",
-                       "kind":  "bld"
-                   },
-    "nat_tree_pine":  {
-                          "faces":  5000,
-                          "mb":  0.75,
-                          "file":  "models/ai/nat_tree_pine.glb",
-                          "kind":  "nat"
-                      },
-    "prop_well":  {
-                      "faces":  6000,
-                      "mb":  0.79,
-                      "file":  "models/ai/prop_well.glb",
-                      "kind":  "prop"
-                  },
-    "bld_house_c":  {
-                        "faces":  12000,
-                        "mb":  1.23,
-                        "file":  "models/ai/bld_house_c.glb",
-                        "kind":  "bld"
-                    },
+    "bld_cave":  {
+                     "faces":  9000,
+                     "mb":  0.98,
+                     "file":  "models/ai/bld_cave.glb",
+                     "kind":  "bld"
+                 },
     "bld_house":  {
                       "faces":  12000,
                       "mb":  1.09,
                       "file":  "models/ai/bld_house.glb",
                       "kind":  "bld"
                   },
-    "prop_fountain":  {
-                          "faces":  9000,
-                          "mb":  0.91,
-                          "file":  "models/ai/prop_fountain.glb",
+    "mon_scorpion":  {
+                         "faces":  8000,
+                         "mb":  0.95,
+                         "file":  "models/ai/mon_scorpion.glb",
+                         "kind":  "mon"
+                     },
+    "nat_stump":  {
+                      "faces":  2500,
+                      "mb":  0.58,
+                      "file":  "models/ai/nat_stump.glb",
+                      "kind":  "nat"
+                  },
+    "bld_temple":  {
+                       "faces":  14000,
+                       "mb":  1.19,
+                       "file":  "models/ai/bld_temple.glb",
+                       "kind":  "bld"
+                   },
+    "prop_signpost":  {
+                          "faces":  3000,
+                          "mb":  0.45,
+                          "file":  "models/ai/prop_signpost.glb",
                           "kind":  "prop"
                       },
+    "nat_tree_pine":  {
+                          "faces":  5000,
+                          "mb":  0.75,
+                          "file":  "models/ai/nat_tree_pine.glb",
+                          "kind":  "nat"
+                      },
+    "nat_rock_big":  {
+                         "faces":  6000,
+                         "mb":  0.72,
+                         "file":  "models/ai/nat_rock_big.glb",
+                         "kind":  "nat"
+                     },
     "nat_tree_oak":  {
                          "faces":  6000,
                          "mb":  0.88,
                          "file":  "models/ai/nat_tree_oak.glb",
                          "kind":  "nat"
                      },
+    "prop_brazier":  {
+                         "faces":  4000,
+                         "mb":  0.7,
+                         "file":  "models/ai/prop_brazier.glb",
+                         "kind":  "prop"
+                     },
+    "prop_fence":  {
+                       "faces":  3000,
+                       "mb":  0.63,
+                       "file":  "models/ai/prop_fence.glb",
+                       "kind":  "prop"
+                   },
+    "bld_house_c":  {
+                        "faces":  12000,
+                        "mb":  1.23,
+                        "file":  "models/ai/bld_house_c.glb",
+                        "kind":  "bld"
+                    },
+    "prop_fountain":  {
+                          "faces":  9000,
+                          "mb":  0.91,
+                          "file":  "models/ai/prop_fountain.glb",
+                          "kind":  "prop"
+                      },
+    "prop_lantern":  {
+                         "faces":  5000,
+                         "mb":  0.75,
+                         "file":  "models/ai/prop_lantern.glb",
+                         "kind":  "prop"
+                     },
+    "prop_crates":  {
+                        "faces":  4000,
+                        "mb":  0.81,
+                        "file":  "models/ai/prop_crates.glb",
+                        "kind":  "prop"
+                    },
+    "prop_barrels":  {
+                         "faces":  4000,
+                         "mb":  0.58,
+                         "file":  "models/ai/prop_barrels.glb",
+                         "kind":  "prop"
+                     },
+    "prop_haystack":  {
+                          "faces":  3500,
+                          "mb":  0.78,
+                          "file":  "models/ai/prop_haystack.glb",
+                          "kind":  "prop"
+                      },
     "wpn_staff":  {
                       "faces":  4000,
                       "mb":  0.56,
                       "file":  "models/ai/wpn_staff.glb",
                       "kind":  "wpn"
-                  }
+                  },
+    "knight":  {
+                   "file":  "models/ai/knight.glb",
+                   "kind":  "character",
+                   "faces":  30000,
+                   "mb":  1.96
+               },
+    "wolf":  {
+                 "file":  "models/ai/wolf.glb",
+                 "kind":  "monster",
+                 "faces":  20000,
+                 "mb":  1.4
+             }
 }
