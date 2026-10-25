@@ -4,7 +4,7 @@ import { rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CharacterClass, Nation } from "@trwebko/shared";
-import type { PlayerInventory } from "../inventory.js";
+import { normalizeInventory, type PlayerInventory } from "../inventory.js";
 
 /**
  * M4 - Hesap ve envanter kalıcılığı.
@@ -128,7 +128,7 @@ export class LoginRateLimiter {
 const RATE_LIMIT_MSG = "Çok fazla hatalı deneme. Bir dakika sonra tekrar dene.";
 const BAD_LOGIN_MSG = "Kullanıcı adı veya parola hatalı.";
 
-const cloneInventory = (inv: PlayerInventory): PlayerInventory => ({ ...inv, items: [...inv.items] });
+const cloneInventory = (inv: PlayerInventory): PlayerInventory => normalizeInventory({ ...inv, items: [...inv.items] });
 
 // ---------------------------------------------------------------------------
 // Ortak yerel depo (bellek + JSON dosya)
@@ -278,7 +278,7 @@ export class MysqlPlayerStore implements PlayerStore {
     const key = normalizeUsername(username);
     if (this.limiter.isBlocked(key)) return { ok: false, error: RATE_LIMIT_MSG };
     const [rows] = await this.pool.query(
-      "SELECT a.username, a.pass_hash, a.nation, a.char_class, i.items, i.gold, i.bus_count, i.trina_count, i.equipped_num " +
+      "SELECT a.username, a.pass_hash, a.nation, a.char_class, i.items, i.gold, i.bus_count, i.trina_count, i.equipped_num, i.hp_pots, i.mp_pots, i.minor_pots " +
         "FROM accounts a LEFT JOIN player_inventory i ON i.username_key = a.username_key WHERE a.username_key = ?",
       [key]
     );
@@ -296,23 +296,27 @@ export class MysqlPlayerStore implements PlayerStore {
         username: row.username,
         nation: row.nation,
         charClass: row.char_class,
-        inventory: {
+        inventory: normalizeInventory({
           items,
           gold: Number(row.gold ?? 0),
           busCount: Number(row.bus_count ?? 0),
           trinaCount: Number(row.trina_count ?? 0),
           equippedNum: row.equipped_num === null || row.equipped_num === undefined ? null : Number(row.equipped_num),
-        },
+          hpPots: row.hp_pots ?? undefined,
+          mpPots: row.mp_pots ?? undefined,
+          minorPots: row.minor_pots ?? undefined,
+        } as PlayerInventory),
       },
     };
   }
 
   async saveInventory(username: string, inv: PlayerInventory): Promise<void> {
     await this.pool.query(
-      "INSERT INTO player_inventory (username_key, items, gold, bus_count, trina_count, equipped_num) VALUES (?, ?, ?, ?, ?, ?) " +
+      "INSERT INTO player_inventory (username_key, items, gold, bus_count, trina_count, equipped_num, hp_pots, mp_pots, minor_pots) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) " +
         "ON DUPLICATE KEY UPDATE items = VALUES(items), gold = VALUES(gold), bus_count = VALUES(bus_count), " +
-        "trina_count = VALUES(trina_count), equipped_num = VALUES(equipped_num)",
-      [normalizeUsername(username), JSON.stringify(inv.items), inv.gold, inv.busCount, inv.trinaCount, inv.equippedNum]
+        "trina_count = VALUES(trina_count), equipped_num = VALUES(equipped_num), " +
+        "hp_pots = VALUES(hp_pots), mp_pots = VALUES(mp_pots), minor_pots = VALUES(minor_pots)",
+      [normalizeUsername(username), JSON.stringify(inv.items), inv.gold, inv.busCount, inv.trinaCount, inv.equippedNum, inv.hpPots, inv.mpPots, inv.minorPots]
     );
   }
 

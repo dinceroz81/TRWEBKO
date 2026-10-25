@@ -109,6 +109,10 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
   - **Skill & Anvil Görsel Efektleri (`ParticleSystem` + `DefaultRenderingPipeline`):** Minor/Pot yükselen ışık halkası, vuruş kıvılcım/kan patlaması, +7/+8/+9 silah element partikülleri, FXAA + ACES Tone Mapping + Bloom.
 - [x] **Kalite Planı B: Işık/İşleme hattı (`client/src/render/**`, `docs/CLIENT_QUALITY_PLAN.md` B):**
   - `initRender(scene, camera, opts)` tek giriş noktası: gün/akşam/gece döngüsü (`setTimeOfDay`, `startCycle`), meşale PointLight'ları geceleri açılır (en çok 4/6/8, mesafeye göre), CascadedShadowGenerator (`addCaster/removeCaster`, blob gölge yedeği), prosedürel IBL, ACES + renk derecelendirme + bloom + SSAO2 + FXAA/MSAA + vinyet, rüzgâr (`WindSway` malzeme eklentisi), `setQuality("low"|"medium"|"high"|"auto")` + `onQualityChange`. Demo: `/_viewer/render.html` (yalnızca `npm run dev:client`).
+- [x] **Anti-cheat sertleştirme (Y3/Y4/O2/O3/O6/O7/D3/D4/D7, `docs/ANTICHEAT_REVIEW.md` §7, dal `cloud/harden`):**
+  - Yeni sunucu modülleri: `server/src/validation.ts` (her paket için şema doğrulaması), `server/src/limits.ts` (bağlantı/IP sınırı, ping/pong, tampon sınırı, jeton kovası + paket ağırlığı, log örnekleme, NPC sohbet sınırlayıcı), `server/src/ai/npcRegistry.ts` (izinli NPC tablosu + sunucuda sistem istemi), `server/src/ai/npcChat.ts`.
+  - `SkillDef.classes` (Ok Yağmuru yalnızca Rogue); pot/Minor envanter stoğu (`INVENTORY.hpPotCount/mpPotCount/minorCount`, `ACTION_DENIED` `NOT_ALLOWED`/`NO_STOCK`); MySQL şemasında `hp_pots/mp_pots/minor_pots`.
+  - Ortam: `TRWEBKO_MAX_PER_IP` (8), `TRWEBKO_MAX_CONNECTIONS` (200).
 - [ ] **Faz 8: Sunucu Yetkili Yaratık (Monster AI), Spawn, XP/Level ve Kutu (Loot Box) Sistemi:**
   - `K_NPCPOS` tablosuna göre Moradon çayırlarında doğan yaratıklar (Aggro, kovalama, saldırı, ölüm, yeniden doğma).
   - Yaratık kesince kazanılan **XP, Level Up (1 -> 83), Stat/Skill Point** dağılımı (`U` tuşu karakter penceresi) ve yere düşen **Loot Kutusu** (Noah + İtem + BUS düşürme).

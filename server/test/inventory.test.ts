@@ -1,6 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CharacterClass } from "@trwebko/shared";
-import { applyEquipment, createInventory, equipItem, inventoryPacket, upgradeItem } from "../src/inventory.js";
+import {
+  START_POTIONS,
+  applyEquipment,
+  createInventory,
+  equipItem,
+  inventoryPacket,
+  isPotionSkill,
+  normalizeInventory,
+  takePotion,
+  upgradeItem,
+} from "../src/inventory.js";
 import { anvilNoahCost, KoDatabase, koDatabase } from "../src/db/koDatabase.js";
 import { makePlayer } from "./helpers.js";
 
@@ -226,3 +236,43 @@ describe("koDatabase.attemptAnvilUpgrade", () => {
 });
 
 beforeEach(() => vi.restoreAllMocks());
+
+describe("O3: pot stoğu", () => {
+  it("yeni envanter başlangıç stoğuyla gelir ve INVENTORY paketinde sayılar bulunur", () => {
+    const inv = createInventory(CharacterClass.WARRIOR);
+    expect(inv).toMatchObject(START_POTIONS);
+    expect(inventoryPacket(inv)).toMatchObject({ hpPotCount: 100, mpPotCount: 100, minorCount: 50 });
+  });
+
+  it("takePotion kullanımda düşer, stok bitince false döner ve negatife inmez", () => {
+    const inv = createInventory(CharacterClass.WARRIOR);
+    inv.hpPots = 2;
+    expect(takePotion(inv, 5)).toBe(true);
+    expect(takePotion(inv, 5)).toBe(true);
+    expect(takePotion(inv, 5)).toBe(false);
+    expect(inv.hpPots).toBe(0);
+    expect(inv.mpPots).toBe(100); // diğer stoklar etkilenmez
+    expect(takePotion(inv, 6)).toBe(true);
+    expect(inv.mpPots).toBe(99);
+    expect(takePotion(inv, 7)).toBe(true);
+    expect(inv.minorPots).toBe(49);
+  });
+
+  it("pot olmayan skill stok tüketmez", () => {
+    const inv = createInventory(CharacterClass.WARRIOR);
+    expect(isPotionSkill(0)).toBe(false);
+    expect(isPotionSkill(5)).toBe(true);
+    expect(isPotionSkill("toString" as any)).toBe(false);
+    expect(takePotion(inv, 0)).toBe(true);
+    expect({ h: inv.hpPots, m: inv.mpPots, n: inv.minorPots }).toEqual({ h: 100, m: 100, n: 50 });
+  });
+
+  it("eski/bozuk kayıtlar normalize edilir", () => {
+    const old = { items: [], gold: 0, busCount: 0, trinaCount: 0, equippedNum: null } as any;
+    expect(normalizeInventory(old)).toMatchObject(START_POTIONS);
+    const bad = normalizeInventory({ ...old, hpPots: -5, mpPots: 1.5, minorPots: "9" });
+    expect(bad).toMatchObject(START_POTIONS);
+    expect(normalizeInventory({ ...old, hpPots: 7, mpPots: 0, minorPots: 3 })).toMatchObject({ hpPots: 7, mpPots: 0, minorPots: 3 });
+    expect(normalizeInventory({ ...old, hpPots: 1e9 }).hpPots).toBe(9999);
+  });
+});

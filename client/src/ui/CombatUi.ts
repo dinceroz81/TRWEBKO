@@ -58,6 +58,24 @@ export class CombatUi {
     this.tick();
   }
 
+  /** O3: sunucunun bildirdiği pot stoğu (INVENTORY paketi) skill çubuğunda sayı olarak gösterilir. */
+  public setPotCounts(counts: { hp: number; mp: number; minor: number }): void {
+    const map: Array<[number, number]> = [[5, counts.hp], [6, counts.mp], [7, counts.minor]];
+    for (const [id, n] of map) {
+      const el = this.slots.get(id)?.el;
+      if (!el) continue;
+      let badge = el.querySelector(".pot-count") as HTMLSpanElement | null;
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "pot-count";
+        badge.style.cssText = "position:absolute;right:3px;bottom:2px;font:700 11px sans-serif;color:#fff;text-shadow:0 0 3px #000;pointer-events:none;";
+        el.appendChild(badge);
+      }
+      badge.textContent = String(n);
+      badge.style.color = n > 0 ? "#fff" : "#ff6b6b";
+    }
+  }
+
   /** Tuş -> skill id (R, 1-3, 5-7). Eşleşme yoksa null. */
   public skillForKey(key: string): number | null {
     for (const id of BAR_ORDER) if (SKILLS[id].key.toLowerCase() === key.toLowerCase()) return id;

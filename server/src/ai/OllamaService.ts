@@ -2,16 +2,53 @@
  * Yerel Dil Modeli (Ollama) Servisi - RTX 5060 Ti (16GB VRAM) üzerinde çalışır.
  * Oyun içi NPC diyalogları (Demirci Heppa, Sundries, Kunabarl vb.), görev metinleri
  * ve KO ITEM/MAGIC tablo verisi üretimi için kullanılır.
+ *
+ * Anti-cheat (docs/ANTICHEAT_REVIEW.md Y3): `/api/generate` 15 sn zaman aşımlı, durum denetimi 15 sn önbellekli,
+ * sistem istemi sunucuda `npcRegistry` ile üretilir, yanıt uzunluğu kesilir.
  */
 
+import { NpcDef, buildSystemPrompt } from "./npcRegistry.js";
+
+export const GENERATE_TIMEOUT_MS = 15_000;
+export const STATUS_CACHE_MS = 15_000;
+export const MAX_REPLY_CHARS = 400;
+export const MAX_PLAYER_MESSAGE_CHARS = 250;
+
+export interface OllamaOptions {
+  baseUrl?: string;
+  fetchFn?: typeof fetch;
+  now?: () => number;
+}
+
 export class OllamaService {
-  private baseUrl = "http://127.0.0.1:11434";
+  private readonly baseUrl: string;
+  private readonly fetchFn: typeof fetch;
+  private readonly now: () => number;
   public isAvailable = false;
   public activeModel = "qwen2.5:7b";
+  private checkedAt = -Infinity;
+  private inflightCheck: Promise<boolean> | null = null;
 
-  async checkStatus(): Promise<boolean> {
+  constructor(opts: OllamaOptions = {}) {
+    this.baseUrl = opts.baseUrl ?? "http://127.0.0.1:11434";
+    this.fetchFn = opts.fetchFn ?? fetch;
+    this.now = opts.now ?? Date.now;
+  }
+
+  /** Durumu 15 sn önbellekler; `force` (periyodik yenileme) önbelleği yok sayar. Eşzamanlı çağrılar tek istekte birleşir. */
+  async checkStatus(force = false): Promise<boolean> {
+    if (!force && this.now() - this.checkedAt < STATUS_CACHE_MS) return this.isAvailable;
+    if (this.inflightCheck) return this.inflightCheck;
+    this.inflightCheck = this.probe().finally(() => {
+      this.checkedAt = this.now();
+      this.inflightCheck = null;
+    });
+    return this.inflightCheck;
+  }
+
+  private async probe(): Promise<boolean> {
     try {
-      const res = await fetch(`${this.baseUrl}/api/tags`, {
+      const res = await this.fetchFn(`${this.baseUrl}/api/tags`, {
         signal: AbortSignal.timeout(1500),
       });
       if (!res.ok) {
@@ -33,25 +70,22 @@ export class OllamaService {
     }
   }
 
-  async generateNpcReply(npcName: string, playerMessage: string): Promise<string> {
+  /** `npc` istemciden değil, sunucudaki izinli NPC tablosundan gelir. */
+  async generateNpcReply(npc: NpcDef, playerMessage: string): Promise<string> {
     const ok = await this.checkStatus();
     if (!ok) {
-      return `[${npcName}]: Selam savaşçı! (Yerel Ollama modeli henüz aktif değil veya indiriliyor...)`;
+      return `[${npc.name}]: Selam savaşçı! (Yerel Ollama modeli henüz aktif değil veya indiriliyor...)`;
     }
 
-    const systemPrompt =
-      `Sen klasik Knight Online (1299/1453 Moradon ve Ronark Land dönemi) dünyasında yaşayan "${npcName}" adlı NPC'sin. ` +
-      `Oyuncularla Türkçe, kısa (1-2 cümle), atmosferik ve gerçek bir Knight Online NPC'si gibi konuş. ` +
-      `+8/+9 item basma (Anvil), Blessed Upgrade Scroll (BUS), Shard, Raptor, Iron Bow, Chitin Shell, Cz PK ve Logos atmosferine hakimsin.`;
-
     try {
-      const res = await fetch(`${this.baseUrl}/api/generate`, {
+      const res = await this.fetchFn(`${this.baseUrl}/api/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(GENERATE_TIMEOUT_MS),
         body: JSON.stringify({
           model: this.activeModel,
-          system: systemPrompt,
-          prompt: playerMessage,
+          system: buildSystemPrompt(npc),
+          prompt: playerMessage.slice(0, MAX_PLAYER_MESSAGE_CHARS),
           stream: false,
           options: {
             temperature: 0.7,
@@ -60,12 +94,13 @@ export class OllamaService {
         }),
       });
       if (!res.ok) {
-        return `[${npcName}]: Anvil'in ateşi bugün çok harlı savaşçı!`;
+        return `[${npc.name}]: Anvil'in ateşi bugün çok harlı savaşçı!`;
       }
-      const json = (await res.json()) as { response?: string };
-      return json.response?.trim() || `[${npcName}]: Yolun açık olsun şövalye.`;
+      const json = (await res.json()) as { response?: unknown };
+      const text = typeof json.response === "string" ? json.response.trim().slice(0, MAX_REPLY_CHARS) : "";
+      return text || `[${npc.name}]: Yolun açık olsun şövalye.`;
     } catch {
-      return `[${npcName}]: Moradon rüzgarları sert esiyor...`;
+      return `[${npc.name}]: Moradon rüzgarları sert esiyor...`;
     }
   }
 }

@@ -189,3 +189,24 @@ Yerelde, `npm install` sonrası `server` içinde `npx tsx src/index.ts` ile baş
 3. **Y2/O1:** bağlantıdan 0,5 sn sonra 50 MB `PING.clientTime` gönder → 50 MB `PONG`, ≈2,9 sn. Bağlantıdan hemen sonra gönderilen ilk paket yanıtsız kaldı (dinleyici henüz yok).
 
 Doğrulanmayanlar (O5 RNG tahmini, D4 istemci tepkisi, Ollama kapalıyken Y1 penceresi, O3 DPS/iyileşme sayıları) rapora "olası" ya da "tahmin" olarak işlendi.
+
+---
+
+## 7. Düzeltme durumu
+
+Dal `cloud/harden`. Her madde için Vitest testi eklendi (`server/test/`): `validation`, `limits`, `npc`, `hardening` (gerçek sunucu, entegrasyon), `combat` ve `inventory` genişletildi.
+
+| # | Durum | Nerede | Test |
+|---|-------|--------|------|
+| K1, Y1, Y2, O1 | Düzeltildi (önceki iş) | `index.ts` | `multilogin`, `hardening` |
+| **Y3** | **Düzeltildi** | `ai/npcRegistry.ts` (izinli NPC tablosu, istem sunucuda), `ai/npcChat.ts`, `ai/OllamaService.ts` (`AbortSignal.timeout(15000)`, durum 15 sn önbellek, yanıt 400 karaktere kesilir), `limits.ts` `NpcChatLimiter` (oyuncu başına 1 eşzamanlı, 3 sn bekleme, 8/dk, global 4 → "meşgul") | `npc.test.ts`, `limits.test.ts` |
+| **Y4** | **Düzeltildi** (AOI/delta hariç) | `limits.ts`: `ConnectionLimiter` (IP başına 8, toplam 200; `TRWEBKO_MAX_PER_IP`/`TRWEBKO_MAX_CONNECTIONS`), `Heartbeat` (30 sn ping, yanıtsız `terminate`), `dropIfBackedUp` (>1 MiB); `index.ts` `findEntity` ile O(1) arama | `limits.test.ts`, `hardening.test.ts` |
+| **O2** | **Düzeltildi** | `SkillDef.classes`; Ok Yağmuru yalnızca Rogue, diğer skill'ler tüm sınıflarda (denge aynı); `useSkill` → `NOT_ALLOWED`. Silah türü/seviye kısıtı yapılmadı | `combat.test.ts` |
+| **O3** | **Düzeltildi** (kısmen) | Pot stoğu envanterde (başlangıç 100/100/50), `INVENTORY` paketinde `hpPotCount/mpPotCount/minorCount`, kullanımda düşer, stok bitince `NO_STOCK`. JSON/MySQL kalıcılığı (`hp_pots`, `mp_pots`, `minor_pots`). **Açık:** pot satın alma yolu yok (dükkân pot satmıyor); paylaşılan pot cooldown'ı ve iyileşme oranı sınırı eklenmedi | `combat.test.ts`, `inventory.test.ts`, `hardening.test.ts` |
+| **O6** | **Düzeltildi** | `validation.ts`: tür, sonlu sayı, tam sayı/aralık, string uzunluğu, bilinmeyen alan reddi; tek giriş noktası `parseFrame`. `useSkill` içinde `Number.isInteger` tablo okumasından önce | `validation.test.ts`, `combat.test.ts` |
+| **O7** | **Düzeltildi** | `limits.ts`: jeton kovası (sabit pencere yok), paket türü ağırlığı (`PACKET_COST`), IP başına paylaşılan kova, ihlal penceresinde ve art arda 10 geçersiz pakette `terminate` | `limits.test.ts`, `hardening.test.ts` |
+| **D3** | **Düzeltildi** | `BLOCKED_WHILE_DEAD` (hedef/equip/upgrade/AI/hareket), `clearInputOnRespawn` (yön + hedef sıfırlanır) | `combat.test.ts` |
+| **D4** | **Düzeltildi** | `CombatHost.isActive`; bağlantı kapandıysa respawn zamanlayıcısı olay yayınlamaz | `combat.test.ts` |
+| **D7** | **Düzeltildi** | `LogSampler` (10 sn'de en çok 5 satır, bastırılan sayı bildirilir); geçersiz girdi içeriği loglanmaz | `limits.test.ts` |
+
+**Kalanlar (bu görev kapsamı dışı):** O4 (oturum jetonu/kalıcı HP-cooldown), O5 (`crypto.randomInt`), O8, D1, D2, D5 (AOI), D6, D8. IP, doğrudan `socket.remoteAddress`'tir; ters vekil (reverse proxy) arkasında `X-Forwarded-For` güvenilir kabul edilmedi, o durumda tüm istemciler tek IP görünür ve sınırlar buna göre ayarlanmalıdır.

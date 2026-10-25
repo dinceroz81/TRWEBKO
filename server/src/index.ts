@@ -8,7 +8,18 @@ import {
   ServerPacket,
 } from "@trwebko/shared";
 import { OllamaService } from "./ai/OllamaService.js";
-import { CombatHost, CombatState, createCombatState, kill, useSkill } from "./combat.js";
+import { handleNpcChat } from "./ai/npcChat.js";
+import {
+  ConnectionLimiter,
+  Heartbeat,
+  InputGuard,
+  IpBuckets,
+  LogSampler,
+  NpcChatLimiter,
+  dropIfBackedUp,
+} from "./limits.js";
+import { parseFrame } from "./validation.js";
+import { BLOCKED_WHILE_DEAD, CombatHost, CombatState, clearInputOnRespawn, createCombatState, kill, useSkill } from "./combat.js";
 import { Pve } from "./pve.js";
 import { createProgress, Progress } from "./progression.js";
 import {
@@ -17,6 +28,8 @@ import {
   createInventory,
   equipItem,
   inventoryPacket,
+  isPotionSkill,
+  takePotion,
   upgradeItem,
 } from "./inventory.js";
 import { PlayerStore, createPlayerStoreFromEnv, validateCharacter, validateCredentials } from "./db/storage.js";
@@ -31,8 +44,8 @@ interface ConnectedPlayer {
   lastInputSeq: number;
   dirX: number;
   dirZ: number;
-  inputWindowStart: number;
-  inputCount: number;
+  guard: InputGuard;
+  ip: string;
   account: string | null; // Girişli hesabın kullanıcı adı (null = misafir)
   authBusy: boolean;
   authFailures: number;
@@ -41,6 +54,11 @@ interface ConnectedPlayer {
 
 const ollama = new OllamaService();
 const players = new Map<string, ConnectedPlayer>();
+const connectionLimiter = new ConnectionLimiter(Number(process.env.TRWEBKO_MAX_PER_IP) || 8, Number(process.env.TRWEBKO_MAX_CONNECTIONS) || 200);
+const ipBuckets = new IpBuckets();
+const heartbeat = new Heartbeat();
+const chatLimiter = new NpcChatLimiter();
+const invalidLog = new LogSampler();
 
 // M4: hesap deposu (varsayılan bellek; MYSQL_URL ya da PLAYER_STORE=json ile kalıcı) ve hesap -> bağlantı eşlemesi.
 let playerStore: PlayerStore | null = null;
@@ -85,6 +103,15 @@ function allEntities(): PlayerPublicState[] {
   return [...Array.from(players.values()).map((p) => p.state), ...npcs.values(), ...pve.entities()];
 }
 
+/** Y4: tek kimlik araması O(1) (oyuncu/manken Map'ten; yaratıklar bir kez indekslenir ve tick başına yenilenir). */
+let monsterIndex = new Map<string, PlayerPublicState>();
+function refreshMonsterIndex(): void {
+  monsterIndex = new Map(pve.entities().map((e) => [e.id, e]));
+}
+function findEntity(id: string): PlayerPublicState | undefined {
+  return players.get(id)?.state ?? npcs.get(id) ?? monsterIndex.get(id);
+}
+
 /** Z-Target: düşman ulustan, menzildeki en yakın varlıkları sıralar. */
 function enemiesInRange(self: PlayerPublicState): PlayerPublicState[] {
   return allEntities()
@@ -115,8 +142,11 @@ const pve = new Pve({
   killPlayer: (victim, killerId) => kill(victim, killerId, { ...combatHostBase, reply: () => {} }),
 });
 
+refreshMonsterIndex();
+
 const combatHostBase: Omit<CombatHost, "reply"> = {
-  find: (id) => allEntities().find((e) => e.id === id),
+  find: (id) => findEntity(id),
+  isActive: (e) => findEntity(e.id) === e, // D4: kapanan bağlantı için hayalet ENTITY_RESPAWN yayma
   broadcast: (p) => broadcast(p),
   onRespawn: (e) => {
     // Oyuncular rastgele noktada, mankenler kendi yerinde dirilir
@@ -125,8 +155,7 @@ const combatHostBase: Omit<CombatHost, "reply"> = {
       const s = randomSpawn();
       e.position.x = s.x;
       e.position.z = s.z;
-      owner.targetX = s.x;
-      owner.targetZ = s.z;
+      clearInputOnRespawn(owner, e); // D3: eski yön/hedef girdisi doğar doğmaz geçerli kalmaz
     }
   },
   ...pve.hooks,
@@ -143,10 +172,11 @@ wss.on("error", (err) => console.warn("[WSS HATA]", err.message));
 process.on("uncaughtException", (err) => console.error("[KRİTİK] uncaughtException:", err));
 process.on("unhandledRejection", (err) => console.error("[KRİTİK] unhandledRejection:", err));
 // Ollama durumu bağlantı yolunda değil, periyodik olarak yenilenir.
-setInterval(() => void ollama.checkStatus(), 15_000).unref();
+setInterval(() => void ollama.checkStatus(true), 15_000).unref();
+heartbeat.start(30_000); // Y4: 30 sn'de bir ping; yanıtsız bağlantı terminate edilir
 
 function sendPacket(ws: WebSocket, packet: ServerPacket): void {
-  if (ws.readyState === WebSocket.OPEN) {
+  if (ws.readyState === WebSocket.OPEN && !dropIfBackedUp(ws)) {
     ws.send(JSON.stringify(packet));
   }
 }
@@ -154,7 +184,7 @@ function sendPacket(ws: WebSocket, packet: ServerPacket): void {
 function broadcast(packet: ServerPacket, excludeId?: string): void {
   const payload = JSON.stringify(packet);
   for (const [id, client] of players.entries()) {
-    if (id !== excludeId && client.ws.readyState === WebSocket.OPEN) {
+    if (id !== excludeId && client.ws.readyState === WebSocket.OPEN && !dropIfBackedUp(client.ws)) {
       client.ws.send(payload);
     }
   }
@@ -172,9 +202,18 @@ wss.on("listening", async () => {
   console.log("====================================================");
 });
 
-wss.on("connection", (ws: WebSocket) => {
+wss.on("connection", (ws: WebSocket, req) => {
   // K1: ilk satır, hiçbir await'ten önce. Hatalı bağlantıyı sessizce kes.
   ws.on("error", () => ws.terminate());
+
+  // Y4: toplam ve IP başına bağlantı sınırı (oyuncu oluşturulmadan önce).
+  const ip = req.socket.remoteAddress ?? "unknown";
+  if (!connectionLimiter.tryAcquire(ip)) {
+    ws.close(1013, "server busy");
+    return;
+  }
+  const ipBucket = ipBuckets.acquire(ip);
+  heartbeat.track(ws);
 
   const playerId = `player_${nextPlayerNum++}`;
   const isKarus = nextPlayerNum % 2 === 0;
@@ -211,8 +250,8 @@ wss.on("connection", (ws: WebSocket) => {
     lastInputSeq: 0,
     dirX: 0,
     dirZ: 0,
-    inputWindowStart: Date.now(),
-    inputCount: 0,
+    guard: new InputGuard(ipBucket, { refillPerSec: GAME_CONFIG.MAX_INPUT_PER_SEC }),
+    ip,
     account: null,
     authBusy: false,
     authFailures: 0,
@@ -248,17 +287,26 @@ wss.on("connection", (ws: WebSocket) => {
     playerId
   );
 
-  ws.on("message", async (rawData) => {
+  ws.on("message", async (rawData, isBinary) => {
     try {
-      // Girdi hız sınırı (flood / speedhack paketi engeli)
-      const now = Date.now();
-      if (now - connectedPlayer.inputWindowStart >= 1000) {
-        connectedPlayer.inputWindowStart = now;
-        connectedPlayer.inputCount = 0;
-      }
-      if (++connectedPlayer.inputCount > GAME_CONFIG.MAX_INPUT_PER_SEC) return;
+      // O7: jeton kovası (bağlantı + IP) ve ihlalde atma. Ayrıştırmadan önce çerçeve başına 1 jeton.
+      const kick = () => ws.terminate();
+      const frame = connectedPlayer.guard.admitFrame();
+      if (frame === "kick") return kick();
+      if (frame === "limited") return;
 
-      const packet = JSON.parse(rawData.toString()) as ClientPacket;
+      // O6: tek giriş noktası; ikili çerçeve, bozuk JSON, bilinmeyen tür/alan, tip/aralık hatası => geçersiz
+      const packet = isBinary ? null : parseFrame(rawData.toString());
+      if (!packet) {
+        const log = invalidLog.next(`[UYARI] Geçersiz paket (${playerId})`);
+        if (log) console.warn(log); // girdi içeriği loglanmaz
+        if (connectedPlayer.guard.invalid() === "kick") kick();
+        return;
+      }
+      const verdict = connectedPlayer.guard.admitPacket(packet.type); // tür başına ağırlık
+      if (verdict === "kick") return kick();
+      if (verdict === "limited") return;
+      if (connectedPlayer.state.dead === true && BLOCKED_WHILE_DEAD.has(packet.type)) return; // D3
 
       switch (packet.type) {
         case "MOVE_DIR": {
@@ -280,10 +328,8 @@ wss.on("connection", (ws: WebSocket) => {
           if (packet.mode === "CLEAR") {
             self.targetId = null;
           } else if (packet.mode === "DIRECT" && packet.targetId) {
-            const candidate = allEntities().find(
-              (e) => e.id === packet.targetId && e.id !== self.id && e.hp > 0
-            );
-            if (candidate) {
+            const candidate = findEntity(packet.targetId);
+            if (candidate && candidate.id !== self.id && candidate.hp > 0) {
               const dist = Math.hypot(
                 candidate.position.x - self.position.x,
                 candidate.position.z - self.position.z
@@ -342,7 +388,9 @@ wss.on("connection", (ws: WebSocket) => {
           useSkill(connectedPlayer.state, connectedPlayer.combat, packet.skillId, {
             ...combatHostBase,
             reply: (p) => sendPacket(ws, p),
+            consume: (skillId) => takePotion(connectedPlayer.inventory, skillId), // O3
           }, Date.now());
+          if (isPotionSkill(packet.skillId)) sendPacket(ws, inventoryPacket(connectedPlayer.inventory));
           break;
         }
 
@@ -392,20 +440,17 @@ wss.on("connection", (ws: WebSocket) => {
         }
 
         case "AI_NPC_CHAT": {
-          const reply = await ollama.generateNpcReply(
-            packet.npcName || "Demirci Heppa",
-            packet.message.slice(0, 250)
+          await handleNpcChat(
+            { limiter: chatLimiter, ollama, reply: (p) => sendPacket(ws, p) },
+            playerId,
+            packet
           );
-          sendPacket(ws, {
-            type: "AI_NPC_REPLY",
-            npcName: packet.npcName || "Demirci Heppa",
-            reply,
-          });
           break;
         }
       }
     } catch (err) {
-      console.warn(`[UYARI] Geçersiz paket (${playerId}):`, err);
+      const log = invalidLog.next(`[UYARI] Paket işlenirken hata (${playerId}): ${(err as Error).name}`);
+      if (log) console.warn(log);
     }
   });
 
@@ -416,6 +461,9 @@ wss.on("connection", (ws: WebSocket) => {
     }
     players.delete(playerId);
     pve.onPlayerLeave(playerId);
+    chatLimiter.forget(playerId);
+    connectionLimiter.release(ip);
+    ipBuckets.release(ip);
     console.log(`[AYRILDI] ${initialState.name} (${playerId}) çıktı. Kalan: ${players.size}`);
     broadcast({
       type: "PLAYER_LEFT",
@@ -493,6 +541,7 @@ const dt = 1 / GAME_CONFIG.TICK_RATE_HZ;
 setInterval(() => {
   serverTick++;
   pve.update(dt);
+  refreshMonsterIndex();
 
   // Pasif yenilenme: saniyede bir (MP %1, HP %0.5)
   const regenTick = serverTick % GAME_CONFIG.TICK_RATE_HZ === 0;
@@ -527,7 +576,7 @@ setInterval(() => {
     // Hedef ölürse / menzil dışına çıkarsa bırak
     const tid = player.state.targetId;
     if (tid) {
-      const t = allEntities().find((e) => e.id === tid);
+      const t = findEntity(tid);
       if (!t || t.hp <= 0) {
         player.state.targetId = null;
         sendPacket(player.ws, { type: "TARGET_UPDATE", targetId: null });

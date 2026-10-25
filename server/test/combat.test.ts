@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { COMBAT_CONFIG, Nation } from "@trwebko/shared";
-import { createCombatState, useSkill } from "../src/combat.js";
-import { duel, lastReply } from "./helpers.js";
+import { CharacterClass, COMBAT_CONFIG, Nation, SKILLS } from "@trwebko/shared";
+import { BLOCKED_WHILE_DEAD, clearInputOnRespawn, createCombatState, kill, useSkill } from "../src/combat.js";
+import { duel, lastReply, makePlayer } from "./helpers.js";
 
 const T = 100_000; // lastAttackAt=0'dan uzak başlangıç zamanı (ilk saldırı kombo sayılmasın)
 
@@ -69,7 +69,7 @@ describe("hasar ve temel doğrulama", () => {
   });
 
   it("uzun menzilli skill (Ok Yağmuru) uzak hedefi vurur", () => {
-    const { attacker, victim, host, replies } = duel({}, { position: { x: 0, y: 0, z: 14 } });
+    const { attacker, victim, host, replies } = duel({ charClass: CharacterClass.ROGUE }, { position: { x: 0, y: 0, z: 14 } });
     useSkill(attacker, createCombatState(), 3, host, T);
     expect(replies).toHaveLength(0);
     expect(victim.hp).toBeLessThan(5000);
@@ -272,5 +272,128 @@ describe("ölüm ve yeniden doğma", () => {
     replies.length = 0;
     useSkill(victim, cs, 5, host, T + 10_000);
     expect(replies).toHaveLength(0);
+  });
+});
+
+describe("O2: sınıf kısıtı", () => {
+  it("savaşçı Ok Yağmuru kullanamaz: NOT_ALLOWED, MP/cooldown/hasar yok", () => {
+    const { attacker, victim, host, replies, broadcasts } = duel({}, { position: { x: 0, y: 0, z: 14 } });
+    const cs = createCombatState();
+    useSkill(attacker, cs, 3, host, T);
+    expect(lastReply(replies)).toMatchObject({ type: "ACTION_DENIED", reason: "NOT_ALLOWED" });
+    expect(attacker.mp).toBe(1000);
+    expect(victim.hp).toBe(5000);
+    expect(cs.cooldownUntil.size).toBe(0);
+    expect(broadcasts).toHaveLength(0);
+  });
+
+  it("Ok Yağmuru yalnızca Rogue; diğer tüm skill'ler her sınıfta açık (denge korunur)", () => {
+    expect(SKILLS[3].classes).toEqual([CharacterClass.ROGUE]);
+    for (const id of [0, 1, 2, 5, 6, 7]) {
+      for (const c of [CharacterClass.WARRIOR, CharacterClass.ROGUE, CharacterClass.MAGE, CharacterClass.PRIEST]) {
+        expect(SKILLS[id].classes).toContain(c);
+      }
+    }
+  });
+
+  it("savaşçı kalan skill'leri kullanabilir", () => {
+    for (const id of [0, 1, 2]) {
+      const { attacker, host, replies } = duel();
+      useSkill(attacker, createCombatState(), id, host, T);
+      expect(replies).toHaveLength(0);
+    }
+  });
+});
+
+describe("O6: skillId doğrulama sırası", () => {
+  it.each([["__proto__"], ["constructor"], ["toString"], [1.5], [NaN], [-1], [null], [undefined]])(
+    "skillId=%s INVALID",
+    (id) => {
+      const { attacker, host, replies } = duel();
+      useSkill(attacker, createCombatState(), id as any, host, T);
+      expect(lastReply(replies)).toMatchObject({ type: "ACTION_DENIED", reason: "INVALID" });
+    }
+  );
+});
+
+describe("O3: pot stoğu", () => {
+  const withStock = (n: number) => {
+    let stock = n;
+    return { consume: () => (stock > 0 ? (stock--, true) : false), left: () => stock };
+  };
+
+  it("her kullanımda 1 düşer; stok bitince NO_STOCK, iyileşme/MP/cooldown tüketilmez", () => {
+    const { attacker, host: base, replies } = duel({ hp: 1000 });
+    const st = withStock(2);
+    const host = { ...base, consume: st.consume };
+    const cs = createCombatState();
+    useSkill(attacker, cs, 5, host, T);
+    useSkill(attacker, cs, 5, host, T + 1000);
+    expect(st.left()).toBe(0);
+    expect(attacker.hp).toBe(2200);
+    useSkill(attacker, cs, 5, host, T + 2000);
+    expect(lastReply(replies)).toMatchObject({ type: "ACTION_DENIED", reason: "NO_STOCK" });
+    expect(attacker.hp).toBe(2200);
+  });
+
+  it("stok, cooldown/MP reddinde düşmez", () => {
+    const { attacker, host: base } = duel({ hp: 1000, mp: 79 });
+    const st = withStock(5);
+    const host = { ...base, consume: st.consume };
+    const cs = createCombatState();
+    useSkill(attacker, cs, 7, host, T); // NO_MP
+    expect(st.left()).toBe(5);
+    useSkill(attacker, cs, 5, host, T);
+    useSkill(attacker, cs, 5, host, T + 10); // COOLDOWN
+    expect(st.left()).toBe(4);
+  });
+
+  it("saldırı skill'leri stok tüketmez", () => {
+    const { attacker, host: base } = duel();
+    const st = withStock(1);
+    useSkill(attacker, createCombatState(), 0, { ...base, consume: st.consume }, T);
+    expect(st.left()).toBe(1);
+  });
+});
+
+describe("D4: respawn zamanlayıcısı", () => {
+  it("varlık artık aktif değilse ENTITY_RESPAWN yayınlanmaz", () => {
+    vi.useFakeTimers();
+    const { victim, host: base, broadcasts, respawns } = duel();
+    let active = true;
+    const host = { ...base, isActive: () => active };
+    kill(victim, "attacker", host);
+    active = false; // oyuncu 5 sn içinde ayrıldı
+    vi.advanceTimersByTime(COMBAT_CONFIG.RESPAWN_MS + 10);
+    expect(broadcasts.filter((b) => b.type === "ENTITY_RESPAWN")).toHaveLength(0);
+    expect(respawns).toHaveLength(0);
+    expect(victim.dead).toBe(true);
+  });
+
+  it("aktifse normal yeniden doğar", () => {
+    vi.useFakeTimers();
+    const { victim, host: base, broadcasts, respawns } = duel();
+    kill(victim, "attacker", { ...base, isActive: () => true });
+    vi.advanceTimersByTime(COMBAT_CONFIG.RESPAWN_MS + 10);
+    expect(broadcasts.filter((b) => b.type === "ENTITY_RESPAWN")).toHaveLength(1);
+    expect(respawns).toHaveLength(1);
+    expect(victim.dead).toBe(false);
+  });
+});
+
+describe("D3: ölü varlık", () => {
+  it("ölüyken hedef/equip/upgrade/AI sohbet/hareket paketleri engelli listesinde", () => {
+    for (const t of ["SELECT_TARGET", "EQUIP_ITEM", "UPGRADE_ITEM", "AI_NPC_CHAT", "MOVE_DIR", "MOVE_INPUT"]) {
+      expect(BLOCKED_WHILE_DEAD.has(t)).toBe(true);
+    }
+    for (const t of ["PING", "REQUEST_INVENTORY", "USE_SKILL"]) expect(BLOCKED_WHILE_DEAD.has(t)).toBe(false);
+  });
+
+  it("yeniden doğuşta yön ve hedef sıfırlanır, hedef noktası doğum konumu olur", () => {
+    const owner = { dirX: 1, dirZ: 0, targetX: 30, targetZ: 30 };
+    const state = makePlayer("p", { position: { x: 5, y: 0, z: 6 }, targetId: "dummy_1" });
+    clearInputOnRespawn(owner, state);
+    expect(owner).toEqual({ dirX: 0, dirZ: 0, targetX: 5, targetZ: 6 });
+    expect(state.targetId).toBeNull();
   });
 });

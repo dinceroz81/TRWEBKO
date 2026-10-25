@@ -146,6 +146,8 @@ const DENY_TEXT: Record<string, string> = {
   NO_TARGET: "Hedef seçili değil (Z).",
   OUT_OF_RANGE: "Hedef menzil dışında.",
   DEAD: "Ölüyken skill kullanamazsın.",
+  NOT_ALLOWED: "Bu skill sınıfın için kullanılamaz.",
+  NO_STOCK: "Stokta yeterli pot yok!",
 };
 
 // Zemine Sol Tıklandığında Sunucuya Girdi Gönder (Zero Client Trust)
@@ -273,6 +275,7 @@ net.onPacket((packet) => {
     case "INVENTORY": {
       inventoryUi.setState(packet.items, packet.gold, packet.busCount);
       shopUi.setInventory(packet.items, packet.gold);
+      combatUi.setPotCounts({ hp: packet.hpPotCount, mp: packet.mpPotCount, minor: packet.minorCount });
       break;
     }
 

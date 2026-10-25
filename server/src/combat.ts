@@ -37,6 +37,10 @@ export interface CombatHost {
   onDamage?(attacker: PlayerPublicState, target: PlayerPublicState, amount: number): void;
   /** true dönerse varlığın yeniden doğuşunu çağıran yönetir (varsayılan zamanlayıcı kurulmaz). */
   onKill?(victim: PlayerPublicState, killerId: string): boolean;
+  /** O3: pot/Minor stoğundan 1 adet düşer; stok yoksa false. Tanımlı değilse stok denetlenmez (yaratıklar). */
+  consume?(skillId: number): boolean;
+  /** D4: false dönerse (bağlantı kapandı/varlık silindi) zamanlanmış yeniden doğuş sessizce iptal edilir. */
+  isActive?(entity: PlayerPublicState): boolean;
 }
 
 export const DEFENSE_AC = 150;
@@ -54,12 +58,14 @@ export function useSkill(
   host: CombatHost,
   now: number
 ): void {
-  const skill = SKILLS[skillId];
   const deny = (reason: Extract<ServerPacket, { type: "ACTION_DENIED" }>["reason"]) =>
     host.reply({ type: "ACTION_DENIED", skillId, reason });
 
-  if (!skill || !Number.isInteger(skillId)) return deny("INVALID");
+  // O6: tip/tamsayı denetimi tablo okumasından ÖNCE ("__proto__" vb. anahtarlar tabloya hiç ulaşmaz).
+  if (!Number.isInteger(skillId) || !Object.hasOwn(SKILLS, skillId)) return deny("INVALID");
+  const skill = SKILLS[skillId];
   if (attacker.dead || attacker.hp <= 0) return deny("DEAD");
+  if (!skill.classes.includes(attacker.charClass)) return deny("NOT_ALLOWED"); // O2
   if (now < (cs.cooldownUntil.get(skillId) ?? 0)) return deny("COOLDOWN");
 
   // Animasyon kilidi: yalnızca R (temel saldırı) uygun anda mevcut animasyonu keser.
@@ -115,7 +121,8 @@ export function useSkill(
     return;
   }
 
-  // HEAL_HP / HEAL_MP (Pot ve Minor)
+  // HEAL_HP / HEAL_MP (Pot ve Minor): stok son kontrol olarak, hiçbir şey tüketilmeden önce düşülür (O3)
+  if (host.consume && !host.consume(skillId)) return deny("NO_STOCK");
   attacker.mp -= skill.mpCost;
   startAction(attacker, cs, skillId, host, now);
   if (skill.kind === "HEAL_HP") {
@@ -157,11 +164,35 @@ export function kill(victim: PlayerPublicState, killerId: string, host: CombatHo
   victim.targetId = null;
   host.broadcast({ type: "ENTITY_DIED", entityId: victim.id, killerId });
   if (host.onKill?.(victim, killerId)) return;
-  setTimeout(() => {
+  const timer = setTimeout(() => {
+    if (host.isActive && !host.isActive(victim)) return; // D4: bağlantı kapandıysa hayalet olay yayma
     victim.hp = victim.maxHp;
     victim.mp = victim.maxMp;
     victim.dead = false;
     host.onRespawn(victim);
     host.broadcast({ type: "ENTITY_RESPAWN", entityId: victim.id });
   }, COMBAT_CONFIG.RESPAWN_MS);
+  timer.unref?.();
+}
+
+/** D3: ölüyken reddedilen istemci paketleri (hareket de yok sayılır; ölü oyuncu zaten tick'te durdurulur). */
+export const BLOCKED_WHILE_DEAD: ReadonlySet<string> = new Set([
+  "MOVE_DIR",
+  "MOVE_INPUT",
+  "SELECT_TARGET",
+  "EQUIP_ITEM",
+  "UPGRADE_ITEM",
+  "AI_NPC_CHAT",
+]);
+
+/** D3: yeniden doğuşta ölüm anından kalan yön/hedef girdisini sıfırlar (doğar doğmaz yürüme/eski hedef yok). */
+export function clearInputOnRespawn(
+  owner: { dirX: number; dirZ: number; targetX: number; targetZ: number },
+  state: PlayerPublicState
+): void {
+  owner.dirX = 0;
+  owner.dirZ = 0;
+  owner.targetX = state.position.x;
+  owner.targetZ = state.position.z;
+  state.targetId = null;
 }
