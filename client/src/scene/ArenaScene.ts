@@ -351,8 +351,8 @@ export class ArenaScene {
     );
 
     const nameplateEl = document.createElement("div");
-    nameplateEl.className = `ko-nameplate ${state.nation === Nation.KARUS ? "karus" : "elmorad"}`;
-    nameplateEl.textContent = state.name;
+    nameplateEl.className = `ko-nameplate ${state.nation === Nation.KARUS || state.nation === Nation.MONSTER ? "karus" : "elmorad"}`;
+    nameplateEl.textContent = state.nation === Nation.MONSTER && state.level ? `[Lv.${state.level}] ${state.name}` : state.name;
     this.nameplatesLayer?.appendChild(nameplateEl);
 
     return {

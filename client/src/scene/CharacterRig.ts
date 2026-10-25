@@ -40,20 +40,28 @@ export class CharacterRigBuilder {
   public detectArchetype(state: PlayerPublicState): RigArchetype {
     const id = state.id.toLowerCase();
     const name = state.name.toLowerCase();
-    if (name.includes("worm") || id.includes("worm") || id === "dummy_3") {
+    const mType = (state.monsterType ?? "").toLowerCase();
+    if (name.includes("worm") || id.includes("worm") || mType.includes("worm")) {
       return "WORM";
     }
-    if (name.includes("kecoon") || id.includes("kecoon") || id === "dummy_2") {
+    if (
+      name.includes("kecoon") ||
+      name.includes("goblin") ||
+      id.includes("kecoon") ||
+      id.includes("goblin") ||
+      mType === "goblin"
+    ) {
       return "KECOON";
     }
     if (
       name.includes("lycan") ||
       name.includes("wolf") ||
+      name.includes("kurt") ||
       name.includes("bulcan") ||
       name.includes("bulture") ||
       id.includes("lycan") ||
       id.includes("bulcan") ||
-      id === "dummy_1"
+      mType === "wolf"
     ) {
       return "LYCAN";
     }
@@ -627,7 +635,7 @@ export class CharacterRigBuilder {
         horn.material = goldMat;
         horn.isPickable = false;
       }
-      root.scaling.setAll(1.16);
+      pelvis.scaling.setAll(1.08);
     }
 
     const cape = MeshBuilder.CreatePlane(
@@ -829,7 +837,9 @@ export class CharacterRigBuilder {
         this.scene
       );
       if (!root.isDisposed()) {
-        const hideArmor = Boolean((torso.metadata as { glbActive?: boolean } | null)?.glbActive);
+        const hideArmor =
+          Boolean((torso.metadata as { glbActive?: boolean } | null)?.glbActive) ||
+          Boolean((root.metadata as { glbActive?: boolean } | null)?.glbActive);
         for (const m of armorRes.meshes) {
           m.isPickable = false;
           if (hideArmor) m.isVisible = false;
@@ -855,9 +865,13 @@ export class CharacterRigBuilder {
         this.scene
       );
       if (!root.isDisposed()) {
+        const hideWeapon =
+          Boolean((torso.metadata as { glbActive?: boolean } | null)?.glbActive) ||
+          Boolean((root.metadata as { glbActive?: boolean } | null)?.glbActive);
         weaponR.visibility = 0;
         for (const m of rightRes.meshes) {
           m.isPickable = false;
+          if (hideWeapon) m.isVisible = false;
           if (m instanceof Mesh && m.getTotalVertices() > 0) {
             m.material = weaponMat;
             this.shadowGenerator.addShadowCaster(m);
@@ -877,9 +891,13 @@ export class CharacterRigBuilder {
           this.scene
         );
         if (!root.isDisposed()) {
+          const hideWeapon =
+            Boolean((torso.metadata as { glbActive?: boolean } | null)?.glbActive) ||
+            Boolean((root.metadata as { glbActive?: boolean } | null)?.glbActive);
           weaponL.visibility = 0;
           for (const m of leftRes.meshes) {
             m.isPickable = false;
+            if (hideWeapon) m.isVisible = false;
             if (m instanceof Mesh && m.getTotalVertices() > 0) {
               m.material = weaponMat;
               this.shadowGenerator.addShadowCaster(m);

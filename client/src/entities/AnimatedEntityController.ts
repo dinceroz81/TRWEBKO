@@ -9,7 +9,7 @@ import {
   TransformNode,
   Vector3,
 } from "@babylonjs/core";
-import { CharacterClass, PlayerPublicState } from "@trwebko/shared";
+import { CharacterClass, Nation, PlayerPublicState } from "@trwebko/shared";
 
 export type EntityAnimState = "IDLE" | "RUN" | "ATTACK" | "DEAD";
 
@@ -64,45 +64,52 @@ export class AnimatedEntityController {
   private resolveCandidates(): CandidateModel[] {
     const id = this.state.id.toLowerCase();
     const name = this.state.name.toLowerCase();
+    const mType = (this.state.monsterType ?? "").toLowerCase();
 
-    // Kurt / Lycan / Bulcan / Dummy_1-2 -> Önce iskeletli monsters/wolf.glb, yoksa ai/wolf.glb
+    // Kurt / Lycan / Bulcan -> Önce iskeletli monsters/wolf.glb (native 2.70m), yoksa ai/wolf.glb
     if (
+      mType === "wolf" ||
       name.includes("wolf") ||
       name.includes("lycan") ||
       name.includes("bulcan") ||
       name.includes("kurt") ||
       id.includes("wolf") ||
-      id.includes("lycan") ||
-      id === "dummy_1" ||
-      id === "dummy_2"
+      id.includes("lycan")
     ) {
       return [
         {
           folder: "/models/monsters/",
           file: "wolf.glb",
           targetHeight: 1.25,
-          nativeSkinnedHeight: 1.0,
+          nativeSkinnedHeight: 2.7,
           rotYOffset: 0,
         },
         { folder: "/models/ai/", file: "wolf.glb", targetHeight: 1.45, rotYOffset: -Math.PI / 2 },
       ];
     }
 
-    // Worm / Slime -> monsters/slime_green.glb
-    if (name.includes("worm") || name.includes("slime") || id.includes("worm")) {
+    // Worm / Slime -> monsters/slime_green.glb (native 1.91m)
+    if (
+      mType === "worm" ||
+      mType === "slime" ||
+      name.includes("worm") ||
+      name.includes("slime") ||
+      id.includes("worm")
+    ) {
       return [
         {
           folder: "/models/monsters/",
           file: "slime_green.glb",
           targetHeight: 1.05,
-          nativeSkinnedHeight: 0.9,
+          nativeSkinnedHeight: 1.91,
           rotYOffset: 0,
         },
       ];
     }
 
-    // Kecoon / Goblin -> monsters/goblin.glb, yoksa ai/mon_goblin.glb
+    // Kecoon / Goblin -> monsters/goblin.glb (native 2.95m), yoksa ai/mon_goblin.glb
     if (
+      mType === "goblin" ||
       name.includes("kecoon") ||
       name.includes("goblin") ||
       id.includes("kecoon") ||
@@ -113,98 +120,150 @@ export class AnimatedEntityController {
           folder: "/models/monsters/",
           file: "goblin.glb",
           targetHeight: 1.45,
-          nativeSkinnedHeight: 1.2,
+          nativeSkinnedHeight: 2.95,
           rotYOffset: 0,
         },
         { folder: "/models/ai/", file: "mon_goblin.glb", targetHeight: 1.45, rotYOffset: Math.PI },
       ];
     }
 
-    // Skeleton / İskelet -> monsters/skeleton.glb, yoksa ai/mon_skeleton.glb
-    if (name.includes("skeleton") || name.includes("iskelet") || id.includes("skeleton")) {
+    // Skeleton / İskelet -> monsters/skeleton.glb (native 5.00m), yoksa ai/mon_skeleton.glb
+    if (
+      mType === "skeleton" ||
+      name.includes("skeleton") ||
+      name.includes("iskelet") ||
+      id.includes("skeleton")
+    ) {
       return [
         {
           folder: "/models/monsters/",
           file: "skeleton.glb",
-          targetHeight: 1.9,
-          nativeSkinnedHeight: 1.7,
+          targetHeight: 1.95,
+          nativeSkinnedHeight: 5.0,
           rotYOffset: 0,
         },
         { folder: "/models/ai/", file: "mon_skeleton.glb", targetHeight: 1.95, rotYOffset: Math.PI },
       ];
     }
 
-    // Orc / Uruk / Brute / Dummy_3 -> monsters/orc_brute.glb, yoksa ai/mon_orc.glb
+    // Dev Örümcek / Spider -> ai/mon_spider.glb
     if (
+      mType === "spider" ||
+      name.includes("spider") ||
+      name.includes("örümcek") ||
+      name.includes("orumcek") ||
+      id.includes("spider")
+    ) {
+      return [
+        { folder: "/models/ai/", file: "mon_spider.glb", targetHeight: 1.35, rotYOffset: Math.PI },
+      ];
+    }
+
+    // Yaban Domuzu / Boar -> ai/mon_boar.glb
+    if (mType === "boar" || name.includes("boar") || name.includes("domuz") || id.includes("boar")) {
+      return [
+        { folder: "/models/ai/", file: "mon_boar.glb", targetHeight: 1.25, rotYOffset: Math.PI },
+      ];
+    }
+
+    // Orc / Uruk / Brute / Karus Mankeni -> monsters/orc_brute.glb (native 3.06m), yoksa ai/mon_orc.glb
+    if (
+      mType === "orc" ||
       name.includes("orc") ||
+      name.includes("ork") ||
       name.includes("uruk") ||
       name.includes("brute") ||
       id.includes("orc") ||
-      id === "dummy_3"
+      (this.state.isNpc && this.state.nation === Nation.KARUS)
     ) {
       return [
         {
           folder: "/models/monsters/",
           file: "orc_brute.glb",
-          targetHeight: 2.2,
-          nativeSkinnedHeight: 2.0,
+          targetHeight: 2.1,
+          nativeSkinnedHeight: 3.06,
           rotYOffset: 0,
         },
-        { folder: "/models/ai/", file: "mon_orc.glb", targetHeight: 2.25, rotYOffset: Math.PI },
+        { folder: "/models/ai/", file: "mon_orc.glb", targetHeight: 2.15, rotYOffset: Math.PI },
       ];
     }
 
-    // Zombie / Ghoul -> monsters/zombie.glb
-    if (name.includes("zombie") || name.includes("ghoul") || id.includes("zombie")) {
+    // Zombie / Ghoul -> monsters/zombie.glb (native 1.19m)
+    if (
+      mType === "zombie" ||
+      mType === "ghoul" ||
+      name.includes("zombie") ||
+      name.includes("ghoul") ||
+      id.includes("zombie")
+    ) {
       return [
         {
           folder: "/models/monsters/",
           file: "zombie.glb",
           targetHeight: 1.85,
-          nativeSkinnedHeight: 1.7,
+          nativeSkinnedHeight: 1.19,
           rotYOffset: 0,
         },
         { folder: "/models/ai/", file: "mon_ghoul.glb", targetHeight: 1.9, rotYOffset: Math.PI },
       ];
     }
 
-    // Demon / Boss -> monsters/demon.glb
-    if (name.includes("demon") || name.includes("boss") || id.includes("demon")) {
+    // Demon / Boss -> monsters/demon.glb (native 2.94m)
+    if (mType === "demon" || name.includes("demon") || name.includes("boss") || id.includes("demon")) {
       return [
         {
           folder: "/models/monsters/",
           file: "demon.glb",
           targetHeight: 2.25,
-          nativeSkinnedHeight: 1.8,
+          nativeSkinnedHeight: 2.94,
           rotYOffset: 0,
         },
       ];
     }
 
-    // Dragon / Wyvern -> monsters/dragon.glb
-    if (name.includes("dragon") || name.includes("wyvern") || id.includes("dragon")) {
+    // Dragon / Wyvern -> monsters/dragon.glb (native 2.83m)
+    if (mType === "dragon" || name.includes("dragon") || name.includes("wyvern") || id.includes("dragon")) {
       return [
         {
           folder: "/models/monsters/",
           file: "dragon.glb",
           targetHeight: 2.5,
-          nativeSkinnedHeight: 2.0,
+          nativeSkinnedHeight: 2.83,
           rotYOffset: 0,
         },
       ];
     }
 
-    // Oyuncu Karakterleri: Rogue -> characters/rogue.glb, Warrior -> characters/monarch.glb
+    // Oyuncu Karakterleri: Rogue -> characters/rogue.glb (native 2.75m), Warrior -> characters/monarch.glb (native 1.88m)
     if (this.state.charClass === CharacterClass.ROGUE) {
       return [
         {
           folder: "/models/characters/",
           file: "rogue.glb",
-          targetHeight: 1.9,
-          nativeSkinnedHeight: 1.7,
+          targetHeight: 1.88,
+          nativeSkinnedHeight: 2.75,
           rotYOffset: 0,
         },
-        { folder: "/models/ai/", file: "chr_rogue.glb", targetHeight: 2.0, rotYOffset: Math.PI },
+        { folder: "/models/ai/", file: "chr_rogue.glb", targetHeight: 1.95, rotYOffset: Math.PI },
+      ];
+    }
+
+    if (this.state.isNpc && this.state.nation === Nation.EL_MORAD) {
+      return [
+        {
+          folder: "/models/characters/",
+          file: "adventurer.glb",
+          targetHeight: 1.92,
+          nativeSkinnedHeight: 1.83,
+          rotYOffset: 0,
+        },
+        {
+          folder: "/models/characters/",
+          file: "monarch.glb",
+          targetHeight: 1.95,
+          nativeSkinnedHeight: 1.88,
+          rotYOffset: 0,
+        },
       ];
     }
 
@@ -213,18 +272,18 @@ export class AnimatedEntityController {
         folder: "/models/characters/",
         file: "monarch.glb",
         targetHeight: 1.95,
-        nativeSkinnedHeight: 1.7,
+        nativeSkinnedHeight: 1.88,
         rotYOffset: 0,
       },
       {
         folder: "/models/characters/",
         file: "adventurer.glb",
         targetHeight: 1.9,
-        nativeSkinnedHeight: 1.7,
+        nativeSkinnedHeight: 1.83,
         rotYOffset: 0,
       },
-      { folder: "/models/ai/", file: "chr_warrior.glb", targetHeight: 2.1, rotYOffset: Math.PI },
-      { folder: "/models/ai/", file: "knight.glb", targetHeight: 2.1, rotYOffset: Math.PI },
+      { folder: "/models/ai/", file: "chr_warrior.glb", targetHeight: 2.05, rotYOffset: Math.PI },
+      { folder: "/models/ai/", file: "knight.glb", targetHeight: 2.05, rotYOffset: Math.PI },
     ];
   }
 
@@ -379,19 +438,13 @@ export class AnimatedEntityController {
       this.modelPivot = pivot;
       this.hasGlbModel = true;
 
-      // Prosedürel yedek gövde meshlerini gizle; CC0 karakterlerde (monarch/rogue) eldeki 3B Raptor/Shard silahları görünür kalsın
-      const keepHandWeapons = cand.folder.includes("characters");
+      // Prosedürel yedek gövde ve silah meshlerini gizle (GLB karakterlerin kendi elinde 3B silahı vardır)
+      this.root.metadata = { glbActive: true };
       this.fallbackRoot.metadata = { glbActive: true };
       for (const tn of this.fallbackRoot.getChildTransformNodes(false)) {
         tn.metadata = { glbActive: true };
       }
       for (const fm of this.fallbackRoot.getChildMeshes(false)) {
-        const inWeaponTree =
-          fm.parent?.name.startsWith("weapon") === true ||
-          fm.parent?.parent?.name.startsWith("weapon") === true;
-        if (keepHandWeapons && inWeaponTree) {
-          continue;
-        }
         fm.isVisible = false;
       }
       this.playState("IDLE", true);
