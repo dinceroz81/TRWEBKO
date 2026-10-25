@@ -1,4 +1,4 @@
-import { Nation, PlayerPublicState, SHOP_NPC, xpToNext } from "@trwebko/shared";
+import { Nation, PlayerPublicState, SHOP_NPC, getLayoutZone, xpToNext } from "@trwebko/shared";
 import { SoundEffects } from "./audio/SoundEffects";
 import { NetworkClient } from "./network/NetworkClient";
 import { ArenaScene } from "./scene/ArenaScene";
@@ -8,12 +8,19 @@ import { InventoryUi } from "./ui/InventoryUi";
 import { LootUi } from "./ui/LootUi";
 import { MinimapUi } from "./ui/MinimapUi";
 import { ShopUi } from "./ui/ShopUi";
+import { WorldMapUi } from "./ui/WorldMapUi";
+import { ZoneBannerUi } from "./ui/ZoneBannerUi";
 
 const canvas = document.getElementById("renderCanvas") as HTMLCanvasElement;
 const arena = new ArenaScene(canvas);
 const net = new NetworkClient();
 const sfx = new SoundEffects();
 const minimap = new MinimapUi();
+const zoneBannerUi = new ZoneBannerUi(() => sfx.playZoneDiscovery());
+const worldMapUi = new WorldMapUi({
+  onOpen: () => sfx.playMapOpen(),
+  onClose: () => sfx.playMapClose(),
+});
 
 // UI Elemanları
 const uiPlayerName = document.getElementById("ui-player-name")!;
@@ -76,6 +83,9 @@ function updateSelfHud(self: PlayerPublicState): void {
     uiXpText.textContent = `Sv. ${self.level} | XP ${xp} / ${need}`;
   }
   lootUi.setPosition(self.position.x, self.position.z);
+  const currentZone = getLayoutZone(self.position.x, self.position.z);
+  zoneBannerUi.updateZone(currentZone);
+  worldMapUi.updatePlayer(self.position.x, self.position.z, self.rotationY);
 }
 
 function updateTargetHud(): void {
@@ -175,11 +185,17 @@ window.addEventListener("keydown", (e) => {
   }
   if (k === "z" && !e.repeat) {
     net.sendSelectTarget("NEAREST");
-  } else if (k === "m" && !e.repeat) {
+  } else if (((e.ctrlKey || e.metaKey) && k === "m") || (k === "n" && !e.repeat)) {
     const muted = sfx.toggleMute();
-    appendChat(`[Ses]: Ses efektleri ${muted ? "kapatıldı (M)" : "açıldı (M)"}.`, "chat-sys");
+    appendChat(`[Ses]: Ses efektleri ${muted ? "kapatıldı" : "açıldı"} (N / Ctrl+M).`, "chat-sys");
+  } else if (k === "m" && !e.repeat && !e.ctrlKey && !e.metaKey) {
+    worldMapUi.toggle();
   } else if (k === "escape") {
-    net.sendSelectTarget("CLEAR");
+    if (worldMapUi.isOpen()) {
+      worldMapUi.hide();
+    } else {
+      net.sendSelectTarget("CLEAR");
+    }
   } else if ("wasd".includes(k) && k.length === 1) {
     heldKeys.add(k);
     arena.hideMoveMarker();
@@ -220,7 +236,7 @@ net.onPacket((packet) => {
         `[Sunucu]: Hoş geldin ${packet.selfState.name}! Sunucu Tick: ${packet.serverTick}`,
         "chat-sys"
       );
-      appendChat(`[İpucu]: Yaratıklar arenanın kenarında. F: ganimet topla | B: tüccar (x:${SHOP_NPC.x}, z:${SHOP_NPC.z} yakını).`, "chat-sys");
+      appendChat(`[İpucu]: M: Dünya Haritası | I: Envanter & Anvil | U: Karakter | Q: Görevler | N: Ses Aç/Kapat | F: Ganimet | B: Tüccar.`, "chat-sys");
       break;
     }
 
@@ -266,7 +282,10 @@ net.onPacket((packet) => {
     }
 
     case "LEVEL_UP": {
-      if (packet.entityId === net.playerId) appendChat(`[Seviye]: TEBRİKLER! Seviye ${packet.level} oldun!`, "chat-npc");
+      if (packet.entityId === net.playerId) {
+        sfx.playLevelUp();
+        appendChat(`[Seviye]: TEBRİKLER! Seviye ${packet.level} oldun!`, "chat-npc");
+      }
       break;
     }
 

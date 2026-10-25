@@ -131,4 +131,117 @@ export class SoundEffects {
       osc.stop(now + 0.36);
     }
   }
+
+  /** Yeni Bölge Keşfi / Şehir Kapısından Çıkış Epik Arp ve Fanfar Tınısı */
+  public playZoneDiscovery(): void {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    // Derin bas rezonansı (D2)
+    const bassOsc = ctx.createOscillator();
+    const bassGain = ctx.createGain();
+    bassOsc.type = "sine";
+    bassOsc.frequency.setValueAtTime(146.83, now);
+    bassGain.gain.setValueAtTime(0.08, now);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+    bassOsc.connect(bassGain).connect(ctx.destination);
+    bassOsc.start(now);
+    bassOsc.stop(now + 1.2);
+
+    // Epik parıltılı yükselen akor: D4 -> F#4 -> A4 -> D5 -> A5
+    const notes = [293.66, 369.99, 440.0, 587.33, 880.0];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      const startT = now + idx * 0.1;
+      osc.frequency.setValueAtTime(freq, startT);
+      gain.gain.setValueAtTime(0.09, startT);
+      gain.gain.exponentialRampToValueAtTime(0.001, startT + 0.85);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(startT);
+      osc.stop(startT + 0.86);
+    });
+  }
+
+  /** Dünya Haritası [M] Parşömen Açılma Hışırtı Sesi */
+  public playMapOpen(): void {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(650, now);
+    osc.frequency.exponentialRampToValueAtTime(180, now + 0.16);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  }
+
+  /** Dünya Haritası [M] Parşömen Kapatılma / Sarılma Sesi */
+  public playMapClose(): void {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.12);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.14);
+  }
+
+  /** Seviye Atlama (LEVEL_UP) Görkemli Fanfar */
+  public playLevelUp(): void {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const fanfare = [
+      { f: 261.63, d: 0.1 },  // C4
+      { f: 329.63, d: 0.1 },  // E4
+      { f: 392.0, d: 0.1 },   // G4
+      { f: 523.25, d: 0.12 }, // C5
+      { f: 659.25, d: 0.12 }, // E5
+      { f: 783.99, d: 0.14 }, // G5
+      { f: 1046.5, d: 0.45 }, // C6 (uzun)
+    ];
+    let offset = 0;
+    fanfare.forEach((n) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      const startT = now + offset;
+      osc.frequency.setValueAtTime(n.f, startT);
+      gain.gain.setValueAtTime(0.12, startT);
+      gain.gain.exponentialRampToValueAtTime(0.001, startT + n.d + 0.08);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(startT);
+      osc.stop(startT + n.d + 0.09);
+      offset += n.d;
+    });
+  }
+
+  /** Menü / UI Düğme Tıklama Sesi */
+  public playButtonClick(): void {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(740, now);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.04);
+    gain.gain.setValueAtTime(0.07, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  }
 }
