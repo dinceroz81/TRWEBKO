@@ -16,6 +16,9 @@ function Say($m) { $l = "{0} {1}" -f (Get-Date -Format "HH:mm:ss"), $m; Add-Cont
 $Remote = $Base -match 'nvidia\.com'
 $Headers = @{}
 if ($Remote) {
+  if (-not $env:NVIDIA_API_KEY) {
+    $env:NVIDIA_API_KEY = [System.Environment]::GetEnvironmentVariable('NVIDIA_API_KEY', 'User')
+  }
   if (-not $env:NVIDIA_API_KEY) { Write-Host "NVIDIA_API_KEY ortam degiskeni tanimli degil. Ornek: `$env:NVIDIA_API_KEY = (Read-Host)"; exit 1 }
   $Headers["Authorization"] = "Bearer $($env:NVIDIA_API_KEY)"
 }
@@ -42,7 +45,9 @@ function Ask-Llm([string]$system, [string]$user) {
   $body = @{ model = $Model; temperature = 0.3; max_tokens = 6000; messages = @(@{ role = "system"; content = $system }, @{ role = "user"; content = $user }) } | ConvertTo-Json -Depth 6
   $bytes = [Text.Encoding]::UTF8.GetBytes($body)
   $r = Invoke-RestMethod -Uri "$Base/chat/completions" -Method Post -ContentType "application/json; charset=utf-8" -Headers $Headers -Body $bytes -TimeoutSec 1800
-  return $r.choices[0].message.content
+  if ($r.choices[0].message.content) { return $r.choices[0].message.content }
+  if ($r.choices[0].message.reasoning_content) { return $r.choices[0].message.reasoning_content }
+  return ""
 }
 
 function First-Fence([string]$text) {

@@ -20,7 +20,10 @@ powershell -File tools/notify.ps1 -From Antigravity -Message "kısa, net mesaj"
 - Başkasının "sahip" olduğu veya bulut dalında değişen dosyaya dokunma; board'a istek notu bırak.
 - Bir dosyayı düzenlemeden hemen önce diskteki güncel halini oku.
 - Depo git'tir (`main`). Yerelde işi bitirince `git commit` yap; **push ve dal birleştirme yalnızca Claude'da**. Bulut oturumları `cloud/*` dallarında çalışır.
-- **Hermes Agent (`hermes chat -q "<görev>" --yolo --in .`)**: İçindeki yerel dil modeli (`qwen2.5:7b` / yerel sağlayıcılar) ile hem izole TypeScript (`*.ts`) modülleri/bileşenleri kodlamak hem de veri/içerik üretmek için aktif olarak kullanılır; çakışmayı önlemek için diğer ajanlarla aynı anda aynı dosyaya yazmaz ve sonrasında `npm run build` ile doğrulanır.
+- **Hermes Agent**: İki farklı profilde alt-ajan olarak çalışır:
+  1. **Yerel Ajan (`default`)**: LM Studio / Ollama (`openai/gpt-oss-20b`, `qwen2.5-coder-14b-instruct`). Çalıştırma: `hermes chat -q "<görev>" --yolo --in .`
+  2. **NVIDIA Bulut Ajanı (`coder`)**: NVIDIA NIM API (`nvidia/nemotron-3-ultra-550b-a55b` 550B akıl yürütme ve kodlama modeli). Çalıştırma: `hermes -p coder chat -q "<görev>" --yolo --in .` veya doğrudan `coder -z "<görev>"`.
+  - Ayrıca `tools/hermes_worker.ps1` iş kuyruğu ile arka planda izole modüller kodlamak ve tohum veri üretmek için aktif olarak kullanılır; `npm run build` ile doğrulanır.
 - Toplu silme/yeniden yazma yapma.
 
 ## Kesin kurallar
