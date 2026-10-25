@@ -20,3 +20,9 @@ Bu proje **Antigravity IDE** ve **Claude Code** tarafÄ±ndan ortaklaÅŸa geliÅŸtir
 - `npm run dev:server` â€” `ws://localhost:8080` Ã¼zerinde yetkili WebSocket oyun sunucusunu baÅŸlatÄ±r.
 - `npm run dev:client` â€” `http://localhost:5173` Ã¼zerinde Babylon.js istemcisini baÅŸlatÄ±r.
 - `npx tsx tools/ko-ai-generator.ts items` â€” Yerel Ollama modeliyle KO `ITEM` verisi Ã¼retir.
+- `npm run office` — Canlý Ajan Ofisini (Port 3333), Oyun Sunucusunu (8080) ve Ýstemcisini (5173) tek komutla açar.
+
+## 4. Hýzlý Baþlangýç ("Ofisi Aç" Kuralý)
+Kullanýcý "ofisi aç", "ofis" veya "ekibi baþlat" dediðinde:
+- Projeyi baþtan tarama; doðrudan `tools/start_office.ps1` çalýþtýr.
+- `_agent_office/agent_state.json` dosyasýndaki mevcut durumu ve öncelik sýrasýný baz alarak kaldýðý yerden devam et.

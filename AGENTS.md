@@ -30,3 +30,10 @@ powershell -File tools/notify.ps1 -From Antigravity -Message "kÄ±sa, net mesaj"
 - Zero Client Trust: istemci sadece girdi gÃ¶nderir, tÃ¼m doÄŸrulama ve hesap sunucudadÄ±r (`packages/shared` ortak tipler/tablolar).
 - DeÄŸiÅŸiklikten sonra `npm run build` hatasÄ±z geÃ§meli.
 - Sunucu `npm run dev:server` (8080), istemci `npm run dev:client` (5173). Ã‡alÄ±ÅŸan sÃ¼reÃ§leri Ã¶ldÃ¼rme; kod deÄŸiÅŸince `tsx watch` zaten yeniler.
+
+## Hızlı Başlangıç ("Ofisi Aç" Kuralı)
+Kullanıcı "ofisi aç", "ofis", "ekibi başlat" veya "çalışmaya devam" dediğinde:
+1. **ASLA projeyi baştan tarama**, gereksiz dosya aramaları veya derin analiz yapma.
+2. Doğrudan `tools/start_office.ps1` betiğini çalıştır (veya port 3333, 5173, 8080'i kontrol et).
+3. Tarayıcıda `http://localhost:3333` açıldığından emin ol.
+4. Durumu `_agent_office/agent_state.json` dosyasından doğrudan oku ve en üst öncelikli aktif görevden kaldığı yerden tüm ekiple devam et.

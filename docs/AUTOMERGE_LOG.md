@@ -1,0 +1,2 @@
+﻿# Otomatik birlestirme gunlugu
+

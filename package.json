@@ -9,8 +9,13 @@
     "client"
   ],
   "scripts": {
+    "office": "powershell -ExecutionPolicy Bypass -File tools/start_office.ps1",
+    "start:office": "powershell -ExecutionPolicy Bypass -File tools/start_office.ps1",
+    "start:all": "powershell -ExecutionPolicy Bypass -File tools/start_office.ps1",
+    "dev:office": "node _agent_office/server.js",
     "dev:server": "npm --workspace=@trwebko/server run dev",
     "dev:client": "npm --workspace=@trwebko/client run dev",
     "build": "npm --workspace=@trwebko/shared run build && npm --workspace=@trwebko/server run build && npm --workspace=@trwebko/client run build"
   }
 }
+
