@@ -12,10 +12,11 @@ import {
 } from "@trwebko/shared";
 
 /**
- * TRWEBKO - Klasik Knight Online Tam Ekran Dünya Haritası [M] (World Map Modal).
+ * TRWEBKO - Klasik Knight Online Tam Ekran & Yakınlaştırılabilir Dünya Haritası [M].
  * 1200x1200m dünyayı, Moradon surlarını, kapılarını, kulelerini, mahallelerini,
  * dış bölge sınırlarını (Karus Ovası, El Morad Ovası, Dağ Geçidi, Karanlık Orman, Sınır Toprakları)
- * ve oyuncunun anlık konum ve yönünü harita üzerinde görselleştirir.
+ * ve oyuncunun anlık konum/yönünü gösterir.
+ * Fare tekerleğiyle yakınlaştırma (Zoom), sürükleyerek kaydırma (Pan) ve hızlı odak düğmeleri içerir.
  */
 
 const WORLD_MAP_STYLE = `
@@ -24,13 +25,15 @@ const WORLD_MAP_STYLE = `
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(840px, 94vw);
-  height: min(860px, 92vh);
-  background: linear-gradient(180deg, rgba(24, 18, 12, 0.98) 0%, rgba(10, 8, 6, 0.99) 100%);
+  width: min(880px, 95vw);
+  height: min(880px, 92vh);
+  background:
+    linear-gradient(180deg, rgba(22, 16, 12, 0.98) 0%, rgba(10, 8, 6, 0.99) 100%),
+    url("/assets/gen/ui/ui_window_frame.png") center/cover no-repeat;
   border: 2px solid #b58d3d;
   outline: 1px solid #3d2a12;
   border-radius: 6px;
-  box-shadow: 0 12px 42px rgba(0, 0, 0, 0.96), 0 0 24px rgba(181, 141, 61, 0.35);
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.96), 0 0 28px rgba(181, 141, 61, 0.35);
   z-index: 35;
   display: flex;
   flex-direction: column;
@@ -66,24 +69,51 @@ const WORLD_MAP_STYLE = `
   font-size: 10px;
   background: #523a1a;
   border: 1px solid #c9a35e;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 3px;
   color: #ffd97d;
 }
 
+.ko-wm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ko-wm-tool-btn {
+  background:
+    linear-gradient(180deg, #3d2c18 0%, #21160a 100%),
+    url("/assets/gen/ui/ui_button_gold.png") center/cover no-repeat;
+  border: 1px solid #9c7b41;
+  color: #f7e9c6;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+  transition: filter 0.15s ease;
+}
+
+.ko-wm-tool-btn:hover {
+  filter: brightness(1.25);
+  border-color: #ffd97d;
+}
+
 .ko-wm-close-btn {
-  background: linear-gradient(180deg, #6e2020 0%, #3d1212 100%);
-  border: 1px solid #d45959;
+  background: linear-gradient(180deg, #7a2222 0%, #3d1212 100%);
+  border: 1px solid #e06060;
   color: #fff;
   font-weight: 800;
   font-size: 12px;
-  width: 24px;
-  height: 24px;
-  line-height: 22px;
+  width: 25px;
+  height: 25px;
+  line-height: 23px;
   text-align: center;
   cursor: pointer;
   border-radius: 3px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  margin-left: 6px;
 }
 
 .ko-wm-close-btn:hover {
@@ -104,14 +134,80 @@ const WORLD_MAP_STYLE = `
   display: block;
   width: 100%;
   height: 100%;
-  cursor: crosshair;
+  cursor: grab;
+}
+
+#ko-worldmap-canvas:active {
+  cursor: grabbing;
+}
+
+/* Harita içi Hızlı Zoom ve Lejant Yerleşimi */
+.ko-wm-floating-tools {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 5;
+}
+
+.ko-wm-zoom-btn {
+  width: 28px;
+  height: 28px;
+  background: rgba(26, 20, 14, 0.9);
+  border: 1px solid #9c7b41;
+  color: #ffd97d;
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+
+.ko-wm-zoom-btn:hover {
+  background: #3d2c18;
+  border-color: #ffd97d;
+}
+
+.ko-wm-legend-box {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(18, 14, 10, 0.88);
+  border: 1px solid #735930;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 10px;
+  color: #e0d4b8;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+}
+
+.ko-wm-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ko-wm-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
 }
 
 .ko-wm-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 14px;
+  padding: 7px 14px;
   background: #14100c;
   border-top: 1px solid #523e20;
   font-size: 11px;
@@ -140,6 +236,17 @@ export class WorldMapUi {
   private playerZ = 0;
   private playerRotY = 0;
 
+  // Kamera Gezinme & Yakınlaştırma (Pan & Zoom)
+  private viewCenterX = 0;
+  private viewCenterZ = 0;
+  private zoom = 1.0;
+
+  private isDragging = false;
+  private dragStartX = 0;
+  private dragStartY = 0;
+  private dragStartViewX = 0;
+  private dragStartViewZ = 0;
+
   private visible = false;
   private hoveredZone: LayoutZone | null = null;
   private hoverWorldX = 0;
@@ -164,17 +271,34 @@ export class WorldMapUi {
           <span>MORADON VE DIŞ DÜNYA HARİTASI</span>
           <span class="ko-wm-badge">1200m × 1200m [M]</span>
         </div>
-        <div class="ko-wm-close-btn" id="ko-wm-close">✕</div>
+        <div class="ko-wm-header-actions">
+          <button class="ko-wm-tool-btn" id="ko-wm-btn-world">🌍 Tüm Dünya</button>
+          <button class="ko-wm-tool-btn" id="ko-wm-btn-moradon">🏰 Moradon</button>
+          <button class="ko-wm-tool-btn" id="ko-wm-btn-me">📍 Konumum</button>
+          <div class="ko-wm-close-btn" id="ko-wm-close" title="Kapat (Esc)">✕</div>
+        </div>
       </div>
       <div class="ko-wm-canvas-wrap">
         <canvas id="ko-worldmap-canvas" width="800" height="800"></canvas>
+        <div class="ko-wm-floating-tools">
+          <button class="ko-wm-zoom-btn" id="ko-wm-zoom-in" title="Yakınlaştır">+</button>
+          <button class="ko-wm-zoom-btn" id="ko-wm-zoom-out" title="Uzaklaştır">−</button>
+        </div>
+        <div class="ko-wm-legend-box">
+          <div class="ko-wm-legend-row"><div class="ko-wm-legend-dot" style="background:#ffd97d;"></div> Moradon (Güvenli Şehir)</div>
+          <div class="ko-wm-legend-row"><div class="ko-wm-legend-dot" style="background:#d98a5c;"></div> Karus Ovası (Sv. 1-10)</div>
+          <div class="ko-wm-legend-row"><div class="ko-wm-legend-dot" style="background:#8fd16a;"></div> El Morad Ovası (Sv. 1-10)</div>
+          <div class="ko-wm-legend-row"><div class="ko-wm-legend-dot" style="background:#b5b5c8;"></div> Dağ Geçidi (Sv. 10-20)</div>
+          <div class="ko-wm-legend-row"><div class="ko-wm-legend-dot" style="background:#4f7a4f;"></div> Karanlık Orman (Sv. 10-20)</div>
+          <div class="ko-wm-legend-row"><div class="ko-wm-legend-dot" style="background:#a05050;"></div> Sınır Toprakları (Sv. 20-30)</div>
+        </div>
       </div>
       <div class="ko-wm-footer">
         <div class="ko-wm-footer-info">
           <span id="ko-wm-player-pos">Konum: (0, 0)</span>
           <span id="ko-wm-hover-info">İşaretçi: --</span>
         </div>
-        <div class="ko-wm-hint">[M] veya [Esc] ile kapatabilirsiniz</div>
+        <div class="ko-wm-hint">Fare tekerleği: Yakınlaştır • Sürükle: Kaydır • [M] / [Esc]: Kapat</div>
       </div>
     `;
     document.body.appendChild(this.el);
@@ -184,12 +308,60 @@ export class WorldMapUi {
     this.playerPosEl = this.el.querySelector("#ko-wm-player-pos") as HTMLSpanElement;
     this.hoverInfoEl = this.el.querySelector("#ko-wm-hover-info") as HTMLSpanElement;
 
-    this.el.querySelector("#ko-wm-close")?.addEventListener("click", () => this.hide());
-
+    this.setupButtons();
     this.setupMouseEvents();
   }
 
+  private setupButtons(): void {
+    this.el.querySelector("#ko-wm-close")?.addEventListener("click", () => this.hide());
+
+    this.el.querySelector("#ko-wm-btn-world")?.addEventListener("click", () => {
+      this.viewCenterX = 0;
+      this.viewCenterZ = 0;
+      this.zoom = 1.0;
+      this.render();
+    });
+
+    this.el.querySelector("#ko-wm-btn-moradon")?.addEventListener("click", () => {
+      this.viewCenterX = 0;
+      this.viewCenterZ = 0;
+      this.zoom = 2.4;
+      this.render();
+    });
+
+    this.el.querySelector("#ko-wm-btn-me")?.addEventListener("click", () => {
+      this.viewCenterX = this.playerX;
+      this.viewCenterZ = this.playerZ;
+      this.zoom = 2.2;
+      this.render();
+    });
+
+    this.el.querySelector("#ko-wm-zoom-in")?.addEventListener("click", () => {
+      this.zoom = Math.min(4.0, this.zoom * 1.35);
+      this.render();
+    });
+
+    this.el.querySelector("#ko-wm-zoom-out")?.addEventListener("click", () => {
+      this.zoom = Math.max(0.85, this.zoom / 1.35);
+      this.render();
+    });
+  }
+
   private setupMouseEvents(): void {
+    this.canvas.addEventListener("mousedown", (e) => {
+      if (e.button === 0) { // Sol tık sürükleme başlat
+        this.isDragging = true;
+        this.dragStartX = e.clientX;
+        this.dragStartY = e.clientY;
+        this.dragStartViewX = this.viewCenterX;
+        this.dragStartViewZ = this.viewCenterZ;
+      }
+    });
+
+    window.addEventListener("mouseup", () => {
+      this.isDragging = false;
+    });
+
     this.canvas.addEventListener("mousemove", (e) => {
       const rect = this.canvas.getBoundingClientRect();
       const scaleX = this.canvas.width / rect.width;
@@ -197,12 +369,23 @@ export class WorldMapUi {
       const cx = (e.clientX - rect.left) * scaleX;
       const cy = (e.clientY - rect.top) * scaleY;
 
+      const baseMpx = (this.canvas.width / 2) / LAYOUT.WORLD_HALF;
+      const mpx = baseMpx * this.zoom;
+
+      if (this.isDragging) {
+        const dx = (e.clientX - this.dragStartX) * scaleX;
+        const dy = (e.clientY - this.dragStartY) * scaleY;
+        this.viewCenterX = this.dragStartViewX - dx / mpx;
+        this.viewCenterZ = this.dragStartViewZ + dy / mpx;
+        // Sınır kenetleme
+        this.viewCenterX = Math.max(-560, Math.min(560, this.viewCenterX));
+        this.viewCenterZ = Math.max(-560, Math.min(560, this.viewCenterZ));
+        this.render();
+      }
+
       // Canvas koordinatından dünya metre koordinatına çevir
-      // Merkez (400, 400) = (0, 0)
-      const extent = LAYOUT.WORLD_HALF; // 600m
-      const mpx = (this.canvas.width / 2) / extent; // piksel/metre
-      const wx = (cx - this.canvas.width / 2) / mpx;
-      const wz = -(cy - this.canvas.height / 2) / mpx; // +Z kuzey (yukarı)
+      const wx = this.viewCenterX + (cx - this.canvas.width / 2) / mpx;
+      const wz = this.viewCenterZ - (cy - this.canvas.height / 2) / mpx;
 
       this.hoverWorldX = Math.round(wx);
       this.hoverWorldZ = Math.round(wz);
@@ -211,18 +394,18 @@ export class WorldMapUi {
       const zoneName = this.hoveredZone.name;
       const zoneLevel = this.hoveredZone.safe ? "Güvenli Bölge" : `Sv. ${this.hoveredZone.levelMin}-${this.hoveredZone.levelMax}`;
       this.hoverInfoEl.textContent = `İşaretçi: (${this.hoverWorldX}, ${this.hoverWorldZ}) • ${zoneName} [${zoneLevel}]`;
-
-      if (this.visible) {
-        this.render();
-      }
     });
+
+    this.canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
+      this.zoom = Math.max(0.85, Math.min(4.0, this.zoom * zoomFactor));
+      this.render();
+    }, { passive: false });
 
     this.canvas.addEventListener("mouseleave", () => {
       this.hoveredZone = null;
       this.hoverInfoEl.textContent = "İşaretçi: --";
-      if (this.visible) {
-        this.render();
-      }
     });
   }
 
@@ -275,22 +458,26 @@ export class WorldMapUi {
     const H = this.canvas.height;
     const cx = W / 2;
     const cy = H / 2;
-    const extent = LAYOUT.WORLD_HALF; // 600m
-    const mpx = (W / 2) / extent; // piksel / metre (800 / 1200 = ~0.667 px/m)
 
-    const toX = (wx: number) => cx + wx * mpx;
-    const toY = (wz: number) => cy - wz * mpx; // +Z yukarı
+    const baseMpx = (W / 2) / LAYOUT.WORLD_HALF; // piksel/metre temel oran
+    const mpx = baseMpx * this.zoom; // yakınlaştırılmış piksel/metre
+
+    const toX = (wx: number) => cx + (wx - this.viewCenterX) * mpx;
+    const toY = (wz: number) => cy - (wz - this.viewCenterZ) * mpx; // +Z kuzey yukarı
 
     // 1. Zemin Arka Planı (Antik Ortaçağ Parşömen & Toprak Tonu)
-    ctx.fillStyle = "#12151c";
-    ctx.fillRect(0, 0, W, H);
-
-    // Dış Dağ Çemberi / Oynanamaz Alan (560m ötesi)
     ctx.fillStyle = "#0c0d12";
     ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#171c26";
+
+    // Oynanabilir Alan Sınırı (560m)
     const playHalfPx = LAYOUT.PLAYABLE_HALF * mpx;
-    ctx.fillRect(cx - playHalfPx, cy - playHalfPx, playHalfPx * 2, playHalfPx * 2);
+    const playMinX = toX(-LAYOUT.PLAYABLE_HALF);
+    const playMaxX = toX(LAYOUT.PLAYABLE_HALF);
+    const playMinY = toY(LAYOUT.PLAYABLE_HALF);
+    const playMaxY = toY(-LAYOUT.PLAYABLE_HALF);
+
+    ctx.fillStyle = "#151922";
+    ctx.fillRect(playMinX, playMinY, playMaxX - playMinX, playMaxY - playMinY);
 
     // Izgara çizgileri (Her 100 metrede bir ince rehber çizgisi)
     ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
@@ -298,15 +485,18 @@ export class WorldMapUi {
     for (let m = -500; m <= 500; m += 100) {
       const gx = toX(m);
       const gy = toY(m);
-      ctx.beginPath();
-      ctx.moveTo(gx, toY(-560));
-      ctx.lineTo(gx, toY(560));
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(toX(-560), gy);
-      ctx.lineTo(toX(560), gy);
-      ctx.stroke();
+      if (gx >= 0 && gx <= W) {
+        ctx.beginPath();
+        ctx.moveTo(gx, Math.max(0, playMinY));
+        ctx.lineTo(gx, Math.min(H, playMaxY));
+        ctx.stroke();
+      }
+      if (gy >= 0 && gy <= H) {
+        ctx.beginPath();
+        ctx.moveTo(Math.max(0, playMinX), gy);
+        ctx.lineTo(Math.min(W, playMaxX), gy);
+        ctx.stroke();
+      }
     }
 
     // 2. Bölgeler (LAYOUT_ZONES)
@@ -321,11 +511,11 @@ export class WorldMapUi {
       const isHovered = this.hoveredZone?.id === zone.id;
 
       ctx.fillStyle = zone.color;
-      ctx.globalAlpha = isHovered ? 0.32 : 0.16;
+      ctx.globalAlpha = isHovered ? 0.35 : 0.16;
       ctx.fillRect(rx1, rz1, rw, rh);
 
       ctx.strokeStyle = zone.color;
-      ctx.globalAlpha = isHovered ? 0.9 : 0.45;
+      ctx.globalAlpha = isHovered ? 0.95 : 0.45;
       ctx.lineWidth = isHovered ? 2 : 1;
       ctx.strokeRect(rx1, rz1, rw, rh);
       ctx.globalAlpha = 1.0;
@@ -333,7 +523,6 @@ export class WorldMapUi {
       // Bölge adı ve seviye etiketi
       if (zone.id !== "borderlands") {
         const lblX = (rx1 + rx2) / 2;
-        // Moradon hariç dış bölgeler için metin ortalanır
         const lblY = zone.id === "moradon" ? toY(140) : (rz1 + rz2) / 2;
         ctx.fillStyle = isHovered ? "#fff" : "#e6d5aa";
         ctx.font = isHovered ? "bold 13px sans-serif" : "bold 12px sans-serif";
@@ -366,28 +555,31 @@ export class WorldMapUi {
 
     // 4. Moradon Şehir Yolları
     const cityHalfPx = LAYOUT.CITY_HALF * mpx;
+    const cityCx = toX(0);
+    const cityCy = toY(0);
+
     // Çevre Yolu (Ring Road r = 110)
     const ringR = LAYOUT.RING_ROAD_RADIUS * mpx;
     ctx.strokeStyle = "#4d3d29";
     ctx.lineWidth = LAYOUT.RING_ROAD_WIDTH * mpx;
     ctx.beginPath();
-    ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+    ctx.arc(cityCx, cityCy, ringR, 0, Math.PI * 2);
     ctx.stroke();
 
     // 4 Ana Eksen Yolu (K-G-D-B)
     ctx.lineWidth = LAYOUT.ROAD_WIDTH * mpx;
     ctx.strokeStyle = "#4d3d29";
     ctx.beginPath();
-    ctx.moveTo(cx, cy - cityHalfPx);
-    ctx.lineTo(cx, cy + cityHalfPx);
-    ctx.moveTo(cx - cityHalfPx, cy);
-    ctx.lineTo(cx + cityHalfPx, cy);
+    ctx.moveTo(cityCx, cityCy - cityHalfPx);
+    ctx.lineTo(cityCx, cityCy + cityHalfPx);
+    ctx.moveTo(cityCx - cityHalfPx, cityCy);
+    ctx.lineTo(cityCx + cityHalfPx, cityCy);
     ctx.stroke();
 
     // Merkez Meydan (Plaza r = 45)
     ctx.fillStyle = "#5c4830";
     ctx.beginPath();
-    ctx.arc(cx, cy, LAYOUT.PLAZA_RADIUS * mpx, 0, Math.PI * 2);
+    ctx.arc(cityCx, cityCy, LAYOUT.PLAZA_RADIUS * mpx, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = "#856844";
     ctx.lineWidth = 1.5;
@@ -435,7 +627,7 @@ export class WorldMapUi {
       ctx.font = "bold 9px sans-serif";
       ctx.textAlign = "center";
       const offY = g.z > 0 ? -10 : g.z < 0 ? 16 : 4;
-      const offX = g.x > 0 ? 32 : g.x < 0 ? -32 : 0;
+      const offX = g.x > 0 ? 34 : g.x < 0 ? -34 : 0;
       ctx.fillText(g.name.split(" ")[0], gx + offX, gy + offY);
     }
 
@@ -525,7 +717,7 @@ export class WorldMapUi {
     const py = toY(this.playerZ);
 
     // Dış parıldama halkası
-    ctx.strokeStyle = "rgba(255, 224, 102, 0.5)";
+    ctx.strokeStyle = "rgba(255, 224, 102, 0.55)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(px, py, 11, 0, Math.PI * 2);

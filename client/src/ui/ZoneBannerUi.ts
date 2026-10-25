@@ -21,24 +21,52 @@ const MONSTER_NAME_TR: Record<string, string> = {
 const BANNER_STYLE = `
 #ko-zone-banner {
   position: absolute;
-  top: 72px;
-  left: 50%;
+  top: 76px;
+  left: clamp(320px, 50%, calc(100vw - 320px));
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 320px;
-  max-width: 480px;
-  padding: 10px 24px;
-  background: linear-gradient(180deg, rgba(32, 22, 14, 0.96) 0%, rgba(14, 10, 7, 0.98) 100%);
+  min-width: 340px;
+  max-width: 500px;
+  padding: 10px 28px 12px 28px;
+  background:
+    linear-gradient(180deg, rgba(28, 18, 12, 0.97) 0%, rgba(12, 8, 5, 0.99) 100%),
+    url("/assets/gen/ui/ui_window_frame.png") center/cover no-repeat;
   border: 2px solid #b58d3d;
   outline: 1px solid #3d2a12;
   border-radius: 6px;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.95), 0 0 20px rgba(181, 141, 61, 0.3), inset 0 1px 0 rgba(255, 225, 145, 0.4);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.96),
+    0 0 24px rgba(181, 141, 61, 0.35),
+    inset 0 1px 0 rgba(255, 225, 145, 0.5),
+    inset 0 0 14px rgba(181, 141, 61, 0.2);
   pointer-events: none;
   z-index: 40;
   opacity: 0;
-  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.25);
+}
+
+#ko-zone-banner::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #ffd97d 50%, transparent 100%);
+  border-radius: 1px;
+}
+
+#ko-zone-banner::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #b58d3d 50%, transparent 100%);
+  border-radius: 1px;
 }
 
 #ko-zone-banner.visible {
@@ -48,18 +76,21 @@ const BANNER_STYLE = `
 
 #ko-zone-banner.hidden {
   opacity: 0;
-  transform: translateX(-50%) translateY(-18px);
+  transform: translateX(-50%) translateY(-22px);
 }
 
 .ko-zone-badge {
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  padding: 2px 10px;
+  padding: 3px 12px;
   border-radius: 3px;
-  margin-bottom: 4px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  margin-bottom: 5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .ko-zone-badge.safe {
@@ -67,6 +98,7 @@ const BANNER_STYLE = `
   border: 1px solid #3fd16f;
   color: #c9ffd9;
   text-shadow: 0 1px 2px #000;
+  box-shadow: 0 0 10px rgba(63, 209, 111, 0.35);
 }
 
 .ko-zone-badge.wild {
@@ -74,15 +106,18 @@ const BANNER_STYLE = `
   border: 1px solid #ff4d4d;
   color: #ffd6d6;
   text-shadow: 0 1px 2px #000;
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.35);
 }
 
 .ko-zone-title {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 900;
-  letter-spacing: 1.8px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: #ffe28a;
-  text-shadow: 2px 2px 4px #000, 0 0 12px rgba(255, 217, 125, 0.65);
+  background: linear-gradient(180deg, #fff2be 0%, #ffd97d 48%, #c4993d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 10px rgba(255, 217, 125, 0.6));
   margin-bottom: 3px;
   text-align: center;
 }
@@ -90,16 +125,28 @@ const BANNER_STYLE = `
 .ko-zone-sub {
   font-size: 11px;
   font-weight: 600;
-  color: #d6caa8;
+  color: #d8cba7;
   text-shadow: 1px 1px 2px #000;
   text-align: center;
+  line-height: 1.35;
 }
 
 .ko-zone-decor {
-  width: 100%;
+  width: 90%;
   height: 1px;
   background: linear-gradient(90deg, transparent 0%, #b58d3d 50%, transparent 100%);
-  margin: 4px 0 6px 0;
+  margin: 5px 0 6px 0;
+}
+
+@media (max-width: 800px) {
+  #ko-zone-banner {
+    min-width: 280px;
+    padding: 8px 16px;
+    top: 70px;
+  }
+  .ko-zone-title {
+    font-size: 18px;
+  }
 }
 `;
 
@@ -120,7 +167,7 @@ export class ZoneBannerUi {
     this.el.id = "ko-zone-banner";
     this.el.className = "hidden";
     this.el.innerHTML = `
-      <div class="ko-zone-badge safe" id="ko-zb-badge">GÜVENLİ BÖLGE</div>
+      <div class="ko-zone-badge safe" id="ko-zb-badge">🛡️ GÜVENLİ BÖLGE</div>
       <div class="ko-zone-title" id="ko-zb-title">MORADON</div>
       <div class="ko-zone-decor"></div>
       <div class="ko-zone-sub" id="ko-zb-sub">Ticaret ve Zanaat Şehri</div>
