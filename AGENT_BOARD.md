@@ -95,3 +95,7 @@ Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests
       - client/src/ui/WorldMapUi.ts: M tuşu ile açılan/kapanan tam ekran 1200x1200m KO harita penceresi. Surlar, kapılar, kuleler, binalar, göl, spawn noktaları, oyuncunun anlık konumu/rotasyonu ve fareyle üzerine gelinen bölgenin canlı bilgi gösterimi. Açılma/kapanma parşömen sesleri (playMapOpen/playMapClose).
       - client/src/audio/SoundEffects.ts: Bölge keşif fanfarı, harita parşömen hışırtısı, seviye atlama zafer fanfarı (playLevelUp), UI tıklama sesi eklendi. Ses kısma Ctrl+M / N tuşlarına taşındı (M tuşu haritaya tahsis edildi).
       - client/src/main.ts entegrasyonu tamamlandı, npm run build ve 106 Vitest testi hatasız geçti.
+  12. **Canlı Görev Takip Motoru & 1200m KO Görevleri (CharacterQuestUi.ts) Tamamlandı:**
+      - 1200m KO dünyasına uygun 6 görev tanımlandı: Karus Ovası Kurt Tehdidi (5 Kurt), El Morad Ovası Kemik Tehdidi (5 İskelet), Goblin Pusucuları (5 Goblin), Karanlık Orman Örümcek Yuvası (3 Dev Örümcek), Dağ Geçidi Ork Akıncıları (3 Ork) ve Magic Anvil Silah Geliştirme.
+      - Canlı Görev Takibi: ENTITY_DIED ve ANVIL_RESULT paketlerine bağlanarak avlanan yaratıklar otomatik sayılır; ilerleme çubuğu ve [Tamamlandı] rozeti güncellenir; tamamlanınca seviye fanfarı ve sohbette ödül tebriki patlar.
+      - İlerleme localStorage ile kalıcı hale getirildi. Hızlı menüye Harita [M] düğmesi eklendi.

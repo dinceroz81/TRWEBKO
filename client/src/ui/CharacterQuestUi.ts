@@ -1,68 +1,128 @@
-import { CharacterClass, Nation, PlayerPublicState, getWorldZone } from "@trwebko/shared";
+import { CharacterClass, Nation, PlayerPublicState, getLayoutZone } from "@trwebko/shared";
 
 /**
  * Klasik Knight Online Karakter Durum Penceresi ([U]) & Moradon Görev Günlüğü ([Q]).
  * Google AI konsept portrelerini (`/assets/gen/concepts/chr_*.png`) ve `ui_window_frame.png` / `ui_button_gold.png`
- * dokularını kullanır. Tüm veri sunucu durumundan (`PlayerPublicState`) okunur.
+ * dokularını kullanır.
+ * 1200m KO dünyasındaki 6 bölge ve yaratık türlerine dayalı canlı görev takip motoru içerir.
  */
 
-export interface QuestEntry {
+export interface QuestDef {
   id: number;
   title: string;
   npc: string;
   zone: string;
+  targetKind: "wolf" | "skeleton" | "goblin" | "spider" | "orc" | "upgrade";
+  requiredCount: number;
+  levelReq: number;
   objective: string;
-  reward: string;
+  rewardExp: number;
+  rewardNoah: number;
+  rewardItem?: string;
   prompt: string;
 }
 
-const MORADON_QUESTS: readonly QuestEntry[] = [
+export const KO_QUESTS: readonly QuestDef[] = [
   {
     id: 101,
-    title: "1. Moradon Solucan Temizliği (Worm)",
+    title: "1. Karus Ovası Kurt Tehdidi",
     npc: "Kaptan Kunabarl",
-    zone: "Moradon Çayırları",
-    objective: "Moradon kapıları dışındaki 5 Giant Worm yaratığını alt et.",
-    reward: "15,000 EXP • 250,000 Noah • 1x BUS",
-    prompt: "Kaptan Kunabarl, Moradon çayırlarındaki Worm görevi hakkında bilgi verir misin?",
+    zone: "Karus Ovası (Doğu Kapısı)",
+    targetKind: "wolf",
+    requiredCount: 5,
+    levelReq: 1,
+    objective: "Doğu Kapısı'ndan çıkarak Karus Ovası'nda dolaşan 5 Kurt yaratığını avla.",
+    rewardExp: 5000,
+    rewardNoah: 50000,
+    prompt: "Kaptan Kunabarl, Karus Ovası'ndaki kurt tehlikesi hakkında bilgi verir misiniz?",
   },
   {
     id: 102,
-    title: "2. Kecoon Akıncıları ve Kalkan",
+    title: "2. El Morad Ovası Kemik Tehdidi",
     npc: "Kaptan Kunabarl",
-    zone: "Moradon Çayırları",
-    objective: "Doğu ve Kuzey çayırlarındaki Kecoon savaşçılarını durdur.",
-    reward: "35,000 EXP • 500,000 Noah • Chitin Shell Parçası",
-    prompt: "Kecoon akıncıları nereden saldırıyor ve ödülüm nedir?",
+    zone: "El Morad Ovası (Batı Kapısı)",
+    targetKind: "skeleton",
+    requiredCount: 5,
+    levelReq: 5,
+    objective: "Batı Kapısı'ndan çıkıp El Morad Ovası'nda pusu kuran 5 İskelet savaşçısını yok et.",
+    rewardExp: 18000,
+    rewardNoah: 120000,
+    rewardItem: "1x Blessed Upgrade Scroll",
+    prompt: "Kaptan Kunabarl, El Morad Ovası'ndaki iskelet akıncılarını nasıl durdurabilirim?",
   },
   {
     id: 103,
-    title: "3. Kurt Tepeleri Lycan Avı",
-    npc: "Avcı Rehberi",
-    zone: "Kurt Tepeleri",
-    objective: "Kurt Tepeleri (r > 78m) bölgesindeki Lycan ve Dire Wolf sürülerini avla.",
-    reward: "75,000 EXP • 1,500,000 Noah • 2x Blessed Upgrade Scroll",
-    prompt: "Kurt Tepeleri'ndeki Lycan ve Dire Wolf yaratıklarını nasıl alt edebilirim?",
+    title: "3. Goblin Pusucuları",
+    npc: "Gezgin Hanı Bekçisi",
+    zone: "Doğu & Batı Çayırları",
+    targetKind: "goblin",
+    requiredCount: 5,
+    levelReq: 8,
+    objective: "Ovalarda gezgin tüccarlara pusu kuran 5 Goblin haydutunu etkisiz hale getir.",
+    rewardExp: 45000,
+    rewardNoah: 250000,
+    rewardItem: "Chitin Shell Parçası",
+    prompt: "Gezgin Hanı Bekçisi, Goblin haydutlarının saklandığı yer neresidir?",
   },
   {
     id: 104,
-    title: "4. Magic Anvil +8/+9 Ustası",
+    title: "4. Karanlık Orman Örümcek Yuvası",
+    npc: "Avcı Rehberi",
+    zone: "Karanlık Orman & Göl Çevresi",
+    targetKind: "spider",
+    requiredCount: 3,
+    levelReq: 12,
+    objective: "Güney Kapısı'ndan geçip Karanlık Göl çevresindeki 3 Dev Örümcek canavarını alt et.",
+    rewardExp: 90000,
+    rewardNoah: 500000,
+    rewardItem: "1x Trina's Piece",
+    prompt: "Avcı Rehberi, Karanlık Orman'daki dev zehirli örümceklerin zayıf noktası nedir?",
+  },
+  {
+    id: 105,
+    title: "5. Dağ Geçidi Ork Akıncıları",
+    npc: "Kışla Muhafızı",
+    zone: "Kuzey Dağ Geçidi",
+    targetKind: "orc",
+    requiredCount: 3,
+    levelReq: 16,
+    objective: "Kuzey Kapısı'ndan geçerek Dağ Geçidi'ni tutan 3 güçlü Ork Savaşçısını yen.",
+    rewardExp: 180000,
+    rewardNoah: 1200000,
+    rewardItem: "Raptor Mızrağı / Shard Hançeri",
+    prompt: "Kışla Muhafızı, Dağ Geçidi'ndeki Ork akıncılarına karşı nasıl savaşmalıyım?",
+  },
+  {
+    id: 106,
+    title: "6. Magic Anvil Silah Geliştirme",
     npc: "Demirci Heppa",
     zone: "Moradon Meydanı (0, -16)",
-    objective: "Envanterini [I] açıp BUS ve Trina ile bir silahı +8 veya +9 seviyesine yükselt.",
-    reward: "Rebirth Alev Parlaması • +200 AP Bonus",
-    prompt: "Demirci Heppa, Raptor ve Shard silahlarını +8 ve +9 yapmanın sırrı nedir?",
+    targetKind: "upgrade",
+    requiredCount: 1,
+    levelReq: 1,
+    objective: "Envanterini [I] açıp BUS veya Trina ile Magic Anvil'de bir silahı başarıyla yükselt.",
+    rewardExp: 25000,
+    rewardNoah: 350000,
+    rewardItem: "Rebirth Alev Parıltısı",
+    prompt: "Demirci Heppa, Magic Anvil'de silahları +8 ve +9 yapmanın sırrı nedir?",
   },
 ];
+
+export interface CharacterQuestUiCallbacks {
+  onAskNpc?: (npcName: string, prompt: string) => void;
+  onToggleInventory?: () => void;
+  onToggleWorldMap?: () => void;
+  onQuestCompleteSound?: () => void;
+}
 
 const CHAR_QUEST_STYLE = `
 #ko-char-quest-modal {
   position: absolute;
   top: 75px;
   left: 300px;
-  width: 360px;
+  width: 380px;
   background:
-    linear-gradient(180deg, rgba(20, 16, 12, 0.95) 0%, rgba(10, 8, 6, 0.98) 100%),
+    linear-gradient(180deg, rgba(20, 16, 12, 0.96) 0%, rgba(10, 8, 6, 0.98) 100%),
     url("/assets/gen/ui/ui_window_frame.png") center/cover no-repeat;
   border: 2px solid #b89146;
   border-radius: 5px;
@@ -154,20 +214,47 @@ const CHAR_QUEST_STYLE = `
   display: flex;
   flex-direction: column;
   gap: 7px;
-  max-height: 250px;
+  max-height: 290px;
   overflow-y: auto;
+  padding-right: 2px;
 }
 .cq-quest-card {
   background: rgba(16, 12, 9, 0.88);
   border: 1px solid #634c27;
   border-radius: 4px;
-  padding: 7px 9px;
+  padding: 8px 10px;
+  transition: border-color 0.2s ease;
+}
+.cq-quest-card.completed {
+  border-color: #3fd16f;
+  background: rgba(14, 28, 18, 0.9);
+}
+.cq-quest-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
 }
 .cq-quest-title {
   font-size: 12px;
   font-weight: 700;
   color: #ffd97d;
-  margin-bottom: 3px;
+}
+.cq-quest-status-badge {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.cq-quest-status-badge.in-progress {
+  background: #523a1a;
+  border: 1px solid #c9a35e;
+  color: #ffd97d;
+}
+.cq-quest-status-badge.done {
+  background: #184728;
+  border: 1px solid #3fd16f;
+  color: #c9ffd9;
 }
 .cq-quest-meta {
   font-size: 10px;
@@ -178,6 +265,20 @@ const CHAR_QUEST_STYLE = `
   font-size: 11px;
   color: #d9ccb0;
   margin-bottom: 5px;
+}
+.cq-quest-prog-bar {
+  width: 100%;
+  height: 8px;
+  background: #14100c;
+  border: 1px solid #523e20;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.cq-quest-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d49b35 0%, #35d461 100%);
+  transition: width 0.3s ease;
 }
 .cq-quest-foot {
   display: flex;
@@ -190,7 +291,9 @@ const CHAR_QUEST_STYLE = `
   color: #f5c542;
 }
 .cq-ask-btn {
-  background: linear-gradient(180deg, #8c6f3e 0%, #523d1c 100%);
+  background:
+    linear-gradient(180deg, #8c6f3e 0%, #523d1c 100%),
+    url("/assets/gen/ui/ui_button_gold.png") center/cover no-repeat;
   border: 1px solid #d4af63;
   color: #fff;
   font-size: 10px;
@@ -202,6 +305,7 @@ const CHAR_QUEST_STYLE = `
 .cq-ask-btn:hover {
   filter: brightness(1.15);
 }
+
 #ko-quick-menu {
   position: absolute;
   bottom: 18px;
@@ -212,7 +316,8 @@ const CHAR_QUEST_STYLE = `
 }
 .ko-quick-btn {
   background:
-    linear-gradient(180deg, rgba(44, 33, 18, 0.92) 0%, rgba(22, 16, 9, 0.96) 100%);
+    linear-gradient(180deg, rgba(44, 33, 18, 0.92) 0%, rgba(22, 16, 9, 0.96) 100%),
+    url("/assets/gen/ui/ui_button_gold.png") center/cover no-repeat;
   border: 1px solid #b89146;
   color: #ffd97d;
   font-size: 11px;
@@ -221,12 +326,16 @@ const CHAR_QUEST_STYLE = `
   border-radius: 3px;
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.15s ease, filter 0.15s ease;
 }
 .ko-quick-btn:hover {
   border-color: #ffe89e;
+  filter: brightness(1.2);
   color: #fff;
 }
 `;
+
+const STORAGE_KEY = "trwebko_quests_v1";
 
 export class CharacterQuestUi {
   private modal: HTMLDivElement;
@@ -236,13 +345,11 @@ export class CharacterQuestUi {
   private questPane: HTMLDivElement;
   private activeTab: "CHAR" | "QUEST" = "CHAR";
   private latestSelf: PlayerPublicState | null = null;
+  private questProgress: Record<number, number> = {};
 
-  constructor(
-    private readonly callbacks: {
-      onAskNpc?: (npcName: string, prompt: string) => void;
-      onToggleInventory?: () => void;
-    } = {}
-  ) {
+  constructor(private readonly callbacks: CharacterQuestUiCallbacks = {}) {
+    this.loadProgress();
+
     const style = document.createElement("style");
     style.textContent = CHAR_QUEST_STYLE;
     document.head.appendChild(style);
@@ -271,13 +378,14 @@ export class CharacterQuestUi {
     this.tabQuestBtn.addEventListener("click", () => this.openTab("QUEST"));
     this.modal.querySelector("#cq-close-btn")?.addEventListener("click", () => this.close());
 
-    // Sağ-alt hızlı erişim düğmeleri (Karakter [U], Görevler [Q], Envanter [I])
+    // Sağ-alt hızlı erişim düğmeleri (Karakter [U], Görevler [Q], Envanter [I], Harita [M])
     const quickMenu = document.createElement("div");
     quickMenu.id = "ko-quick-menu";
     quickMenu.innerHTML = `
       <button class="ko-quick-btn" id="qbtn-char" title="Karakter Durumu (U)">🛡️ Karakter [U]</button>
       <button class="ko-quick-btn" id="qbtn-quest" title="Moradon Görevleri (Q)">📜 Görevler [Q]</button>
       <button class="ko-quick-btn" id="qbtn-inv" title="Envanter & Magic Anvil (I)">🎒 Envanter [I]</button>
+      <button class="ko-quick-btn" id="qbtn-map" title="Dünya Haritası (M)">🗺️ Harita [M]</button>
     `;
     document.body.appendChild(quickMenu);
 
@@ -285,6 +393,9 @@ export class CharacterQuestUi {
     quickMenu.querySelector("#qbtn-quest")?.addEventListener("click", () => this.toggleTab("QUEST"));
     quickMenu.querySelector("#qbtn-inv")?.addEventListener("click", () => {
       this.callbacks.onToggleInventory?.();
+    });
+    quickMenu.querySelector("#qbtn-map")?.addEventListener("click", () => {
+      this.callbacks.onToggleWorldMap?.();
     });
 
     this.renderQuests();
@@ -298,6 +409,78 @@ export class CharacterQuestUi {
         this.toggleTab("QUEST");
       }
     });
+  }
+
+  private loadProgress(): void {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (data) {
+        this.questProgress = JSON.parse(data);
+      }
+    } catch {
+      this.questProgress = {};
+    }
+  }
+
+  private saveProgress(): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.questProgress));
+    } catch {
+      // sessiz
+    }
+  }
+
+  /**
+   * Oyuncu bir yaratık öldürdüğünde görev motorunu tetikler.
+   * Görev tamamlandığında bildirim döner.
+   */
+  public onKillMonster(monsterKind: string): { questTitle: string; reward: string } | null {
+    let completedInfo: { questTitle: string; reward: string } | null = null;
+    for (const q of KO_QUESTS) {
+      if (q.targetKind === monsterKind) {
+        const cur = this.questProgress[q.id] ?? 0;
+        if (cur < q.requiredCount) {
+          const next = cur + 1;
+          this.questProgress[q.id] = next;
+          this.saveProgress();
+          this.renderQuests();
+          if (next === q.requiredCount) {
+            this.callbacks.onQuestCompleteSound?.();
+            completedInfo = {
+              questTitle: q.title,
+              reward: `${q.rewardExp.toLocaleString()} EXP • ${q.rewardNoah.toLocaleString()} Noah ${q.rewardItem ? `• ${q.rewardItem}` : ""}`,
+            };
+          }
+        }
+      }
+    }
+    return completedInfo;
+  }
+
+  /**
+   * Magic Anvil'de silah basıldığında tetiklenir.
+   */
+  public onUpgrade(): { questTitle: string; reward: string } | null {
+    let completedInfo: { questTitle: string; reward: string } | null = null;
+    for (const q of KO_QUESTS) {
+      if (q.targetKind === "upgrade") {
+        const cur = this.questProgress[q.id] ?? 0;
+        if (cur < q.requiredCount) {
+          const next = cur + 1;
+          this.questProgress[q.id] = next;
+          this.saveProgress();
+          this.renderQuests();
+          if (next === q.requiredCount) {
+            this.callbacks.onQuestCompleteSound?.();
+            completedInfo = {
+              questTitle: q.title,
+              reward: `${q.rewardExp.toLocaleString()} EXP • ${q.rewardNoah.toLocaleString()} Noah ${q.rewardItem ? `• ${q.rewardItem}` : ""}`,
+            };
+          }
+        }
+      }
+    }
+    return completedInfo;
   }
 
   public toggleTab(tab: "CHAR" | "QUEST"): void {
@@ -343,7 +526,7 @@ export class CharacterQuestUi {
     const baseAp = isRogue ? 215 : 245;
     const totalAp = baseAp + grade * 22;
     const totalAc = (isRogue ? 310 : 420) + grade * 12;
-    const zone = getWorldZone(self.position.x, self.position.z);
+    const zone = getLayoutZone(self.position.x, self.position.z);
 
     this.charPane.innerHTML = `
       <div class="cq-hero">
@@ -371,15 +554,27 @@ export class CharacterQuestUi {
   private renderQuests(): void {
     const wrap = document.createElement("div");
     wrap.className = "cq-quest-list";
-    for (const q of MORADON_QUESTS) {
+    for (const q of KO_QUESTS) {
+      const current = this.questProgress[q.id] ?? 0;
+      const isDone = current >= q.requiredCount;
+      const pct = Math.min(100, Math.round((current / q.requiredCount) * 100));
+
       const card = document.createElement("div");
-      card.className = "cq-quest-card";
+      card.className = `cq-quest-card ${isDone ? "completed" : ""}`;
       card.innerHTML = `
-        <div class="cq-quest-title">${q.title}</div>
-        <div class="cq-quest-meta">NPC: ${q.npc} • Bölge: ${q.zone}</div>
+        <div class="cq-quest-header-row">
+          <div class="cq-quest-title">${q.title}</div>
+          <div class="cq-quest-status-badge ${isDone ? "done" : "in-progress"}">
+            ${isDone ? "✔️ TAMAMLANDI" : `⏳ ${current} / ${q.requiredCount}`}
+          </div>
+        </div>
+        <div class="cq-quest-meta">NPC: ${q.npc} • ${q.zone} (Önerilen Sv. ${q.levelReq}+)</div>
         <div class="cq-quest-obj">${q.objective}</div>
+        <div class="cq-quest-prog-bar">
+          <div class="cq-quest-prog-fill" style="width: ${pct}%;"></div>
+        </div>
         <div class="cq-quest-foot">
-          <span class="cq-quest-rew">🎁 ${q.reward}</span>
+          <span class="cq-quest-rew">🎁 ${q.rewardExp.toLocaleString()} EXP • ${q.rewardNoah.toLocaleString()} Noah ${q.rewardItem ? `• ${q.rewardItem}` : ""}</span>
           <button class="cq-ask-btn">NPC'ye Sor</button>
         </div>
       `;

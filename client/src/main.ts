@@ -131,6 +131,8 @@ const charQuestUi = new CharacterQuestUi({
     net.sendNpcChat(npcName, prompt);
   },
   onToggleInventory: () => inventoryUi.toggle(),
+  onToggleWorldMap: () => worldMapUi.toggle(),
+  onQuestCompleteSound: () => sfx.playLevelUp(),
 });
 
 // M3: ganimet ve dükkân (yalnızca niyet gönderir; sonuçlar sunucudan gelir)
@@ -320,6 +322,12 @@ net.onPacket((packet) => {
       arena.playAnvilVfx(packet.success);
       inventoryUi.showAnvilMessage(packet.message, packet.success);
       appendChat(packet.message, packet.success ? "chat-npc" : "chat-sys");
+      if (packet.success) {
+        const questRes = charQuestUi.onUpgrade();
+        if (questRes) {
+          appendChat(`[Görev]: '${questRes.questTitle}' tamamlandı! 🎁 Ödül: ${questRes.reward}`, "chat-npc");
+        }
+      }
       break;
     }
 
@@ -379,6 +387,22 @@ net.onPacket((packet) => {
       const victim = latestWorldPlayers.find((p) => p.id === packet.entityId);
       const killer = latestWorldPlayers.find((p) => p.id === packet.killerId);
       appendChat(`[Savaş]: ${victim?.name ?? packet.entityId}, ${killer?.name ?? packet.killerId} tarafından öldürüldü.`, "chat-sys");
+      if (packet.killerId === net.playerId && victim) {
+        const nameLower = victim.name.toLowerCase();
+        let mKind: string | null = null;
+        if (nameLower.includes("kurt") || nameLower.includes("wolf")) mKind = "wolf";
+        else if (nameLower.includes("iskelet") || nameLower.includes("skeleton")) mKind = "skeleton";
+        else if (nameLower.includes("goblin")) mKind = "goblin";
+        else if (nameLower.includes("örümcek") || nameLower.includes("spider")) mKind = "spider";
+        else if (nameLower.includes("ork") || nameLower.includes("orc")) mKind = "orc";
+
+        if (mKind) {
+          const questRes = charQuestUi.onKillMonster(mKind);
+          if (questRes) {
+            appendChat(`[Görev]: '${questRes.questTitle}' tamamlandı! 🎁 Ödül: ${questRes.reward}`, "chat-npc");
+          }
+        }
+      }
       break;
     }
 
