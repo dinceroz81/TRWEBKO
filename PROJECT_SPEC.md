@@ -166,3 +166,9 @@ TRWEBKO/
 - **Tüm Projeyi Derleme & Tip Kontrolü:** `npm run build`
 - **Yerel LLM (Ollama Servisi - Port `11434`):** `C:\Users\dince\AppData\Local\Programs\Ollama\ollama.exe serve` (Model: `qwen2.5:7b`)
 - **AI Veri Üretim Aracı:** `npx tsx tools/ko-ai-generator.ts items`
+
+### ✅ İstemci Kalite Planı — A. Animasyon Hattı (`cloud/anim`, 25.10.2026)
+- [x] `client/src/entities/animation/`: `clipResolver.ts` (klip adı → rol: idle/walk/run/attack/attack2/castAttack/hit/death/spawn, yakın klibe düşme), `AnimationStateMachine.ts` (Idle/Walk/Run/Attack/Cast/Hit/Death/Spawn, ağırlıklı crossfade 0,1–0,15 sn, saldırı klip hızı `ACTION.animMs`'e ölçeklenir, LOD duty-cycle), `WeaponSocket.ts` (el kemiğine silah + `weaponGlow`/`weaponGrade` emissive nabız), `ProceduralMotion.ts` (iskeletsiz modeller: sekme/eğilme/atılma/yıkılma; tüm modeller: isabet sarsıntısı, spawn belirme, ölü yaratık sönümü), `NationLook.ts` (Karus kırmızı-siyah / El Morad mavi-gümüş materyal varyantları, paylaşımlı), `classModelMap.ts` (sınıf→model+silah tablosu, yaratık eşlemesi), `modelCache.ts`, `EntityAnimator.ts` (cephe: hızı konum farkından ölçer, kamera uzaklığına göre animasyon LOD), `demo.ts`.
+- [x] `AnimatedEntityController` artık yükleyici/sahip; `ArenaScene`: `playAction(id, animMs, skillId)`, `setEntityDead`, `animCtrl.update(dt, dead)`, despawn sönümü; `main.ts`: ACTION skillId, ENTITY_DIED/RESPAWN iletimi.
+- [x] Ağsız demo: Vite dev'de `/_viewer/anim.html` (sınıf/ulus/+seviye seçimi, hareket hızı, skill/hit/death/respawn düğmeleri, 60'lık kalabalık testi). `?glb=wpn_staff.glb` tek model gösterir.
+- Not: `models/ai/wpn_sword.glb` içeriği kılıç değil yuvarlak kalkan benzeri; kılıç/hançer için CC0 `models/weapons/sword.glb` kullanıldı. Rogue/mage/priest silah hizası yaklaşıktır (`WeaponSocket.GRIP` ile ayarlanır).

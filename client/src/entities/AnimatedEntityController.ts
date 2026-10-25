@@ -1,52 +1,33 @@
 import {
   AbstractMesh,
-  AnimationGroup,
-  AssetContainer,
   Mesh,
-  PBRMaterial,
   Scene,
-  SceneLoader,
   ShadowGenerator,
   TransformNode,
   Vector3,
 } from "@babylonjs/core";
-import { CharacterClass, Nation, PlayerPublicState } from "@trwebko/shared";
-
-export type EntityAnimState = "IDLE" | "RUN" | "ATTACK" | "DEAD";
-
-interface LoadedClips {
-  idle?: AnimationGroup;
-  run?: AnimationGroup;
-  attack?: AnimationGroup;
-  dead?: AnimationGroup;
-}
-
-interface CandidateModel {
-  folder: string;
-  file: string;
-  targetHeight: number;
-  nativeSkinnedHeight?: number;
-  rotYOffset: number;
-}
-
-const CONTAINER_CACHE = new Map<string, Promise<AssetContainer | null>>();
+import { Nation, PlayerPublicState } from "@trwebko/shared";
+import { resolveClips } from "./animation/clipResolver";
+import { CandidateModel, resolveModelCandidates, resolveWeapons, usesNationLook } from "./animation/classModelMap";
+import { EntityAnimator } from "./animation/EntityAnimator";
+import { loadCachedContainer } from "./animation/modelCache";
+import { applyNationLook } from "./animation/NationLook";
+import { WeaponSocket } from "./animation/WeaponSocket";
 
 /**
- * M2 (MASTER_PLAN & client/public/models/manifest.json):
- * 1) Önce `/models/characters/*.glb` ve `/models/monsters/*.glb` (iskeletli CC0 Quaternius modelleri),
- * 2) Yoksa `/models/ai/*.glb` (RTX 5060 Ti TRELLIS.2 AI 3D modelleri) yükler.
- * 3) `AssetContainer` önbelleği ile aynı GLB'yi belleğe yalnız 1 kez yükler ve `instantiateModelsToScene` ile çoğaltır.
- * 4) İskeletli modellerde `manifest.json` içindeki `approxHeightMeters` değerine göre ölçekler ve `alwaysSelectAsActiveMesh`
- *    ile `gltfpack` `inverseBindMatrix` kırpılmasını önler; iskeletsiz AI 3D modellerde prosedürel kök animasyonu çalıştırır.
+ * Varlık görünümü sahibi: iskeletli CC0 modeli (`/models/characters|monsters`) ya da AI modeli (`/models/ai`)
+ * yükler, ulus rengini/silahları uygular ve animasyonu `EntityAnimator`'a devreder.
+ * `ArenaScene` yalnızca `onAction/onHit/update/setWeaponGlow/despawn` çağırır.
  */
 export class AnimatedEntityController {
-  private clips: LoadedClips = {};
-  private currentState: EntityAnimState = "IDLE";
+  private animator: EntityAnimator | null = null;
+  private socket: WeaponSocket | null = null;
   private hasGlbModel = false;
-  private hasSkeletalClips = false;
   private modelPivot: TransformNode | null = null;
-  private phase = Math.random() * Math.PI * 2;
   private disposed = false;
+  private pendingDead = false;
+  private lastStateDead: boolean | undefined;
+  private pending: { glow?: string; grade?: number } = {};
 
   constructor(
     private readonly scene: Scene,
@@ -62,307 +43,81 @@ export class AnimatedEntityController {
     return this.hasGlbModel;
   }
 
-  private resolveCandidates(): CandidateModel[] {
-    const id = this.state.id.toLowerCase();
-    const name = this.state.name.toLowerCase();
-    const mType = (this.state.monsterType ?? "").toLowerCase();
-
-    // Kurt / Lycan / Bulcan -> Önce iskeletli monsters/wolf.glb (native 2.70m), yoksa ai/wolf.glb
-    if (
-      mType === "wolf" ||
-      name.includes("wolf") ||
-      name.includes("lycan") ||
-      name.includes("bulcan") ||
-      name.includes("kurt") ||
-      id.includes("wolf") ||
-      id.includes("lycan")
-    ) {
-      return [
-        {
-          folder: "/models/monsters/",
-          file: "wolf.glb",
-          targetHeight: 1.25,
-          nativeSkinnedHeight: 2.7,
-          rotYOffset: 0,
-        },
-        { folder: "/models/ai/", file: "wolf.glb", targetHeight: 1.45, rotYOffset: -Math.PI / 2 },
-      ];
-    }
-
-    // Worm / Slime -> monsters/slime_green.glb (native 1.91m)
-    if (
-      mType === "worm" ||
-      mType === "slime" ||
-      name.includes("worm") ||
-      name.includes("slime") ||
-      id.includes("worm")
-    ) {
-      return [
-        {
-          folder: "/models/monsters/",
-          file: "slime_green.glb",
-          targetHeight: 1.05,
-          nativeSkinnedHeight: 1.91,
-          rotYOffset: 0,
-        },
-      ];
-    }
-
-    // Kecoon / Goblin -> monsters/goblin.glb (native 2.95m), yoksa ai/mon_goblin.glb
-    if (
-      mType === "goblin" ||
-      name.includes("kecoon") ||
-      name.includes("goblin") ||
-      id.includes("kecoon") ||
-      id.includes("goblin")
-    ) {
-      return [
-        {
-          folder: "/models/monsters/",
-          file: "goblin.glb",
-          targetHeight: 1.45,
-          nativeSkinnedHeight: 2.95,
-          rotYOffset: 0,
-        },
-        { folder: "/models/ai/", file: "mon_goblin.glb", targetHeight: 1.45, rotYOffset: Math.PI },
-      ];
-    }
-
-    // Skeleton / İskelet -> monsters/skeleton.glb (native 5.00m), yoksa ai/mon_skeleton.glb
-    if (
-      mType === "skeleton" ||
-      name.includes("skeleton") ||
-      name.includes("iskelet") ||
-      id.includes("skeleton")
-    ) {
-      return [
-        {
-          folder: "/models/monsters/",
-          file: "skeleton.glb",
-          targetHeight: 1.95,
-          nativeSkinnedHeight: 5.0,
-          rotYOffset: 0,
-        },
-        { folder: "/models/ai/", file: "mon_skeleton.glb", targetHeight: 1.95, rotYOffset: Math.PI },
-      ];
-    }
-
-    // Dev Örümcek / Spider -> ai/mon_spider.glb
-    if (
-      mType === "spider" ||
-      name.includes("spider") ||
-      name.includes("örümcek") ||
-      name.includes("orumcek") ||
-      id.includes("spider")
-    ) {
-      return [
-        { folder: "/models/ai/", file: "mon_spider.glb", targetHeight: 1.35, rotYOffset: Math.PI },
-      ];
-    }
-
-    // Yaban Domuzu / Boar -> ai/mon_boar.glb
-    if (mType === "boar" || name.includes("boar") || name.includes("domuz") || id.includes("boar")) {
-      return [
-        { folder: "/models/ai/", file: "mon_boar.glb", targetHeight: 1.25, rotYOffset: Math.PI },
-      ];
-    }
-
-    // Orc / Uruk / Brute / Karus Mankeni -> monsters/orc_brute.glb (native 3.06m), yoksa ai/mon_orc.glb
-    if (
-      mType === "orc" ||
-      name.includes("orc") ||
-      name.includes("ork") ||
-      name.includes("uruk") ||
-      name.includes("brute") ||
-      id.includes("orc") ||
-      (this.state.isNpc && this.state.nation === Nation.KARUS)
-    ) {
-      return [
-        {
-          folder: "/models/monsters/",
-          file: "orc_brute.glb",
-          targetHeight: 2.1,
-          nativeSkinnedHeight: 3.06,
-          rotYOffset: 0,
-        },
-        { folder: "/models/ai/", file: "mon_orc.glb", targetHeight: 2.15, rotYOffset: Math.PI },
-      ];
-    }
-
-    // Zombie / Ghoul -> monsters/zombie.glb (native 1.19m)
-    if (
-      mType === "zombie" ||
-      mType === "ghoul" ||
-      name.includes("zombie") ||
-      name.includes("ghoul") ||
-      id.includes("zombie")
-    ) {
-      return [
-        {
-          folder: "/models/monsters/",
-          file: "zombie.glb",
-          targetHeight: 1.85,
-          nativeSkinnedHeight: 1.19,
-          rotYOffset: 0,
-        },
-        { folder: "/models/ai/", file: "mon_ghoul.glb", targetHeight: 1.9, rotYOffset: Math.PI },
-      ];
-    }
-
-    // Demon / Boss -> monsters/demon.glb (native 2.94m)
-    if (mType === "demon" || name.includes("demon") || name.includes("boss") || id.includes("demon")) {
-      return [
-        {
-          folder: "/models/monsters/",
-          file: "demon.glb",
-          targetHeight: 2.25,
-          nativeSkinnedHeight: 2.94,
-          rotYOffset: 0,
-        },
-      ];
-    }
-
-    // Dragon / Wyvern -> monsters/dragon.glb (native 2.83m)
-    if (mType === "dragon" || name.includes("dragon") || name.includes("wyvern") || id.includes("dragon")) {
-      return [
-        {
-          folder: "/models/monsters/",
-          file: "dragon.glb",
-          targetHeight: 2.5,
-          nativeSkinnedHeight: 2.83,
-          rotYOffset: 0,
-        },
-      ];
-    }
-
-    // Oyuncu Karakterleri: Rogue -> characters/rogue.glb (native 2.75m), Warrior -> characters/monarch.glb (native 1.88m)
-    if (this.state.charClass === CharacterClass.ROGUE) {
-      return [
-        {
-          folder: "/models/characters/",
-          file: "rogue.glb",
-          targetHeight: 1.88,
-          nativeSkinnedHeight: 2.75,
-          rotYOffset: 0,
-        },
-        { folder: "/models/ai/", file: "chr_rogue.glb", targetHeight: 1.95, rotYOffset: Math.PI },
-      ];
-    }
-
-    if (this.state.isNpc && this.state.nation === Nation.EL_MORAD) {
-      return [
-        {
-          folder: "/models/characters/",
-          file: "adventurer.glb",
-          targetHeight: 1.92,
-          nativeSkinnedHeight: 1.83,
-          rotYOffset: 0,
-        },
-        {
-          folder: "/models/characters/",
-          file: "monarch.glb",
-          targetHeight: 1.95,
-          nativeSkinnedHeight: 1.88,
-          rotYOffset: 0,
-        },
-      ];
-    }
-
-    return [
-      {
-        folder: "/models/characters/",
-        file: "monarch.glb",
-        targetHeight: 1.95,
-        nativeSkinnedHeight: 1.88,
-        rotYOffset: 0,
-      },
-      {
-        folder: "/models/characters/",
-        file: "adventurer.glb",
-        targetHeight: 1.9,
-        nativeSkinnedHeight: 1.83,
-        rotYOffset: 0,
-      },
-      { folder: "/models/ai/", file: "chr_warrior.glb", targetHeight: 2.05, rotYOffset: Math.PI },
-      { folder: "/models/ai/", file: "knight.glb", targetHeight: 2.05, rotYOffset: Math.PI },
-    ];
+  /** Demo/ayar: silah soketine erişim. */
+  public get debugSocket(): WeaponSocket | null {
+    return this.socket;
   }
 
-  private static loadCachedContainer(
-    scene: Scene,
-    folder: string,
-    file: string
-  ): Promise<AssetContainer | null> {
-    const key = `${folder}${file}`;
-    const existing = CONTAINER_CACHE.get(key);
-    if (existing) return existing;
+  /** Hata ayıklama/demo: aktif animasyon durumu. */
+  public get animState(): string {
+    return this.animator?.currentState ?? "LOADING";
+  }
 
-    const promise = (async (): Promise<AssetContainer | null> => {
-      try {
-        const bustUrl = `${key}?v=3`;
-        const headRes = await fetch(bustUrl, { method: "HEAD", cache: "no-store" });
-        if (!headRes.ok) return null;
-        const ct = headRes.headers.get("content-type") ?? "";
-        if (ct.includes("text/html")) return null;
-        const container = await SceneLoader.LoadAssetContainerAsync(
-          folder,
-          `${file}?v=3`,
-          scene,
-          null,
-          ".glb"
-        );
-        // gltfpack düz renkli PBR materyallerinde IBL olmadan metalik zırhların simsiyah görünmesini önle
-        for (const mat of container.materials) {
-          if (mat instanceof PBRMaterial) {
-            mat.metallic = Math.min(mat.metallic ?? 0.2, 0.25);
-            mat.roughness = Math.max(mat.roughness ?? 0.65, 0.55);
-            if (!mat.albedoTexture && mat.albedoColor) {
-              const c = mat.albedoColor;
-              if (c.r + c.g + c.b < 0.75) {
-                mat.albedoColor.set(
-                  Math.min(1, Math.pow(Math.max(0.04, c.r), 0.58) * 1.15),
-                  Math.min(1, Math.pow(Math.max(0.04, c.g), 0.58) * 1.15),
-                  Math.min(1, Math.pow(Math.max(0.04, c.b), 0.58) * 1.15)
-                );
-              }
-            }
-          }
-        }
-        return container;
-      } catch {
-        return null;
-      }
-    })();
+  /** Elindeki silah kökleri (boş `Mesh`); `VfxManager.updateWeaponAura` için. Silah yoksa boş dizi. */
+  public get weaponRoots(): Mesh[] {
+    return this.socket?.weaponRoots ?? [];
+  }
 
-    CONTAINER_CACHE.set(key, promise);
-    return promise;
+  /** Sunucudan ACTION: skill'e göre klip seçer, süreyi `animMs`'e sığdırır. */
+  public onAction(skillId: number, animMs: number): void {
+    this.animator?.onAction(skillId, animMs);
+  }
+
+  /** Sunucudan DAMAGE (bu varlık hedef). */
+  public onHit(_crit = false): void {
+    this.animator?.onHit();
+  }
+
+  /** ENTITY_DIED / ENTITY_RESPAWN ya da WORLD_STATE `dead` bayrağı. */
+  public setDead(dead: boolean): void {
+    this.pendingDead = dead;
+    this.animator?.setDead(dead);
+  }
+
+  public setWeaponGlow(glow: string | undefined, grade: number | undefined): void {
+    this.pending = { glow, grade };
+    this.socket?.setGlow(glow, grade);
+  }
+
+  /** Her karede (interpolasyondan sonra) çağrılır. */
+  public update(dt: number, dead: boolean): void {
+    if (!this.animator) return;
+    // WORLD_STATE bayrağı yalnızca değiştiğinde işlenir; ENTITY_DIED/RESPAWN ile verilen anlık durumu ezmez
+    if (dead !== this.lastStateDead) {
+      this.lastStateDead = dead;
+      this.animator.setDead(dead);
+    }
+    this.animator.update(dt);
   }
 
   /**
-   * `manifest.json` içindeki klip listesine göre öncelik sırasıyla en uygun animasyonu seçer;
-   * `Idle_Gun_Shoot` veya `Idle_HitReact` gibi istenmeyen alt klipleri dışlar.
+   * Varlık dünyadan kalkarken kısa sönümleme; bitince `done` çağrılır (kök dispose'u çağırana ait).
+   * GLB yoksa hemen çağrılır. Kendi gözlemcisiyle sürülür; çağıranın güncelleme döngüsüne ihtiyaç duymaz.
    */
-  private static pickBestClip(
-    groups: AnimationGroup[],
-    priorities: string[],
-    excludes: string[] = []
-  ): AnimationGroup | undefined {
-    const cleanGroups = groups.filter((ag) => {
-      const lower = ag.name.toLowerCase();
-      return !excludes.some((ex) => lower.includes(ex));
-    });
-
-    for (const pat of priorities) {
-      const found = cleanGroups.find((ag) => ag.name.toLowerCase().includes(pat));
-      if (found) return found;
+  public despawn(done: () => void): void {
+    const pivot = this.modelPivot;
+    if (!this.hasGlbModel || !pivot || this.disposed) {
+      done();
+      return;
     }
-    return undefined;
+    const meshes = pivot.getChildMeshes(false);
+    let t = 0;
+    const obs = this.scene.onBeforeRenderObservable.add(() => {
+      t += this.scene.getEngine().getDeltaTime() / 1000;
+      const k = Math.max(0, 1 - t / 0.5);
+      for (const m of meshes) m.visibility = Math.min(m.visibility, k);
+      pivot.scaling.setAll(0.9 + 0.1 * k);
+      if (k <= 0) {
+        this.scene.onBeforeRenderObservable.remove(obs);
+        done();
+      }
+    });
   }
 
   private async loadBestAvailableGlb(): Promise<void> {
-    const candidates = this.resolveCandidates();
+    const candidates = resolveModelCandidates(this.state);
     for (const cand of candidates) {
-      const container = await AnimatedEntityController.loadCachedContainer(
+      const container = await loadCachedContainer(
         this.scene,
         cand.folder,
         cand.file
@@ -399,57 +154,12 @@ export class AnimatedEntityController {
       for (const ag of groups) {
         ag.stop();
       }
+      const resolved = groups.length > 0 ? resolveClips(groups) : null;
+      const skeletal = resolved !== null;
 
-      this.clips.idle = AnimatedEntityController.pickBestClip(
-        groups,
-        ["idle_sword", "attacking_idle", "skeleton_idle", "man_idle", "flying_idle", "|idle", "idle"],
-        ["gun", "shoot", "hit", "jump", "duck"]
-      );
-      this.clips.run = AnimatedEntityController.pickBestClip(
-        groups,
-        [
-          "|run",
-          "skeleton_running",
-          "man_run",
-          "gallop",
-          "fast_flying",
-          "dragon_flying",
-          "bat_flying",
-          "run",
-          "walk",
-        ],
-        ["gun", "shoot", "back", "left", "right", "jump", "attack"]
-      );
-      this.clips.attack = AnimatedEntityController.pickBestClip(
-        groups,
-        [
-          "sword_slash",
-          "man_swordslash",
-          "dagger_attack",
-          "skeleton_attack",
-          "dragon_attack",
-          "bat_attack",
-          "idle_attack",
-          "bite_front",
-          "|attack",
-          "attack",
-          "weapon",
-          "punch",
-          "headbutt",
-        ],
-        ["recieve", "react", "idle_gun"]
-      );
-      this.clips.dead = AnimatedEntityController.pickBestClip(
-        groups,
-        ["|death", "skeleton_death", "man_death", "dragon_death", "bat_death", "death", "dead", "die"],
-        []
-      );
-
-      if (!this.clips.idle && groups.length > 0) {
-        this.clips.idle = groups[0];
+      if (usesNationLook(this.state, cand)) {
+        applyNationLook(modelNode, this.state.nation, cand.file);
       }
-
-      this.hasSkeletalClips = groups.length > 0;
 
       // Boyutu ve taban yüksekliğini (ayaklar y=0) otomatik normalize et
       this.normalizeBounds(
@@ -458,13 +168,13 @@ export class AnimatedEntityController {
         cand.targetHeight,
         cand.nativeSkinnedHeight,
         cand.rotYOffset,
-        this.hasSkeletalClips
+        skeletal
       );
 
       this.modelPivot = pivot;
       this.hasGlbModel = true;
 
-      // Prosedürel yedek gövde ve silah meshlerini gizle (GLB karakterlerin kendi elinde 3B silahı vardır)
+      // Prosedürel yedek gövde ve silah meshlerini gizle
       this.root.metadata = { glbActive: true };
       this.fallbackRoot.metadata = { glbActive: true };
       for (const tn of this.fallbackRoot.getChildTransformNodes(false)) {
@@ -473,7 +183,25 @@ export class AnimatedEntityController {
       for (const fm of this.fallbackRoot.getChildMeshes(false)) {
         fm.isVisible = false;
       }
-      this.playState("IDLE", true);
+
+      // Silah soketi (yalnızca iskeletli insansı karakterler)
+      const weapons = skeletal ? resolveWeapons(this.state, cand) : [];
+      if (weapons.length > 0) {
+        this.socket = new WeaponSocket(this.scene, modelNode, this.state.id);
+        this.socket.setGlow(this.pending.glow, this.pending.grade);
+        void this.socket.equip(weapons);
+      }
+
+      this.animator = new EntityAnimator({
+        scene: this.scene,
+        root: this.root,
+        pivot,
+        clips: resolved,
+        fadeOnDeath: this.state.nation === Nation.MONSTER,
+        socket: this.socket,
+      });
+      this.animator.setDead(this.pendingDead || this.state.dead === true);
+      this.animator.appear();
       return;
     }
   }
@@ -518,76 +246,11 @@ export class AnimatedEntityController {
     modelNode.position.set(-centerX * scale, -min.y * scale, -centerZ * scale);
   }
 
-  public playState(next: EntityAnimState, force = false): void {
-    if (!this.hasGlbModel || !this.hasSkeletalClips) return;
-    if (!force && this.currentState === next) return;
-    this.currentState = next;
-
-    const all = [this.clips.idle, this.clips.run, this.clips.attack, this.clips.dead];
-    for (const c of all) {
-      if (c && c.isPlaying) c.stop();
-    }
-
-    if (next === "DEAD" && this.clips.dead) {
-      this.clips.dead.start(false, 1.0);
-    } else if (next === "ATTACK" && this.clips.attack) {
-      this.clips.attack.start(false, 1.25);
-    } else if (next === "RUN" && this.clips.run) {
-      this.clips.run.start(true, 1.15);
-    } else if (this.clips.idle) {
-      this.clips.idle.start(true, 1.0);
-    }
-  }
-
-  /**
-   * TRELLIS.2 gibi iskeletsiz (`animations: 0`) yüksek detaylı GLB modeller için
-   * canlı prosedürel hareket, saldırı atılması (lunge) ve nefes alma animasyonu.
-   */
-  public updateProceduralMotion(
-    dt: number,
-    isMoving: boolean,
-    attackProgress: number | null,
-    dead: boolean
-  ): void {
-    if (!this.hasGlbModel || this.hasSkeletalClips || !this.modelPivot) return;
-
-    if (dead) {
-      this.modelPivot.rotation.z += (Math.PI / 2 - this.modelPivot.rotation.z) * 0.2;
-      this.modelPivot.position.y += (0.25 - this.modelPivot.position.y) * 0.2;
-      return;
-    }
-
-    if (isMoving) {
-      this.phase += dt * 13.5;
-      const s = Math.sin(this.phase);
-      this.modelPivot.position.y = Math.abs(s) * 0.14;
-      this.modelPivot.rotation.z = s * 0.085;
-      this.modelPivot.rotation.x = 0.14;
-    } else {
-      this.phase += dt * 2.4;
-      const breath = Math.sin(this.phase);
-      this.modelPivot.position.y = Math.max(0, breath * 0.025);
-      this.modelPivot.rotation.z *= 0.82;
-      this.modelPivot.rotation.x = breath * 0.025;
-    }
-
-    if (attackProgress !== null) {
-      const lunge = Math.sin(attackProgress * Math.PI);
-      this.modelPivot.position.z = lunge * 0.42;
-      this.modelPivot.rotation.x = lunge * 0.38;
-      this.modelPivot.rotation.y = Math.sin(attackProgress * Math.PI * 2) * 0.32;
-    } else {
-      this.modelPivot.position.z *= 0.82;
-      this.modelPivot.rotation.y *= 0.82;
-    }
-  }
 
   public dispose(): void {
     this.disposed = true;
-    const all = [this.clips.idle, this.clips.run, this.clips.attack, this.clips.dead];
-    for (const c of all) {
-      c?.dispose();
-    }
+    this.animator?.dispose();
+    this.socket?.dispose();
     this.modelPivot?.dispose();
   }
 }

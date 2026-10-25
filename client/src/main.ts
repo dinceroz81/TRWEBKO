@@ -335,7 +335,7 @@ net.onPacket((packet) => {
     }
 
     case "ACTION": {
-      arena.playAction(packet.entityId, packet.animMs);
+      arena.playAction(packet.entityId, packet.animMs, packet.skillId);
       VfxManager.current?.playSkillEffect(
         packet.skillId,
         packet.entityId,
@@ -387,6 +387,7 @@ net.onPacket((packet) => {
 
     case "ENTITY_DIED": {
       VfxManager.current?.playDeath(packet.entityId);
+      arena.setEntityDead(packet.entityId, true);
       const victim = latestWorldPlayers.find((p) => p.id === packet.entityId);
       const killer = latestWorldPlayers.find((p) => p.id === packet.killerId);
       appendChat(`[Savaş]: ${victim?.name ?? packet.entityId}, ${killer?.name ?? packet.killerId} tarafından öldürüldü.`, "chat-sys");
@@ -410,6 +411,7 @@ net.onPacket((packet) => {
     }
 
     case "ENTITY_RESPAWN": {
+      arena.setEntityDead(packet.entityId, false);
       if (packet.entityId === net.playerId) appendChat("[Savaş]: Yeniden doğdun.", "chat-sys");
       break;
     }

@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>TRWEBKO anim demo</title>
+<!--
+  Ağsız animasyon demosu (sunucu gerekmez). Vite dev sunucusunda açılır: http://localhost:5173/_viewer/anim.html
+  Gerçek AnimatedEntityController hattını (klip çözümü, durum makinesi, silah soketi, ulus görünümü, LOD) sürer.
+-->
+<style>
+  html,body{margin:0;height:100%;background:#1a1d24;color:#eee;font:12px/1.4 sans-serif}
+  canvas{width:100%;height:100%;display:block;outline:none}
+  #ui{position:absolute;top:8px;left:8px;max-width:330px;background:rgba(10,12,18,.82);padding:8px 10px;border:1px solid #444;border-radius:6px}
+  #ui h4{margin:6px 0 3px;font-size:12px;color:#e8c36a}
+  button,select{margin:2px 2px 2px 0;font:12px sans-serif;background:#2b3040;color:#eee;border:1px solid #555;border-radius:4px;padding:3px 7px;cursor:pointer}
+  button:hover{background:#3b4260}
+  #state{position:absolute;top:8px;right:8px;background:rgba(10,12,18,.82);padding:6px 10px;border:1px solid #444;border-radius:6px;white-space:pre}
+</style>
+<canvas id="c"></canvas>
+<div id="ui">
+  <h4>Model</h4>
+  <select id="cls">
+    <option value="101">Warrior (monarch)</option>
+    <option value="102">Rogue</option>
+    <option value="103">Mage (hooded)</option>
+    <option value="104">Priest (adventurer)</option>
+    <option value="m:wolf">Wolf</option><option value="m:skeleton">Skeleton</option>
+    <option value="m:goblin">Goblin</option><option value="m:orc">Orc brute</option>
+    <option value="m:zombie">Zombie</option><option value="m:demon">Demon</option>
+    <option value="m:dragon">Dragon</option><option value="m:worm">Slime</option>
+    <option value="m:spider">Spider (AI, skeletsiz)</option><option value="m:boar">Boar (AI, skeletsiz)</option>
+  </select>
+  <select id="nation"><option value="1">Karus</option><option value="2">El Morad</option></select>
+  <select id="glow">
+    <option value="NONE|0">+0</option><option value="POISON|7">+7 zehir</option>
+    <option value="FLAME|8">+8 ateş</option><option value="GLACIER|8">+8 buz</option>
+    <option value="LIGHTNING|8">+8 yıldırım</option><option value="REBIRTH|9">+9 rebirth</option>
+  </select>
+  <button id="reload">Yeniden yükle</button>
+  <h4>Hareket (hızdan sürülür)</h4>
+  <button data-spd="0">Idle</button><button data-spd="1.6">Walk</button><button data-spd="6.5">Run (6.5 m/s)</button>
+  <h4>Sunucu olayları</h4>
+  animMs <input id="ms" type="range" min="150" max="1500" value="700" style="vertical-align:middle;width:110px"> <span id="msv">700</span><br>
+  <button data-skill="0">R temel</button><button data-skill="1">1 hızlı</button>
+  <button data-skill="2">2 ağır</button><button data-skill="3">3 ok yağmuru</button><button data-skill="7">7 minor</button><br>
+  <button id="hit">Hit (DAMAGE)</button><button id="die">Death</button><button id="resp">Respawn</button>
+  <h4>Performans</h4>
+  <button id="crowd">+60 kalabalık</button><button id="clear">Temizle</button>
+</div>
+<div id="state"></div>
+<script type="module" src="/src/entities/animation/demo.ts"></script>
