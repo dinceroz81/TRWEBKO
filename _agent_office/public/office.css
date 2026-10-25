@@ -1,0 +1,646 @@
+:root {
+  --bg-dark: #0a0d14;
+  --bg-panel: #111726;
+  --bg-card: #172033;
+  --border-color: #24324f;
+  --text-main: #f1f5f9;
+  --text-dim: #94a3b8;
+  --nvidia-green: #76b900;
+  --deepseek-blue: #0098ff;
+  --comfy-purple: #a855f7;
+  --claude-gold: #f59e0b;
+  --danger-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 16px;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Üst Kontrol Çubuğu */
+#top-bar {
+  height: 52px;
+  background: var(--bg-panel);
+  border-bottom: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand .pixel-icon {
+  font-size: 26px;
+}
+
+.brand h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.brand h1 span {
+  color: var(--nvidia-green);
+}
+
+.brand h1 small {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 700;
+  margin-left: 10px;
+}
+
+.top-center-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.stat-badge {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stat-badge .lbl {
+  color: var(--text-dim);
+}
+
+.stat-badge .val.highlight {
+  color: #fbbf24;
+  animation: blinkText 1.5s infinite;
+}
+
+.stat-badge .val.live {
+  color: var(--nvidia-green);
+}
+
+@keyframes blinkText {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Claude Şalteri */
+.claude-switch-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.switch-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--claude-gold);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #334155;
+  transition: .3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--claude-gold);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* 5 Ajan Özet Çizelgesi */
+#agent-legend-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  background: #0d121c;
+  padding: 8px 16px;
+  border-bottom: 2px solid var(--border-color);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.legend-card {
+  background: #141c2b;
+  border: 1px solid #233148;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.legend-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.legend-card.nvidia { border-left: 4px solid var(--nvidia-green); }
+.legend-card.antigravity { border-left: 4px solid #06b6d4; }
+.legend-card.deepseek { border-left: 4px solid var(--deepseek-blue); }
+.legend-card.comfyui { border-left: 4px solid var(--comfy-purple); }
+.legend-card.claude { border-left: 4px solid var(--claude-gold); }
+
+.legend-card.antigravity .tag { color: #06b6d4; }
+
+.legend-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.legend-header strong {
+  color: #fff;
+}
+
+.legend-header .tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.legend-card.nvidia .tag { color: var(--nvidia-green); }
+.legend-card.deepseek .tag { color: var(--deepseek-blue); }
+.legend-card.comfyui .tag { color: var(--comfy-purple); }
+.legend-card.claude .tag { color: var(--claude-gold); }
+
+.legend-model {
+  font-size: 12px;
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.legend-task {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.25;
+}
+
+.legend-status {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+  color: #fbbf24;
+}
+
+.legend-status.sleeping {
+  color: #f59e0b;
+}
+
+.top-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.game-link-btn {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  border: 1px solid #34d399;
+  color: #fff !important;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+  transition: all 0.2s;
+}
+
+.game-link-btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.7);
+}
+
+.hud-toggle-btn {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-toggle-btn:hover {
+  background: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Ana Bölüm */
+#main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  background: #090c12;
+  position: relative;
+}
+
+/* Canvas Wrapper - Yatayda Tam Ekran */
+#canvas-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: #111726;
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#officeCanvas {
+  border: none;
+  background-color: #1a2233;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+/* Sağ Yan Panel (Katlanabilir HUD) */
+#side-panel {
+  width: 330px;
+  background: var(--bg-panel);
+  border-left: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  overflow-y: auto;
+  transition: all 0.25s ease-in-out;
+}
+
+#side-panel.collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-left: none !important;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hud-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.card-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #38bdf8;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.agent-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.avatar-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.4);
+  border: 2px solid var(--nvidia-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.agent-meta h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.role-tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nvidia-green);
+  text-transform: uppercase;
+}
+
+.model-tag {
+  display: block;
+  font-size: 13px;
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.agent-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: rgba(0,0,0,0.3);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.stat-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-col .lbl {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.stat-col .val {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.agent-activity-box .lbl {
+  font-size: 13px;
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.agent-activity-box p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #e2e8f0;
+  background: rgba(0,0,0,0.35);
+  padding: 10px 12px;
+  border-radius: 6px;
+  border-left: 3px solid var(--nvidia-green);
+}
+
+/* Loglar */
+#logs-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#log-stream {
+  flex: 1;
+  overflow-y: auto;
+  font-family: 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+#log-stream::-webkit-scrollbar {
+  width: 5px;
+}
+#log-stream::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+.log-entry {
+  padding: 6px 8px;
+  background: rgba(0,0,0,0.25);
+  border-left: 3px solid #64748b;
+  border-radius: 4px;
+}
+
+.log-entry.nvidia { border-color: var(--nvidia-green); }
+.log-entry.deepseek { border-color: var(--deepseek-blue); }
+.log-entry.comfyui { border-color: var(--comfy-purple); }
+.log-entry.claude { border-color: var(--claude-gold); }
+
+.log-time {
+  color: #64748b;
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+.log-author {
+  font-weight: bold;
+  color: #e2e8f0;
+  margin-right: 6px;
+}
+
+/* Alt RPG Görev Paneli */
+#bottom-dialog {
+  height: 150px;
+  background: #0d1424;
+  border-top: 3px solid #283756;
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  box-shadow: 0 -4px 25px rgba(0,0,0,0.7);
+  z-index: 10;
+}
+
+.dialog-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.dialog-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pixel-portrait {
+  width: 70px;
+  height: 70px;
+  background: rgba(118, 185, 0, 0.15);
+  border: 3px solid var(--nvidia-green);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  box-shadow: 0 0 15px rgba(118, 185, 0, 0.3);
+}
+
+.portrait-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--nvidia-green);
+}
+
+.dialog-content {
+  flex: 1;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 18px;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.dialog-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #38bdf8;
+}
+
+.dialog-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+.dialog-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+
+.dialog-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 290px;
+}
+
+.btn-rpg {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all .2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.btn-green {
+  background: linear-gradient(180deg, #84cc16 0%, #65a30d 100%);
+  color: #000;
+  font-weight: bold;
+}
+.btn-green:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(132, 204, 22, 0.6);
+}
+
+.btn-blue {
+  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  color: #fff;
+}
+.btn-blue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(2, 132, 199, 0.6);
+}
+
+.btn-red {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  color: #fff;
+}
+.btn-red:hover {
+  transform: translateY(-2px);
+}

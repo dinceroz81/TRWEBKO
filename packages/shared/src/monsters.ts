@@ -36,12 +36,21 @@ export interface MonsterSpawn {
 
 /** Yaratık doğma noktaları (arena yarıçapı 42; oyuncu başlangıcı merkezde r<=10 olduğundan hepsi dışarıda). */
 export const MONSTER_SPAWNS: readonly MonsterSpawn[] = [
-  { monsterId: "wolf", x: 22, z: 14, count: 3 },
+  // Şehir İçi / Arena Çevresi Antrenman Noktaları
+  { monsterId: "wolf", x: 22, z: 14, count: 2 },
   { monsterId: "wolf", x: -24, z: 16, count: 2 },
-  { monsterId: "skeleton", x: 26, z: -12, count: 3 },
-  { monsterId: "goblin", x: -26, z: -14, count: 3 },
+  { monsterId: "skeleton", x: 26, z: -12, count: 2 },
+  { monsterId: "goblin", x: -26, z: -14, count: 2 },
   { monsterId: "spider", x: 4, z: 30, count: 2 },
   { monsterId: "orc", x: -6, z: -32, count: 2 },
+
+  // Dış Av Alanları (Moradon Çayırları & Kurt Tepeleri)
+  { monsterId: "wolf", x: 66, z: 6, count: 3 },       // Doğu Çayırı (Kurt Sürüsü)
+  { monsterId: "goblin", x: -6, z: 66, count: 3 },     // Kuzey Çayırı (Goblin Kampı)
+  { monsterId: "skeleton", x: -66, z: -8, count: 3 },  // Batı Mezarlığı (İskeletler)
+  { monsterId: "spider", x: 8, z: -66, count: 3 },     // Güney Ormanı (Dev Örümcekler)
+  { monsterId: "wolf", x: 62, z: 62, count: 4 },       // Kurt Tepeleri KD
+  { monsterId: "orc", x: -64, z: -62, count: 3 },      // Kurt Tepeleri GB (Ork İstilası)
 ];
 
 /** Yerdeki ganimet kuralları (ms). */

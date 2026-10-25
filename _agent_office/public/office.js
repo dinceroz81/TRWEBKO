@@ -1,0 +1,771 @@
+// TRWEBKO 2D Oyun Stüdyosu (Agent Office) - Canvas & WebSocket Motoru
+
+const canvas = document.getElementById('officeCanvas');
+const ctx = canvas.getContext('2d');
+
+// Ses Efektleri Motoru (Web Audio)
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playBeep(freq = 440, type = 'sine', duration = 0.1) {
+  try {
+    if (!audioCtx) audioCtx = new AudioContext();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playApprovalChime() {
+  playBeep(523.25, 'triangle', 0.12);
+  setTimeout(() => playBeep(659.25, 'triangle', 0.15), 100);
+  setTimeout(() => playBeep(783.99, 'triangle', 0.25), 200);
+  setTimeout(() => playBeep(1046.50, 'square', 0.4), 300);
+}
+
+// Global Durum
+let state = {
+  status: 'IN_PROGRESS',
+  approvalNeeded: false,
+  agents: {
+    nvidia: { x: 960, y: 250, targetX: 960, targetY: 250, speech: 'Stüdyo aktif üretimde. Ajanları denetliyorum.', status: 'supervising', color: '#76b900' },
+    antigravity: { x: 600, y: 220, targetX: 600, targetY: 220, speech: '🚀 3D Motor & VFX Aktif: Ganimet sandığı ve dükkan entegre ediliyor.', status: 'building', color: '#06b6d4' },
+    deepseek: { x: 240, y: 220, targetX: 240, targetY: 220, speech: '⚡ Kod Yazıyor: ShopUi.ts ve sunucu dükkan paketleri geliştiriliyor.', status: 'coding', color: '#0078d4' },
+    comfyui: { x: 1350, y: 220, targetX: 1350, targetY: 220, speech: '🎨 Port 8000 Aktif: RTX 5060 Ti üzerinde eşya ikonları ve vitrin çiziliyor.', status: 'generating', color: '#a855f7' },
+    claude: { x: 960, y: 460, targetX: 960, targetY: 460, speech: 'Zzz... (Haftalık Kota: %95 - Yarın Uyanacak)', status: 'sleeping', color: '#f59e0b' }
+  },
+  logs: []
+};
+
+let selectedAgentKey = 'nvidia';
+let tick = 0;
+
+// WebSocket Bağlantısı
+const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+const ws = new WebSocket(`${protocol}//${window.location.host}`);
+
+ws.onopen = () => {
+  console.log('WS Bağlandı');
+};
+
+ws.onmessage = (event) => {
+  try {
+    const data = JSON.parse(event.data);
+    if (data.type === 'INIT' || data.type === 'STATE_UPDATE') {
+      applyState(data.state);
+    } else if (data.type === 'LOG') {
+      addLogUI(data.log);
+    }
+  } catch (err) {
+    console.error('WS mesaj hatası:', err);
+  }
+};
+
+function applyState(newState) {
+  state = newState;
+  
+  // UI Rozetleri & Buton Durumu
+  const statusEl = document.getElementById('studio-status');
+  const btnApprove = document.getElementById('btn-approve');
+  const dialogMsg = document.getElementById('dialog-message');
+
+  if (state.approvalNeeded) {
+    statusEl.textContent = '❓ ONAY BEKLENİYOR';
+    statusEl.className = 'val highlight';
+    if (btnApprove) btnApprove.style.display = 'flex';
+  } else {
+    statusEl.textContent = '⚡ ÜRETİMDE (AKTİF)';
+    statusEl.className = 'val live';
+    if (btnApprove) btnApprove.style.display = 'none';
+    if (dialogMsg) {
+      dialogMsg.innerHTML = state.activeTaskText || '<strong style="color:#76b900;">NVIDIA (Müdür):</strong> "Görevler onaylandı! <strong>DeepSeek</strong> PvE AI & Dükkan kodluyor, <strong>ComfyUI</strong> 2D/3D varlıkları üretiyor."';
+    }
+  }
+
+  // Claude Şalteri
+  const claudeToggle = document.getElementById('claude-toggle');
+  claudeToggle.checked = state.agents.claude && state.agents.claude.status !== 'sleeping';
+
+  // Legend Bar Güncellemeleri
+  if (state.agents.nvidia) {
+    document.getElementById('legend-status-nvidia').textContent = state.approvalNeeded ? '● ONAY BEKLİYOR' : '● ÇALIŞIYOR';
+  }
+  if (state.agents.antigravity) {
+    const agStatus = state.agents.antigravity.status;
+    document.getElementById('legend-status-antigravity').textContent = agStatus === 'building' ? '⚡ 3D Motor & VFX Aktif' : '● Hazır';
+  }
+  if (state.agents.deepseek) {
+    const dsStatus = state.agents.deepseek.status;
+    document.getElementById('legend-status-deepseek').textContent = dsStatus === 'coding' ? '⚡ Kod Yazıyor' : dsStatus === 'testing' ? '🧪 Test Yapıyor' : '○ Onay Bekliyor';
+  }
+  if (state.agents.comfyui) {
+    const cfStatus = state.agents.comfyui.status;
+    document.getElementById('legend-status-comfyui').textContent = cfStatus === 'generating' ? '🎨 Çizim Yapıyor' : '● Port 8000 Açık (Hazır)';
+  }
+  if (state.agents.claude) {
+    const isSleeping = state.agents.claude.status === 'sleeping';
+    document.getElementById('legend-status-claude').textContent = isSleeping ? '💤 Kanepede Uyuyor (Kota %95)' : '● Masasında (Aktif)';
+  }
+
+  // Logları bas
+  if (state.logs) {
+    const logBox = document.getElementById('log-stream');
+    logBox.innerHTML = '';
+    state.logs.forEach(l => addLogUI(l));
+  }
+
+  updateInspector(selectedAgentKey);
+}
+
+function addLogUI(log) {
+  const logBox = document.getElementById('log-stream');
+  const entry = document.createElement('div');
+  const agentClass = (log.agent || '').toLowerCase().replace(/[^a-z]/g, '');
+  entry.className = `log-entry ${agentClass}`;
+  entry.innerHTML = `<span class="log-time">${log.time}</span><span class="log-author">[${log.agent}]</span><span class="log-text">${log.text}</span>`;
+  logBox.insertBefore(entry, logBox.firstChild);
+}
+
+// Inspector Güncelleme
+function updateInspector(key) {
+  const agent = state.agents[key];
+  if (!agent) return;
+  selectedAgentKey = key;
+
+  document.getElementById('inspector-name').textContent = agent.name || key.toUpperCase();
+  document.getElementById('inspector-role').textContent = agent.role || 'Ajan';
+  document.getElementById('inspector-model').textContent = agent.model || '-';
+  document.getElementById('inspector-status').textContent = agent.statusText || agent.status;
+  document.getElementById('inspector-tokens').textContent = (agent.tokens || 0).toLocaleString();
+  document.getElementById('inspector-cost').textContent = `$${(agent.cost || 0).toFixed(4)}`;
+  document.getElementById('inspector-activity').textContent = agent.activity || agent.speech || '-';
+
+  const avatarBox = document.getElementById('inspector-avatar');
+  avatarBox.style.borderColor = agent.color || '#fff';
+  avatarBox.textContent = key === 'nvidia' ? '🟢' : key === 'antigravity' ? '🚀' : key === 'deepseek' ? '🔵' : key === 'comfyui' ? '🎨' : '💤';
+}
+
+function selectAgent(key) {
+  updateInspector(key);
+  playBeep(650, 'sine', 0.08);
+}
+window.selectAgent = selectAgent;
+
+// Buton Etkileşimleri
+document.getElementById('btn-approve').addEventListener('click', () => {
+  playApprovalChime();
+  ws.send(JSON.stringify({ action: 'APPROVE_TASKS' }));
+  document.getElementById('btn-approve').style.display = 'none';
+  document.getElementById('dialog-message').innerHTML = '<strong style="color:#76b900;">NVIDIA (Müdür):</strong> "Harika! Görevleri hemen DeepSeek ve ComfyUI\'ye devrediyorum!"';
+});
+
+document.getElementById('btn-test').addEventListener('click', () => {
+  playBeep(600, 'square', 0.15);
+  ws.send(JSON.stringify({ action: 'TEST_CODE' }));
+});
+
+document.getElementById('btn-stop').addEventListener('click', () => {
+  playBeep(200, 'sawtooth', 0.3);
+  ws.send(JSON.stringify({ action: 'STOP_ALL' }));
+});
+
+document.getElementById('claude-toggle').addEventListener('change', (e) => {
+  playBeep(e.target.checked ? 880 : 330, 'triangle', 0.2);
+  ws.send(JSON.stringify({ action: 'TOGGLE_CLAUDE' }));
+});
+
+// Canvas Tıklama ile Ajan Seçimi
+canvas.addEventListener('click', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const mouseX = (e.clientX - rect.left) * scaleX;
+  const mouseY = (e.clientY - rect.top) * scaleY;
+
+  for (const [key, agent] of Object.entries(state.agents)) {
+    const dist = Math.hypot(mouseX - agent.x, mouseY - agent.y);
+    if (dist < 50) {
+      updateInspector(key);
+      playBeep(700, 'sine', 0.08);
+      break;
+    }
+  }
+});
+
+function toggleHud() {
+  const panel = document.getElementById('side-panel');
+  const icon = document.getElementById('hud-toggle-icon');
+  const text = document.getElementById('hud-toggle-text');
+  const isCollapsed = panel.classList.toggle('collapsed');
+  if (icon) icon.textContent = isCollapsed ? '◀' : '▶';
+  if (text) text.textContent = isCollapsed ? 'LOG PANELİNİ AÇ' : 'LOG PANELİ';
+  playBeep(isCollapsed ? 440 : 580, 'sine', 0.08);
+}
+window.toggleHud = toggleHud;
+
+// ==========================================
+// 🎨 2D BÜYÜK VE OKUNABİLİR ÇİZİM MOTORU (1860 GENİŞLİK)
+// ==========================================
+
+function drawStudio() {
+  tick++;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // 1. Zemin
+  drawParquetFloor();
+
+  // 2. Büyük Bölge Başlıkları ve Levhalar (Geniş Yerleşim)
+  drawStationPlacard(240, 50, '🔵 DEEPSEEK (KODLAMA & TEST)', '#0098ff', 'Model: deepseek-chat (V3 / R1)');
+  drawStationPlacard(600, 50, '🚀 ANTIGRAVITY (3D MOTOR & SHADER)', '#06b6d4', 'Model: Gemini 3.8 Flash (DeepMind)');
+  drawStationPlacard(960, 130, '🟢 NVIDIA (MÜDÜR & ORKESTRATÖR)', '#76b900', 'Model: Nemotron-3 550B / R1');
+  drawStationPlacard(1350, 50, '🎨 COMFYUI (2D & 3D FABRİKASI)', '#a855f7', 'Model: RTX 5060 Ti (Port 8000)');
+  drawStationPlacard(960, 360, '💤 CLAUDE (MİMAR & KOD DENETÇİSİ)', '#f59e0b', 'Model: Claude 3.5 Sonnet (Kota %95)');
+
+  // 3. İstasyonlar ve Mobilyalar
+  drawServerRacks(80, 200);            // Sunucu Kabini
+  drawCoderDesk(240, 220);             // DeepSeek Masası
+  draw3dEngineDesk(600, 220);          // Antigravity 3D Shader Masası
+  drawExecutiveDesk(960, 260);         // NVIDIA Yönetici Masası
+  drawArtDesk(1350, 220);              // ComfyUI Masası
+  drawArtGalleryBoard(1580, 140);      // Sanat Panosu
+  drawBreakLounge(960, 480);           // Claude Kanepesi
+  drawVipAuditDesk(960, 395);          // Claude VIP Masası
+
+  // 4. Dekoratif Eşyalar
+  drawPlant(40, 510);
+  drawPlant(1820, 510);
+  drawPlant(40, 60);
+  drawPlant(1820, 60);
+  drawCoffeeMachine(760, 480);
+  drawWaterCooler(1160, 480);
+
+  // 5. Ajan Karakterlerini Çiz
+  updateAndDrawAgents();
+
+  requestAnimationFrame(drawStudio);
+}
+
+// Ahşap Parke Zemin
+function drawParquetFloor() {
+  const tileSize = 40;
+  for (let x = 0; x < canvas.width; x += tileSize) {
+    for (let y = 0; y < canvas.height; y += tileSize) {
+      const isAlt = ((x / tileSize) + (y / tileSize)) % 2 === 0;
+      ctx.fillStyle = isAlt ? '#202a3a' : '#1b2332';
+      ctx.fillRect(x, y, tileSize, tileSize);
+      
+      ctx.strokeStyle = '#151c27';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x, y, tileSize, tileSize);
+    }
+  }
+
+  ctx.strokeStyle = '#2d3b52';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(3, 3, canvas.width - 6, canvas.height - 6);
+}
+
+// Büyük ve Parlak İstasyon Levhası
+function drawStationPlacard(x, y, title, color, subtitle) {
+  const w = 260;
+  const h = 42;
+  const bx = x - w / 2;
+  const by = y - h / 2;
+
+  // Arka plan
+  ctx.fillStyle = 'rgba(10, 15, 26, 0.88)';
+  ctx.fillRect(bx, by, w, h);
+  
+  // Çerçeve
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(bx, by, w, h);
+
+  // Sol şerit
+  ctx.fillStyle = color;
+  ctx.fillRect(bx, by, 5, h);
+
+  // Başlık
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 13px "Chakra Petch", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title, x, y - 4);
+
+  // Alt Başlık (Model)
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '600 11px "Chakra Petch", sans-serif';
+  ctx.fillText(subtitle, x, y + 13);
+  ctx.textAlign = 'left';
+}
+
+// 🟢 NVIDIA Yönetici Masası
+function drawExecutiveDesk(x, y) {
+  ctx.fillStyle = '#4a2e18';
+  ctx.fillRect(x - 55, y - 25, 110, 50);
+  ctx.strokeStyle = '#76b900';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x - 55, y - 25, 110, 50);
+
+  ctx.fillStyle = '#1c2415';
+  ctx.fillRect(x - 35, y - 18, 70, 36);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(x - 16, y - 12, 32, 18);
+  ctx.fillStyle = '#76b900';
+  ctx.fillRect(x - 14, y - 10, 28, 14);
+
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.arc(x, y + 32, 14, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#76b900';
+  ctx.stroke();
+}
+
+// 🔵 DeepSeek Kodlama Masası & Monitörleri
+function drawCoderDesk(x, y) {
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(x - 50, y - 25, 100, 48);
+  ctx.strokeStyle = '#0078d4';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x - 50, y - 25, 100, 48);
+
+  // Sol Monitör
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(x - 45, y - 20, 24, 16);
+  ctx.fillStyle = '#0284c7';
+  ctx.fillRect(x - 43, y - 18, 20, 12);
+
+  // Orta Büyük Monitör (Kod akışı)
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(x - 16, y - 24, 34, 18);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(x - 14, y - 22, 30, 14);
+  ctx.fillStyle = '#ffffff';
+  const offset = (tick % 10);
+  ctx.fillRect(x - 10, y - 20 + offset * 0.8, 14, 1.5);
+  ctx.fillRect(x - 10, y - 15 + (offset * 0.8) % 6, 10, 1.5);
+
+  // Sağ Monitör
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(x + 22, y - 20, 24, 16);
+  ctx.fillStyle = '#0369a1';
+  ctx.fillRect(x + 24, y - 18, 20, 12);
+
+  // Klavye ve Kahve
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(x - 18, y + 2, 32, 8);
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect(x + 24, y + 2, 7, 7);
+
+  // Koltuk
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath();
+  ctx.arc(x, y + 30, 14, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#0284c7';
+  ctx.stroke();
+}
+
+// 🚀 Antigravity 3D Oyun Motoru & Shader Masası
+function draw3dEngineDesk(x, y) {
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(x - 45, y - 25, 90, 48);
+  ctx.strokeStyle = '#06b6d4';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x - 45, y - 25, 90, 48);
+
+  // Hologram Projektör Yuvası
+  ctx.fillStyle = '#164e63';
+  ctx.beginPath();
+  ctx.ellipse(x, y - 10, 24, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#22d3ee';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Dönen 3D Tel Kafes (Wireframe) Küre Hologramı
+  const angle = tick * 0.04;
+  const hSize = 12;
+  const hx = x;
+  const hy = y - 24;
+
+  ctx.strokeStyle = '#67e8f9';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(hx, hy, hSize, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.ellipse(hx, hy, hSize, hSize * Math.abs(Math.sin(angle)), angle, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Işık Alanı
+  ctx.fillStyle = 'rgba(6, 182, 212, 0.25)';
+  ctx.beginPath();
+  ctx.arc(hx, hy, 16, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Koltuk
+  ctx.fillStyle = '#083344';
+  ctx.beginPath();
+  ctx.arc(x, y + 30, 14, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#06b6d4';
+  ctx.stroke();
+}
+
+// 🖲️ Sunucu Kabini (Terminal & Test)
+function drawServerRacks(x, y) {
+  ctx.fillStyle = '#090d16';
+  ctx.fillRect(x - 30, y - 45, 60, 85);
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x - 30, y - 45, 60, 85);
+
+  for (let i = 0; i < 5; i++) {
+    const slotY = y - 40 + i * 15;
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(x - 25, slotY, 50, 11);
+    
+    const blink1 = (tick + i * 4) % 20 < 10;
+    const blink2 = (tick + i * 7) % 30 < 15;
+    ctx.fillStyle = blink1 ? '#22c55e' : '#14532d';
+    ctx.fillRect(x - 20, slotY + 3, 4, 4);
+    ctx.fillStyle = blink2 ? '#38bdf8' : '#0369a1';
+    ctx.fillRect(x - 12, slotY + 3, 4, 4);
+  }
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 9px "Chakra Petch"';
+  ctx.fillText('TERMINAL RACK', x - 28, y + 50);
+}
+
+// 🎨 ComfyUI Çizim Masası
+function drawArtDesk(x, y) {
+  ctx.fillStyle = '#3b214c';
+  ctx.fillRect(x - 50, y - 25, 100, 48);
+  ctx.strokeStyle = '#a855f7';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x - 50, y - 25, 100, 48);
+
+  ctx.fillStyle = '#181124';
+  ctx.fillRect(x - 35, y - 18, 45, 28);
+  ctx.fillStyle = '#c084fc';
+  ctx.fillRect(x - 32, y - 15, 39, 22);
+
+  ctx.fillStyle = '#1e1b4b';
+  ctx.fillRect(x + 18, y - 18, 24, 24);
+  ctx.strokeStyle = '#e879f9';
+  ctx.strokeRect(x + 18, y - 18, 24, 24);
+  
+  ctx.fillStyle = 'rgba(232, 121, 249, 0.25)';
+  ctx.beginPath();
+  ctx.moveTo(x + 30, y - 18);
+  ctx.lineTo(x + 18, y - 36);
+  ctx.lineTo(x + 42, y - 36);
+  ctx.fill();
+
+  ctx.fillStyle = '#2e1065';
+  ctx.beginPath();
+  ctx.arc(x, y + 30, 14, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#a855f7';
+  ctx.stroke();
+}
+
+// 🖼️ Sanat Panosu
+function drawArtGalleryBoard(x, y) {
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(x - 40, y - 35, 80, 70);
+  ctx.strokeStyle = '#a855f7';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(x - 40, y - 35, 80, 70);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(x - 34, y - 28, 28, 24);
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect(x - 26, y - 20, 14, 10);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(x + 6, y - 28, 28, 24);
+  ctx.fillStyle = '#3b82f6';
+  ctx.fillRect(x + 14, y - 20, 14, 10);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(x - 18, y + 4, 36, 24);
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(x - 14, y + 8, 28, 16);
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 9px "Chakra Petch"';
+  ctx.fillText('PORT 8000 PANOSU', x - 36, y + 44);
+}
+
+// 💤 Claude Kanepesi
+function drawBreakLounge(x, y) {
+  ctx.fillStyle = '#78350f';
+  ctx.fillRect(x - 65, y - 25, 130, 50);
+  ctx.strokeStyle = '#b45309';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x - 65, y - 25, 130, 50);
+
+  ctx.fillStyle = '#92400e';
+  ctx.fillRect(x - 60, y - 20, 38, 40);
+  ctx.fillRect(x - 19, y - 20, 38, 40);
+  ctx.fillRect(x + 22, y - 20, 38, 40);
+
+  ctx.fillStyle = '#451a03';
+  ctx.fillRect(x - 35, y + 28, 70, 22);
+  ctx.strokeStyle = '#78350f';
+  ctx.strokeRect(x - 35, y + 28, 70, 22);
+}
+
+// Claude VIP Denetim Masası
+function drawVipAuditDesk(x, y) {
+  ctx.fillStyle = '#451a03';
+  ctx.fillRect(x - 50, y - 20, 100, 40);
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x - 50, y - 20, 100, 40);
+
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillRect(x - 35, y - 12, 18, 24);
+  ctx.fillStyle = '#d97706';
+  ctx.fillRect(x - 12, y - 12, 18, 24);
+
+  ctx.fillStyle = '#78350f';
+  ctx.beginPath();
+  ctx.arc(x, y + 26, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#f59e0b';
+  ctx.stroke();
+}
+
+function drawPlant(x, y) {
+  ctx.fillStyle = '#78350f';
+  ctx.fillRect(x - 10, y, 20, 16);
+  ctx.fillStyle = '#16a34a';
+  ctx.beginPath();
+  ctx.arc(x, y - 6, 14, 0, Math.PI * 2);
+  ctx.arc(x - 6, y - 12, 10, 0, Math.PI * 2);
+  ctx.arc(x + 6, y - 12, 10, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawCoffeeMachine(x, y) {
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(x - 14, y - 22, 28, 34);
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect(x - 10, y - 17, 7, 7);
+  ctx.fillStyle = '#22c55e';
+  ctx.fillRect(x + 3, y - 17, 7, 7);
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(x - 9, y - 6, 18, 14);
+}
+
+function drawWaterCooler(x, y) {
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(x - 12, y - 12, 24, 30);
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath();
+  ctx.arc(x, y - 22, 12, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// ==========================================
+// 🚶 AJAN HAREKETİ VE BÜYÜK KARAKTER ÇİZİMİ
+// ==========================================
+
+function updateAndDrawAgents() {
+  for (const [key, agent] of Object.entries(state.agents)) {
+    const dx = agent.targetX - agent.x;
+    const dy = agent.targetY - agent.y;
+    const isWalking = Math.hypot(dx, dy) > 2;
+
+    if (isWalking) {
+      agent.x += dx * 0.08;
+      agent.y += dy * 0.08;
+    }
+
+    const bob = isWalking ? Math.sin(tick * 0.3) * 3 : Math.sin(tick * 0.05 + (key.length)) * 1.5;
+
+    // Karakter
+    drawCharacterSprite(key, agent, agent.x, agent.y + bob, isWalking);
+
+    // Büyük ve Okunabilir Konuşma Balonu
+    drawSpeechBubble(agent, agent.x, agent.y + bob - 45);
+  }
+}
+
+function drawCharacterSprite(key, agent, x, y, isWalking) {
+  ctx.save();
+  ctx.translate(x, y);
+
+  if (selectedAgentKey === key) {
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.arc(0, 4, 26, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Gölge
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+  ctx.beginPath();
+  ctx.ellipse(0, 18, 16, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (key === 'claude' && agent.status === 'sleeping') {
+    // UYKU HALİNDE CLAUDE
+    ctx.rotate(Math.PI / 2.2);
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(-10, -14, 20, 28);
+    ctx.fillStyle = '#fed7aa';
+    ctx.beginPath();
+    ctx.arc(0, -20, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Zzz... Balonu
+    const zOffset = (tick * 0.04) % 1;
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 15px "Chakra Petch"';
+    ctx.fillText('Zzz... (Kota: %95)', x + 20, y - 25 - zOffset * 22);
+    return;
+  }
+
+  // AYAKTAKİ AJANLAR (Büyük 1.2x ölçek)
+  let bodyColor = agent.color || '#76b900';
+
+  // Bacaklar
+  ctx.fillStyle = '#1e293b';
+  const legOffset = isWalking ? Math.sin(tick * 0.4) * 5 : 0;
+  ctx.fillRect(-8, 10, 5, 12 + legOffset);
+  ctx.fillRect(3, 10, 5, 12 - legOffset);
+
+  // Gövde
+  ctx.fillStyle = bodyColor;
+  ctx.fillRect(-12, -10, 24, 22);
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(-12, -10, 24, 22);
+
+  // Kafa
+  ctx.fillStyle = '#fed7aa';
+  ctx.beginPath();
+  ctx.arc(0, -18, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#0f172a';
+  ctx.stroke();
+
+  // Saç / Şapka
+  ctx.fillStyle = bodyColor;
+  ctx.fillRect(-10, -29, 20, 6);
+
+  // Gözler
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(-5, -20, 3, 4);
+  ctx.fillRect(2, -20, 3, 4);
+
+  // Kıvılcımlar
+  if (key === 'antigravity' && agent.status === 'building') {
+    ctx.fillStyle = '#22d3ee';
+    const spark = (tick % 7);
+    ctx.fillRect(14, -14 + (tick % 9), 3, 3);
+    ctx.fillRect(-16 + spark * 4, -4, 2, 2);
+  } else if (key === 'deepseek' && agent.status === 'coding') {
+    ctx.fillStyle = '#38bdf8';
+    const spark = (tick % 6);
+    ctx.fillRect(-16 + spark * 5, -5, 3, 3);
+  } else if (key === 'comfyui' && agent.status === 'generating') {
+    ctx.fillStyle = '#f43f5e';
+    ctx.fillRect(12, -12 + (tick % 8), 3, 3);
+  }
+
+  ctx.restore();
+}
+
+// Çok Satırlı ve Asla Çakışmayan Okunabilir Konuşma Balonu
+function wrapSpeechText(ctx, text, maxW) {
+  const words = (text || '').split(' ');
+  const lines = [];
+  let current = '';
+
+  for (let i = 0; i < words.length; i++) {
+    const test = current ? current + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && current) {
+      lines.push(current);
+      current = words[i];
+    } else {
+      current = test;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.slice(0, 3); // En fazla 3 satır (kibar ve düzenli)
+}
+
+function drawSpeechBubble(agent, x, y) {
+  if (!agent.speech) return;
+
+  ctx.font = 'bold 12px "Chakra Petch", sans-serif';
+  const maxW = 220;
+  const lines = wrapSpeechText(ctx, agent.speech, maxW);
+  const lineHeight = 16;
+  const paddingX = 10;
+  const paddingY = 7;
+
+  let longestLine = 0;
+  lines.forEach(l => {
+    const lw = ctx.measureText(l).width;
+    if (lw > longestLine) longestLine = lw;
+  });
+
+  const w = Math.max(80, Math.min(maxW + paddingX * 2, longestLine + paddingX * 2));
+  const h = lines.length * lineHeight + paddingY * 2;
+
+  let bx = x - w / 2;
+  let by = y - h - 5;
+
+  // Ekran dışına taşmayı önle
+  if (bx < 10) bx = 10;
+  if (bx + w > canvas.width - 10) bx = canvas.width - w - 10;
+  if (by < 10) by = 10;
+
+  // Balon Kutusu
+  ctx.fillStyle = 'rgba(10, 16, 30, 0.96)';
+  ctx.strokeStyle = agent.color || '#64748b';
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.roundRect(bx, by, w, h, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  // Ok
+  ctx.fillStyle = 'rgba(10, 16, 30, 0.96)';
+  ctx.beginPath();
+  ctx.moveTo(x - 5, by + h);
+  ctx.lineTo(x + 5, by + h);
+  ctx.lineTo(x, by + h + 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Metin Satırları
+  ctx.fillStyle = '#ffffff';
+  lines.forEach((line, idx) => {
+    ctx.fillText(line, bx + paddingX, by + paddingY + (idx + 1) * lineHeight - 3);
+  });
+}
+
+// Başlat
+drawStudio();

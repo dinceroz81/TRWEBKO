@@ -18,8 +18,10 @@ Kural: işe başlarken satırı "Devam" yap, bitince "Bitti" yap. Kullanıcıya 
 | Faz 6 & 7 (M2 & M5): Gerçek Moradon Haritası (`MoradonWorld.ts`) + İskelet/GLB Yükleyici (`AnimatedEntityController.ts`) + Eklem Animasyonlu Rig (`CharacterRig.ts`) + Partikül VFX (`VfxManager.ts`) + ACES/Bloom Post-Process (`ArenaScene.ts`) | Antigravity | Bitti (test edildi) |
 | M1+M2+M5 Dünya Birleştirme (`terrain.ts`, `sky.ts`, `minimapMap.ts`, `MoradonWorld.ts`, `AnimatedEntityController.ts`), Google AI 2D Varlıklar (`client/public/assets/gen/**`, `docs/ASSET_LICENSES.md`) ve `models/manifest.json` + `models/ai/manifest.json` 3D Bağlama | Antigravity | Bitti (test edildi) |
 | Karakter Z ekseni / yer altında kalma hatası düzeltmesi (`classModelMap.ts`, `ProceduralMotion.ts`, `AnimatedEntityController.ts`, `heightFallback.ts`, `server/src/index.ts`) | Antigravity | Bitti (test edildi) |
-| Faz 8+ UI & Ses: Bölge Keşif Afişi (`ZoneBannerUi.ts`), 1200m KO Dünya Haritası [M] (`WorldMapUi.ts`), Prosedürel Web Audio Bölge & Seviye Fanfarı (`SoundEffects.ts`), `main.ts` Entegrasyonu | Antigravity | Bitti (test edildi) |
-| Faz 8: Sunucu Yaratık AI (Worm/Kecoon/Lycan spawn, aggro, XP/Level, Loot kutusu) ve `ARENA_RADIUS` genişletme (`server/src/monsters.ts`, `packages/shared`) | Claude | Bekliyor (`cloud/accounts` sonrası) |
+| Faz 8: Sunucu Yaratık AI & Dünya Sınırı Genişletme (`ARENA_RADIUS` 100m, dış av alanları spawnları, `getWorldHeight` yükseklik bağlama) | DeepSeek + Antigravity | Bitti (180/180 test geçti, oyun 5173'te canlı) |
+| Çoklu Ajan Canlı Stüdyosu (`_agent_office/`, `http://localhost:3333`) & Oyun İstemcisi (`http://localhost:5173`) | Antigravity | Bitti (Tam ekran, HUD ve canlı kısayol aktif) |
+| ComfyUI Desktop RTX 5060 Ti Varlık Üretimi (Port 8000: İkonlar, Vitrin, Dokular) | ComfyUI Desktop | Devam (Arka planda otonom üretim kuyruğu çalışıyor) |
+| Claude 3.5 Sonnet (Baş Denetçi & Sistem Mimarı) | Claude | BEKLEMEDE (Kota: %95 - Yarın Devreye Alınacak) |
 
 ## İş Paylaşımı Planı (kota tasarrufu: Claude yalnızca zor/kritik işlerde)
 Kullanıcı isteği: kotayı doldurmadan işi planla, Hermes'i de kullan.

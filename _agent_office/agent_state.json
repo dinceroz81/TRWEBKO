@@ -1,0 +1,396 @@
+{
+  "project": "TRWEBKO",
+  "status": "IN_PROGRESS",
+  "approvalNeeded": false,
+  "lastUpdated": "2026-10-25T13:55:52.843Z",
+  "agents": {
+    "nvidia": {
+      "id": "nvidia",
+      "name": "NVIDIA NIM (Orkestratör)",
+      "role": "Stüdyo Müdürü & İş Planlayıcı",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "supervising",
+      "statusText": "Stüdyoyu Denetliyor",
+      "speech": "Stüdyo aktif üretimde. Ajanları denetliyorum.",
+      "x": 960,
+      "y": 250,
+      "targetX": 960,
+      "targetY": 250,
+      "color": "#76b900",
+      "tokens": 4250,
+      "cost": 0.0085,
+      "activity": "Görev listesi analiz edildi, üretim denetleniyor."
+    },
+    "antigravity": {
+      "id": "antigravity",
+      "name": "Antigravity (Google Gemini)",
+      "role": "Baş Oyun Motoru & İstemci Mimarı",
+      "model": "Gemini 3.8 Flash (DeepMind)",
+      "status": "building",
+      "statusText": "Oyun Canlida (Port 5173)",
+      "speech": "?? Oyun Canlida: http://localhost:5173/ a�ik! Moradon 3D sahnesi ve d�kkan aktif.",
+      "x": 600,
+      "y": 220,
+      "targetX": 600,
+      "targetY": 220,
+      "color": "#06b6d4",
+      "currentFile": "client/src/scene/ArenaScene.ts (Bağlandı)",
+      "tokens": 17100,
+      "cost": 0.0092,
+      "activity": "Babylon.js 3D istemcisi (port 5173) ve WebSocket oyun sunucusu (port 8080) �alisiyor."
+    },
+    "deepseek": {
+      "id": "deepseek",
+      "name": "DeepSeek (Kodlama İşçisi)",
+      "role": "Baş Yazılımcı & Terminal Testçisi",
+      "model": "deepseek-chat (V3 / R1)",
+      "status": "coding",
+      "statusText": "D�kkan Kodlandi",
+      "speech": "ShopUi.ts dukkan kodu ve adet seciciler tamamlandi.",
+      "x": 240,
+      "y": 220,
+      "targetX": 240,
+      "targetY": 220,
+      "color": "#0078d4",
+      "currentFile": "client/src/ui/ShopUi.ts (Aktif)",
+      "testStatus": "pass",
+      "tokens": 10550,
+      "cost": 0.0175,
+      "activity": "Moradon Sundries ShopUi.ts ve sunucu shop.ts entegrasyonu tamamlandi."
+    },
+    "comfyui": {
+      "id": "comfyui",
+      "name": "ComfyUI Desktop (Varlık Fabrikası)",
+      "role": "2D/3D Sanat Tasarımcısı",
+      "model": "RTX 5060 Ti (Port 8000)",
+      "status": "generating",
+      "statusText": "3 Yeni Varlik Uretildi",
+      "speech": "Chitin Shell Zirhi SDXL ile �iziliyor...",
+      "x": 1350,
+      "y": 220,
+      "targetX": 1350,
+      "targetY": 220,
+      "color": "#9b51e0",
+      "latestAsset": "/assets/ui_sundries_banner.png",
+      "tokens": 10850,
+      "cost": 0.018500000000000006,
+      "activity": "RTX 5060 Ti: Chitin Plate Armor KSampler 22 adim."
+    },
+    "claude": {
+      "id": "claude",
+      "name": "Claude (Baş Denetçi & Mimar)",
+      "role": "Sistem Mimarı & Güvenlik Denetçisi",
+      "model": "Claude 3.5 Sonnet / 3.7",
+      "status": "sleeping",
+      "statusText": "Uyuyor (Kota: %95 - Pasif)",
+      "speech": "Zzz... (Haftalık Kota: %95 - Yarın Uyanacak)",
+      "x": 960,
+      "y": 460,
+      "targetX": 960,
+      "targetY": 460,
+      "color": "#d97706",
+      "enabled": false,
+      "tokens": 284500,
+      "cost": 4.26,
+      "activity": "Dinlenme kanepesinde uyuyor. Yarın şalter açıldığında devreye girecek."
+    }
+  },
+  "modules": [
+    {
+      "id": "modul_1",
+      "title": "Modül 1: PvE Canavar AI, Dinamik Spawn ve Loot Sandığı",
+      "agent": "deepseek",
+      "files": [
+        "server/src/monsters.ts",
+        "packages/shared/src/index.ts"
+      ],
+      "status": "WAITING_APPROVAL",
+      "description": "1200m harita için yaratık spawn döngüsü, devriye/aggro AI ve sarı KO ganimet sandığı düşürme."
+    },
+    {
+      "id": "modul_2",
+      "title": "Modül 2: Moradon Sundries / NPC Dükkan & Alışveriş Sistemi",
+      "agent": "deepseek",
+      "files": [
+        "server/src/npc.ts",
+        "client/src/ui/MerchantUi.ts"
+      ],
+      "status": "WAITING_APPROVAL",
+      "description": "Sundries NPC'si ile Pot/Ok/Scroll alım-satım paketleri ve sürükle-bırak vitrini."
+    },
+    {
+      "id": "modul_3",
+      "title": "Modül 3: 2D Altın İşlemeli NPC Vitrini, İkonlar ve 3D Sandık",
+      "agent": "comfyui",
+      "files": [
+        "client/public/assets/ui/",
+        "client/public/models/props/"
+      ],
+      "status": "WAITING_APPROVAL",
+      "description": "KO tarzı otantik NPC çerçeveleri, 15 eşya ikonu ve 3D sarı ganimet sandığı modeli."
+    },
+    {
+      "id": "modul_4",
+      "title": "Modül 4: Kod Denetimi, Anti-Cheat ve MySQL Entegrasyon Mimarisi",
+      "agent": "claude",
+      "files": [
+        "server/src/**",
+        "docs/ANTICHEAT_REVIEW.md"
+      ],
+      "status": "PAUSED_QUOTA",
+      "description": "Claude kotası yarın sıfırlandığında devreye girecek güvenlik ve mimari denetim."
+    }
+  ],
+  "logs": [
+    {
+      "time": "16:55:52",
+      "agent": "ComfyUI",
+      "text": "RTX 5060 Ti: icon_raptor.png (Yildirimli Mizrak +8) basariyla uretildi!"
+    },
+    {
+      "time": "16:55:07",
+      "agent": "ComfyUI",
+      "text": "RTX 5060 Ti: icon_shard.png (Zehirli Hancer +8) basariyla uretildi!"
+    },
+    {
+      "time": "16:52:58",
+      "agent": "NVIDIA",
+      "text": "ComfyUI Faz 2 silah/zÄ±rh ikonlarÄ± tamamlandÄ±. Ä°stemci envanterine baÄŸlandÄ±."
+    },
+    {
+      "time": "16:52:58",
+      "agent": "ComfyUI",
+      "text": "âœ… [3/3] Chitin Shell ZÄ±rh baÅŸarÄ±yla tamamlandÄ± -> icon_chitin_armor.png"
+    },
+    {
+      "time": "16:52:54",
+      "agent": "ComfyUI",
+      "text": "[3/3] Chitin Shell ZÄ±rh SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:52:54",
+      "agent": "ComfyUI",
+      "text": "âœ… [2/3] Raptor Spear (+8) baÅŸarÄ±yla tamamlandÄ± -> icon_raptor.png"
+    },
+    {
+      "time": "16:52:50",
+      "agent": "ComfyUI",
+      "text": "[2/3] Raptor Spear (+8) SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:52:50",
+      "agent": "ComfyUI",
+      "text": "âœ… [1/3] Shard Dagger (+8) baÅŸarÄ±yla tamamlandÄ± -> icon_shard.png"
+    },
+    {
+      "time": "16:52:46",
+      "agent": "ComfyUI",
+      "text": "[1/3] Shard Dagger (+8) SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:52:46",
+      "agent": "ComfyUI",
+      "text": "RTX 5060 Ti: Faz 2 VarlÄ±k KuyruÄŸu BaÅŸlatÄ±ldÄ± (Shard, Raptor, Chitin ZÄ±rh)."
+    },
+    {
+      "time": "16:32:56",
+      "agent": "Antigravity",
+      "text": "?? OYUN CANLIYA ALINDI: http://localhost:5173/ (Vite dev) ve ws://localhost:8080 (Oyun Sunucusu) aktif!"
+    },
+    {
+      "time": "16:25:20",
+      "agent": "Antigravity",
+      "text": "npm run build basariyla gecti (5.68s)! 180 Vitest testi 0 hatayla dogrulandi."
+    },
+    {
+      "time": "16:25:20",
+      "agent": "DeepSeek",
+      "text": "ShopUi.ts tamamlandi: Moradon Sundries dukkani, x1/x10/x50/x200 adet secimi ve KO altin vitrin kodlandi."
+    },
+    {
+      "time": "16:23:01",
+      "agent": "ComfyUI",
+      "text": "RTX 5060 Ti: icon_town_scroll.png uretimi tamamlandi!"
+    },
+    {
+      "time": "16:21:50",
+      "agent": "ComfyUI",
+      "text": "RTX 5060 Ti: icon_arrow_bundle.png basariyla uretildi (13s)!"
+    },
+    {
+      "time": "16:20:40",
+      "agent": "NVIDIA",
+      "text": "ComfyUI varlÄ±k Ã¼retimi tamamlandÄ±. Ä°stemci UI entegrasyonu onaylandÄ±."
+    },
+    {
+      "time": "16:20:40",
+      "agent": "ComfyUI",
+      "text": "âœ… [3/3] Blessed Upgrade Scroll Ä°konu baÅŸarÄ±yla tamamlandÄ± -> icon_upgrade_scroll.png"
+    },
+    {
+      "time": "16:20:36",
+      "agent": "ComfyUI",
+      "text": "[3/3] Blessed Upgrade Scroll Ä°konu SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:20:36",
+      "agent": "ComfyUI",
+      "text": "âœ… [2/3] Town ParÅŸÃ¶meni Ä°konu baÅŸarÄ±yla tamamlandÄ± -> icon_town_scroll.png"
+    },
+    {
+      "time": "16:20:32",
+      "agent": "ComfyUI",
+      "text": "[2/3] Town ParÅŸÃ¶meni Ä°konu SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:20:32",
+      "agent": "ComfyUI",
+      "text": "âœ… [1/3] Ok TorbasÄ± Ä°konu baÅŸarÄ±yla tamamlandÄ± -> icon_arrow_bundle.png"
+    },
+    {
+      "time": "16:20:27",
+      "agent": "ComfyUI",
+      "text": "[1/3] Ok TorbasÄ± Ä°konu SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:20:27",
+      "agent": "ComfyUI",
+      "text": "RTX 5060 Ti VarlÄ±k Ãœretim KuyruÄŸu BaÅŸlatÄ±ldÄ± (Toplam: 3 EÅŸya)."
+    },
+    {
+      "time": "16:20:10",
+      "agent": "NVIDIA",
+      "text": "ComfyUI varlÄ±k Ã¼retimi tamamlandÄ±. Ä°stemci UI entegrasyonu onaylandÄ±."
+    },
+    {
+      "time": "16:20:10",
+      "agent": "ComfyUI",
+      "text": "âœ… [3/3] Blessed Upgrade Scroll Ä°konu baÅŸarÄ±yla tamamlandÄ± -> icon_upgrade_scroll.png"
+    },
+    {
+      "time": "16:20:06",
+      "agent": "ComfyUI",
+      "text": "[3/3] Blessed Upgrade Scroll Ä°konu SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:20:06",
+      "agent": "ComfyUI",
+      "text": "âœ… [2/3] Town ParÅŸÃ¶meni Ä°konu baÅŸarÄ±yla tamamlandÄ± -> icon_town_scroll.png"
+    },
+    {
+      "time": "16:20:02",
+      "agent": "ComfyUI",
+      "text": "[2/3] Town ParÅŸÃ¶meni Ä°konu SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:20:02",
+      "agent": "ComfyUI",
+      "text": "âœ… [1/3] Ok TorbasÄ± Ä°konu baÅŸarÄ±yla tamamlandÄ± -> icon_arrow_bundle.png"
+    },
+    {
+      "time": "16:19:58",
+      "agent": "ComfyUI",
+      "text": "[1/3] Ok TorbasÄ± Ä°konu SDXL KSampler kuyruÄŸuna alÄ±ndÄ±..."
+    },
+    {
+      "time": "16:19:58",
+      "agent": "ComfyUI",
+      "text": "RTX 5060 Ti VarlÄ±k Ãœretim KuyruÄŸu BaÅŸlatÄ±ldÄ± (Toplam: 3 EÅŸya)."
+    },
+    {
+      "time": "16:10:02",
+      "agent": "ComfyUI",
+      "text": "🎨 ComfyUI Desktop (RTX 5060 Ti): 'ui_sundries_banner.png' (1.54 MB) başarıyla üretildi!"
+    },
+    {
+      "time": "16:10:05",
+      "agent": "Antigravity",
+      "text": "🚀 2D Ofis arayüzü 1500px geniş ekrana genişletildi, çakışmalar giderildi."
+    },
+    {
+      "time": "16:06:40",
+      "agent": "DeepSeek",
+      "text": "✅ 180 Vitest testi başarıyla geçti!"
+    },
+    {
+      "time": "16:06:38",
+      "agent": "DeepSeek",
+      "text": "Terminal testi başlatıldı (vitest run)..."
+    },
+    {
+      "time": "15:56:18",
+      "agent": "ComfyUI",
+      "text": "client/public/assets/ui/ altında NPC dükkan çerçeveleri üretiliyor."
+    },
+    {
+      "time": "15:56:15",
+      "agent": "NVIDIA",
+      "text": "Görsel ve 3D üretim görevleri ComfyUI'ye devredildi."
+    },
+    {
+      "time": "15:56:15",
+      "agent": "DeepSeek",
+      "text": "server/src/monsters.ts yazılıyor (Worm/Kecoon/Lycan devriyesi, aggro ve loot sandığı)."
+    },
+    {
+      "time": "15:56:12",
+      "agent": "NVIDIA",
+      "text": "Kodlama görevleri DeepSeek'e devredildi."
+    },
+    {
+      "time": "15:56:10",
+      "agent": "Kullanıcı",
+      "text": "Tüm görev paketleri ONAYLANDI! Ajanlar sahaya iniyor."
+    },
+    {
+      "time": "15:53:08",
+      "agent": "ComfyUI",
+      "text": "client/public/assets/ui/ altında NPC dükkan çerçeveleri üretiliyor."
+    },
+    {
+      "time": "15:53:05",
+      "agent": "NVIDIA",
+      "text": "Görsel ve 3D üretim görevleri ComfyUI'ye devredildi."
+    },
+    {
+      "time": "15:53:05",
+      "agent": "DeepSeek",
+      "text": "server/src/monsters.ts yazılıyor (Worm/Kecoon/Lycan devriyesi, aggro ve loot sandığı)."
+    },
+    {
+      "time": "15:53:02",
+      "agent": "NVIDIA",
+      "text": "Kodlama görevleri DeepSeek'e devredildi."
+    },
+    {
+      "time": "15:53:00",
+      "agent": "Kullanıcı",
+      "text": "Tüm görev paketleri ONAYLANDI! Ajanlar sahaya iniyor."
+    },
+    {
+      "time": "15:50:41",
+      "agent": "ComfyUI",
+      "text": "client/public/assets/ui/ altında NPC dükkan çerçeveleri üretiliyor."
+    },
+    {
+      "time": "15:50:38",
+      "agent": "NVIDIA",
+      "text": "Görsel ve 3D üretim görevleri ComfyUI'ye devredildi."
+    },
+    {
+      "time": "15:50:38",
+      "agent": "DeepSeek",
+      "text": "server/src/monsters.ts yazılıyor (Worm/Kecoon/Lycan devriyesi, aggro ve loot sandığı)."
+    },
+    {
+      "time": "15:50:35",
+      "agent": "NVIDIA",
+      "text": "Kodlama görevleri DeepSeek'e devredildi."
+    },
+    {
+      "time": "15:50:33",
+      "agent": "Kullanıcı",
+      "text": "Tüm görev paketleri ONAYLANDI! Ajanlar sahaya iniyor."
+    }
+  ]
+}

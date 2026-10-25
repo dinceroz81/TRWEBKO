@@ -6,6 +6,7 @@ import {
   PlayerPublicState,
   ClientPacket,
   ServerPacket,
+  getWorldHeight,
 } from "@trwebko/shared";
 import { OllamaService } from "./ai/OllamaService.js";
 import { handleNpcChat } from "./ai/npcChat.js";
@@ -592,6 +593,7 @@ setInterval(() => {
       const step = Math.min(dist, maxStep);
       player.state.position.x = Number((player.state.position.x + (dx / dist) * step).toFixed(3));
       player.state.position.z = Number((player.state.position.z + (dz / dist) * step).toFixed(3));
+      player.state.position.y = Number(getWorldHeight(player.state.position.x, player.state.position.z).toFixed(3));
       player.state.rotationY = Number(Math.atan2(dx, dz).toFixed(3));
     }
   }

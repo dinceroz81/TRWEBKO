@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRWEBKO Dev Studio - Canlı Ajan Ofisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="office.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Üst Kontrol Çubuğu -->
+    <header id="top-bar">
+      <div class="brand">
+        <span class="pixel-icon">🏢</span>
+        <h1>TRWEBKO <span>STUDIO</span> <small>ÇOKLU AJAN OFİSİ</small></h1>
+      </div>
+      
+      <div class="top-center-stats">
+        <div class="stat-badge">
+          <span class="lbl">DURUM:</span>
+          <span id="studio-status" class="val highlight">❓ ONAY BEKLENİYOR</span>
+        </div>
+        <div class="stat-badge">
+          <span class="lbl">COMFYUI (PORT 8000):</span>
+          <span id="comfy-status" class="val live">● AKTİF (RTX 5060 Ti)</span>
+        </div>
+      </div>
+
+      <div class="top-right-actions">
+        <!-- Oyunu Aç Düğmesi -->
+        <a href="http://localhost:5173" target="_blank" class="game-link-btn" title="Oyunu Yeni Sekmede Aç">
+          <span>🎮</span>
+          <span>OYUNU AÇ (PORT 5173)</span>
+        </a>
+
+        <!-- HUD Panel Aç/Kapat Düğmesi -->
+        <button id="btn-toggle-hud" class="hud-toggle-btn" onclick="toggleHud()">
+          <span id="hud-toggle-icon">▶</span>
+          <span id="hud-toggle-text">LOG PANELİ</span>
+        </button>
+
+        <!-- Claude Uyandırma Şalteri -->
+        <div class="claude-switch-box">
+          <span class="switch-label">Claude Uyandır (Kota %95):</span>
+          <label class="switch">
+            <input type="checkbox" id="claude-toggle">
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5 Ajan Özet Çizelgesi (Büyük ve Okunabilir Bilgi Çubuğu) -->
+    <section id="agent-legend-bar">
+      <div class="legend-card nvidia" onclick="selectAgent('nvidia')">
+        <div class="legend-header">
+          <span class="badge-icon">🟢</span>
+          <strong>NVIDIA NIM</strong>
+          <span class="tag">MÜDÜR</span>
+        </div>
+        <div class="legend-model">Model: Nemotron-3 550B / R1</div>
+        <div class="legend-task">Görevi: Projeyi analiz etmek, işleri planlamak ve onay almak.</div>
+        <div class="legend-status" id="legend-status-nvidia">● ONAY BEKLİYOR</div>
+      </div>
+
+      <div class="legend-card antigravity" onclick="selectAgent('antigravity')">
+        <div class="legend-header">
+          <span class="badge-icon">🚀</span>
+          <strong>Antigravity</strong>
+          <span class="tag">3D MİMARI</span>
+        </div>
+        <div class="legend-model">Model: Gemini 3.8 Flash (DeepMind)</div>
+        <div class="legend-task">Görevi: Oyun İstemcisi & 3D Motor (http://localhost:5173/ Canlı Tutma).</div>
+        <div class="legend-status active" id="legend-status-antigravity">⚡ Oyun Canlıda (Port 5173)</div>
+      </div>
+
+      <div class="legend-card deepseek" onclick="selectAgent('deepseek')">
+        <div class="legend-header">
+          <span class="badge-icon">🔵</span>
+          <strong>DeepSeek</strong>
+          <span class="tag">YAZILIMCI</span>
+        </div>
+        <div class="legend-model">Model: deepseek-chat (V3 / R1)</div>
+        <div class="legend-task">Görevi: PvE Yaratık AI, Spawn, Loot Sandığı ve Dükkan kodlamak.</div>
+        <div class="legend-status" id="legend-status-deepseek">○ Onay Bekliyor (Hazır)</div>
+      </div>
+
+      <div class="legend-card comfyui" onclick="selectAgent('comfyui')">
+        <div class="legend-header">
+          <span class="badge-icon">🎨</span>
+          <strong>ComfyUI Desktop</strong>
+          <span class="tag">SANATÇI</span>
+        </div>
+        <div class="legend-model">Model: RTX 5060 Ti (Port 8000)</div>
+        <div class="legend-task">Görevi: 2D Altın İşlemeli NPC Vitrinleri, 15 İkon ve 3D Sandık.</div>
+        <div class="legend-status" id="legend-status-comfyui">● Port 8000 Açık (Hazır)</div>
+      </div>
+
+      <div class="legend-card claude" onclick="selectAgent('claude')">
+        <div class="legend-header">
+          <span class="badge-icon">💤</span>
+          <strong>Claude 3.5 Sonnet</strong>
+          <span class="tag">DENETÇİ</span>
+        </div>
+        <div class="legend-model">Model: Claude 3.5 / 3.7</div>
+        <div class="legend-task">Görevi: Güvenlik, Anti-Cheat, Kod İnceleme ve Veritabanı Planı.</div>
+        <div class="legend-status sleeping" id="legend-status-claude">💤 Kanepede Uyuyor (Kota %95)</div>
+      </div>
+    </section>
+
+    <!-- Ana Çalışma Alanı -->
+    <main id="main-container">
+      <!-- 2D Canvas Stüdyo Görünümü (Yatayda Tam Ekran) -->
+      <div id="canvas-wrapper">
+        <canvas id="officeCanvas" width="1860" height="580"></canvas>
+      </div>
+
+      <!-- Sağ Bilgi & Log Paneli (HUD) -->
+      <aside id="side-panel">
+        <!-- Seçili Ajan Kartı -->
+        <div class="hud-card" id="agent-inspector">
+          <h2 class="card-title">🔍 SEÇİLİ AJAN DETAYI</h2>
+          <div class="agent-preview">
+            <div id="inspector-avatar" class="avatar-box">🟢</div>
+            <div class="agent-meta">
+              <h3 id="inspector-name">NVIDIA NIM</h3>
+              <span id="inspector-role" class="role-tag">Stüdyo Müdürü</span>
+              <span id="inspector-model" class="model-tag">nemotron-550b</span>
+            </div>
+          </div>
+          <div class="agent-stats-grid">
+            <div class="stat-col">
+              <span class="lbl">Durum</span>
+              <span id="inspector-status" class="val">Onay Bekliyor</span>
+            </div>
+            <div class="stat-col">
+              <span class="lbl">Harcanan Token</span>
+              <span id="inspector-tokens" class="val">4,250</span>
+            </div>
+            <div class="stat-col">
+              <span class="lbl">Tahmini Maliyet</span>
+              <span id="inspector-cost" class="val">$0.0085</span>
+            </div>
+          </div>
+          <div class="agent-activity-box">
+            <span class="lbl">Şu An Ne Yapıyor?</span>
+            <p id="inspector-activity">Görev listesi hazırlandı, kullanıcıdan onay bekleniyor.</p>
+          </div>
+        </div>
+
+        <!-- Canlı Stüdyo Log Akışı -->
+        <div class="hud-card" id="logs-card">
+          <h2 class="card-title">📜 CANLI İŞ AKIŞ LOGLARI</h2>
+          <div id="log-stream">
+            <!-- Log satırları JS ile buraya basılır -->
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Alt RPG Görev Onay ve Kontrol Paneli -->
+    <footer id="bottom-dialog">
+      <div class="dialog-box">
+        <div class="dialog-avatar">
+          <div class="pixel-portrait">🟢</div>
+          <span class="portrait-name">NVIDIA (MÜDÜR)</span>
+        </div>
+        <div class="dialog-content">
+          <div class="dialog-header">
+            <span class="dialog-title">📋 GÖREV ONAY TALEBİ</span>
+            <span class="dialog-sub">Onayınızı Bekleyen Görevler</span>
+          </div>
+          <p id="dialog-message" class="dialog-text">
+            <strong>Modül 1 (DeepSeek):</strong> PvE Canavar AI (devriye/aggro), XP & Yere Sarı KO Sandığı Düşürme.<br>
+            <strong>Modül 2 (DeepSeek):</strong> Moradon Sundries NPC'si ile Pot/Ok/Scroll Alım-Satım Sistemi.<br>
+            <strong>Modül 3 (ComfyUI Desktop):</strong> Altın İşlemeli NPC Vitrin Grafikleri, 15 İkon ve 3D Sandık Modeli.<br>
+            <span style="color:#fbbf24; font-weight:bold;">👉 Bu görev dağılımını onaylıyor musunuz?</span>
+          </p>
+        </div>
+        <div class="dialog-buttons">
+          <button id="btn-approve" class="btn-rpg btn-green">
+            <span class="btn-icon">✅</span>
+            <span class="btn-text">GÖREVLERİ ONAYLA VE BAŞLAT</span>
+          </button>
+          <button id="btn-test" class="btn-rpg btn-blue">
+            <span class="btn-icon">🧪</span>
+            <span class="btn-text">VİTEST TESTLERİNİ KOŞTUR</span>
+          </button>
+          <button id="btn-stop" class="btn-rpg btn-red">
+            <span class="btn-icon">🛑</span>
+            <span class="btn-text">DURDUR</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="office.js"></script>
+</body>
+</html>

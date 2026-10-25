@@ -9,6 +9,7 @@ import {
   Nation,
   PlayerPublicState,
   ServerPacket,
+  getWorldHeight,
 } from "@trwebko/shared";
 import { DEFENSE_AC } from "./combat.js";
 import { koDatabase } from "./db/koDatabase.js";
@@ -370,6 +371,7 @@ export class MonsterManager {
     }
     pos.x = round(nx);
     pos.z = round(nz);
+    pos.y = round(getWorldHeight(pos.x, pos.z));
     m.state.rotationY = round(Math.atan2(dx, dz));
     return d - step;
   }

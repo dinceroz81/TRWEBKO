@@ -1,0 +1,38 @@
+[
+  { "id": "tex_rock", "kind": "tex", "w": 1024, "h": 1024, "p": "seamless tileable cliff rock texture, grey brown layered stone with cracks, top-down flat lighting, hand-painted, no shadows, no objects" },
+  { "id": "tex_wall_brick", "kind": "tex", "w": 1024, "h": 1024, "p": "seamless tileable fortress wall texture, large sandstone bricks with mortar, front view, flat lighting, hand-painted, no shadows, no objects" },
+  { "id": "tex_mud", "kind": "tex", "w": 1024, "h": 1024, "p": "seamless tileable ground texture, wet dark mud and fallen leaves, top-down view, flat lighting, hand-painted, no shadows, no objects" },
+  { "id": "tex_snow", "kind": "tex", "w": 1024, "h": 1024, "p": "seamless tileable ground texture, packed snow with grey rocks, top-down view, flat lighting, hand-painted, no shadows, no objects" },
+
+  { "id": "wall_segment", "kind": "model", "faces": 6000, "p": "straight section of fortified sandstone city wall with battlements and a small walkway, side view" },
+  { "id": "bld_house_b", "kind": "model", "faces": 12000, "p": "two-story fantasy townhouse with teal tiled roof, balcony, plaster walls, hanging lantern" },
+  { "id": "bld_house_c", "kind": "model", "faces": 12000, "p": "wide fantasy merchant house with purple curved roof, golden roof tips, wooden shutters" },
+  { "id": "bld_warehouse", "kind": "model", "faces": 11000, "p": "large fantasy warehouse with wide wooden doors, stacked crates outside, brown tiled roof" },
+  { "id": "bld_guild", "kind": "model", "faces": 13000, "p": "fantasy guild hall with a banner above the entrance, stone columns, blue and gold tiled roof" },
+  { "id": "bld_woodtower", "kind": "model", "faces": 9000, "p": "rustic wooden watchtower with a thatched roof and ladder, frontier outpost" },
+  { "id": "bld_windmill", "kind": "model", "faces": 10000, "p": "fantasy farm windmill with stone base, wooden sails and thatched cap" },
+  { "id": "bld_tent", "kind": "model", "faces": 6000, "p": "large military camp tent in red and cream canvas with a pole flag" },
+  { "id": "bld_ruins", "kind": "model", "faces": 9000, "p": "ruined ancient stone archway and broken columns overgrown with moss" },
+  { "id": "bld_cave", "kind": "model", "faces": 9000, "p": "dark cave entrance in a rocky cliff with wooden support beams and skull totems" },
+
+  { "id": "prop_crates", "kind": "model", "faces": 4000, "p": "stack of wooden crates and sacks" },
+  { "id": "prop_barrels", "kind": "model", "faces": 4000, "p": "group of three wooden barrels with iron hoops" },
+  { "id": "prop_cart", "kind": "model", "faces": 6000, "p": "wooden merchant hand cart with two wheels loaded with goods" },
+  { "id": "prop_statue", "kind": "model", "faces": 7000, "p": "stone statue of an armored hero holding a sword on a carved pedestal" },
+  { "id": "prop_signpost", "kind": "model", "faces": 3000, "p": "wooden signpost with two direction boards" },
+  { "id": "prop_fence", "kind": "model", "faces": 3000, "p": "short section of rustic wooden fence" },
+  { "id": "prop_haystack", "kind": "model", "faces": 3500, "p": "large round haystack with a pitchfork" },
+  { "id": "prop_campfire", "kind": "model", "faces": 3000, "p": "campfire with stone ring and logs, unlit" },
+  { "id": "prop_gravestone", "kind": "model", "faces": 3000, "p": "weathered stone gravestone with a small cross, mossy" },
+  { "id": "prop_brazier", "kind": "model", "faces": 4000, "p": "tall standing iron brazier bowl on a tripod, unlit" },
+
+  { "id": "nat_tree_birch", "kind": "model", "faces": 5000, "p": "white birch tree with light green leaves" },
+  { "id": "nat_tree_dead", "kind": "model", "faces": 5000, "p": "dead twisted tree with no leaves, dark bark" },
+  { "id": "nat_bush", "kind": "model", "faces": 2500, "p": "dense green bush with small flowers" },
+  { "id": "nat_rock_big", "kind": "model", "faces": 6000, "p": "huge grey cliff boulder with cracks and moss" },
+  { "id": "nat_stump", "kind": "model", "faces": 2500, "p": "old tree stump with mushrooms" },
+
+  { "id": "mon_demon", "kind": "model", "faces": 9000, "p": "red horned demon with bat wings and a flaming sword, standing pose" },
+  { "id": "mon_troll", "kind": "model", "faces": 9000, "p": "huge grey-green cave troll with a tree trunk club, standing pose" },
+  { "id": "mon_scorpion", "kind": "model", "faces": 8000, "p": "giant armored scorpion with raised tail, side view" }
+]

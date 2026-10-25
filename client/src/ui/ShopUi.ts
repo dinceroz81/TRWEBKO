@@ -1,8 +1,9 @@
 import type { InventoryEntry, ShopItemView } from "@trwebko/shared";
 
 /**
- * M3 - Tüccar dükkânı (B tuşu). Yalnızca gösterim: liste, fiyatlar ve sonuç sunucudan gelir;
- * Al/Sat düğmeleri sadece niyet paketi gönderir (Zero Client Trust).
+ * TRWEBKO - Moradon Sundries / NPC Dükkân Arayüzü (B Tuşu)
+ * Zero Client Trust: Fiyatlar, envanter, stok ve bakiye sunucu otoritesindedir.
+ * İstemci yalnızca satın alma/satma niyeti paketi iletir.
  */
 
 export interface ShopUiCallbacks {
@@ -12,46 +13,364 @@ export interface ShopUiCallbacks {
 }
 
 const SHOP_STYLE = `
-#ko-shop-modal { position:absolute; top:75px; left:50%; transform:translateX(-50%); width:420px; max-height:70vh; overflow-y:auto;
-  background:linear-gradient(180deg,rgba(22,18,14,.96),rgba(10,8,6,.98)); border:2px solid #a88444; border-radius:5px;
-  box-shadow:0 8px 28px rgba(0,0,0,.92); padding:12px; color:#e6d8a8; z-index:31; display:none; font-size:12px; }
-#ko-shop-modal.open { display:block; }
-.shop-head { display:flex; justify-content:space-between; font-weight:700; color:#ffd97d; border-bottom:1px solid #6b532b; padding-bottom:6px; margin-bottom:8px; }
-.shop-row { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:4px 0; border-bottom:1px solid #2b2216; }
-.shop-row b { color:#ffd97d; }
-.shop-price { color:#f5c542; white-space:nowrap; }
-.shop-btn { background:linear-gradient(180deg,#8c6f3e,#523d1c); border:1px solid #c9a35e; color:#fff; font-size:11px; padding:2px 8px; cursor:pointer; border-radius:2px; }
-.shop-btn:hover { filter:brightness(1.15); }
-.shop-sec { margin:8px 0 4px; color:#ff9d5c; font-weight:700; }
-#shop-msg { min-height:15px; margin-top:6px; }
+#ko-shop-modal {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 520px;
+  max-height: 82vh;
+  display: none;
+  flex-direction: column;
+  background: linear-gradient(180deg, #1b1610 0%, #0d0a07 100%);
+  border: 3px solid #d4af37;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.95), inset 0 0 20px rgba(212, 175, 55, 0.15);
+  color: #f3e5ab;
+  z-index: 100;
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+#ko-shop-modal.open { display: flex; }
+
+.shop-banner {
+  width: 100%;
+  height: 90px;
+  background: url('/assets/ui_sundries_banner.png') center/cover no-repeat #2a1f14;
+  position: relative;
+  border-bottom: 2px solid #b8860b;
+}
+
+.shop-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.shop-title-box h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffd700;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  margin: 0;
+}
+.shop-title-box small {
+  font-size: 12px;
+  color: #e2c07b;
+  font-weight: 600;
+}
+
+.shop-close-btn {
+  background: rgba(184, 134, 11, 0.2);
+  border: 1px solid #d4af37;
+  color: #ffd700;
+  font-size: 16px;
+  font-weight: bold;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shop-close-btn:hover {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #fff;
+}
+
+.shop-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #140f0a;
+  padding: 8px 16px;
+  border-bottom: 1px solid #4a3819;
+}
+
+.shop-gold-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffd700;
+  background: rgba(0,0,0,0.5);
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid #8c6f3e;
+}
+
+.shop-qty-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shop-qty-lbl {
+  font-size: 12px;
+  color: #c4b58c;
+  font-weight: 600;
+}
+.shop-qty-btn {
+  background: #2b2216;
+  border: 1px solid #8c6f3e;
+  color: #ffd97d;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.shop-qty-btn:hover, .shop-qty-btn.active {
+  background: #b8860b;
+  color: #000;
+  border-color: #ffd700;
+}
+
+.shop-tabs {
+  display: flex;
+  background: #100c08;
+  border-bottom: 1px solid #4a3819;
+}
+.shop-tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #a8946e;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+}
+.shop-tab.active {
+  color: #ffd700;
+  background: rgba(212, 175, 55, 0.08);
+  border-bottom: 2px solid #ffd700;
+}
+
+.shop-content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 48vh;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.shop-content-scroll::-webkit-scrollbar { width: 6px; }
+.shop-content-scroll::-webkit-scrollbar-thumb { background: #6b532b; border-radius: 3px; }
+
+.shop-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(30, 23, 15, 0.65);
+  border: 1px solid #3d2f19;
+  border-radius: 4px;
+  padding: 6px 10px;
+  transition: all .15s;
+}
+.shop-item-card:hover {
+  background: rgba(50, 38, 22, 0.85);
+  border-color: #b8860b;
+}
+
+.shop-item-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shop-item-icon {
+  width: 38px;
+  height: 38px;
+  background: #000;
+  border: 1px solid #8c6f3e;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.shop-item-texts {
+  display: flex;
+  flex-direction: column;
+}
+.shop-item-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff8dc;
+}
+.shop-item-stats {
+  font-size: 11px;
+  color: #6ee7b7;
+}
+
+.shop-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shop-item-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffd700;
+  white-space: nowrap;
+}
+
+.shop-action-btn {
+  background: linear-gradient(180deg, #d4af37 0%, #996515 100%);
+  border: 1px solid #ffd700;
+  color: #1a0f00;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.shop-action-btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+.shop-action-btn.sell {
+  background: linear-gradient(180deg, #ea580c 0%, #9a3412 100%);
+  border-color: #fb923c;
+  color: #fff;
+}
+
+.shop-feedback-bar {
+  padding: 6px 16px;
+  background: #0d0a07;
+  border-top: 1px solid #4a3819;
+  font-size: 12px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shop-feedback-text {
+  font-weight: 600;
+}
 `;
+
+function getItemIcon(name: string): string {
+  const n = name.toLowerCase();
+  if (n.includes("hp") || n.includes("can")) return "/assets/icons/icon_5_hp_pot.png";
+  if (n.includes("mp") || n.includes("mana")) return "/assets/icons/icon_6_mp_pot.png";
+  if (n.includes("ok") || n.includes("arrow")) return "/assets/icons/icon_3_arrows.png";
+  if (n.includes("scroll") || n.includes("parşömen")) return "/assets/icons/icon_1_quick.png";
+  return "/assets/icons/icon_r_basic.png";
+}
 
 export class ShopUi {
   private modal: HTMLDivElement;
-  private body: HTMLDivElement;
-  private msg: HTMLDivElement;
+  private bannerTitle: HTMLElement;
+  private goldEl: HTMLElement;
+  private listContainer: HTMLElement;
+  private msgEl: HTMLElement;
   private npcId = "";
-  private shopName = "Tüccar";
+  private shopName = "Moradon Sundries";
   private sellRate = 20;
   private stock: ShopItemView[] = [];
   private inv: InventoryEntry[] = [];
   private gold = 0;
+  private activeTab: "BUY" | "SELL" = "BUY";
+  private selectedQty = 1;
 
   constructor(private readonly cb: ShopUiCallbacks = {}) {
     const style = document.createElement("style");
     style.textContent = SHOP_STYLE;
     document.head.appendChild(style);
+
     this.modal = document.createElement("div");
     this.modal.id = "ko-shop-modal";
-    this.modal.innerHTML = `<div class="shop-head"><span id="shop-title">🛒 Tüccar [B]</span><span id="shop-gold"></span></div>
-      <div id="shop-body"></div><div id="shop-msg"></div>`;
+    this.modal.innerHTML = `
+      <div class="shop-banner">
+        <div class="shop-banner-overlay">
+          <div class="shop-title-box">
+            <h3 id="shop-title">🛒 MORADON SUNDRIES</h3>
+            <small>Tüccar Eşya & Sarf Malzemesi Alım-Satım</small>
+          </div>
+          <button class="shop-close-btn" id="shop-btn-close">✕</button>
+        </div>
+      </div>
+
+      <div class="shop-top-bar">
+        <div class="shop-gold-badge">
+          <span>💰</span>
+          <span id="shop-gold">Noah: 0</span>
+        </div>
+        <div class="shop-qty-selector">
+          <span class="shop-qty-lbl">Miktar:</span>
+          <button class="shop-qty-btn active" data-qty="1">x1</button>
+          <button class="shop-qty-btn" data-qty="10">x10</button>
+          <button class="shop-qty-btn" data-qty="50">x50</button>
+          <button class="shop-qty-btn" data-qty="200">x200</button>
+        </div>
+      </div>
+
+      <div class="shop-tabs">
+        <div class="shop-tab active" id="tab-buy">🛒 SATIN AL (DÜKKÂN)</div>
+        <div class="shop-tab" id="tab-sell">⚖️ EŞYA SAT (%20)</div>
+      </div>
+
+      <div class="shop-content-scroll" id="shop-items-list"></div>
+
+      <div class="shop-feedback-bar">
+        <span class="shop-feedback-text" id="shop-msg">Almak veya satmak istediğiniz eşyayı seçin.</span>
+        <span style="color:#786644; font-size:11px;">Kısayol: [B] veya [ESC]</span>
+      </div>
+    `;
     document.body.appendChild(this.modal);
-    this.body = this.modal.querySelector("#shop-body") as HTMLDivElement;
-    this.msg = this.modal.querySelector("#shop-msg") as HTMLDivElement;
+
+    this.bannerTitle = this.modal.querySelector("#shop-title") as HTMLElement;
+    this.goldEl = this.modal.querySelector("#shop-gold") as HTMLElement;
+    this.listContainer = this.modal.querySelector("#shop-items-list") as HTMLElement;
+    this.msgEl = this.modal.querySelector("#shop-msg") as HTMLElement;
+
+    // Kapat butonu
+    this.modal.querySelector("#shop-btn-close")?.addEventListener("click", () => this.toggle(false));
+
+    // Miktar seçimi butonları
+    this.modal.querySelectorAll(".shop-qty-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        this.modal.querySelectorAll(".shop-qty-btn").forEach((b) => b.classList.remove("active"));
+        const target = e.currentTarget as HTMLElement;
+        target.classList.add("active");
+        this.selectedQty = parseInt(target.getAttribute("data-qty") || "1", 10);
+      });
+    });
+
+    // Sekmeler
+    const tabBuy = this.modal.querySelector("#tab-buy") as HTMLElement;
+    const tabSell = this.modal.querySelector("#tab-sell") as HTMLElement;
+
+    tabBuy.addEventListener("click", () => {
+      this.activeTab = "BUY";
+      tabBuy.classList.add("active");
+      tabSell.classList.remove("active");
+      this.render();
+    });
+
+    tabSell.addEventListener("click", () => {
+      this.activeTab = "SELL";
+      tabSell.classList.add("active");
+      tabBuy.classList.remove("active");
+      this.render();
+    });
+
+    // Klavye kısayolları
     window.addEventListener("keydown", (e) => {
       if (e.target instanceof HTMLInputElement || e.repeat) return;
       if (e.key.toLowerCase() === "b") this.toggle();
-      else if (e.key === "Escape") this.modal.classList.remove("open");
+      else if (e.key === "Escape") this.toggle(false);
     });
   }
 
@@ -77,40 +396,72 @@ export class ShopUi {
   }
 
   public showResult(message: string, success: boolean): void {
-    this.msg.textContent = message;
-    this.msg.style.color = success ? "#5cff7a" : "#ff5c5c";
+    this.msgEl.textContent = message;
+    this.msgEl.style.color = success ? "#4ade80" : "#f87171";
   }
 
   private render(): void {
-    (this.modal.querySelector("#shop-title") as HTMLElement).textContent = `🛒 ${this.shopName} [B]`;
-    (this.modal.querySelector("#shop-gold") as HTMLElement).textContent = `Noah: ${this.gold.toLocaleString("tr-TR")}`;
-    this.body.innerHTML = `<div class="shop-sec">Satın Al</div>`;
-    for (const it of this.stock) {
-      const consumable = it.damage === 0;
-      this.body.appendChild(
-        this.row(`<b>${it.strName}</b>${consumable ? "" : ` AP ${it.damage}`}`, `${it.price.toLocaleString("tr-TR")}`, "Al", () =>
-          this.cb.onBuy?.(this.npcId, it.itemNum, 1)
-        )
-      );
-    }
-    this.body.appendChild(Object.assign(document.createElement("div"), { className: "shop-sec", textContent: `Sat (%${this.sellRate})` }));
-    for (const it of this.inv) {
-      if (it.equipped) continue;
-      this.body.appendChild(
-        this.row(`<b>${it.strName}</b> AP ${it.damage}`, "", "Sat", () => this.cb.onSell?.(this.npcId, it.num, 1))
-      );
-    }
-  }
+    this.bannerTitle.textContent = `🛒 ${this.shopName.toUpperCase()}`;
+    this.goldEl.textContent = `Noah: ${this.gold.toLocaleString("tr-TR")}`;
+    this.listContainer.innerHTML = "";
 
-  private row(label: string, price: string, btn: string, onClick: () => void): HTMLDivElement {
-    const row = document.createElement("div");
-    row.className = "shop-row";
-    row.innerHTML = `<span>${label}</span><span class="shop-price">${price}</span>`;
-    const b = document.createElement("button");
-    b.className = "shop-btn";
-    b.textContent = btn;
-    b.addEventListener("click", onClick);
-    row.appendChild(b);
-    return row;
+    if (this.activeTab === "BUY") {
+      if (this.stock.length === 0) {
+        this.listContainer.innerHTML = `<div style="text-align:center; padding:20px; color:#888;">Bu tüccarda satılık eşya yok.</div>`;
+        return;
+      }
+      for (const it of this.stock) {
+        const isConsumable = it.damage === 0;
+        const iconSrc = getItemIcon(it.strName);
+        const card = document.createElement("div");
+        card.className = "shop-item-card";
+        card.innerHTML = `
+          <div class="shop-item-info">
+            <img class="shop-item-icon" src="${iconSrc}" alt="${it.strName}" onerror="this.src='/assets/icons/icon_r_basic.png'"/>
+            <div class="shop-item-texts">
+              <span class="shop-item-name">${it.strName}</span>
+              <span class="shop-item-stats">${isConsumable ? "Sarf Malzemesi / İksir" : `Saldırı Gücü (AP): ${it.damage}`}</span>
+            </div>
+          </div>
+          <div class="shop-item-actions">
+            <span class="shop-item-price">${it.price.toLocaleString("tr-TR")} Noah</span>
+            <button class="shop-action-btn" data-item="${it.itemNum}">Satın Al</button>
+          </div>
+        `;
+        card.querySelector("button")?.addEventListener("click", () => {
+          const qty = isConsumable ? this.selectedQty : 1;
+          this.cb.onBuy?.(this.npcId, it.itemNum, qty);
+        });
+        this.listContainer.appendChild(card);
+      }
+    } else {
+      // Satış Sekmesi
+      const sellable = this.inv.filter((i) => !i.equipped);
+      if (sellable.length === 0) {
+        this.listContainer.innerHTML = `<div style="text-align:center; padding:20px; color:#888;">Çantanızda satılabilecek eşya bulunmuyor.</div>`;
+        return;
+      }
+      for (const it of sellable) {
+        const iconSrc = getItemIcon(it.strName);
+        const card = document.createElement("div");
+        card.className = "shop-item-card";
+        card.innerHTML = `
+          <div class="shop-item-info">
+            <img class="shop-item-icon" src="${iconSrc}" alt="${it.strName}" onerror="this.src='/assets/icons/icon_r_basic.png'"/>
+            <div class="shop-item-texts">
+              <span class="shop-item-name">${it.strName}${it.upgradeGrade > 0 ? ` (+${it.upgradeGrade})` : ""}</span>
+              <span class="shop-item-stats">${it.damage > 0 ? `AP: ${it.damage}` : "Kullanılabilir"}</span>
+            </div>
+          </div>
+          <div class="shop-item-actions">
+            <button class="shop-action-btn sell" data-item="${it.num}">Sat (%${this.sellRate})</button>
+          </div>
+        `;
+        card.querySelector("button")?.addEventListener("click", () => {
+          this.cb.onSell?.(this.npcId, it.num, 1);
+        });
+        this.listContainer.appendChild(card);
+      }
+    }
   }
 }
