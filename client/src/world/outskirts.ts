@@ -11,8 +11,11 @@ import {
 import { LAYOUT, LAYOUT_DECOR, LAYOUT_LAKE, LAYOUT_ZONES, LayoutZone, getLayoutZone } from "@trwebko/shared";
 import { CullManager } from "./cull";
 import { axisRoadWeight, groundHeight, groundNormal } from "./heightFallback";
-import { BatchStats, Placement, Template, createBatches, getProcTemplate, getTemplate, mergeColored } from "./models";
+import { BatchStats, Placement, Template, getProcTemplate, getTemplate, mergeColored, placementMatrix } from "./models";
+import { sn, singleTemplate } from "./quaternius";
+import { Streamer, originMatrix } from "./streamer";
 import { rng } from "./noise";
+import { createTerrainMaterial } from "./terrain";
 
 type DecorZoneId = keyof typeof LAYOUT_DECOR.treesPerHa;
 
@@ -52,66 +55,184 @@ function sampleZone(zone: LayoutZone, perHa: number, seed: number, rockOk: boole
   return out;
 }
 
+/** Bbox merkezli kutuya sığdırma yerleşimi (AI/prosedürel kademeler için). */
 function heightPlacement(tpl: Template, p: { x: number; y: number; z: number; rotY: number }, h: number, wob: number): Placement {
   const aspectX = (tpl.max.x - tpl.min.x) / Math.max(1e-4, tpl.max.y - tpl.min.y);
   const aspectZ = (tpl.max.z - tpl.min.z) / Math.max(1e-4, tpl.max.y - tpl.min.y);
   return { x: p.x, y: p.y - 0.15, z: p.z, rotY: p.rotY, w: h * aspectX * wob, d: h * aspectZ * wob, h };
 }
 
-export async function buildOutskirts(scene: Scene, cull: CullManager, stats: BatchStats): Promise<void> {
-  const [oak, pine, rocks] = await Promise.all([
-    getTemplate(scene, "nat_tree_oak"),
-    getTemplate(scene, "nat_tree_pine"),
-    getTemplate(scene, "nat_rocks"),
-  ]);
-  const oakFar = getProcTemplate(scene, "nat_tree_oak");
-  const pineFar = getProcTemplate(scene, "nat_tree_pine");
-  const rocksFar = getProcTemplate(scene, "nat_rocks");
-  const bushTpl = getProcTemplate(scene, "bush");
-  const tuftTpl = getProcTemplate(scene, "tuft");
+interface Inst {
+  x: number;
+  y: number;
+  z: number;
+  rotY: number;
+  h: number;
+  wob: number;
+}
 
-  const rockList: Placement[] = [];
-  const bushList: Placement[] = [];
-  const tuftList: Placement[] = [];
-  const oakP: Placement[] = [];
-  const pineP: Placement[] = [];
+type Zid = keyof typeof LAYOUT_DECOR.treesPerHa;
+
+/** Bölgeye göre ağaç türü ağırlıkları (Karanlık Orman'da ölü/çarpık, ovada yaprak döken, geçitte çam). */
+const TREE_MIX: Record<Zid, Array<[string, number]>> = {
+  karus_fields: [["common", 0.62], ["pine", 0.18], ["dead", 0.2]],
+  elmorad_fields: [["common", 0.84], ["pine", 0.16]],
+  mountain_pass: [["pine", 0.8], ["dead", 0.1], ["common", 0.1]],
+  dark_forest: [["dead", 0.4], ["pine", 0.28], ["twisted", 0.12], ["common", 0.2]],
+  borderlands: [["pine", 0.4], ["dead", 0.4], ["common", 0.2]],
+};
+
+interface Species {
+  q: Array<Template | null>;
+  /** AI orta kademe (yoksa prosedürel orta kademe) */
+  mid: Template | null;
+  far: Template;
+  hMin: number;
+  hMax: number;
+}
+
+const STREAM_TREE = [
+  { id: "common", parts: ["CommonTree_1", "CommonTree_2", "CommonTree_3"], ai: "nat_tree_oak", far: "nat_tree_oak", h: [9, 14] },
+  { id: "pine", parts: ["Pine_1", "Pine_2", "Pine_3"], ai: "nat_tree_pine", far: "nat_tree_pine", h: [11, 18] },
+  { id: "dead", parts: ["DeadTree_1", "DeadTree_2", "DeadTree_3"], ai: null, far: "nat_tree_dead", h: [8, 13] },
+  { id: "twisted", parts: ["TwistedTree_1", "TwistedTree_2"], ai: null, far: "nat_tree_dead", h: [10, 15] },
+] as const;
+
+export async function buildOutskirts(scene: Scene, cull: CullManager, stats: BatchStats, streamer: Streamer): Promise<void> {
+  void cull;
+  const sp = new Map<string, Species>();
+  await Promise.all(
+    STREAM_TREE.map(async (t) => {
+      const q = await Promise.all(t.parts.map((n) => singleTemplate(scene, `q_${n}`, sn(n))));
+      const mid = t.ai ? await getTemplate(scene, t.ai) : null;
+      sp.set(t.id, { q, mid, far: getProcTemplate(scene, t.far), hMin: t.h[0], hMax: t.h[1] });
+    })
+  );
+  const [rockQ, bushQ, grassQ, flowerQ, fernQ] = await Promise.all([
+    Promise.all(["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"].map((n) => singleTemplate(scene, `q_${n}`, sn(n)))),
+    Promise.all(["Bush_Common", "Bush_Common_Flowers"].map((n) => singleTemplate(scene, `q_${n}`, sn(n)))),
+    Promise.all(["Grass_Common_Tall", "Grass_Wispy_Tall"].map((n) => singleTemplate(scene, `q_${n}`, sn(n)))),
+    Promise.all(["Flower_3_Group", "Flower_4_Group"].map((n) => singleTemplate(scene, `q_${n}`, sn(n)))),
+    singleTemplate(scene, "q_Fern_1", sn("Fern_1")),
+  ]);
+  const rocksFar = getProcTemplate(scene, "nat_rocks");
+  const rocksAi = await getTemplate(scene, "nat_rocks");
+  const bushProc = getProcTemplate(scene, "bush");
+  const tuftProc = getProcTemplate(scene, "tuft");
+
+  // örnek listeleri: tür -> varyant -> yerleşimler
+  const trees = new Map<string, Inst[][]>();
+  for (const [id, s] of sp) trees.set(id, s.q.map(() => []));
+  const rockList: Inst[][] = rockQ.map(() => []);
+  const bushList: Inst[][] = bushQ.map(() => []);
+  const grassList: Inst[][] = grassQ.map(() => []);
+  const flowerList: Inst[][] = flowerQ.map(() => []);
+  const fernList: Inst[] = [];
 
   const r = rng(7);
+  const pick = <T,>(a: T[]): number => Math.min(a.length - 1, Math.floor(r() * a.length));
   const zones = LAYOUT_ZONES.filter((z) => z.id in LAYOUT_DECOR.treesPerHa);
   zones.forEach((zone, zi) => {
-    const id = zone.id as DecorZoneId;
-    const pineShare = id === "dark_forest" ? 0.7 : id === "mountain_pass" ? 0.9 : id === "borderlands" ? 0.55 : id === "karus_fields" ? 0.25 : 0.1;
-    // Ağaçlar
+    const id = zone.id as Zid;
+    const mix = TREE_MIX[id];
     for (const s of sampleZone(zone, LAYOUT_DECOR.treesPerHa[id], 100 + zi, false)) {
-      const isPine = r() < pineShare;
-      const h = isPine ? 11 + r() * 7 : 8.5 + r() * 5.5;
-      const base = { x: s.x, y: s.y, z: s.z, rotY: r() * Math.PI * 2 };
-      const wob = 0.9 + r() * 0.25;
-      (isPine ? pineP : oakP).push(heightPlacement(isPine ? pine : oak, base, h, wob));
+      let u = r();
+      let kind = mix[mix.length - 1][0];
+      for (const [k, w] of mix) {
+        if (u < w) { kind = k; break; }
+        u -= w;
+      }
+      const spc = sp.get(kind)!;
+      const v = pick(spc.q);
+      trees.get(kind)![v].push({ x: s.x, y: s.y, z: s.z, rotY: r() * Math.PI * 2, h: spc.hMin + r() * (spc.hMax - spc.hMin), wob: 0.9 + r() * 0.25 });
     }
     // Kayalar (dik yamaçlara da konur)
     for (const s of sampleZone(zone, LAYOUT_DECOR.rocksPerHa[id], 200 + zi, true)) {
-      const h = 1.6 + r() * 3.4 + (id === "borderlands" || id === "mountain_pass" ? r() * 2 : 0);
-      rockList.push(heightPlacement(rocks, { x: s.x, y: s.y, z: s.z, rotY: r() * Math.PI * 2 }, h, 1 + r() * 0.5));
+      const h = 1.6 + r() * 3.4 + (id === "borderlands" || id === "mountain_pass" ? r() * 2.4 : 0);
+      rockList[pick(rockList)].push({ x: s.x, y: s.y, z: s.z, rotY: r() * Math.PI * 2, h, wob: 1 + r() * 0.5 });
     }
-    // Çalılar ve çim tutamları (yalnız yakın mesafede çizilir)
+    // Çalılar
     for (const s of sampleZone(zone, id === "dark_forest" ? 55 : 30, 300 + zi, false)) {
-      const hh = 0.9 + r() * 1.2;
-      bushList.push({ x: s.x, y: s.y - 0.1, z: s.z, rotY: r() * 6.28, w: hh * 1.8, d: hh * 1.8, h: hh });
+      bushList[pick(bushList)].push({ x: s.x, y: s.y, z: s.z, rotY: r() * 6.28, h: 1.1 + r() * 1.3, wob: 1 });
     }
+    // Çim tutamları
     for (const s of sampleZone(zone, id === "mountain_pass" ? 160 : 520, 400 + zi, false)) {
-      const hh = 0.35 + r() * 0.4;
-      tuftList.push({ x: s.x, y: s.y - 0.02, z: s.z, rotY: r() * 6.28, w: hh * 1.1, d: hh * 1.1, h: hh });
+      grassList[pick(grassList)].push({ x: s.x, y: s.y, z: s.z, rotY: r() * 6.28, h: 0.55 + r() * 0.75, wob: 1 });
+    }
+    // Çiçekler (ovalar), eğrelti (orman)
+    if (id === "elmorad_fields" || id === "karus_fields") {
+      for (const s of sampleZone(zone, id === "elmorad_fields" ? 90 : 35, 500 + zi, false)) {
+        flowerList[pick(flowerList)].push({ x: s.x, y: s.y, z: s.z, rotY: r() * 6.28, h: 0.6 + r() * 0.5, wob: 1 });
+      }
+    }
+    if (id === "dark_forest" || id === "mountain_pass") {
+      for (const s of sampleZone(zone, 70, 600 + zi, false)) {
+        fernList.push({ x: s.x, y: s.y, z: s.z, rotY: r() * 6.28, h: 0.9 + r() * 0.7, wob: 1 });
+      }
     }
   });
 
-  const NEAR = 190;
-  const FAR = 560;
-  createBatches(scene, cull, "oak", [{ tpl: oak, minDist: 0, maxDist: NEAR }, { tpl: oakFar, minDist: NEAR, maxDist: FAR }], oakP, 100, stats);
-  createBatches(scene, cull, "pine", [{ tpl: pine, minDist: 0, maxDist: NEAR }, { tpl: pineFar, minDist: NEAR, maxDist: FAR }], pineP, 100, stats);
-  createBatches(scene, cull, "rock", [{ tpl: rocks, minDist: 0, maxDist: 150 }, { tpl: rocksFar, minDist: 150, maxDist: 420 }], rockList, 100, stats);
-  createBatches(scene, cull, "bush", [{ tpl: bushTpl, minDist: 0, maxDist: 130 }], bushList, 100, stats);
-  createBatches(scene, cull, "tuft", [{ tpl: tuftTpl, minDist: 0, maxDist: 80 }], tuftList, 80, stats);
+  /** Kökü yerde, doğal boyuta göre (h hedef yükseklik) ölçekli yerleşimler. */
+  const rooted = (tpl: Template, list: Inst[]) =>
+    list.map((i) => {
+      const nat = Math.max(1e-3, tpl.max.y - tpl.min.y);
+      const s = i.h / nat;
+      return { x: i.x, z: i.z, m: originMatrix(i.x, i.y - 0.15, i.z, i.rotY, s) };
+    });
+  const fitted = (tpl: Template, list: Inst[]) =>
+    list.map((i) => ({ x: i.x, z: i.z, m: placementMatrix(tpl, heightPlacement(tpl, i, i.h, i.wob)) }));
+  const tally = (tier: { items: unknown[] }) => {
+    stats.instances += tier.items.length;
+    stats.meshes += 1;
+  };
+  const addTier = (tag: string, tpl: Template, items: Array<{ x: number; z: number; m: ReturnType<typeof originMatrix> }>, minDist: number, maxDist: number) => {
+    const tier = { tpl, minDist, maxDist, items };
+    streamer.add(tag, tier);
+    tally(tier);
+  };
+
+  for (const [id, lists] of trees) {
+    const spc = sp.get(id)!;
+    const dense = id === "dead" || id === "twisted" || id === "pine";
+    const NEAR = dense ? 85 : 120;
+    const MID = 230;
+    const FAR = 560;
+    const all = lists.flat();
+    lists.forEach((list, v) => {
+      const q = spc.q[v];
+      if (q) addTier(`${id}${v}`, q, rooted(q, list), 0, NEAR);
+      else if (spc.mid) addTier(`${id}${v}_ai`, spc.mid, fitted(spc.mid, list), 0, MID);
+    });
+    const anyQ = spc.q.some((q) => q);
+    const midStart = anyQ ? NEAR : 0;
+    // orta kademe: yoğun ormanda doğrudan prosedürel (üçgen bütçesi), seyrek ovada AI modeli
+    if (spc.mid && anyQ && !dense) addTier(`${id}_mid`, spc.mid, fitted(spc.mid, all), midStart, MID);
+    const farStart = spc.mid && anyQ && !dense ? MID : midStart;
+    addTier(`${id}_far`, spc.far, fitted(spc.far, all), farStart, FAR);
+  }
+
+  rockQ.forEach((q, v) => {
+    if (q) addTier(`rock${v}`, q, rooted(q, rockList[v]), 0, 170);
+  });
+  const rocksAll = rockList.flat();
+  const rockMid = rockQ.some((q) => q) ? 170 : 0;
+  addTier("rock_ai", rocksAi, fitted(rocksAi, rocksAll), rockMid, rockQ.some((q) => q) ? 260 : 150);
+  addTier("rock_far", rocksFar, fitted(rocksFar, rocksAll), rockQ.some((q) => q) ? 260 : 150, 420);
+
+  bushQ.forEach((q, v) => {
+    if (q) addTier(`bush${v}`, q, rooted(q, bushList[v]), 0, 75);
+  });
+  addTier("bush_far", bushProc, fitted(bushProc, bushList.flat().map((b) => ({ ...b, h: b.h * 0.9, wob: 1.7 }))), bushQ.some((q) => q) ? 75 : 0, 140);
+
+  grassQ.forEach((q, v) => {
+    if (q) addTier(`grass${v}`, q, rooted(q, grassList[v]), 0, 50);
+  });
+  addTier("tuft_far", tuftProc, fitted(tuftProc, grassList.flat().map((g) => ({ ...g, h: g.h * 0.55, wob: 1.3 }))), grassQ.some((q) => q) ? 50 : 0, 90);
+  flowerQ.forEach((q, v) => {
+    if (q) addTier(`flower${v}`, q, rooted(q, flowerList[v]), 0, 60);
+  });
+  if (fernQ) addTier("fern", fernQ, rooted(fernQ, fernList.map((f) => ({ ...f, h: f.h }))), 0, 70);
+  streamer.update(true);
 }
 
 // ---------------------------------------------------------------------------
@@ -200,6 +321,7 @@ export function buildMountainRing(scene: Scene): void {
   }
   const ring = mergeColored(scene, "mountain_ring", peaks);
   ring.convertToFlatShadedMesh();
+  ring.material = createTerrainMaterial(scene); // arazi ile aynı kaya/kar PBR dokuları (dünya konumlu, üç düzlemli)
   ring.isPickable = false;
   ring.alwaysSelectAsActiveMesh = true;
   ring.freezeWorldMatrix();

@@ -34,16 +34,16 @@ interface SkyKey {
  * Güneş/ay yön değişimi saat 6 ve 18'de olur; orada şiddet çok düşük olduğundan sıçrama görünmez.
  */
 const KEYS: SkyKey[] = [
-  { hour: 0, sunColor: [0.42, 0.5, 0.85], sunIntensity: 0.4, hemiColor: [0.32, 0.4, 0.68], hemiGround: [0.1, 0.1, 0.18], hemiIntensity: 0.42, fogColor: [0.05, 0.07, 0.15], fogDensity: 0.0034, skyColor: [0.03, 0.05, 0.13], night: 1, exposure: 1.15 },
-  { hour: 5, sunColor: [0.45, 0.5, 0.85], sunIntensity: 0.32, hemiColor: [0.34, 0.4, 0.66], hemiGround: [0.12, 0.11, 0.18], hemiIntensity: 0.42, fogColor: [0.1, 0.1, 0.2], fogDensity: 0.0032, skyColor: [0.08, 0.09, 0.2], night: 1, exposure: 1.15 },
+  { hour: 0, sunColor: [0.42, 0.5, 0.85], sunIntensity: 0.6, hemiColor: [0.32, 0.4, 0.68], hemiGround: [0.1, 0.1, 0.18], hemiIntensity: 0.66, fogColor: [0.07, 0.09, 0.18], fogDensity: 0.0034, skyColor: [0.03, 0.05, 0.13], night: 1, exposure: 1.15 },
+  { hour: 5, sunColor: [0.45, 0.5, 0.85], sunIntensity: 0.5, hemiColor: [0.34, 0.4, 0.66], hemiGround: [0.12, 0.11, 0.18], hemiIntensity: 0.66, fogColor: [0.12, 0.12, 0.22], fogDensity: 0.0032, skyColor: [0.08, 0.09, 0.2], night: 1, exposure: 1.15 },
   { hour: 6, sunColor: [1.0, 0.55, 0.32], sunIntensity: 0.14, hemiColor: [0.8, 0.6, 0.55], hemiGround: [0.3, 0.24, 0.26], hemiIntensity: 0.55, fogColor: [0.74, 0.5, 0.46], fogDensity: 0.0028, skyColor: [0.6, 0.42, 0.52], night: 0.55, exposure: 1.1 },
   { hour: 7.5, sunColor: [1.0, 0.8, 0.58], sunIntensity: 1.1, hemiColor: [1.0, 0.86, 0.74], hemiGround: [0.42, 0.34, 0.28], hemiIntensity: 0.78, fogColor: [0.74, 0.62, 0.6], fogDensity: 0.0024, skyColor: [0.52, 0.56, 0.74], night: 0.15, exposure: 1.05 },
-  { hour: 10, sunColor: [1.0, 0.94, 0.82], sunIntensity: 1.65, hemiColor: [1.0, 0.96, 0.88], hemiGround: [0.48, 0.4, 0.3], hemiIntensity: 0.92, fogColor: [0.6, 0.58, 0.66], fogDensity: 0.002, skyColor: [0.45, 0.56, 0.74], night: 0, exposure: 1.0 },
-  { hour: 14, sunColor: [1.0, 0.94, 0.82], sunIntensity: 1.7, hemiColor: [1.0, 0.96, 0.88], hemiGround: [0.48, 0.4, 0.3], hemiIntensity: 0.92, fogColor: [0.6, 0.58, 0.66], fogDensity: 0.002, skyColor: [0.45, 0.56, 0.74], night: 0, exposure: 1.0 },
-  { hour: 17, sunColor: [1.0, 0.78, 0.5], sunIntensity: 1.35, hemiColor: [1.0, 0.86, 0.7], hemiGround: [0.45, 0.35, 0.27], hemiIntensity: 0.82, fogColor: [0.76, 0.58, 0.52], fogDensity: 0.0023, skyColor: [0.58, 0.5, 0.64], night: 0.1, exposure: 1.05 },
-  { hour: 18, sunColor: [1.0, 0.45, 0.25], sunIntensity: 0.14, hemiColor: [0.85, 0.55, 0.52], hemiGround: [0.3, 0.22, 0.24], hemiIntensity: 0.55, fogColor: [0.8, 0.46, 0.4], fogDensity: 0.0027, skyColor: [0.66, 0.38, 0.42], night: 0.5, exposure: 1.1 },
-  { hour: 19.5, sunColor: [0.45, 0.5, 0.88], sunIntensity: 0.38, hemiColor: [0.4, 0.42, 0.7], hemiGround: [0.14, 0.12, 0.2], hemiIntensity: 0.44, fogColor: [0.14, 0.12, 0.24], fogDensity: 0.003, skyColor: [0.12, 0.1, 0.24], night: 1, exposure: 1.15 },
-  { hour: 24, sunColor: [0.42, 0.5, 0.85], sunIntensity: 0.4, hemiColor: [0.32, 0.4, 0.68], hemiGround: [0.1, 0.1, 0.18], hemiIntensity: 0.42, fogColor: [0.05, 0.07, 0.15], fogDensity: 0.0034, skyColor: [0.03, 0.05, 0.13], night: 1, exposure: 1.15 },
+  { hour: 10, sunColor: [1.0, 0.94, 0.82], sunIntensity: 1.65, hemiColor: [1.0, 0.96, 0.88], hemiGround: [0.48, 0.4, 0.3], hemiIntensity: 0.92, fogColor: [0.76, 0.74, 0.72], fogDensity: 0.0017, skyColor: [0.45, 0.56, 0.74], night: 0, exposure: 1.0 },
+  { hour: 14, sunColor: [1.0, 0.94, 0.82], sunIntensity: 1.7, hemiColor: [1.0, 0.96, 0.88], hemiGround: [0.48, 0.4, 0.3], hemiIntensity: 0.92, fogColor: [0.76, 0.74, 0.72], fogDensity: 0.0017, skyColor: [0.45, 0.56, 0.74], night: 0, exposure: 1.0 },
+  { hour: 17, sunColor: [1.0, 0.82, 0.58], sunIntensity: 1.35, hemiColor: [1.0, 0.9, 0.78], hemiGround: [0.45, 0.37, 0.3], hemiIntensity: 0.86, fogColor: [0.82, 0.68, 0.56], fogDensity: 0.0019, skyColor: [0.58, 0.5, 0.64], night: 0.1, exposure: 1.05 },
+  { hour: 18, sunColor: [1.0, 0.45, 0.25], sunIntensity: 0.3, hemiColor: [0.9, 0.66, 0.6], hemiGround: [0.34, 0.26, 0.26], hemiIntensity: 0.78, fogColor: [0.78, 0.55, 0.45], fogDensity: 0.0021, skyColor: [0.66, 0.38, 0.42], night: 0.5, exposure: 1.1 },
+  { hour: 19.5, sunColor: [0.45, 0.5, 0.88], sunIntensity: 0.55, hemiColor: [0.4, 0.42, 0.7], hemiGround: [0.14, 0.12, 0.2], hemiIntensity: 0.66, fogColor: [0.16, 0.14, 0.27], fogDensity: 0.003, skyColor: [0.12, 0.1, 0.24], night: 1, exposure: 1.15 },
+  { hour: 24, sunColor: [0.42, 0.5, 0.85], sunIntensity: 0.6, hemiColor: [0.32, 0.4, 0.68], hemiGround: [0.1, 0.1, 0.18], hemiIntensity: 0.66, fogColor: [0.07, 0.09, 0.18], fogDensity: 0.0034, skyColor: [0.03, 0.05, 0.13], night: 1, exposure: 1.15 },
 ];
 
 export interface TimeOfDayState {

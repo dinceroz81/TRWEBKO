@@ -103,7 +103,7 @@ async function loadAi(scene: Scene, name: string): Promise<Template | null> {
   }
 }
 
-function finishTemplate(name: string, meshes: Mesh[], source: "ai" | "proc"): Template {
+export function finishTemplate(name: string, meshes: Mesh[], source: "ai" | "proc"): Template {
   const min = new Vector3(Infinity, Infinity, Infinity);
   const max = new Vector3(-Infinity, -Infinity, -Infinity);
   for (const m of meshes) {
@@ -264,6 +264,19 @@ function buildProcedural(scene: Scene, name: string): Template {
       parts = [tr, cr];
       break;
     }
+    case "nat_tree_dead": {
+      const bark = new Color3(0.32, 0.25, 0.2);
+      const tr = colored(MeshBuilder.CreateCylinder("t", { diameterTop: 0.05, diameterBottom: 0.16, height: 0.85, tessellation: 5 }, scene), bark);
+      tr.position.y = 0.42;
+      const b1 = colored(MeshBuilder.CreateCylinder("b1", { diameterTop: 0.01, diameterBottom: 0.05, height: 0.45, tessellation: 4 }, scene), bark);
+      b1.rotation.z = 0.9;
+      b1.position.set(0.14, 0.62, 0);
+      const b2 = colored(MeshBuilder.CreateCylinder("b2", { diameterTop: 0.01, diameterBottom: 0.05, height: 0.4, tessellation: 4 }, scene), bark);
+      b2.rotation.z = -0.8;
+      b2.position.set(-0.12, 0.7, 0.04);
+      parts = [tr, b1, b2];
+      break;
+    }
     case "nat_tree_pine": {
       const tr = colored(MeshBuilder.CreateCylinder("t", { diameterTop: 0.08, diameterBottom: 0.14, height: 0.3, tessellation: 6 }, scene), wood);
       tr.position.y = 0.15;
@@ -353,7 +366,7 @@ export interface Tier {
 }
 
 /** Modelin yerel kutusu (tabanı y=0, xz merkezli) hedef w/h/d'ye ölçeklenir, döndürülür, taşınır. */
-function placementMatrix(tpl: Template, p: Placement): Matrix {
+export function placementMatrix(tpl: Template, p: Placement): Matrix {
   const sx = p.w / Math.max(1e-4, tpl.max.x - tpl.min.x);
   const sy = p.h / Math.max(1e-4, tpl.max.y - tpl.min.y);
   const sz = p.d / Math.max(1e-4, tpl.max.z - tpl.min.z);

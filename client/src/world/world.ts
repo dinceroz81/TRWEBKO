@@ -1,4 +1,4 @@
-import { Color3, GlowLayer, Mesh, Scene, ShadowGenerator, TransformNode } from "@babylonjs/core";
+import { GlowLayer, Mesh, Scene, ShadowGenerator, TransformNode } from "@babylonjs/core";
 import { WORLD_BOUNDS } from "@trwebko/shared";
 import { buildCity } from "./city";
 import { CullManager } from "./cull";
@@ -6,6 +6,7 @@ import { groundHeight } from "./heightFallback";
 import { BatchStats } from "./models";
 import { buildLake, buildMountainRing, buildOutskirts } from "./outskirts";
 import { buildSky } from "./sky";
+import { Streamer } from "./streamer";
 import { buildTerrain } from "./terrain";
 
 export { WORLD_BOUNDS };
@@ -13,6 +14,8 @@ export { groundHeight as getGroundHeight } from "./heightFallback";
 
 export interface WorldHandle {
   cull: CullManager;
+  /** Doğa örnekleri (ağaç/kaya/çalı/çim) kameraya mesafeyle akıtılır. */
+  streamer: Streamer;
   stats: BatchStats;
   /** Modeller (GLB) yüklenip örnekler yerleştirildiğinde çözülür. */
   ready: Promise<void>;
@@ -35,10 +38,8 @@ export function buildWorld(scene: Scene, _shadowGenerator?: ShadowGenerator, glo
       })
     : null;
 
-  // Sis: uzaklık kırpma ve dağ silueti için
+  // Sis rengi/yoğunluğu gün döngüsüne aittir (render/Lighting); burada yalnızca kamera uzaklığı.
   scene.fogMode = Scene.FOGMODE_EXP2;
-  scene.fogDensity = 0.0014;
-  scene.fogColor = new Color3(0.62, 0.6, 0.68);
   if (scene.activeCamera) scene.activeCamera.maxZ = 2600;
 
   buildSky(scene);
@@ -48,7 +49,8 @@ export function buildWorld(scene: Scene, _shadowGenerator?: ShadowGenerator, glo
 
   const cull = new CullManager(scene);
   const stats: BatchStats = { meshes: 0, instances: 0 };
-  const ready = Promise.all([buildCity(scene, cull, stats), buildOutskirts(scene, cull, stats)])
+  const streamer = new Streamer(scene);
+  const ready = Promise.all([buildCity(scene, cull, stats), buildOutskirts(scene, cull, stats, streamer)])
     .then(() => {
       cull.update();
     })
@@ -66,7 +68,7 @@ export function buildWorld(scene: Scene, _shadowGenerator?: ShadowGenerator, glo
     }
   });
 
-  return { cull, stats, ready };
+  return { cull, stats, streamer, ready };
 }
 
 function adjustToGround(node: TransformNode): void {
