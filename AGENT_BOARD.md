@@ -17,6 +17,7 @@ Kural: işe başlarken satırı "Devam" yap, bitince "Bitti" yap. Kullanıcıya 
 | Faz 5.4 ComfyUI Görsel Entegrasyonu: Skill PNG İkonları (`CombatUi.ts`), Taş Zemin Dokusu (`tex_ground_stone.png`) ve Alacakaranlık Gökyüzü Kubbesi (`tex_sky_dusk.png`) (`ArenaScene.ts`) | Antigravity | Bitti (test edildi) |
 | Faz 6 & 7 (M2 & M5): Gerçek Moradon Haritası (`MoradonWorld.ts`) + İskelet/GLB Yükleyici (`AnimatedEntityController.ts`) + Eklem Animasyonlu Rig (`CharacterRig.ts`) + Partikül VFX (`VfxManager.ts`) + ACES/Bloom Post-Process (`ArenaScene.ts`) | Antigravity | Bitti (test edildi) |
 | M1+M2+M5 Dünya Birleştirme (`terrain.ts`, `sky.ts`, `minimapMap.ts`, `MoradonWorld.ts`, `AnimatedEntityController.ts`), Google AI 2D Varlıklar (`client/public/assets/gen/**`, `docs/ASSET_LICENSES.md`) ve `models/manifest.json` + `models/ai/manifest.json` 3D Bağlama | Antigravity | Bitti (test edildi) |
+| Karakter Z ekseni / yer altında kalma hatası düzeltmesi (`classModelMap.ts`, `ProceduralMotion.ts`, `AnimatedEntityController.ts`, `heightFallback.ts`, `server/src/index.ts`) | Antigravity | Bitti (test edildi) |
 | Faz 8+ UI & Ses: Bölge Keşif Afişi (`ZoneBannerUi.ts`), 1200m KO Dünya Haritası [M] (`WorldMapUi.ts`), Prosedürel Web Audio Bölge & Seviye Fanfarı (`SoundEffects.ts`), `main.ts` Entegrasyonu | Antigravity | Bitti (test edildi) |
 | Faz 8: Sunucu Yaratık AI (Worm/Kecoon/Lycan spawn, aggro, XP/Level, Loot kutusu) ve `ARENA_RADIUS` genişletme (`server/src/monsters.ts`, `packages/shared`) | Claude | Bekliyor (`cloud/accounts` sonrası) |
 
