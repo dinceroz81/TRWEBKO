@@ -4,6 +4,9 @@
  * KURAL: İstemci (Client) sadece girdi (Input) gönderir; tüm hesaplama ve doğrulama sunucudadır.
  */
 
+export * from "./monsters";
+export * from "./progression";
+
 export const GAME_CONFIG = {
   SERVER_PORT: 8080,
   TICK_RATE_HZ: 20, // Saniyede 20 paket senkronizasyonu (50ms tick)
@@ -69,6 +72,7 @@ export interface InventoryEntry {
 }
 
 export enum Nation {
+  MONSTER = 0, // PvE yaratıkları: her iki ulusa da düşman
   KARUS = 1,
   EL_MORAD = 2,
 }
@@ -102,6 +106,30 @@ export interface PlayerPublicState {
   weaponGrade?: number; // Kuşanılan silahın +seviyesi (herkes görür)
   weaponGlow?: GlowType; // +7/+8/+9 parlama efekti
   targetId?: string | null;
+  level?: number; // M3: oyuncu/yaratık seviyesi (opsiyonel, geriye uyumlu)
+  xp?: number; // M3: mevcut seviyedeki XP (oyuncu)
+  monsterType?: string; // M3: yaratık türü kimliği (model/ikon seçimi için)
+}
+
+/** M3: Yerdeki ganimet (WORLD_STATE'e eklenmez; LOOT_STATE ile değişimde gönderilir). */
+export interface LootView {
+  id: string;
+  kind: "NOAH" | "ITEM";
+  x: number;
+  z: number;
+  amount: number; // NOAH: miktar | ITEM: adet
+  itemNum: number | null;
+  name: string;
+  ownerId: string | null; // null = herkese açık
+}
+
+export interface ShopItemView {
+  itemNum: number;
+  strName: string;
+  price: number;
+  damage: number;
+  upgradeGrade: number;
+  glowType: GlowType;
 }
 
 // =========================================================
@@ -152,7 +180,12 @@ export type ClientPacket =
       type: "AI_NPC_CHAT";
       npcName: string;
       message: string;
-    };
+    }
+  // M3: ganimet ve dükkân. Sunucu mesafe, sahiplik, Noah ve envanteri kendisi doğrular.
+  | { type: "PICKUP_LOOT"; lootId: string }
+  | { type: "NPC_SHOP_LIST"; npcId: string }
+  | { type: "BUY_ITEM"; npcId: string; itemNum: number; qty: number }
+  | { type: "SELL_ITEM"; npcId: string; itemNum: number; qty: number };
 
 // =========================================================
 // SUNUCU -> İSTEMCİ PAKETLERİ (Yetkili Durum Güncellemeleri)
@@ -252,6 +285,13 @@ export type ServerPacket =
       type: "AI_NPC_REPLY";
       npcName: string;
       reply: string;
-    };
+    }
+  // M3
+  | { type: "PLAYER_PROGRESS"; level: number; xp: number; xpToNext: number; gained: number }
+  | { type: "LEVEL_UP"; entityId: string; level: number }
+  | { type: "LOOT_STATE"; loot: LootView[] }
+  | { type: "LOOT_RESULT"; success: boolean; message: string }
+  | { type: "SHOP_LIST"; npcId: string; name: string; sellRatePct: number; items: ShopItemView[] }
+  | { type: "SHOP_RESULT"; op: "BUY" | "SELL"; success: boolean; message: string };
 
 export * from "./world";

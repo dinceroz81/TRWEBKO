@@ -20,10 +20,11 @@ export interface CombatState {
   lastAttackAt: number;
   combo: number;
   weaponDamage: number; // Kuşanılan silahın AP'si (envanter tarafından sunucuda güncellenir)
+  levelAp: number; // Seviyeden gelen AP (progression.ts günceller)
 }
 
 export function createCombatState(): CombatState {
-  return { cooldownUntil: new Map(), busyUntil: 0, cancelAt: 0, lastAttackAt: 0, combo: 0, weaponDamage: 0 };
+  return { cooldownUntil: new Map(), busyUntil: 0, cancelAt: 0, lastAttackAt: 0, combo: 0, weaponDamage: 0, levelAp: 0 };
 }
 
 export interface CombatHost {
@@ -31,9 +32,14 @@ export interface CombatHost {
   broadcast(packet: ServerPacket): void;
   reply(packet: ServerPacket): void;
   onRespawn(entity: PlayerPublicState): void;
+  // M3 (opsiyonel): yaratık entegrasyonu
+  defenseOf?(entity: PlayerPublicState): number;
+  onDamage?(attacker: PlayerPublicState, target: PlayerPublicState, amount: number): void;
+  /** true dönerse varlığın yeniden doğuşunu çağıran yönetir (varsayılan zamanlayıcı kurulmaz). */
+  onKill?(victim: PlayerPublicState, killerId: string): boolean;
 }
 
-const DEFENSE_AC = 150;
+export const DEFENSE_AC = 150;
 const RANGE_TOLERANCE = 0.5; // Ağ gecikmesi payı (metre)
 
 function baseAp(e: PlayerPublicState): number {
@@ -87,12 +93,13 @@ export function useSkill(
     const crit = Math.random() < COMBAT_CONFIG.CRIT_CHANCE;
     const variance = 0.9 + Math.random() * 0.2;
     const comboBonus = 1 + cs.combo * COMBAT_CONFIG.COMBO_BONUS_PER_STACK;
-    const defenseFactor = 100 / (100 + DEFENSE_AC * 0.35);
+    const defenseFactor = 100 / (100 + (host.defenseOf?.(target) ?? DEFENSE_AC) * 0.35);
     const amount = Math.max(
       1,
-      Math.round((baseAp(attacker) + cs.weaponDamage) * skill.damageMult * variance * comboBonus * defenseFactor * (crit ? COMBAT_CONFIG.CRIT_MULT : 1))
+      Math.round((baseAp(attacker) + cs.weaponDamage + cs.levelAp) * skill.damageMult * variance * comboBonus * defenseFactor * (crit ? COMBAT_CONFIG.CRIT_MULT : 1))
     );
 
+    const dealt = Math.min(amount, target.hp);
     target.hp = Math.max(0, target.hp - amount);
     host.broadcast({
       type: "DAMAGE",
@@ -103,6 +110,7 @@ export function useSkill(
       skillId,
       targetHp: target.hp,
     });
+    host.onDamage?.(attacker, target, dealt);
     if (target.hp === 0) kill(target, attacker.id, host);
     return;
   }
@@ -144,10 +152,11 @@ function startAction(
   });
 }
 
-function kill(victim: PlayerPublicState, killerId: string, host: CombatHost): void {
+export function kill(victim: PlayerPublicState, killerId: string, host: CombatHost): void {
   victim.dead = true;
   victim.targetId = null;
   host.broadcast({ type: "ENTITY_DIED", entityId: victim.id, killerId });
+  if (host.onKill?.(victim, killerId)) return;
   setTimeout(() => {
     victim.hp = victim.maxHp;
     victim.mp = victim.maxMp;

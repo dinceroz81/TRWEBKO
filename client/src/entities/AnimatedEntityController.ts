@@ -379,8 +379,19 @@ export class AnimatedEntityController {
       this.modelPivot = pivot;
       this.hasGlbModel = true;
 
-      // Prosedürel yedek gövde meshlerini gizle (ancak +7/+8/+9 silah VFX emitör düğümleri aktif kalsın)
+      // Prosedürel yedek gövde meshlerini gizle; CC0 karakterlerde (monarch/rogue) eldeki 3B Raptor/Shard silahları görünür kalsın
+      const keepHandWeapons = cand.folder.includes("characters");
+      this.fallbackRoot.metadata = { glbActive: true };
+      for (const tn of this.fallbackRoot.getChildTransformNodes(false)) {
+        tn.metadata = { glbActive: true };
+      }
       for (const fm of this.fallbackRoot.getChildMeshes(false)) {
+        const inWeaponTree =
+          fm.parent?.name.startsWith("weapon") === true ||
+          fm.parent?.parent?.name.startsWith("weapon") === true;
+        if (keepHandWeapons && inWeaponTree) {
+          continue;
+        }
         fm.isVisible = false;
       }
       this.playState("IDLE", true);

@@ -1,11 +1,13 @@
-import { Nation, PlayerPublicState } from "@trwebko/shared";
+import { Nation, PlayerPublicState, SHOP_NPC, xpToNext } from "@trwebko/shared";
 import { SoundEffects } from "./audio/SoundEffects";
 import { NetworkClient } from "./network/NetworkClient";
 import { ArenaScene } from "./scene/ArenaScene";
 import { CharacterQuestUi } from "./ui/CharacterQuestUi";
 import { CombatUi } from "./ui/CombatUi";
 import { InventoryUi } from "./ui/InventoryUi";
+import { LootUi } from "./ui/LootUi";
 import { MinimapUi } from "./ui/MinimapUi";
+import { ShopUi } from "./ui/ShopUi";
 
 const canvas = document.getElementById("renderCanvas") as HTMLCanvasElement;
 const arena = new ArenaScene(canvas);
@@ -20,6 +22,8 @@ const uiHpFill = document.getElementById("ui-hp-fill")!;
 const uiHpText = document.getElementById("ui-hp-text")!;
 const uiMpFill = document.getElementById("ui-mp-fill")!;
 const uiMpText = document.getElementById("ui-mp-text")!;
+const uiXpFill = document.getElementById("ui-xp-fill")!;
+const uiXpText = document.getElementById("ui-xp-text")!;
 
 const hudTargetBar = document.getElementById("hud-target-bar")!;
 const uiTargetName = document.getElementById("ui-target-name")!;
@@ -65,6 +69,13 @@ function updateSelfHud(self: PlayerPublicState): void {
   uiMpText.textContent = `${self.mp} / ${self.maxMp}`;
   uiPos.textContent = `X: ${self.position.x.toFixed(1)}, Z: ${self.position.z.toFixed(1)}`;
   charQuestUi.updateSelf(self);
+  if (self.level !== undefined) {
+    const need = xpToNext(self.level);
+    const xp = self.xp ?? 0;
+    uiXpFill.style.width = `${Math.max(0, Math.min(100, (xp / need) * 100))}%`;
+    uiXpText.textContent = `Sv. ${self.level} | XP ${xp} / ${need}`;
+  }
+  lootUi.setPosition(self.position.x, self.position.z);
 }
 
 function updateTargetHud(): void {
@@ -79,9 +90,15 @@ function updateTargetHud(): void {
   }
   hudTargetBar.classList.add("active");
   uiTargetName.textContent = target.name;
-  uiTargetNation.textContent = target.nation === Nation.KARUS ? "KARUS" : "EL MORAD";
-  uiTargetNation.style.background = target.nation === Nation.KARUS ? "#5c1616" : "#163561";
-  uiTargetNation.style.borderColor = target.nation === Nation.KARUS ? "#d14343" : "#4385d1";
+  if (target.nation === Nation.MONSTER) {
+    uiTargetNation.textContent = `YARATIK Sv.${target.level ?? "?"}`;
+    uiTargetNation.style.background = "#3a3d14";
+    uiTargetNation.style.borderColor = "#a3a83a";
+  } else {
+    uiTargetNation.textContent = target.nation === Nation.KARUS ? "KARUS" : "EL MORAD";
+    uiTargetNation.style.background = target.nation === Nation.KARUS ? "#5c1616" : "#163561";
+    uiTargetNation.style.borderColor = target.nation === Nation.KARUS ? "#d14343" : "#4385d1";
+  }
 
   const hpPct = Math.max(0, Math.min(100, (target.hp / target.maxHp) * 100));
   uiTargetHpFill.style.width = `${hpPct}%`;
@@ -102,6 +119,14 @@ const charQuestUi = new CharacterQuestUi({
     net.sendNpcChat(npcName, prompt);
   },
   onToggleInventory: () => inventoryUi.toggle(),
+});
+
+// M3: ganimet ve dükkân (yalnızca niyet gönderir; sonuçlar sunucudan gelir)
+const lootUi = new LootUi((id) => net.sendPickupLoot(id));
+const shopUi = new ShopUi({
+  onOpen: () => net.requestShop(SHOP_NPC.id),
+  onBuy: (npc, num, qty) => net.sendBuy(npc, num, qty),
+  onSell: (npc, num, qty) => net.sendSell(npc, num, qty),
 });
 
 const DENY_TEXT: Record<string, string> = {
@@ -195,6 +220,7 @@ net.onPacket((packet) => {
         `[Sunucu]: Hoş geldin ${packet.selfState.name}! Sunucu Tick: ${packet.serverTick}`,
         "chat-sys"
       );
+      appendChat(`[İpucu]: Yaratıklar arenanın kenarında. F: ganimet topla | B: tüccar (x:${SHOP_NPC.x}, z:${SHOP_NPC.z} yakını).`, "chat-sys");
       break;
     }
 
@@ -228,6 +254,41 @@ net.onPacket((packet) => {
 
     case "INVENTORY": {
       inventoryUi.setState(packet.items, packet.gold, packet.busCount);
+      shopUi.setInventory(packet.items, packet.gold);
+      break;
+    }
+
+    case "PLAYER_PROGRESS": {
+      uiXpFill.style.width = `${Math.min(100, (packet.xp / packet.xpToNext) * 100)}%`;
+      uiXpText.textContent = `Sv. ${packet.level} | XP ${packet.xp} / ${packet.xpToNext}`;
+      if (packet.gained > 0) appendChat(`[XP]: +${packet.gained} deneyim kazandın.`, "chat-sys");
+      break;
+    }
+
+    case "LEVEL_UP": {
+      if (packet.entityId === net.playerId) appendChat(`[Seviye]: TEBRİKLER! Seviye ${packet.level} oldun!`, "chat-npc");
+      break;
+    }
+
+    case "LOOT_STATE": {
+      lootUi.setSelf(net.playerId);
+      lootUi.setLoot(packet.loot);
+      break;
+    }
+
+    case "LOOT_RESULT": {
+      appendChat(`[Ganimet]: ${packet.message}`, packet.success ? "chat-npc" : "chat-sys");
+      break;
+    }
+
+    case "SHOP_LIST": {
+      shopUi.setList(packet.npcId, packet.name, packet.sellRatePct, packet.items);
+      break;
+    }
+
+    case "SHOP_RESULT": {
+      shopUi.showResult(packet.message, packet.success);
+      appendChat(`[Dükkân]: ${packet.message}`, packet.success ? "chat-npc" : "chat-sys");
       break;
     }
 

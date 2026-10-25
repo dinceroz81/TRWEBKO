@@ -110,6 +110,23 @@ export class NetworkClient {
     this.send({ type: "USE_SKILL", skillId });
   }
 
+  // M3: yalnızca niyet; mesafe, sahiplik, fiyat ve Noah sunucuda doğrulanır.
+  public sendPickupLoot(lootId: string): void {
+    this.send({ type: "PICKUP_LOOT", lootId });
+  }
+
+  public requestShop(npcId: string): void {
+    this.send({ type: "NPC_SHOP_LIST", npcId });
+  }
+
+  public sendBuy(npcId: string, itemNum: number, qty: number): void {
+    this.send({ type: "BUY_ITEM", npcId, itemNum, qty });
+  }
+
+  public sendSell(npcId: string, itemNum: number, qty: number): void {
+    this.send({ type: "SELL_ITEM", npcId, itemNum, qty });
+  }
+
   public sendNpcChat(npcName: string, message: string): void {
     this.send({
       type: "AI_NPC_CHAT",
