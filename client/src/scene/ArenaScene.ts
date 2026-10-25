@@ -2,11 +2,8 @@ import {
   ArcRotateCamera,
   Color3,
   Color4,
-  DefaultRenderingPipeline,
-  DirectionalLight,
   Engine,
   GlowLayer,
-  HemisphericLight,
   Matrix,
   Mesh,
   MeshBuilder,
@@ -21,6 +18,7 @@ import "@babylonjs/loaders/glTF";
 import { Nation, PlayerPublicState, getWorldHeight } from "@trwebko/shared";
 import { AnimatedEntityController } from "../entities/AnimatedEntityController";
 import { ArticulatedJoints, CharacterRigBuilder } from "./CharacterRig";
+import { initRender, type RenderHandle } from "../render";
 import { MoradonWorld } from "./MoradonWorld";
 import { VfxManager } from "./VfxManager";
 
@@ -43,6 +41,7 @@ export class ArenaScene {
   public readonly camera: ArcRotateCamera;
   private readonly shadowGenerator: ShadowGenerator;
   private readonly glowLayer: GlowLayer;
+  public readonly render: RenderHandle;
   private readonly rigBuilder: CharacterRigBuilder;
   private readonly vfx: VfxManager;
   private readonly playerVisuals = new Map<string, PlayerVisual>();
@@ -66,11 +65,6 @@ export class ArenaScene {
     this.nameplatesLayer = document.getElementById("nameplates-layer");
 
     this.scene = new Scene(this.engine);
-    // Klasik Moradon sıcak, doygun gün ışığı atmosferi (docs/ART_DIRECTION.md)
-    this.scene.clearColor = new Color4(0.45, 0.56, 0.74, 1.0);
-    this.scene.fogMode = Scene.FOGMODE_EXP2;
-    this.scene.fogDensity = 0.002;
-    this.scene.fogColor = new Color3(0.58, 0.56, 0.64);
 
     // Klasik KO Kamera Açısı (Karakteri üst-arkadan takip eden ArcRotateCamera)
     this.camera = new ArcRotateCamera(
@@ -100,31 +94,9 @@ export class ArenaScene {
     });
     this.glowLayer.intensity = 0.78;
 
-    // Işıklandırma (Düz, parlak sıcak gün ışığı + yumuşak gölge - docs/ART_DIRECTION.md)
-    const hemiLight = new HemisphericLight("hemiLight", new Vector3(0, 1, 0), this.scene);
-    hemiLight.intensity = 0.92;
-    hemiLight.diffuse = new Color3(1.0, 0.96, 0.88);
-    hemiLight.groundColor = new Color3(0.48, 0.4, 0.3);
-
-    const dirLight = new DirectionalLight("sunLight", new Vector3(-0.5, -1.1, -0.45), this.scene);
-    dirLight.position = new Vector3(42, 72, 36);
-    dirLight.intensity = 1.65;
-    dirLight.diffuse = new Color3(1.0, 0.94, 0.82);
-
-    this.shadowGenerator = new ShadowGenerator(2048, dirLight);
-    this.shadowGenerator.useBlurExponentialShadowMap = true;
-    this.shadowGenerator.blurKernel = 16;
-
-    // Hafif FXAA ve Silah Parlama Bloom'u (Abartılı karanlık post-process yok - ART_DIRECTION.md)
-    const pipeline = new DefaultRenderingPipeline("koRenderPipeline", false, this.scene, [
-      this.camera,
-    ]);
-    pipeline.fxaaEnabled = true;
-    pipeline.bloomEnabled = true;
-    pipeline.bloomThreshold = 0.82;
-    pipeline.bloomWeight = 0.22;
-    pipeline.bloomKernel = 32;
-    pipeline.imageProcessingEnabled = false;
+    // Işık döngüsü, gölge, IBL, post-process ve kalite: client/src/render/** (tek giriş noktası)
+    this.render = initRender(this.scene, this.camera, { quality: "auto" });
+    this.shadowGenerator = this.render.shadowGenerator;
 
     // Birleştirilmiş Moradon Haritası, İskelet/AI Karakter Yükleyici ve Canlı Partikül Motoru
     const world = new MoradonWorld(this.scene, this.shadowGenerator, this.glowLayer);
