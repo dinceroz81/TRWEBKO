@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>render demo</title>
+<style>
+  html,body{margin:0;height:100%;background:#1a1d24;overflow:hidden}
+  canvas{width:100%;height:100%;display:block;outline:none}
+  #ui{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#fff;font:12px sans-serif;background:rgba(20,16,10,.7);border:1px solid #8a6a2e;border-radius:6px;padding:6px 10px}
+  button{background:#3b2a14;color:#f4d98a;border:1px solid #8a6a2e;border-radius:4px;padding:3px 10px;cursor:pointer}
+  button:hover{background:#563c1c}
+  input[type=range]{width:240px}
+</style>
+<canvas id="c"></canvas>
+<div id="ui">
+  <label>Saat <input id="hour" type="range" min="0" max="24" step="0.1" value="12"></label>
+  <button id="cycle">Döngü (60 sn)</button>
+  <span>Kalite:</span>
+  <button data-q="low">Düşük</button>
+  <button data-q="medium">Orta</button>
+  <button data-q="high">Yüksek</button>
+  <button data-q="auto">Otomatik</button>
+  <label><input id="ssao" type="checkbox" checked> SSAO</label>
+  <span id="info"></span>
+</div>
+<!-- Vite dev sunucusu TS modülünü dönüştürür: `npm run dev:client` -> http://localhost:5173/_viewer/render.html -->
+<script type="module" src="/src/render/demo.ts"></script>

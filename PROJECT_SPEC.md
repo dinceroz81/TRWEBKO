@@ -107,6 +107,8 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 - [x] **Faz 7: İskelet Animasyonlu (Rigged) 3D Karakterler, Yaratıklar ve VFX (`AnimatedEntityController.ts`, `CharacterRig.ts`, `VfxManager.ts`):**
   - `/models/characters/*.glb` ve `/models/monsters/*.glb` için `AnimationGroup` (`IDLE`, `RUN`, `ATTACK`, `DEAD`) kontrolcüsü + eklemli şövalye/boss rig (adım atan bacaklar, kol savurma, dalgalanan pelerin, boynuzlu boss miğferleri).
   - **Skill & Anvil Görsel Efektleri (`ParticleSystem` + `DefaultRenderingPipeline`):** Minor/Pot yükselen ışık halkası, vuruş kıvılcım/kan patlaması, +7/+8/+9 silah element partikülleri, FXAA + ACES Tone Mapping + Bloom.
+- [x] **Kalite Planı B: Işık/İşleme hattı (`client/src/render/**`, `docs/CLIENT_QUALITY_PLAN.md` B):**
+  - `initRender(scene, camera, opts)` tek giriş noktası: gün/akşam/gece döngüsü (`setTimeOfDay`, `startCycle`), meşale PointLight'ları geceleri açılır (en çok 4/6/8, mesafeye göre), CascadedShadowGenerator (`addCaster/removeCaster`, blob gölge yedeği), prosedürel IBL, ACES + renk derecelendirme + bloom + SSAO2 + FXAA/MSAA + vinyet, rüzgâr (`WindSway` malzeme eklentisi), `setQuality("low"|"medium"|"high"|"auto")` + `onQualityChange`. Demo: `/_viewer/render.html` (yalnızca `npm run dev:client`).
 - [ ] **Faz 8: Sunucu Yetkili Yaratık (Monster AI), Spawn, XP/Level ve Kutu (Loot Box) Sistemi:**
   - `K_NPCPOS` tablosuna göre Moradon çayırlarında doğan yaratıklar (Aggro, kovalama, saldırı, ölüm, yeniden doğma).
   - Yaratık kesince kazanılan **XP, Level Up (1 -> 83), Stat/Skill Point** dağılımı (`U` tuşu karakter penceresi) ve yere düşen **Loot Kutusu** (Noah + İtem + BUS düşürme).
@@ -147,6 +149,7 @@ TRWEBKO/
 │       │   └── NetworkClient.ts # WebSocket istemcisi, otomatik yeniden bağlanma ve Ping/Pong
 │       ├── scene/
 │       │   └── ArenaScene.ts    # Babylon.js Moradon Arena sahnesi, kamera, ışıklar ve karakterler
+│       ├── render/              # Işık döngüsü, gölge, IBL, post-process, rüzgâr, kalite (index.ts: initRender; demo.ts)
 │       └── world/               # M1: terrain.ts, city.ts, sky.ts, world.ts (buildWorld), minimapMap.ts
 │   (packages/shared/src/world.ts: dünya sabitleri, bölgeler, binalar, getWorldHeight)
 └── tools/
