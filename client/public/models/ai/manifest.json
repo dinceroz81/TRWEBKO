@@ -1,4 +1,10 @@
 ﻿{
+    "bld_house_b":  {
+                        "faces":  12000,
+                        "mb":  1.31,
+                        "file":  "models/ai/bld_house_b.glb",
+                        "kind":  "bld"
+                    },
     "mon_goblin":  {
                        "faces":  9000,
                        "mb":  0.87,
@@ -83,6 +89,12 @@
                        "file":  "models/ai/chr_priest.glb",
                        "kind":  "chr"
                    },
+    "wall_segment":  {
+                         "faces":  6000,
+                         "mb":  0.86,
+                         "file":  "models/ai/wall_segment.glb",
+                         "kind":  "wall"
+                     },
     "prop_lantern":  {
                          "faces":  5000,
                          "mb":  0.75,
@@ -149,6 +161,12 @@
                       "file":  "models/ai/prop_well.glb",
                       "kind":  "prop"
                   },
+    "bld_house_c":  {
+                        "faces":  12000,
+                        "mb":  1.23,
+                        "file":  "models/ai/bld_house_c.glb",
+                        "kind":  "bld"
+                    },
     "bld_house":  {
                       "faces":  12000,
                       "mb":  1.09,
