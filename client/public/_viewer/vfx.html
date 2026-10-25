@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>vfx demo</title>
+<style>
+  html,body{margin:0;height:100%;background:#14161c;font:12px sans-serif;color:#fff}
+  canvas{width:100%;height:100%;display:block;outline:none}
+  #bar{position:absolute;top:6px;left:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  button{background:#3a2f1c;color:#ffe9a8;border:1px solid #b08a3a;padding:4px 8px;cursor:pointer;border-radius:3px}
+  button:hover{background:#5a4724}
+  .g{margin-left:10px;color:#b08a3a;font-weight:bold}
+  #info{position:absolute;bottom:6px;left:8px}
+</style>
+<canvas id="c"></canvas>
+<div id="bar"></div>
+<div id="info"></div>
+<!-- Yalnızca `npm run dev:client` ile çalışır (kaynak /src Vite tarafından derlenir). -->
+<script type="module">import "/src/vfx/demo.ts";</script>

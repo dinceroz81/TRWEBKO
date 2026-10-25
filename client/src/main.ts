@@ -2,6 +2,7 @@ import { Nation, PlayerPublicState, SHOP_NPC, getLayoutZone, xpToNext } from "@t
 import { SoundEffects } from "./audio/SoundEffects";
 import { NetworkClient } from "./network/NetworkClient";
 import { ArenaScene } from "./scene/ArenaScene";
+import { VfxManager } from "./scene/VfxManager";
 import { CharacterQuestUi } from "./ui/CharacterQuestUi";
 import { CombatUi } from "./ui/CombatUi";
 import { InventoryUi } from "./ui/InventoryUi";
@@ -40,6 +41,7 @@ const uiTargetHpText = document.getElementById("ui-target-hp-text")!;
 
 let currentTargetId: string | null = null;
 let latestWorldPlayers: PlayerPublicState[] = [];
+let lastKnownLevel = 0;
 
 const netDot = document.getElementById("net-dot")!;
 const netStatus = document.getElementById("net-status")!;
@@ -277,11 +279,13 @@ net.onPacket((packet) => {
     case "PLAYER_PROGRESS": {
       uiXpFill.style.width = `${Math.min(100, (packet.xp / packet.xpToNext) * 100)}%`;
       uiXpText.textContent = `Sv. ${packet.level} | XP ${packet.xp} / ${packet.xpToNext}`;
+      lastKnownLevel = packet.level; // seviye atlama efekti LEVEL_UP paketinde (çift oynatma olmasın)
       if (packet.gained > 0) appendChat(`[XP]: +${packet.gained} deneyim kazandın.`, "chat-sys");
       break;
     }
 
     case "LEVEL_UP": {
+      VfxManager.current?.playLevelUp(packet.entityId);
       if (packet.entityId === net.playerId) {
         sfx.playLevelUp();
         appendChat(`[Seviye]: TEBRİKLER! Seviye ${packet.level} oldun!`, "chat-npc");
@@ -321,6 +325,11 @@ net.onPacket((packet) => {
 
     case "ACTION": {
       arena.playAction(packet.entityId, packet.animMs);
+      VfxManager.current?.playSkillEffect(
+        packet.skillId,
+        packet.entityId,
+        packet.entityId === net.playerId ? currentTargetId ?? undefined : undefined
+      );
       if (packet.entityId === net.playerId) {
         sfx.playSwing(packet.skillId);
         combatUi.startCooldown(packet.skillId, packet.cooldownMs);
@@ -366,6 +375,7 @@ net.onPacket((packet) => {
     }
 
     case "ENTITY_DIED": {
+      VfxManager.current?.playDeath(packet.entityId);
       const victim = latestWorldPlayers.find((p) => p.id === packet.entityId);
       const killer = latestWorldPlayers.find((p) => p.id === packet.killerId);
       appendChat(`[Savaş]: ${victim?.name ?? packet.entityId}, ${killer?.name ?? packet.killerId} tarafından öldürüldü.`, "chat-sys");

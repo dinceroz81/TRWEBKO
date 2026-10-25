@@ -108,3 +108,5 @@ Not: `barrel`, `barrels` Kenney Space Kit (https://kenney.nl/assets/space-kit), 
 | Konsept | `assets/gen/concepts/chr_rogue.png` | Rogue A-pose konsept tasarım | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
 | Konsept | `assets/gen/concepts/chr_mage.png` | Mage A-pose konsept tasarım | Google AI ile üretildi, 2026-10-25, Gemini Image Generator |
 | Eşya / UI / Doku Tamamlayıcıları | `assets/gen/items/item_*.png`, `assets/gen/ui/ui_skill_slot.png`, `assets/gen/ui/ui_hud_header.png`, `assets/gen/textures/tex_cobble_road.png`, `assets/gen/concepts/*.png` | Kalan 14 envanter ikonu, slot çerçevesi ve konsept kartları | Yerel GDI+ Prosedürel İkon Üretici & ComfyUI SDXL, 2026-10-25 |
+
+| VFX Dokuları | `client/src/vfx/ParticleFactory.ts` (prosedürel `DynamicTexture`) | glow/star/spark/smoke/flame/ring/slash/beam/rune yedek dokuları | Kodla üretildi (dış varlık yok); `assets/vfx/*.png` eklenirse yerel AI ile üretildi notuyla buraya yazılır |
