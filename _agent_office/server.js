@@ -287,6 +287,46 @@ function handleClientAction(msg) {
     }
   }
 
+  else if (msg.action === 'REVISE_TASK') {
+    if (!currentState.tasks) currentState.tasks = [];
+    const { taskId, revisionNote, newAgent, newPriority, newProgress } = msg;
+    const task = currentState.tasks.find(t => t.id === taskId);
+    if (task) {
+      task.status = 'IN_PROGRESS';
+      task.progress = typeof newProgress === 'number' ? newProgress : 0;
+      if (newAgent) task.agent = newAgent;
+      if (newPriority) task.priority = newPriority;
+
+      const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      const revHeader = `\n[⚠️ REVİZYON NOTU - ${timeStr}]: ${revisionNote}`;
+      task.description = (task.description || '') + revHeader;
+      task.updatedAt = new Date().toISOString();
+
+      // Görevi en tepeye taşı (order: 1)
+      currentState.tasks.forEach(t => { if (t.id !== taskId) t.order = (t.order || 0) + 1; });
+      task.order = 1;
+      currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+      currentState.tasks.forEach((t, i) => { t.order = i + 1; });
+
+      // Ajanı hemen uyandır ve göreve sevk et
+      const ag = currentState.agents[task.agent];
+      if (ag) {
+        ag.status = task.agent === 'deepseek' ? 'coding' : (task.agent === 'comfyui' ? 'generating' : 'building');
+        ag.activity = `${task.title} (Revizyon)`;
+        ag.speech = `Revizyon emri alındı: "${task.title}". Not: "${revisionNote.slice(0, 45)}..."`;
+        ag.statusText = `Revizyon Yapılıyor (%${task.progress})`;
+      }
+
+      // Müdür hemen devriye ve teftiş başlatır
+      currentState.agents.nvidia.speech = `🚨 Revizyon talebi! "${task.title}" görevi için ${task.agent.toUpperCase()} yeniden sevk edildi!`;
+      currentState.agents.nvidia.status = 'supervising';
+
+      addLog('Kullanıcı', `🔁 [REVİZYON TALEBİ]: "${task.title}" görevi için not eklendi ve ${task.agent.toUpperCase()} ajanına geri gönderildi! Not: "${revisionNote}"`);
+      saveState(currentState);
+      broadcast({ type: 'STATE_UPDATE', state: currentState });
+    }
+  }
+
   else if (msg.action === 'ADD_TASK') {
     if (!currentState.tasks) currentState.tasks = [];
     const taskData = msg.task || {};

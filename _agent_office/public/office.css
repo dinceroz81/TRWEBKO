@@ -1395,6 +1395,29 @@ input:checked + .slider:before {
   color: #031422;
 }
 
+.btn-task-action.revise {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+.btn-task-action.revise:hover {
+  background: #f59e0b;
+  color: #031422;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+.revision-note-badge {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid #f59e0b;
+  border-left: 3px solid #f59e0b;
+  color: #fde68a;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .btn-task-delete {
   background: transparent;
   border: 1px solid transparent;

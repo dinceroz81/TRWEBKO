@@ -2,7 +2,7 @@
   "project": "TRWEBKO",
   "status": "IN_PROGRESS",
   "approvalNeeded": false,
-  "lastUpdated": "2026-10-25T22:45:47.211Z",
+  "lastUpdated": "2026-10-25T22:51:36.085Z",
   "agents": {
     "nvidia": {
       "id": "nvidia",
@@ -14,7 +14,7 @@
       "speech": "🧐 [Sürekli Denetim]: 3 görev sırada. En öncelikli: \"PARA SİSTEMİ\". Ekipte boşta ajan yok, tam gaz devam!",
       "x": 960,
       "y": 250,
-      "targetX": 680,
+      "targetX": 340,
       "targetY": 220,
       "color": "#76b900",
       "tokens": 4250,

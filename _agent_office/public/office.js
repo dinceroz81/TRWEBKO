@@ -1011,6 +1011,11 @@ window.onSubModalOverlayClick = onSubModalOverlayClick;
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    const reviseModal = document.getElementById('revise-task-modal');
+    if (reviseModal && !reviseModal.classList.contains('hidden')) {
+      closeReviseModal();
+      return;
+    }
     const addModal = document.getElementById('add-task-modal');
     if (addModal && !addModal.classList.contains('hidden')) {
       closeAddTaskModal();
@@ -1093,6 +1098,12 @@ function renderTaskBoard() {
     // Dosya rozetleri
     const filesHtml = (task.files || []).map(f => `<span class="file-badge">${escapeHtml(f)}</span>`).join('');
 
+    // Revizyon notlarını vurgula
+    let descHtml = escapeHtml(task.description || '');
+    if (descHtml.includes('[⚠️ REVİZYON NOTU')) {
+      descHtml = descHtml.replace(/\[⚠️ REVİZYON NOTU - ([^\]]+)\]:\s*([^\n<]+)/g, '<div class="revision-note-badge">⚠️ <strong>REVİZYON ($1):</strong> $2</div>');
+    }
+
     card.innerHTML = `
       <div class="task-order-col">
         <span class="task-order-num">#${task.order || (index + 1)}</span>
@@ -1130,7 +1141,7 @@ function renderTaskBoard() {
           </select>
         </div>
 
-        <p class="task-desc">${escapeHtml(task.description || '')}</p>
+        <p class="task-desc">${descHtml}</p>
 
         <div class="task-meta-row">
           <div class="task-progress-box">
@@ -1147,6 +1158,12 @@ function renderTaskBoard() {
       </div>
 
       <div class="task-actions-col">
+        <!-- 🔁 Eksik Varsa Not Yazıp Geri Gönder Butonu -->
+        <button class="btn-task-action revise" onclick="openReviseModal('${task.id}')" title="Eksik Varsa Not Yazıp Modeli Değiştir ve Görevi Tekrar Çalışmaya Gönder">
+          <span>🔁</span>
+          <span>REVİZYON</span>
+        </button>
+
         ${task.status !== 'IN_PROGRESS' ? `
           <button class="btn-task-action start" onclick="quickStartTask('${task.id}')" title="Bu Görevi Hemen Başlat">
             <span>▶</span>
@@ -1280,6 +1297,68 @@ function handleAddTaskSubmit(e) {
   closeAddTaskModal();
 }
 window.handleAddTaskSubmit = handleAddTaskSubmit;
+
+// ==========================================
+// 🔁 GÖREV REVİZYON YÖNETİMİ
+// ==========================================
+
+function openReviseModal(taskId) {
+  const task = (state.tasks || []).find(t => t.id === taskId);
+  if (!task) return;
+
+  const modal = document.getElementById('revise-task-modal');
+  if (modal) {
+    document.getElementById('revise-task-id').value = task.id;
+    document.getElementById('revise-task-title-display').textContent = `#${task.order || '?'} - ${task.title}`;
+    document.getElementById('revise-task-note').value = '';
+    document.getElementById('revise-task-agent').value = task.agent || 'deepseek';
+    document.getElementById('revise-task-priority').value = 'URGENT';
+    document.getElementById('revise-task-progress').value = 0;
+
+    modal.classList.remove('hidden');
+    playBeep(650, 'triangle', 0.1);
+    setTimeout(() => document.getElementById('revise-task-note').focus(), 80);
+  }
+}
+window.openReviseModal = openReviseModal;
+
+function closeReviseModal() {
+  const modal = document.getElementById('revise-task-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    playBeep(350, 'sine', 0.05);
+  }
+}
+window.closeReviseModal = closeReviseModal;
+
+function onReviseModalOverlayClick(e) {
+  if (e.target.id === 'revise-task-modal') closeReviseModal();
+}
+window.onReviseModalOverlayClick = onReviseModalOverlayClick;
+
+function handleReviseTaskSubmit(e) {
+  e.preventDefault();
+  const taskId = document.getElementById('revise-task-id').value;
+  const revisionNote = document.getElementById('revise-task-note').value.trim();
+  const newAgent = document.getElementById('revise-task-agent').value;
+  const newPriority = document.getElementById('revise-task-priority').value;
+  const newProgress = parseInt(document.getElementById('revise-task-progress').value, 10) || 0;
+
+  if (!revisionNote) return;
+
+  playApprovalChime();
+  ws.send(JSON.stringify({
+    action: 'REVISE_TASK',
+    taskId,
+    revisionNote,
+    newAgent,
+    newPriority,
+    newProgress
+  }));
+
+  closeReviseModal();
+}
+window.handleReviseTaskSubmit = handleReviseTaskSubmit;
 
 // Başlat
 drawStudio();
