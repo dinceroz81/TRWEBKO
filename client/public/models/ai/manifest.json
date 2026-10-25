@@ -1,33 +1,33 @@
 ﻿{
-    "wpn_sword":  {
+    "mon_goblin":  {
+                       "faces":  9000,
+                       "mb":  0.87,
+                       "file":  "models/ai/mon_goblin.glb",
+                       "kind":  "mon"
+                   },
+    "chr_warrior":  {
+                        "faces":  10000,
+                        "mb":  1.05,
+                        "file":  "models/ai/chr_warrior.glb",
+                        "kind":  "chr"
+                    },
+    "nat_rocks":  {
                       "faces":  4000,
-                      "mb":  0.7,
-                      "file":  "models/ai/wpn_sword.glb",
-                      "kind":  "wpn"
+                      "mb":  0.63,
+                      "file":  "models/ai/nat_rocks.glb",
+                      "kind":  "nat"
                   },
-    "prop_lantern":  {
-                         "faces":  5000,
-                         "mb":  0.75,
-                         "file":  "models/ai/prop_lantern.glb",
-                         "kind":  "prop"
-                     },
-    "nat_tree_pine":  {
-                          "faces":  5000,
-                          "mb":  0.75,
-                          "file":  "models/ai/nat_tree_pine.glb",
-                          "kind":  "nat"
-                      },
     "prop_stall":  {
                        "faces":  7000,
                        "mb":  0.86,
                        "file":  "models/ai/prop_stall.glb",
                        "kind":  "prop"
                    },
-    "nat_rocks":  {
-                      "faces":  4000,
-                      "mb":  0.63,
-                      "file":  "models/ai/nat_rocks.glb",
-                      "kind":  "nat"
+    "chr_rogue":  {
+                      "faces":  10000,
+                      "mb":  0.94,
+                      "file":  "models/ai/chr_rogue.glb",
+                      "kind":  "chr"
                   },
     "mon_orc":  {
                     "faces":  9000,
@@ -35,29 +35,23 @@
                     "file":  "models/ai/mon_orc.glb",
                     "kind":  "mon"
                 },
+    "wpn_scythe":  {
+                       "faces":  4000,
+                       "mb":  0.52,
+                       "file":  "models/ai/wpn_scythe.glb",
+                       "kind":  "wpn"
+                   },
+    "bld_blacksmith":  {
+                           "faces":  12000,
+                           "mb":  1.15,
+                           "file":  "models/ai/bld_blacksmith.glb",
+                           "kind":  "bld"
+                       },
     "mon_ghoul":  {
                       "faces":  9000,
                       "mb":  0.9,
                       "file":  "models/ai/mon_ghoul.glb",
                       "kind":  "mon"
-                  },
-    "chr_warrior":  {
-                        "faces":  10000,
-                        "mb":  1.05,
-                        "file":  "models/ai/chr_warrior.glb",
-                        "kind":  "chr"
-                    },
-    "mon_boar":  {
-                     "faces":  8000,
-                     "mb":  0.87,
-                     "file":  "models/ai/mon_boar.glb",
-                     "kind":  "mon"
-                 },
-    "bld_house":  {
-                      "faces":  12000,
-                      "mb":  1.09,
-                      "file":  "models/ai/bld_house.glb",
-                      "kind":  "bld"
                   },
     "bld_tower":  {
                       "faces":  14000,
@@ -65,94 +59,118 @@
                       "file":  "models/ai/bld_tower.glb",
                       "kind":  "bld"
                   },
-    "bld_gate":  {
-                     "faces":  14000,
-                     "mb":  1.31,
-                     "file":  "models/ai/bld_gate.glb",
-                     "kind":  "bld"
-                 },
-    "bld_blacksmith":  {
-                           "faces":  12000,
-                           "mb":  1.15,
-                           "file":  "models/ai/bld_blacksmith.glb",
-                           "kind":  "bld"
-                       },
-    "prop_well":  {
-                      "faces":  6000,
-                      "mb":  0.79,
-                      "file":  "models/ai/prop_well.glb",
-                      "kind":  "prop"
-                  },
-    "wpn_scythe":  {
-                       "faces":  4000,
-                       "mb":  0.52,
-                       "file":  "models/ai/wpn_scythe.glb",
-                       "kind":  "wpn"
-                   },
-    "bld_temple":  {
-                       "faces":  14000,
-                       "mb":  1.19,
-                       "file":  "models/ai/bld_temple.glb",
-                       "kind":  "bld"
-                   },
-    "chr_priest":  {
-                       "faces":  10000,
-                       "mb":  0.8,
-                       "file":  "models/ai/chr_priest.glb",
-                       "kind":  "chr"
-                   },
-    "nat_tree_oak":  {
-                         "faces":  6000,
-                         "mb":  0.88,
-                         "file":  "models/ai/nat_tree_oak.glb",
-                         "kind":  "nat"
-                     },
-    "bld_inn":  {
-                    "faces":  14000,
-                    "mb":  1.33,
-                    "file":  "models/ai/bld_inn.glb",
-                    "kind":  "bld"
-                },
-    "chr_mage":  {
-                     "faces":  10000,
-                     "mb":  0.83,
-                     "file":  "models/ai/chr_mage.glb",
-                     "kind":  "chr"
-                 },
-    "chr_rogue":  {
-                      "faces":  10000,
-                      "mb":  0.94,
-                      "file":  "models/ai/chr_rogue.glb",
-                      "kind":  "chr"
-                  },
-    "mon_skeleton":  {
-                         "faces":  9000,
-                         "mb":  0.92,
-                         "file":  "models/ai/mon_skeleton.glb",
-                         "kind":  "mon"
-                     },
-    "mon_spider":  {
-                       "faces":  9000,
-                       "mb":  0.87,
-                       "file":  "models/ai/mon_spider.glb",
-                       "kind":  "mon"
-                   },
-    "mon_goblin":  {
-                       "faces":  9000,
-                       "mb":  0.87,
-                       "file":  "models/ai/mon_goblin.glb",
-                       "kind":  "mon"
-                   },
     "prop_banner":  {
                         "faces":  5000,
                         "mb":  0.59,
                         "file":  "models/ai/prop_banner.glb",
                         "kind":  "prop"
                     },
+    "wpn_sword":  {
+                      "faces":  4000,
+                      "mb":  0.7,
+                      "file":  "models/ai/wpn_sword.glb",
+                      "kind":  "wpn"
+                  },
+    "bld_inn":  {
+                    "faces":  14000,
+                    "mb":  1.33,
+                    "file":  "models/ai/bld_inn.glb",
+                    "kind":  "bld"
+                },
+    "chr_priest":  {
+                       "faces":  10000,
+                       "mb":  0.8,
+                       "file":  "models/ai/chr_priest.glb",
+                       "kind":  "chr"
+                   },
+    "prop_lantern":  {
+                         "faces":  5000,
+                         "mb":  0.75,
+                         "file":  "models/ai/prop_lantern.glb",
+                         "kind":  "prop"
+                     },
+    "chr_mage":  {
+                     "faces":  10000,
+                     "mb":  0.83,
+                     "file":  "models/ai/chr_mage.glb",
+                     "kind":  "chr"
+                 },
+    "mon_skeleton":  {
+                         "faces":  9000,
+                         "mb":  0.92,
+                         "file":  "models/ai/mon_skeleton.glb",
+                         "kind":  "mon"
+                     },
+    "mon_boar":  {
+                     "faces":  8000,
+                     "mb":  0.87,
+                     "file":  "models/ai/mon_boar.glb",
+                     "kind":  "mon"
+                 },
+    "wpn_shield":  {
+                       "faces":  4000,
+                       "mb":  0.51,
+                       "file":  "models/ai/wpn_shield.glb",
+                       "kind":  "wpn"
+                   },
+    "mon_spider":  {
+                       "faces":  9000,
+                       "mb":  0.87,
+                       "file":  "models/ai/mon_spider.glb",
+                       "kind":  "mon"
+                   },
+    "bld_gate":  {
+                     "faces":  14000,
+                     "mb":  1.31,
+                     "file":  "models/ai/bld_gate.glb",
+                     "kind":  "bld"
+                 },
+    "wpn_bow":  {
+                    "faces":  4000,
+                    "mb":  0.59,
+                    "file":  "models/ai/wpn_bow.glb",
+                    "kind":  "wpn"
+                },
+    "bld_temple":  {
+                       "faces":  14000,
+                       "mb":  1.19,
+                       "file":  "models/ai/bld_temple.glb",
+                       "kind":  "bld"
+                   },
+    "nat_tree_pine":  {
+                          "faces":  5000,
+                          "mb":  0.75,
+                          "file":  "models/ai/nat_tree_pine.glb",
+                          "kind":  "nat"
+                      },
+    "prop_well":  {
+                      "faces":  6000,
+                      "mb":  0.79,
+                      "file":  "models/ai/prop_well.glb",
+                      "kind":  "prop"
+                  },
+    "bld_house":  {
+                      "faces":  12000,
+                      "mb":  1.09,
+                      "file":  "models/ai/bld_house.glb",
+                      "kind":  "bld"
+                  },
     "prop_fountain":  {
                           "faces":  9000,
                           "mb":  0.91,
                           "file":  "models/ai/prop_fountain.glb",
                           "kind":  "prop"
-                      }
+                      },
+    "nat_tree_oak":  {
+                         "faces":  6000,
+                         "mb":  0.88,
+                         "file":  "models/ai/nat_tree_oak.glb",
+                         "kind":  "nat"
+                     },
+    "wpn_staff":  {
+                      "faces":  4000,
+                      "mb":  0.56,
+                      "file":  "models/ai/wpn_staff.glb",
+                      "kind":  "wpn"
+                  }
 }

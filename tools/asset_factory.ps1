@@ -20,8 +20,8 @@ New-Item -ItemType Directory -Force $OutDir, $TexDir, $ConDir, $Raw | Out-Null
 function Say($m) { $l = "{0} {1}" -f (Get-Date -Format "HH:mm:ss"), $m; Add-Content $Log $l; Write-Host $l }
 
 $style = "stylized classic MMORPG game art, hand-painted, saturated warm colors, ornate fantasy design, mid-2000s game concept, clean shapes, even soft lighting, high detail"
-$modelSuffix = "single isolated object, plain white background, three-quarter view, centered, whole object visible, no ground shadow"
-$modelNeg = "text, watermark, blurry, lowres, cropped, multiple objects, busy background, floor, ground, photo, frame"
+$modelSuffix = "exactly one single isolated subject only, one figure, plain white background, one view only, centered, whole subject visible, no ground shadow"
+$modelNeg = "text, watermark, blurry, lowres, cropped, multiple objects, multiple characters, character sheet, turnaround, multiple views, several poses, collage, duplicate, twins, busy background, floor, ground, photo, frame"
 
 # id, tur (tex|model), hedef ucgen, istem, (tex icin) genislik/yukseklik
 $Items = @(
