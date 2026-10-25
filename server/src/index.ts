@@ -8,6 +8,7 @@ import {
   ServerPacket,
   getWorldHeight,
   resolveWorldCollision,
+  resolveEntityCollision,
 } from "@trwebko/shared";
 import { OllamaService } from "./ai/OllamaService.js";
 import { handleNpcChat } from "./ai/npcChat.js";
@@ -674,12 +675,23 @@ setInterval(() => {
       const rawNextZ = player.state.position.z + (dz / dist) * step;
 
       // ZERO CLIENT TRUST: Sunucu nesne çarpışmalarını (binalar, sur duvarı, anvil) uygular
-      const resolved = resolveWorldCollision(
+      let resolved = resolveWorldCollision(
         player.state.position.x,
         player.state.position.z,
         rawNextX,
         rawNextZ,
         0.6
+      );
+
+      // Karakter-Karakter ve Karakter-Yaratık Çarpışması: Birbirinin içinden geçemez
+      resolved = resolveEntityCollision(
+        player.state.id,
+        player.state.position.x,
+        player.state.position.z,
+        resolved.x,
+        resolved.z,
+        allEntities(),
+        0.95
       );
 
       player.state.position.x = Number(resolved.x.toFixed(3));

@@ -283,3 +283,47 @@ export function resolveWorldCollision(
   return { x: oldX, z: oldZ };
 }
 
+/**
+ * Karakterlerin birbirinin ve canavarların içinden geçmesini engelleyen varlık çarpışma çözücüsü.
+ * Zero Client Trust: Sunucu doğrular.
+ */
+export function resolveEntityCollision(
+  movingId: string,
+  oldX: number,
+  oldZ: number,
+  newX: number,
+  newZ: number,
+  entities: Iterable<{ id: string; dead?: boolean; hp?: number; position: { x: number; z: number } }>,
+  minDist = 0.95
+): { x: number; z: number } {
+  let bestX = newX;
+  let bestZ = newZ;
+
+  for (const other of entities) {
+    if (other.id === movingId) continue;
+    if (other.dead || (other.hp !== undefined && other.hp <= 0)) continue;
+
+    const ox = other.position.x;
+    const oz = other.position.z;
+    const dNew = Math.hypot(bestX - ox, bestZ - oz);
+
+    if (dNew < minDist) {
+      // Çarpışma tespit edildi: Karakterin içine girmesini engelle, kaymayı dene
+      const dOnlyX = Math.hypot(bestX - ox, oldZ - oz);
+      const dOnlyZ = Math.hypot(oldX - ox, bestZ - oz);
+
+      if (dOnlyX >= minDist) {
+        bestZ = oldZ;
+      } else if (dOnlyZ >= minDist) {
+        bestX = oldX;
+      } else {
+        // İki yön de kilitliyse diğer karakterin içine girmesini engelle (eski konumda kal)
+        return { x: oldX, z: oldZ };
+      }
+    }
+  }
+
+  return { x: bestX, z: bestZ };
+}
+
+

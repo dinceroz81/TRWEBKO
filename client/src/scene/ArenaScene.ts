@@ -55,6 +55,7 @@ export class ArenaScene {
   private actionAnims = new Map<string, { start: number; ms: number }>();
   private weaponGlowKey = new Map<string, string>();
   private lootChests = new Map<string, { root: TransformNode; box: Mesh; lid: Mesh; lightRing: Mesh; hit: Mesh }>();
+  private animatedBanners: Array<{ cloth: Mesh; baseRotY: number; phase: number }> = [];
 
   // --- Hold-to-Move (Sol Tık Basılı Tutarak Sürekli Hareket) & Çift Tık Hedef Saldırı ---
   private isHoldingLeft: boolean = false;
@@ -125,6 +126,7 @@ export class ArenaScene {
 
     this.moveMarker = this.createMoveClickMarker();
     this.setupPointerInput();
+    this.setupAnimatedBanners();
 
     // Render, İnterpolasyon ve İskelet/Eklem Animasyon Döngüsü
     this.scene.onBeforeRenderObservable.add(() => {
@@ -132,6 +134,16 @@ export class ArenaScene {
       this.updatePlayersInterpolation(dt);
       for (const chest of this.lootChests.values()) {
         chest.lightRing.rotation.y += dt * 1.8;
+      }
+
+      // Bayrakların rüzgârla gerçekçi ve birbirinden bağımsız (faz farklı) dalgalanması
+      const nowSec = performance.now() / 1000;
+      for (const b of this.animatedBanners) {
+        const windA = Math.sin(nowSec * 2.6 + b.phase) * 0.22 + Math.cos(nowSec * 4.1 + b.phase * 1.4) * 0.08;
+        const windB = Math.sin(nowSec * 3.3 + b.phase * 0.9) * 0.09;
+        b.cloth.rotation.y = b.baseRotY + windA;
+        b.cloth.rotation.z = windB;
+        b.cloth.scaling.x = 1.0 + Math.sin(nowSec * 4.6 + b.phase) * 0.04;
       }
 
       // Sol tık basılı tutularak sürekli kayma (Hold-to-move): ~18 pkt/sn (55ms)
@@ -653,6 +665,77 @@ export class ArenaScene {
       hit.isPickable = true;
 
       this.lootChests.set(loot.id, { root, box, lid, lightRing, hit });
+    }
+  }
+
+  /** Gerçekçi ve farklı fazlarda rüzgârla dalgalanan otantik Moradon bayrakları */
+  private setupAnimatedBanners(): void {
+    const bannerSpots: Array<{ x: number; z: number; rotY: number; nation: "karus" | "elmorad" }> = [
+      // Doğu Kapısı
+      { x: 46.5, z: 5.5, rotY: Math.PI / 2, nation: "karus" },
+      { x: 46.5, z: -5.5, rotY: Math.PI / 2, nation: "elmorad" },
+      // Batı Kapısı
+      { x: -46.5, z: 5.5, rotY: -Math.PI / 2, nation: "elmorad" },
+      { x: -46.5, z: -5.5, rotY: -Math.PI / 2, nation: "karus" },
+      // Kuzey Kapısı
+      { x: 5.5, z: 46.5, rotY: 0, nation: "karus" },
+      { x: -5.5, z: 46.5, rotY: 0, nation: "elmorad" },
+      // Güney Kapısı
+      { x: 5.5, z: -46.5, rotY: Math.PI, nation: "elmorad" },
+      { x: -5.5, z: -46.5, rotY: Math.PI, nation: "karus" },
+      // Meydan Çevresi
+      { x: 10, z: 12, rotY: Math.PI / 4, nation: "karus" },
+      { x: -10, z: 12, rotY: -Math.PI / 4, nation: "elmorad" },
+      { x: 10, z: -10, rotY: (Math.PI * 3) / 4, nation: "elmorad" },
+      { x: -10, z: -10, rotY: -(Math.PI * 3) / 4, nation: "karus" },
+      // Anvil Yanı
+      { x: 3.5, z: -16, rotY: Math.PI / 2, nation: "karus" },
+      { x: -3.5, z: -16, rotY: -Math.PI / 2, nation: "elmorad" },
+    ];
+
+    const poleMat = new StandardMaterial("flagPoleMat", this.scene);
+    poleMat.diffuseColor = new Color3(0.35, 0.22, 0.12);
+    poleMat.specularColor = new Color3(0.2, 0.2, 0.2);
+
+    const karusMat = new StandardMaterial("flagKarusMat", this.scene);
+    karusMat.diffuseColor = new Color3(0.72, 0.12, 0.12);
+    karusMat.emissiveColor = new Color3(0.22, 0.04, 0.04);
+    karusMat.backFaceCulling = false;
+
+    const elmoradMat = new StandardMaterial("flagElmoradMat", this.scene);
+    elmoradMat.diffuseColor = new Color3(0.12, 0.32, 0.72);
+    elmoradMat.emissiveColor = new Color3(0.04, 0.1, 0.22);
+    elmoradMat.backFaceCulling = false;
+
+    for (const spot of bannerSpots) {
+      const root = new TransformNode(`flag_root_${spot.x}_${spot.z}`, this.scene);
+      const groundY = getWorldHeight(spot.x, spot.z);
+      root.position.set(spot.x, groundY, spot.z);
+
+      // Direk
+      const pole = MeshBuilder.CreateCylinder(`flag_pole_${spot.x}_${spot.z}`, { diameter: 0.09, height: 4.8, tessellation: 8 }, this.scene);
+      pole.parent = root;
+      pole.position.y = 2.4;
+      pole.material = poleMat;
+      pole.isPickable = false;
+
+      // Bayrak Kumaşı (Direğe bağlı uç origin pivot)
+      const cloth = MeshBuilder.CreatePlane(`flag_cloth_${spot.x}_${spot.z}`, { width: 1.35, height: 2.1, sideOrientation: Mesh.DOUBLESIDE }, this.scene);
+      cloth.parent = root;
+      cloth.setPivotPoint(new Vector3(-0.675, 0, 0));
+      cloth.position.set(0.675, 3.4, 0);
+      cloth.rotation.y = spot.rotY;
+      cloth.material = spot.nation === "karus" ? karusMat : elmoradMat;
+      cloth.isPickable = false;
+
+      // Her bayrak için konuma bağlı benzersiz faz ofseti (hepsi aynı anda dalgalanmasın)
+      const phase = ((spot.x * 17.13 + spot.z * 31.79) % 1000) * 0.01;
+
+      this.animatedBanners.push({
+        cloth,
+        baseRotY: spot.rotY,
+        phase,
+      });
     }
   }
 }
