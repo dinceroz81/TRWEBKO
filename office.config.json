@@ -37,17 +37,13 @@
       "name": "NVIDIA NIM (Ofis Müdürü)",
       "role": "Stüdyo Müdürü & Sürekli Geliştirme Orkestratörü (Nemotron 550B)",
       "capabilities": ["manage", "plan", "review", "audit"],
-      "runner": "openai-compat",
+      "runner": "shell",
       "workspace": "worktree",
       "maxConcurrent": 1,
       "budget": { "dailyRequests": 300 },
       "options": {
-        "baseUrl": "https://integrate.api.nvidia.com/v1",
-        "model": "nvidia/nemotron-3-ultra-550b-a55b",
-        "apiKeyEnv": "NVIDIA_API_KEY",
-        "maxTokens": 4000,
-        "maxPromptChars": 16000,
-        "timeoutMinutes": 10
+        "command": "node tools/hermes_task.mjs --base-url https://integrate.api.nvidia.com/v1 --model nvidia/nemotron-3-ultra-550b-a55b --key-env NVIDIA_API_KEY --max-turns 30 --budget 900",
+        "timeoutMinutes": 20
       }
     },
     {
@@ -73,7 +69,7 @@
   ],
   "dispatcher": { "enabled": true, "pollSeconds": 10 },
   "manager": { "enabled": true, "intervalSeconds": 30, "baseUrl": "http://127.0.0.1:11434/v1", "model": "ofis-mudur-cpu", "timeoutSeconds": 30, "gpu": false },
-  "supervisor": { "enabled": true, "assign": true, "includeManual": true, "intervalSeconds": 30, "waitingMinutes": 10, "approvalMinutes": 30, "renotifyMinutes": 60 },
+  "supervisor": { "enabled": true, "assign": true, "includeManual": true, "intervalSeconds": 30, "waitingMinutes": 10, "approvalMinutes": 30, "renotifyMinutes": 60, "rerouteMinutes": 10 },
   "gpu": { "comfyUrl": "http://127.0.0.1:8000", "minFreeMb": 2800 },
   "git": { "baseBranch": "main", "linkDirs": ["node_modules", "client/node_modules", "server/node_modules"] },
   "telegram": { "enabled": false, "muteFile": "tools/.notify_muted" }
