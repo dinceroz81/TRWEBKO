@@ -121,4 +121,11 @@ Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests
        - Yalnızca 20m içinde hiçbir hedef yoksa 20-40m arasındaki uzaktaki hedeflere geçişe izin verilir.
        - Hem `client/src/main.ts` hem de `server/src/index.ts` üzerinde kural Zero Client Trust prensibiyle eşitlendi; `npm run build` ve 207 test başarıyla geçti.
 
+   17. **Sunucu PvE Canavar Devriye Rotası & Ganimet Düşüş Çeşitliliği (task_pve_patrol_drops_1793048462344) Tamamlandı:**
+       - **Organik Devriye (Patrol Waypoint & Timeout):** `server/src/monsters.ts` içinde canavarların doğma noktaları etrafında 4 adımlı dairesel rotada devriye gezmesi (`patrolStep`, `wanderUntil` 7s zaman aşımı) ve 3 - 6.5 sn arası doğal `idleTime` duraksaması sağlandı.
+       - **Zengin Ganimet Tabloları:** `server/data/monsters.json` içinde tüm canavarlara seviyelerine uygun Shard, Raptor, Iron Bow, Mirage Dagger, BUS ve Trina's Piece düşüş oranları ve Noah miktarları entegre edildi.
+       - **Nadir Eşya Duyurusu & Ganimet Efekti:** `server/src/pve.ts` içinde nadir bir eşya (Shard, Raptor, Iron Bow, BUS, Trina) düştüğünde sunucu çapında altın renkli sistem sohbet duyurusu (`CHAT_MESSAGE`, `channel: "SYSTEM"`) yayınlanması sağlandı. `client/src/main.ts` üzerinde başarılı ganimet alımında zafer ses efekti (`sfx.playTargetLock()`) eklendi.
+       - Agent-Office doğrulama kapısından (`npm run build && vitest`) %100 başarıyla geçti ve görev `DONE` statüsüne alındı.
+
+
 
