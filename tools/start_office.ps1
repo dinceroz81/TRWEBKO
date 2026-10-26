@@ -1,10 +1,12 @@
 # TRWEBKO - Hizli Ofis & Ajan Baslatici (Agent Office v2)
 # Kullanim: powershell -File tools/start_office.ps1 [-NoBrowser] [-Legacy]
+#   -Auto   : eski otonom Ofis Muduru (office_manager.mjs) de baslar (kendiliginden gorev uretir/atar)
 #   -Legacy : eski _agent_office sunucusunu 3334 portunda acar (yeni ofis yerine degil, yaninda)
 # Yeni ofis: ..\agent-office (veya AGENT_OFFICE_HOME) paketi, port 3333, supervise ile calisir tutulur.
 param(
   [switch]$NoBrowser,
-  [switch]$Legacy
+  [switch]$Legacy,
+  [switch]$Auto
 )
 
 $ErrorActionPreference = "Continue"
@@ -62,14 +64,19 @@ if ($Legacy) {
   Write-Host "[1/3] Ajan Ofisi (Port $OfficePort) zaten calisiyor." -ForegroundColor Green
 }
 
-# 2.5 Ofis Müdürü & Sürekli Geliştirme Orkestratörü
+# 2.5 Ofis Muduru (otomatik gorev uretici): VARSAYILAN KAPALI. Gorevleri siz verirsiniz (ofis arayuzu > Liste).
+#     Eski otonom davranis icin: start_office.ps1 -Auto
 $MgrScript = Join-Path $PSScriptRoot "office_manager.mjs"
 $mgrRunning = Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like "*office_manager.mjs*" }
-if (-not $mgrRunning) {
-  Write-Host "[1.5/3] Ofis Müdürü & Orkestratör (NVIDIA NIM) baslatiliyor..." -ForegroundColor Yellow
-  Start-Detached "node `"$MgrScript`"" $Root
+if ($Auto) {
+  if (-not $mgrRunning) {
+    Write-Host "[1.5/3] Ofis Muduru & Orkestrator (-Auto) baslatiliyor..." -ForegroundColor Yellow
+    Start-Detached "node `"$MgrScript`"" $Root
+  } else {
+    Write-Host "[1.5/3] Ofis Muduru zaten calisiyor." -ForegroundColor Green
+  }
 } else {
-  Write-Host "[1.5/3] Ofis Müdürü & Orkestratör zaten calisiyor." -ForegroundColor Green
+  Write-Host "[1.5/3] Otomatik gorev uretici kapali; gorevleri ofis listesinden siz baslatirsiniz." -ForegroundColor DarkGray
 }
 
 # 3. Oyun Sunucusu (Port 8080)

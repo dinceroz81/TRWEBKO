@@ -56,7 +56,7 @@
       }
     }
   ],
-  "workflow": { "requireApproval": false, "requireReview": false, "staleMinutes": 30 },
+  "workflow": { "requireApproval": true, "requireReview": false, "staleMinutes": 30 },
   "verify": {
     "default": ["npm run build", "npm --workspace=@trwebko/server run test"],
     "timeoutMinutes": 20
@@ -68,8 +68,8 @@
     { "key": "ollama", "name": "Ollama", "port": 11434 }
   ],
   "dispatcher": { "enabled": true, "pollSeconds": 10 },
-  "manager": { "enabled": true, "intervalSeconds": 30, "baseUrl": "http://127.0.0.1:11434/v1", "model": "ofis-mudur-cpu", "timeoutSeconds": 30, "gpu": false },
-  "supervisor": { "enabled": true, "assign": true, "includeManual": true, "intervalSeconds": 30, "waitingMinutes": 10, "approvalMinutes": 30, "renotifyMinutes": 60, "rerouteMinutes": 10 },
+  "manager": { "enabled": false, "intervalSeconds": 30, "baseUrl": "http://127.0.0.1:11434/v1", "model": "ofis-mudur-cpu", "timeoutSeconds": 30, "gpu": false },
+  "supervisor": { "enabled": true, "assign": false, "includeManual": true, "intervalSeconds": 30, "waitingMinutes": 10, "approvalMinutes": 0, "renotifyMinutes": 60, "rerouteMinutes": 0 },
   "gpu": { "comfyUrl": "http://127.0.0.1:8000", "minFreeMb": 2800 },
   "git": { "baseBranch": "main", "linkDirs": ["node_modules", "client/node_modules", "server/node_modules"] },
   "telegram": { "enabled": false, "muteFile": "tools/.notify_muted" }

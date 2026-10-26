@@ -27,4 +27,5 @@ Bu proje **Antigravity IDE** ve **Claude Code** tarafından ortaklaşa geliştir
 Kullanıcı "ofisi aç", "ofis" veya "ekibi başlat" dediğinde:
 - Projeyi baştan tarama; doğrudan `tools/start_office.ps1` çalıştır.
 - Görevler artık `_agent_office/agent_state.json`'da DEĞİL, **agent-office** veritabanındadır (eski ofis yalnızca `-Legacy` ile açılır). `agent-office` MCP araçlarıyla çalış: `office_status` → `office_claim_next` → adımları `office_report_progress` ile bildir → `office_submit`. MCP yoksa `npm run office:status` ile oku.
+- **Ofis elle yönetilir:** görevleri kullanıcı ofis arayüzünde (Liste) ajana verir ve ▶ Başlat / ⏸ Beklet / ■ Durdur ile yönetir; otomatik görev üretici (`office_manager.mjs`) yalnızca `start_office.ps1 -Auto` ile açılır. Kendiliğinden görev önerme/başlatma yapma.
 - Görev **onaylı** (Sırada) değilse işe başlama; yeni iş gerekiyorsa `office_propose_task` ile öner. "Bitti" kararını doğrulama kapısı (build + sunucu testleri) verir, ajan değil.
