@@ -15,6 +15,7 @@
     "dev:office": "node --disable-warning=ExperimentalWarning ../agent-office/bin/agent-office.mjs start --project .",
     "dev:office:legacy": "node _agent_office/server.js",
     "office:doctor": "node ../agent-office/bin/agent-office.mjs doctor --project .",
+    "office:task": "node --disable-warning=ExperimentalWarning ../agent-office/bin/agent-office.mjs task",
     "office:status": "node ../agent-office/bin/agent-office.mjs status --project .",
     "office:add": "node ../agent-office/bin/agent-office.mjs add",
     "dev:server": "npm --workspace=@trwebko/server run dev",
