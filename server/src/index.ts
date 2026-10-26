@@ -130,7 +130,7 @@ function findEntity(id: string): PlayerPublicState | undefined {
 
 /** Z-Target: yaşayan en yakın varlıkları (canavar, bot/manken, rakip ulus veya arenadaki hedefler) mesafeye göre sıralar. */
 function enemiesInRange(self: PlayerPublicState): PlayerPublicState[] {
-  return allEntities()
+  const all = allEntities()
     .filter((e) => {
       if (e.id === self.id) return false;
       if (e.dead === true || e.hp <= 0) return false;
@@ -150,8 +150,14 @@ function enemiesInRange(self: PlayerPublicState): PlayerPublicState[] {
       d: Math.hypot(e.position.x - self.position.x, e.position.z - self.position.z),
     }))
     .filter((x) => x.d <= GAME_CONFIG.TARGET_MAX_RANGE)
-    .sort((a, b) => a.d - b.d)
-    .map((x) => x.e);
+    .sort((a, b) => a.d - b.d);
+
+  // Kural: 20 metre içinde düşman varsa, kesinlikle uzaktakileri seçme!
+  const NEAR_RANGE = 20.0;
+  const nearList = all.filter((x) => x.d <= NEAR_RANGE);
+  const candidates = nearList.length > 0 ? nearList : all;
+
+  return candidates.map((x) => x.e);
 }
 let serverTick = 0;
 let nextPlayerNum = 1;

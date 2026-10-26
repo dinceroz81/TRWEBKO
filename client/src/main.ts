@@ -280,7 +280,7 @@ window.addEventListener("keydown", (e) => {
     const me = latestWorldPlayers.find((p) => p.id === net.playerId);
     if (me) {
       // Sadece yaşayan düşmanlar: Canavarlar, karşı ulus ve eğitim kuklaları
-      const validEnemies = latestWorldPlayers
+      const allEnemies = latestWorldPlayers
         .filter((p) => {
           if (p.id === me.id || p.dead || p.hp <= 0) return false;
           if (p.isNpc && !p.id.startsWith("dummy_")) return false;
@@ -296,13 +296,20 @@ window.addEventListener("keydown", (e) => {
         .filter((x) => x.d <= 40)
         .sort((a, b) => a.d - b.d);
 
+      // Kural: 20 metre içinde düşman varsa, kesinlikle uzaktakileri (20m+) seçme!
+      // Z-Cycle döngüsü yalnızca bu yakın havuz içinde döner.
+      const NEAR_RANGE = 20.0;
+      const nearEnemies = allEnemies.filter((x) => x.d <= NEAR_RANGE);
+      const validEnemies = nearEnemies.length > 0 ? nearEnemies : allEnemies;
+
       if (validEnemies.length > 0) {
         let chosenId = validEnemies[0].p.id;
-        // Eğer zaten en yakındaki seçiliyse, bir sonrakine geç (Z-Cycle)
+        // Eğer zaten geçerli yakın havuzdaki bir düşman seçiliyse, sonrakine geç (Z-Cycle), sonuncudaysa başa dön
         if (currentTargetId) {
           const curIdx = validEnemies.findIndex((x) => x.p.id === currentTargetId);
-          if (curIdx !== -1 && curIdx < validEnemies.length - 1) {
-            chosenId = validEnemies[curIdx + 1].p.id;
+          if (curIdx !== -1) {
+            const nextIdx = (curIdx + 1) % validEnemies.length;
+            chosenId = validEnemies[nextIdx].p.id;
           }
         }
         currentTargetId = chosenId;
