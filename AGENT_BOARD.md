@@ -19,7 +19,7 @@ Kural: işe başlarken satırı "Devam" yap, bitince "Bitti" yap. Kullanıcıya 
 | M1+M2+M5 Dünya Birleştirme (`terrain.ts`, `sky.ts`, `minimapMap.ts`, `MoradonWorld.ts`, `AnimatedEntityController.ts`), Google AI 2D Varlıklar (`client/public/assets/gen/**`, `docs/ASSET_LICENSES.md`) ve `models/manifest.json` + `models/ai/manifest.json` 3D Bağlama | Antigravity | Bitti (test edildi) |
 | Karakter Z ekseni / yer altında kalma hatası düzeltmesi (`classModelMap.ts`, `ProceduralMotion.ts`, `AnimatedEntityController.ts`, `heightFallback.ts`, `server/src/index.ts`) | Antigravity | Bitti (test edildi) |
 | Faz 8: Sunucu Yaratık AI & Dünya Sınırı Genişletme (`ARENA_RADIUS` 100m, dış av alanları spawnları, `getWorldHeight` yükseklik bağlama) | DeepSeek + Antigravity | Bitti (180/180 test geçti, oyun 5173'te canlı) |
-| Çoklu Ajan Canlı Stüdyosu (`_agent_office/`, `http://localhost:3333`) & Oyun İstemcisi (`http://localhost:5173`) | Antigravity | Bitti (Tam ekran, HUD ve canlı kısayol aktif) |
+| Çoklu Ajan Canlı Stüdyosu — **Agent Office v2** (ayrı depo `Y:\GDrive\Projeller\agent-office`, `http://localhost:3333`; eski `_agent_office/` yalnızca `-Legacy`) & Oyun İstemcisi (`http://localhost:5173`) | Claude (v2) / Antigravity (eski) | Bitti (v2: SQLite, doğrulama kapısı, MCP, arayüz; görevler artık bu tabloda değil ofiste) |
 | ComfyUI Desktop RTX 5060 Ti Varlık Üretimi (Port 8000: İkonlar, Vitrin, Dokular) | ComfyUI Desktop | Devam (Arka planda otonom üretim kuyruğu çalışıyor) |
 | Claude 3.5 Sonnet (Baş Denetçi & Sistem Mimarı) | Claude | BEKLEMEDE (Kota: %95 - Yarın Devreye Alınacak) |
 
@@ -109,10 +109,10 @@ Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests
       - **İş Dağılımı & Yeni Görev Ekleme:** DeepSeek (kodlama & backend PvE AI), Antigravity/Gemini (3D motor, kamera, VFX), ComfyUI (2D/3D varlık) ve Claude arasında görev ataması yapılabilir; `➕ YENİ GÖREV EKLE` modalı ile anında yeni görevler kuyruğa sokulabilir.
       - 182 Vitest testi ve `npm run build` hatasız doğrulandı.
 
-   14. **T�m Ekip Uyand�r�ld� & Tam Kadro �al��ma Devam Ediyor (2026-10-25):**
-       - Kullan�c� emri ("�al��maya devam t�m ekibi uyand�r") ile t�m servisler aya�a kald�r�ld�:
-         - **Oyun Sunucusu (Port 8080):** 20Hz deterministik d�ng� ve WebSocket sunucusu aktif.
-         - **Oyun �stemcisi (Port 5173):** Babylon.js 3D istemci, canl� kamera takibi ve ses motoru devrede.
-         - **�oklu Ajan Canl� St�dyosu (Port 3333):** G�rev ve �ncelik y�netim ekran� kesintisiz �al���yor.
-         - **ComfyUI Desktop (Port 8000):** RTX 5060 Ti varl�k �retim hatt� haz�r.
-       - 182/182 Vitest testi ve `npm run build` hatas�z do�ruland�.
+   14. **Tüm Ekip Uyandırıldı & Tam Kadro Çalışma Devam Ediyor (2026-10-25):**
+       - Kullanıcı emri ("çalışmaya devam tüm ekibi uyandır") ile tüm servisler ayağa kaldırıldı:
+         - **Oyun Sunucusu (Port 8080):** 20Hz deterministik döngü ve WebSocket sunucusu aktif.
+         - **Oyun İstemcisi (Port 5173):** Babylon.js 3D istemci, canlı kamera takibi ve ses motoru devrede.
+         - **Çoklu Ajan Canlı Stüdyosu (Port 3333):** Görev ve öncelik yönetim ekranı kesintisiz çalışıyor.
+         - **ComfyUI Desktop (Port 8000):** RTX 5060 Ti varlık üretim hattı hazır.
+       - 182/182 Vitest testi ve `npm run build` hatasız doğrulandı.

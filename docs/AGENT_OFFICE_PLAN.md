@@ -1,6 +1,6 @@
 # Agent Office v2 — Taşınabilir Ajan Yönetim Sistemi Planı
 
-Durum: **A–F onaylandı (26.10.2026)** — ayrı klasör, SQLite yerel diskte, ajanlar şimdilik manual, her aşama sonunda onay. **A–E tamamlandı** (B–E: `Y:\GDrive\Projeller\agent-office`), F için onay bekleniyor.
+Durum: **A–F onaylandı (26.10.2026)** — ayrı klasör, SQLite yerel diskte, ajanlar şimdilik manual, her aşama sonunda onay. **A–F tamamlandı** (B–F: `Y:\GDrive\Projeller\agent-office`). TRWEBKO v2 ile çalışıyor; otomatik ajanlar, Telegram ve otomatik başlatma kullanıcı kararıyla kapalı.
 Son inceleme: 26.10.2026 — canlı ofisin bir kopyası (port 3334) üzerinde uçtan uca deneme yapıldı; gerçek `agent_state.json` değiştirilmedi.
 
 ## 1. Tespit edilen sorunlar

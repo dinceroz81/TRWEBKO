@@ -20,9 +20,11 @@ Bu proje **Antigravity IDE** ve **Claude Code** tarafından ortaklaşa geliştir
 - `npm run dev:server` — `ws://localhost:8080` üzerinde yetkili WebSocket oyun sunucusunu başlatır.
 - `npm run dev:client` — `http://localhost:5173` üzerinde Babylon.js istemcisini başlatır.
 - `npx tsx tools/ko-ai-generator.ts items` — Yerel Ollama modeliyle KO `ITEM` verisi üretir.
-- `npm run office` � Canl� Ajan Ofisini (Port 3333), Oyun Sunucusunu (8080) ve �stemcisini (5173) tek komutla a�ar.
+- `npm run office` — Canlı Ajan Ofisini (Port 3333, **Agent Office v2**), Oyun Sunucusunu (8080) ve İstemcisini (5173) tek komutla açar.
+- `npm run office:status` / `npm run office:doctor` — görev özeti / kurulum denetimi. Yeni görev önermek: `npm run office:add -- "başlık" --agent claude --files a.ts`.
 
-## 4. H�zl� Ba�lang�� ("Ofisi A�" Kural�)
-Kullan�c� "ofisi a�", "ofis" veya "ekibi ba�lat" dedi�inde:
-- Projeyi ba�tan tarama; do�rudan `tools/start_office.ps1` �al��t�r.
-- `_agent_office/agent_state.json` dosyas�ndaki mevcut durumu ve �ncelik s�ras�n� baz alarak kald��� yerden devam et.
+## 4. Hızlı Başlangıç ("Ofisi Aç" Kuralı)
+Kullanıcı "ofisi aç", "ofis" veya "ekibi başlat" dediğinde:
+- Projeyi baştan tarama; doğrudan `tools/start_office.ps1` çalıştır.
+- Görevler artık `_agent_office/agent_state.json`'da DEĞİL, **agent-office** veritabanındadır (eski ofis yalnızca `-Legacy` ile açılır). `agent-office` MCP araçlarıyla çalış: `office_status` → `office_claim_next` → adımları `office_report_progress` ile bildir → `office_submit`. MCP yoksa `npm run office:status` ile oku.
+- Görev **onaylı** (Sırada) değilse işe başlama; yeni iş gerekiyorsa `office_propose_task` ile öner. "Bitti" kararını doğrulama kapısı (build + sunucu testleri) verir, ajan değil.

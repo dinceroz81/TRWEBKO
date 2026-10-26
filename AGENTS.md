@@ -31,9 +31,9 @@ powershell -File tools/notify.ps1 -From Antigravity -Message "kÄ±sa, net mesaj"
 - DeÄŸiÅŸiklikten sonra `npm run build` hatasÄ±z geÃ§meli.
 - Sunucu `npm run dev:server` (8080), istemci `npm run dev:client` (5173). Ã‡alÄ±ÅŸan sÃ¼reÃ§leri Ã¶ldÃ¼rme; kod deÄŸiÅŸince `tsx watch` zaten yeniler.
 
-## Hızlı Başlangıç ("Ofisi Aç" Kuralı)
-Kullanıcı "ofisi aç", "ofis", "ekibi başlat" veya "çalışmaya devam" dediğinde:
-1. **ASLA projeyi baştan tarama**, gereksiz dosya aramaları veya derin analiz yapma.
-2. Doğrudan `tools/start_office.ps1` betiğini çalıştır (veya port 3333, 5173, 8080'i kontrol et).
-3. Tarayıcıda `http://localhost:3333` açıldığından emin ol.
-4. Durumu `_agent_office/agent_state.json` dosyasından doğrudan oku ve en üst öncelikli aktif görevden kaldığı yerden tüm ekiple devam et.
+## HÄ±zlÄ± BaÅŸlangÄ±Ã§ ("Ofisi AÃ§" KuralÄ±)
+KullanÄ±cÄ± "ofisi aÃ§", "ofis", "ekibi baÅŸlat" veya "Ã§alÄ±ÅŸmaya devam" dediÄŸinde:
+1. **ASLA projeyi baÅŸtan tarama**, gereksiz dosya aramalarÄ± veya derin analiz yapma.
+2. DoÄŸrudan `tools/start_office.ps1` betiÄŸini Ã§alÄ±ÅŸtÄ±r (veya port 3333, 5173, 8080'i kontrol et).
+3. TarayÄ±cÄ±da `http://localhost:3333` aÃ§Ä±ldÄ±ÄŸÄ±ndan emin ol.
+4. GÃ¶revler artÄ±k `_agent_office/agent_state.json`'da deÄŸil, **agent-office** (v2) veritabanÄ±ndadÄ±r. `agent-office` MCP araÃ§larÄ±nÄ± kullan (`office_status`, `office_claim_next`, `office_report_progress`, `office_submit`, `office_propose_task`); MCP yoksa `npm run office:status` ile oku. OnaylÄ± (SÄ±rada) olmayan gÃ¶reve baÅŸlama; "bitti" kararÄ±nÄ± doÄŸrulama kapÄ±sÄ± verir.

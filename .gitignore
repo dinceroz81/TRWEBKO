@@ -7,6 +7,7 @@ dist/
 *.log
 *.tmp.mjs
 .claude/
+.mcp.json
 .agent/
 assets_src/models3d/*_trellis2.glb
 server/data/players.json

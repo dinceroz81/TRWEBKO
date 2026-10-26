@@ -1,11 +1,17 @@
-# TRWEBKO - Hızlı Ofis & Ajan Başlatıcı
-# Kullanım: powershell -File tools/start_office.ps1 [-NoBrowser]
+# TRWEBKO - Hizli Ofis & Ajan Baslatici (Agent Office v2)
+# Kullanim: powershell -File tools/start_office.ps1 [-NoBrowser] [-Legacy]
+#   -Legacy : eski _agent_office sunucusunu 3334 portunda acar (yeni ofis yerine degil, yaninda)
+# Yeni ofis: ..\agent-office (veya AGENT_OFFICE_HOME) paketi, port 3333, supervise ile calisir tutulur.
 param(
-  [switch]$NoBrowser
+  [switch]$NoBrowser,
+  [switch]$Legacy
 )
 
 $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent $PSScriptRoot
+$OfficeHome = if ($env:AGENT_OFFICE_HOME) { $env:AGENT_OFFICE_HOME } else { Join-Path (Split-Path -Parent $Root) "agent-office" }
+$OfficeBin = Join-Path $OfficeHome "bin\agent-office.mjs"
+$OfficePort = 3333
 
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "   TRWEBKO Coklu Ajan Ofisi & Oyun Motoru Baslatiliyor...  " -ForegroundColor Cyan
@@ -17,13 +23,32 @@ function Test-PortListening([int]$Port) {
   return ($null -ne $conn)
 }
 
-# 2. Ofis Sunucusu (Port 3333)
-if (-not (Test-PortListening 3333)) {
-  Write-Host "[1/3] Ajan Ofisi Sunucusu (Port 3333) baslatiliyor..." -ForegroundColor Yellow
-  Start-Process -FilePath "node" -ArgumentList "_agent_office/server.js" -WorkingDirectory $Root -WindowStyle Hidden
-  Start-Sleep -Milliseconds 800
+# 2. Ofis Sunucusu
+if ($Legacy) {
+  $OfficePort = 3334
+  if (-not (Test-PortListening $OfficePort)) {
+    Write-Host "[1/3] ESKI ofis (legacy, Port $OfficePort) baslatiliyor..." -ForegroundColor Yellow
+    $env:OFFICE_PORT = "$OfficePort"
+    Start-Process -FilePath "node" -ArgumentList "_agent_office/server.js" -WorkingDirectory $Root -WindowStyle Hidden
+    Remove-Item Env:OFFICE_PORT -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 800
+  } else {
+    Write-Host "[1/3] Eski ofis (Port $OfficePort) zaten calisiyor." -ForegroundColor Green
+  }
+} elseif (-not (Test-PortListening $OfficePort)) {
+  if (Test-Path $OfficeBin) {
+    Write-Host "[1/3] Agent Office v2 (Port $OfficePort) baslatiliyor (supervise)..." -ForegroundColor Yellow
+    Start-Process -FilePath "node" -ArgumentList "--disable-warning=ExperimentalWarning", "`"$OfficeBin`"", "supervise", "--project", "`"$Root`"" -WorkingDirectory $Root -WindowStyle Hidden
+    for ($i = 0; $i -lt 20 -and -not (Test-PortListening $OfficePort); $i++) { Start-Sleep -Milliseconds 300 }
+    if (-not (Test-PortListening $OfficePort)) {
+      Write-Host "[!] Ofis acilamadi. Tani icin: node `"$OfficeBin`" doctor --project `"$Root`"" -ForegroundColor Red
+    }
+  } else {
+    Write-Host "[!] Agent Office paketi bulunamadi: $OfficeBin" -ForegroundColor Red
+    Write-Host "    AGENT_OFFICE_HOME ortam degiskenini ayarlayin ya da -Legacy ile eski ofisi acin." -ForegroundColor Red
+  }
 } else {
-  Write-Host "[1/3] Ajan Ofisi Sunucusu (Port 3333) zaten calisiyor." -ForegroundColor Green
+  Write-Host "[1/3] Ajan Ofisi (Port $OfficePort) zaten calisiyor." -ForegroundColor Green
 }
 
 # 3. Oyun Sunucusu (Port 8080)
@@ -35,7 +60,7 @@ if (-not (Test-PortListening 8080)) {
   Write-Host "[2/3] Oyun Sunucusu (Port 8080) zaten calisiyor." -ForegroundColor Green
 }
 
-# 4. Oyun İstemcisi (Port 5173)
+# 4. Oyun Istemcisi (Port 5173)
 if (-not (Test-PortListening 5173)) {
   Write-Host "[3/3] Babylon.js Oyun Istemcisi (Port 5173) baslatiliyor..." -ForegroundColor Yellow
   Start-Process -FilePath "cmd.exe" -ArgumentList "/c npm run dev:client" -WorkingDirectory $Root -WindowStyle Hidden
@@ -51,14 +76,14 @@ if (Test-PortListening 8000) {
   Write-Host "[!] ComfyUI Desktop (Port 8000) su an kapali (varlik gerektiginde acilacak)." -ForegroundColor DarkGray
 }
 
-# 6. Tarayıcıda Ofisi Aç
+# 6. Tarayicida Ofisi Ac
 if (-not $NoBrowser) {
-  Write-Host "[>] Tarayicida Ajan Ofisi aciliyor: http://localhost:3333" -ForegroundColor Cyan
-  Start-Process "http://localhost:3333"
+  Write-Host "[>] Tarayicida Ajan Ofisi aciliyor: http://localhost:$OfficePort" -ForegroundColor Cyan
+  Start-Process "http://localhost:$OfficePort"
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host " [BASARILI] Tum ekip hazir! Proje taranmadan kalinan yerden devam ediliyor." -ForegroundColor Green
-Write-Host "  - Ajan Ofisi:   http://localhost:3333" -ForegroundColor White
+Write-Host " Ekip hazir. Kalinan yerden devam: ofiste (veya MCP office_status ile) gorevlere bak." -ForegroundColor Green
+Write-Host "  - Ajan Ofisi:   http://localhost:$OfficePort" -ForegroundColor White
 Write-Host "  - Oyun Ekrani:  http://localhost:5173" -ForegroundColor White
 Write-Host "==========================================================" -ForegroundColor Cyan

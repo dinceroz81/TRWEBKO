@@ -1,58 +1,66 @@
-# TRWEBKO - Aktif Görev Panosu ve Ajan Dağılımı (GOREVLER.md)
+# TRWEBKO — Görev panosu
 
-Bu dosya, **NVIDIA Orkestratör Ajanı** tarafından projenin anlık ihtiyaçlarına göre dinamik olarak güncellenir.
-**🚨 KURAL: Kullanıcı onayı olmadan hiçbir görevin uygulanmasına başlanamaz!**
+> Bu dosya **agent-office** tarafından otomatik üretilir (26.10.2026 18:00:35). Elle düzenlemeyin; görevleri arayüzden, MCP araçlarından veya `agent-office add` ile yönetin. Güncel hâli için: `agent-office status`.
 
----
+## Ajanlar
 
-## 📊 Ajan Durum Özeti
-
-| Ajan | Rol | Durum | Öncelik / Sıra |
+| Ajan | Yetenekler | Çalıştırıcı | Şu an |
 |---|---|---|---|
-| **🎯 NVIDIA NIM (550B Nemotron / R1)** | Orkestratör & Planlayıcı | **ÇALIŞIYOR** | Görevleri böler, analiz eder, kullanıcıya onaya sunar. |
-| **🚀 Antigravity (Google DeepMind)** | Baş Oyun Motoru & İstemci Mimarı | **ÇALIŞIYOR (Oyun Canlıda: Port 5173)** | http://localhost:5173/ canlı tutma, Babylon.js 3D Sahne, 3D Ganimet Sandığı, Dükkân Arayüzü. |
-| **💻 DeepSeek (`deepseek-chat` / `deepseek-coder`)** | Kodlama & Terminal İşçisi | **ÇALIŞIYOR** | Sunucu/istemci oyun mantığı, paket işleme ve Vitest testleri. |
-| **🎨 ComfyUI Desktop (RTX 5060 Ti - Port 8000)** | 2D/3D Varlık Fabrikası | **ÇALIŞIYOR** | 2D altın çerçeveli arayüzler, 15 eşya ikonu ve 3D modeller. |
-| **⏸️ Claude (Claude 3.5 / 3.7)** | Baş Denetçi & Sistem Mimarı | **DURUM: BEKLEMEDE (Yarın Devreye Alınacak - Baş Denetçi & İş Planlayıcı)** | Haftalık kota %95 dolu. Yarın kod denetimi ve mimari için açılacak. |
+| Antigravity (Gemini) (`antigravity`) | code, client, 3d | manual | boşta |
+| Claude Code (`claude`) | code, review, architecture | manual | boşta |
+| ComfyUI (RTX 5060 Ti) (`comfyui`) | art | manual | boşta |
+| DeepSeek (`deepseek`) | code, server | manual | boşta |
 
----
+## Onay bekleyenler (7)
 
-## 📋 ÖNERİLEN SIRADAKİ GÖREV DAĞILIMI (Kullanıcı Onayına Sunulan)
+- **#8 🎨 ComfyUI RTX 5060 Ti: Yeni Takı ve Silah İkonları (Rolled Ring, Iron Impact)** — Onay bekliyor, comfyui, MEDIUM
+  - Kuyruktaki takı, kalkan ve iki elli balta/çekiç ikonları (Iron Impact, Mirage Dagger, Chitin Shield) 128x128 şeffaf PNG üretimi. [Eski ofisten içe aktarıldı: eski durum IN_PROGRESS, ilerleme %100. Eski ilerleme gerçek ol
+  - Dosyalar: client/public/assets/icons, client/public/assets/gen/items, tools/asset_factory.ps1
+- **#11 💤 Claude Mimari, Güvenlik ve Anti-Cheat Denetimi** — Onay bekliyor, claude, LOW
+  - Claude kotası (%95) sıfırlandığında devreye girecek olan genel güvenlik, anti-cheat doğrulaması ve MySQL entegrasyon incelemesi. [Eski ofisten içe aktarıldı: eski durum PAUSED, ilerleme %20. Eski ilerleme gerçek olmayabi
+  - Dosyalar: docs/anticheat_review.md, server/src/**
+- **#14 İçerik üret: client/public/data/tips.json** — Onay bekliyor, atanmamış, LOW
+  - Knight Online tarzi bir MMORPG yukleme ekrani icin 40 kisa Turkce ipucu uret. Her ipucu 1 cumle, atmosferik ve faydali olsun (kontroller: WASD hareket, Z hedef, R temel saldiri, 1-3 yetenekler, 5-7 pot ve minor, I envant
+  - Dosyalar: client/public/data/tips.json
+- **#15 İçerik üret: server/data/npc_dialogues.json** — Onay bekliyor, atanmamış, LOW
+  - Moradon sehri icin 8 NPC icin Turkce diyalog verisi uret: Demirci Heppa, Zirhci Kolgan, Han Sahibi Berta, Tapinak Rahibi Luna, Kisla Komutani Kunabarl, Pazarci Sundries, Muhafiz Aldric, Gezgin Tuccar Fenn. Her NPC icin: 
+  - Dosyalar: server/data/npc_dialogues.json
+- **#16 İçerik üret: server/data/quests_zones.json** — Onay bekliyor, atanmamış, LOW
+  - BAGLAMDAKI worldLayout.ts bolgelerine (karus_fields, elmorad_fields, mountain_pass, dark_forest, borderlands) uygun 20 Turkce gorev uret. Her gorev: id, title, zone (bolge id'si), minLevel, maxLevel (bolgenin seviye aral
+  - Dosyalar: server/data/quests_zones.json
+- **#17 İçerik üret: server/data/monster_lore.json** — Onay bekliyor, atanmamış, LOW
+  - Su yaratiklar icin Turkce kisa bilgi metni uret: wolf (kurt), goblin, boar (yaban domuzu), skeleton (iskelet), spider (dev orumcek), orc (ork), ghoul (gul), demon (iblis), troll, scorpion (akrep). Her biri: id, displayNa
+  - Dosyalar: server/data/monster_lore.json
+- **#18 İçerik üret: server/test/worldLayout.test.ts** — Onay bekliyor, atanmamış, LOW
+  - BAGLAMDAKI worldLayout.ts icin Vitest testi yaz (dosya: server/test/worldLayout.test.ts). Ilk satirlar: import { describe, it, expect } from 'vitest'; import { LAYOUT, LAYOUT_BUILDINGS, LAYOUT_WALLS, LAYOUT_TOWERS, LAYOU
+  - Dosyalar: server/test/worldlayout.test.ts
 
-### 📌 MODÜL 1: PvE Canavar AI, Dinamik Spawn ve Ganimet Sandığı (Loot)
-- **Hedef Dosyalar:** `server/src/monsters.ts`, `server/src/index.ts`, `packages/shared/src/index.ts`, `client/src/entities/AnimatedEntityController.ts`
-- **Sorumlu Ajan:** 💻 **DeepSeek (Kodlama İşçisi)**
-- **Detay:**
-  1. 1200m KO haritasındaki dış bölgelere (Karus Ovası, El Morad Ovası, Karanlık Orman, Dağ Geçidi) yaratık spawn noktalarının bağlanması.
-  2. Canavarlar için temel yapay zeka: devriye gezme (patrol), görüş menziline giren oyuncuya saldırı (aggro), geri dönme (leash distance).
-  3. Canavar öldüğünde XP kazanımı, seviye atlama kontrolü ve yere KO tarzı sarı ganimet sandığı (Loot Box) düşürülmesi.
-  4. Vitest birim testlerinin (`server/test/pve_ai.test.ts`) yazılması ve `npm run build` doğrulaması.
+## Sırada (0)
 
----
+_Yok_
 
-### 📌 MODÜL 2: Moradon Sundries / NPC Dükkan & Alışveriş Sistemi
-- **Hedef Dosyalar:** `server/src/npc.ts`, `packages/shared/src/index.ts`, `client/src/ui/MerchantUi.ts`, `client/src/main.ts`
-- **Sorumlu Ajan:** 💻 **DeepSeek (Kodlama İşçisi)**
-- **Detay:**
-  1. Sunucu tarafında `BUY_ITEM` ve `SELL_ITEM` paketlerinin işlenmesi, envanter Noah ve eşya slotu güncellemeleri.
-  2. İstemci tarafında Sundries NPC'sine tıklandığında açılan, KO tarzı Pot/Ok/Scroll dükkan arayüzü (`MerchantUi.ts`).
-  3. Envanter ile dükkan arasında sürükle-bırak veya sağ tık ile alım-satım etkileşimi.
+## Çalışıyor (0)
 
----
+_Yok_
 
-### 📌 MODÜL 3: 2D Arayüz Grafikleri, Dükkan/Sandık İkonları ve 3D Çevre Varlıkları
-- **Hedef Dizinler:** `client/public/assets/ui/`, `client/public/assets/icons/`, `client/public/models/props/`
-- **Sorumlu Ajan:** 🎨 **Antigravity + Yerel ComfyUI Desktop**
-- **Detay:**
-  1. **2D Dükkan & NPC Çerçeveleri:** Knight Online estetiğinde altın işlemeli NPC alışveriş vitrini ve diyalog penceresi zemin grafikleri.
-  2. **2D Eşya İkonları:** Eksik kalan 15 adet pot, ok torbası, parşömen ve temel takı ikonu (PNG, saydam arka plan).
-  3. **3D Modeller:** Yere düşen sarı KO hazine sandığı (`loot_chest.glb`) ve Moradon meydanı için Pazar tezgahı (`prop_stall.glb`).
+## Doğrulama / inceleme (0)
 
----
+_Yok_
 
-### 📌 MODÜL 4: Kod Denetimi, Anti-Cheat Doğrulaması ve Mimari İnceleme
-- **Sorumlu Ajan:** ⏸️ **Claude (Baş Denetçi & Mimar)**
-- **Durum:** **YARIN DEVREYE ALINACAK (BEKLEMEDE)**
-- **Detay:**
-  - DeepSeek tarafından yazılacak PvE ve Dükkan mekaniklerinin Zero Client Trust (sunucu otoritesi) ve bellek sızıntısı denetimi.
-  - Yarın kota sıfırlandığında Claude Code oturumu ile `git diff` üzerinden tam Code Review yapılması.
+## Sorunlu (0)
+
+_Yok_
+
+## Son biten görevler (11/11)
+
+- PARA SİSTEMİ — antigravity
+- Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi — antigravity
+- 🛡️ Karakter 3D Modelleri & Otantik Knight Armor Rig Kaplamaları — antigravity
+- 📊 Karakter Stat & Skill Puanı Dağıtım Sistemi (STR/DEX/HP/INT/MP) — antigravity
+- 🐺 PvE Canavar Çeşitliliği & Drop Oranları (Lycan, Kecoon, Worm, Sarı Sandık) — deepseek
+- 🛒 Moradon Sundries NPC Dükkan & Alışveriş Sistemi — deepseek
+- ⚡ 3D Motor & Görsel İyileştirmeler (VFX Parlamaları, +8 Işıltı, Post-Process) — deepseek
+- z ve r saldırısı — antigravity
+- nesnelerin içinden geçilmemelii — antigravity
+- z düşman seçme — antigravity
+- Harita — antigravity

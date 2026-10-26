@@ -12,7 +12,11 @@
     "office": "powershell -ExecutionPolicy Bypass -File tools/start_office.ps1",
     "start:office": "powershell -ExecutionPolicy Bypass -File tools/start_office.ps1",
     "start:all": "powershell -ExecutionPolicy Bypass -File tools/start_office.ps1",
-    "dev:office": "node _agent_office/server.js",
+    "dev:office": "node --disable-warning=ExperimentalWarning ../agent-office/bin/agent-office.mjs start --project .",
+    "dev:office:legacy": "node _agent_office/server.js",
+    "office:doctor": "node ../agent-office/bin/agent-office.mjs doctor --project .",
+    "office:status": "node ../agent-office/bin/agent-office.mjs status --project .",
+    "office:add": "node ../agent-office/bin/agent-office.mjs add",
     "dev:server": "npm --workspace=@trwebko/server run dev",
     "dev:client": "npm --workspace=@trwebko/client run dev",
     "build": "npm --workspace=@trwebko/shared run build && npm --workspace=@trwebko/server run build && npm --workspace=@trwebko/client run build"

@@ -1,0 +1,24 @@
+{
+  "project": "TRWEBKO",
+  "server": { "host": "127.0.0.1", "port": 3333 },
+  "agents": [
+    { "id": "claude", "name": "Claude Code", "role": "Baş denetçi & mimar", "capabilities": ["code", "review", "architecture"], "runner": "manual" },
+    { "id": "antigravity", "name": "Antigravity (Gemini)", "role": "Oyun motoru & istemci mimarı", "capabilities": ["code", "client", "3d"], "runner": "manual" },
+    { "id": "deepseek", "name": "DeepSeek", "role": "Kodlama işçisi (sunucu mantığı, testler)", "capabilities": ["code", "server"], "runner": "manual" },
+    { "id": "comfyui", "name": "ComfyUI (RTX 5060 Ti)", "role": "2D/3D varlık fabrikası", "capabilities": ["art"], "runner": "manual" }
+  ],
+  "workflow": { "requireApproval": true, "requireReview": false, "staleMinutes": 30 },
+  "verify": {
+    "default": ["npm run build", "npm --workspace=@trwebko/server run test"],
+    "timeoutMinutes": 20
+  },
+  "services": [
+    { "key": "game_server", "name": "Oyun sunucusu", "port": 8080 },
+    { "key": "game_client", "name": "Oyun istemcisi", "port": 5173 },
+    { "key": "comfyui", "name": "ComfyUI", "port": 8000 },
+    { "key": "ollama", "name": "Ollama", "port": 11434 }
+  ],
+  "dispatcher": { "enabled": false, "pollSeconds": 10 },
+  "git": { "baseBranch": "main", "linkDirs": ["node_modules", "client/node_modules", "server/node_modules"] },
+  "telegram": { "enabled": false, "muteFile": "tools/.notify_muted" }
+}
