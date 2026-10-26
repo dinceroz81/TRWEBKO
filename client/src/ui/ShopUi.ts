@@ -325,7 +325,7 @@ export class ShopUi {
 
       <div class="shop-feedback-bar">
         <span class="shop-feedback-text" id="shop-msg">Almak veya satmak istediğiniz eşyayı seçin.</span>
-        <span style="color:#786644; font-size:11px;">Kısayol: [B] veya [ESC]</span>
+        <span style="color:#786644; font-size:11px;">Kısayol: [P] veya [ESC]</span>
       </div>
     `;
     document.body.appendChild(this.modal);
@@ -369,7 +369,7 @@ export class ShopUi {
     // Klavye kısayolları
     window.addEventListener("keydown", (e) => {
       if (e.target instanceof HTMLInputElement || e.repeat) return;
-      if (e.key.toLowerCase() === "b") this.toggle();
+      if (e.key.toLowerCase() === "p") this.toggle();
       else if (e.key === "Escape") this.toggle(false);
     });
   }

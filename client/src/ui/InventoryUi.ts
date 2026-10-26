@@ -180,7 +180,9 @@ const INV_STYLE = `
 export class InventoryUi {
   private modal: HTMLDivElement;
   private gridEl: HTMLDivElement;
+  private silverEl: HTMLSpanElement;
   private goldEl: HTMLSpanElement;
+  private barEl: HTMLSpanElement;
   private busCountEl: HTMLSpanElement;
   private trinaCheck: HTMLInputElement;
   private resultMsgEl: HTMLDivElement;
@@ -200,8 +202,13 @@ export class InventoryUi {
         <button class="inv-close-btn" id="inv-close-btn">X</button>
       </div>
       <div class="inv-gold-row">
-        <span>Noah: <strong id="inv-gold-val">25,000,000</strong></span>
-        <span>BUS: <strong id="inv-bus-val">10</strong> adet</span>
+        <span title="Gümüş Para (Temel Birim)">⚪ <strong id="inv-silver-val">0</strong> Gümüş</span>
+        <span title="Altın Para (1 Altın = 1000 Gümüş)">🟡 <strong id="inv-gold-val">0</strong> Altın</span>
+        <span title="Külçe Altın (1 Külçe = 1000 Altın)">🟧 <strong id="inv-bar-val">0</strong> Külçe</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:11px; color:#cbd5e1; margin-bottom:8px; padding: 2px 4px; background: rgba(0,0,0,0.3); border-radius: 3px;">
+        <span>📜 BUS: <strong id="inv-bus-val" style="color:#f59e0b;">10</strong></span>
+        <span>💎 Kuyumcu: <strong style="color:#38bdf8;">[K]</strong> | 🏛️ Kasa: <strong style="color:#c084fc;">[B]</strong></span>
       </div>
       <div class="inv-grid" id="inv-grid"></div>
       <div class="anvil-box">
@@ -221,7 +228,9 @@ export class InventoryUi {
     document.body.appendChild(this.modal);
 
     this.gridEl = this.modal.querySelector("#inv-grid") as HTMLDivElement;
+    this.silverEl = this.modal.querySelector("#inv-silver-val") as HTMLSpanElement;
     this.goldEl = this.modal.querySelector("#inv-gold-val") as HTMLSpanElement;
+    this.barEl = this.modal.querySelector("#inv-bar-val") as HTMLSpanElement;
     this.busCountEl = this.modal.querySelector("#inv-bus-val") as HTMLSpanElement;
     this.trinaCheck = this.modal.querySelector("#inv-trina-chk") as HTMLInputElement;
     this.resultMsgEl = this.modal.querySelector("#anvil-result-msg") as HTMLDivElement;
@@ -251,9 +260,20 @@ export class InventoryUi {
     this.modal.classList.toggle("open", next);
   }
 
-  public setState(items: InventoryItemView[], gold = 25_000_000, busCount = 10): void {
+  public setState(
+    items: InventoryItemView[],
+    gold = 0,
+    busCount = 10,
+    wallet?: { silver: number; gold: number; goldBar: number }
+  ): void {
     this.items = items;
-    this.goldEl.textContent = gold.toLocaleString("tr-TR");
+    const silver = wallet ? wallet.silver : gold;
+    const g = wallet ? wallet.gold : 0;
+    const bar = wallet ? wallet.goldBar : 0;
+
+    this.silverEl.textContent = silver.toLocaleString("tr-TR");
+    this.goldEl.textContent = g.toLocaleString("tr-TR");
+    this.barEl.textContent = bar.toLocaleString("tr-TR");
     this.busCountEl.textContent = String(busCount);
     // Seçili eşya yükseltilince numarası değişir / yanınca kaybolur: seçimi sunucu listesine göre düzelt
     if (!items.some((i) => i.num === this.selectedItemNum)) {

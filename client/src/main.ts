@@ -6,6 +6,8 @@ import { VfxManager } from "./scene/VfxManager";
 import { CharacterQuestUi } from "./ui/CharacterQuestUi";
 import { CombatUi } from "./ui/CombatUi";
 import { InventoryUi } from "./ui/InventoryUi";
+import { JewelerUi } from "./ui/JewelerUi";
+import { BankUi } from "./ui/BankUi";
 import { LootUi } from "./ui/LootUi";
 import { MinimapUi } from "./ui/MinimapUi";
 import { ShopUi } from "./ui/ShopUi";
@@ -124,6 +126,19 @@ const combatUi = new CombatUi((id) => net.sendUseSkill(id));
 const inventoryUi = new InventoryUi({
   onEquip: (num) => net.sendEquip(num),
   onUpgrade: (num, useTrina) => net.sendUpgrade(num, useTrina),
+});
+
+// Kuyumcu & Külçe Eritme Arayüzü [K]
+const jewelerUi = new JewelerUi({
+  onConvert: (rule, count) => net.sendConvertCurrency(rule, count),
+});
+
+// Inn Hostess / Banka Kasası Arayüzü [B]
+const bankUi = new BankUi({
+  onDepositCurrency: (kind, count) => net.sendBankDeposit(kind, count),
+  onWithdrawCurrency: (kind, count) => net.sendBankWithdraw(kind, count),
+  onWithdrawItem: (slotIndex) => net.sendBankWithdrawItem(slotIndex),
+  onDepositItem: (itemNum) => net.sendBankDepositItem(itemNum),
 });
 
 const charQuestUi = new CharacterQuestUi({
@@ -319,6 +334,7 @@ net.onPacket((packet) => {
 
       updateSelfHud(packet.selfState);
       net.requestInventory();
+      net.sendRequestBank();
       latestWorldPlayers = packet.players;
       arena.syncWorldState(packet.playerId, packet.players);
       minimap.render(packet.playerId, currentTargetId, packet.players);
@@ -327,7 +343,7 @@ net.onPacket((packet) => {
         `[Sunucu]: Hoş geldin ${packet.selfState.name}! Sunucu Tick: ${packet.serverTick}`,
         "chat-sys"
       );
-      appendChat(`[İpucu]: M: Dünya Haritası | I: Envanter & Anvil | U: Karakter | Q: Görevler | N: Ses Aç/Kapat | F: Ganimet | B: Tüccar.`, "chat-sys");
+      appendChat(`[İpucu]: M: Harita | I: Envanter & Anvil | K: Kuyumcu | B: Banka Kasası | U: Karakter | Q: Görevler | N: Ses Aç/Kapat | F: Ganimet.`, "chat-sys");
       break;
     }
 
@@ -371,9 +387,43 @@ net.onPacket((packet) => {
     }
 
     case "INVENTORY": {
-      inventoryUi.setState(packet.items, packet.gold, packet.busCount);
+      inventoryUi.setState(packet.items, packet.gold, packet.busCount, packet.wallet);
       shopUi.setInventory(packet.items, packet.gold);
       combatUi.setPotCounts({ hp: packet.hpPotCount, mp: packet.mpPotCount, minor: packet.minorCount });
+      if (packet.wallet) {
+        jewelerUi.setWallet(packet.wallet.silver, packet.wallet.gold, packet.wallet.goldBar);
+        bankUi.setWallet(packet.wallet.silver, packet.wallet.gold, packet.wallet.goldBar);
+      }
+      break;
+    }
+
+    case "CURRENCY_UPDATE": {
+      if (packet.wallet) {
+        jewelerUi.setWallet(packet.wallet.silver, packet.wallet.gold, packet.wallet.goldBar);
+        bankUi.setWallet(packet.wallet.silver, packet.wallet.gold, packet.wallet.goldBar);
+      }
+      break;
+    }
+
+    case "BANK_STATE": {
+      bankUi.setBankState(packet.bank);
+      break;
+    }
+
+    case "CURRENCY_RESULT": {
+      if (packet.op === "CONVERT") {
+        jewelerUi.showMessage(packet.message, packet.success);
+      } else {
+        bankUi.showMessage(packet.message, packet.success);
+      }
+      if (packet.wallet) {
+        jewelerUi.setWallet(packet.wallet.silver, packet.wallet.gold, packet.wallet.goldBar);
+        bankUi.setWallet(packet.wallet.silver, packet.wallet.gold, packet.wallet.goldBar);
+      }
+      if (packet.bank) {
+        bankUi.setBankState(packet.bank);
+      }
+      appendChat(`[Para/Kasa]: ${packet.message}`, packet.success ? "chat-npc" : "chat-sys");
       break;
     }
 

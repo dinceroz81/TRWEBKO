@@ -8,6 +8,7 @@ export * from "./monsters";
 export * from "./progression";
 export * from "./world";
 export * from "./currency";
+import type { ConversionRule, CurrencyKind, Wallet, BankAccount } from "./currency";
 
 export const GAME_CONFIG = {
   SERVER_PORT: 8080,
@@ -193,8 +194,14 @@ export type ClientPacket =
   | { type: "SELL_ITEM"; npcId: string; itemNum: number; qty: number }
   // M3.5: Stat ve Yetenek Puanı Dağıtımı
   | { type: "REQUEST_STATS" }
-  | { type: "DISTRIBUTE_STAT"; stat: "STR" | "HP" | "DEX" | "INT" | "MP"; amount: number };
-
+  | { type: "DISTRIBUTE_STAT"; stat: "STR" | "HP" | "DEX" | "INT" | "MP"; amount: number }
+  // Para & Banka Sistemi (Zero Client Trust)
+  | { type: "CONVERT_CURRENCY"; rule: ConversionRule; count: number }
+  | { type: "REQUEST_BANK" }
+  | { type: "BANK_DEPOSIT"; kind: CurrencyKind; count: number }
+  | { type: "BANK_WITHDRAW"; kind: CurrencyKind; count: number }
+  | { type: "BANK_DEPOSIT_ITEM"; itemNum: number; count?: number }
+  | { type: "BANK_WITHDRAW_ITEM"; bankSlotIndex: number; count?: number };
 
 // =========================================================
 // SUNUCU -> İSTEMCİ PAKETLERİ (Yetkili Durum Güncellemeleri)
@@ -239,12 +246,29 @@ export type ServerPacket =
       type: "INVENTORY";
       items: InventoryEntry[];
       gold: number;
+      wallet?: Wallet;
       busCount: number;
       trinaCount: number;
       // O3: pot stoğu (HP Pot / MP Pot / Minor Şifa); kullanımda sunucuda düşer
       hpPotCount: number;
       mpPotCount: number;
       minorCount: number;
+    }
+  | {
+      type: "CURRENCY_UPDATE";
+      wallet: Wallet;
+    }
+  | {
+      type: "BANK_STATE";
+      bank: BankAccount;
+    }
+  | {
+      type: "CURRENCY_RESULT";
+      op: "CONVERT" | "DEPOSIT" | "WITHDRAW";
+      success: boolean;
+      message: string;
+      wallet?: Wallet;
+      bank?: BankAccount;
     }
   | {
       type: "ANVIL_RESULT";

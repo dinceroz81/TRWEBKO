@@ -9,6 +9,11 @@ import {
   getWorldHeight,
   resolveWorldCollision,
   resolveEntityCollision,
+  convertCurrency,
+  depositCurrency,
+  withdrawCurrency,
+  depositItemToBank,
+  withdrawItemFromBank,
 } from "@trwebko/shared";
 import { OllamaService } from "./ai/OllamaService.js";
 import { handleNpcChat } from "./ai/npcChat.js";
@@ -517,6 +522,127 @@ wss.on("connection", (ws: WebSocket, req) => {
             },
             message: res.message,
           });
+          break;
+        }
+
+        case "CONVERT_CURRENCY": {
+          const inv = connectedPlayer.inventory;
+          const res = convertCurrency(inv.wallet, packet.rule, packet.count);
+          if (res.success) {
+            inv.wallet = res.wallet;
+            inv.gold = res.wallet.silver;
+            saveAccount(connectedPlayer);
+          }
+          sendPacket(ws, {
+            type: "CURRENCY_RESULT",
+            op: "CONVERT",
+            success: res.success,
+            message: res.message,
+            wallet: inv.wallet,
+          });
+          sendPacket(ws, inventoryPacket(inv));
+          break;
+        }
+
+        case "REQUEST_BANK": {
+          const inv = connectedPlayer.inventory;
+          sendPacket(ws, {
+            type: "BANK_STATE",
+            bank: inv.bank,
+          });
+          break;
+        }
+
+        case "BANK_DEPOSIT": {
+          const inv = connectedPlayer.inventory;
+          const res = depositCurrency(inv.wallet, inv.bank, packet.kind, packet.count);
+          if (res.success) {
+            inv.wallet = res.wallet;
+            inv.bank = res.bank;
+            inv.gold = res.wallet.silver;
+            saveAccount(connectedPlayer);
+          }
+          sendPacket(ws, {
+            type: "CURRENCY_RESULT",
+            op: "DEPOSIT",
+            success: res.success,
+            message: res.message,
+            wallet: inv.wallet,
+            bank: inv.bank,
+          });
+          sendPacket(ws, { type: "BANK_STATE", bank: inv.bank });
+          sendPacket(ws, inventoryPacket(inv));
+          break;
+        }
+
+        case "BANK_WITHDRAW": {
+          const inv = connectedPlayer.inventory;
+          const res = withdrawCurrency(inv.wallet, inv.bank, packet.kind, packet.count);
+          if (res.success) {
+            inv.wallet = res.wallet;
+            inv.bank = res.bank;
+            inv.gold = res.wallet.silver;
+            saveAccount(connectedPlayer);
+          }
+          sendPacket(ws, {
+            type: "CURRENCY_RESULT",
+            op: "WITHDRAW",
+            success: res.success,
+            message: res.message,
+            wallet: inv.wallet,
+            bank: inv.bank,
+          });
+          sendPacket(ws, { type: "BANK_STATE", bank: inv.bank });
+          sendPacket(ws, inventoryPacket(inv));
+          break;
+        }
+
+        case "BANK_DEPOSIT_ITEM": {
+          const inv = connectedPlayer.inventory;
+          const itemIdx = inv.items.indexOf(packet.itemNum);
+          if (itemIdx === -1) {
+            sendPacket(ws, { type: "CURRENCY_RESULT", op: "DEPOSIT", success: false, message: "Envanterde bu eşya bulunamadı." });
+            break;
+          }
+          if (inv.equippedNum === packet.itemNum) {
+            sendPacket(ws, { type: "CURRENCY_RESULT", op: "DEPOSIT", success: false, message: "Kuşanılmış eşyayı doğrudan kasaya koyamazsın. Önce çıkar." });
+            break;
+          }
+          const res = depositItemToBank(inv.bank, { itemId: packet.itemNum, count: packet.count || 1 });
+          if (res.success) {
+            inv.bank = res.bank;
+            inv.items.splice(itemIdx, 1);
+            saveAccount(connectedPlayer);
+          }
+          sendPacket(ws, {
+            type: "CURRENCY_RESULT",
+            op: "DEPOSIT",
+            success: res.success,
+            message: res.message,
+            bank: inv.bank,
+          });
+          sendPacket(ws, { type: "BANK_STATE", bank: inv.bank });
+          sendPacket(ws, inventoryPacket(inv));
+          break;
+        }
+
+        case "BANK_WITHDRAW_ITEM": {
+          const inv = connectedPlayer.inventory;
+          const res = withdrawItemFromBank(inv.bank, packet.bankSlotIndex);
+          if (res.success && res.item) {
+            inv.bank = res.bank;
+            inv.items.push(res.item.itemId);
+            saveAccount(connectedPlayer);
+          }
+          sendPacket(ws, {
+            type: "CURRENCY_RESULT",
+            op: "WITHDRAW",
+            success: res.success,
+            message: res.message,
+            bank: inv.bank,
+          });
+          sendPacket(ws, { type: "BANK_STATE", bank: inv.bank });
+          sendPacket(ws, inventoryPacket(inv));
           break;
         }
 

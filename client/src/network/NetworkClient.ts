@@ -143,6 +143,31 @@ export class NetworkClient {
     this.send({ type: "DISTRIBUTE_STAT", stat, amount });
   }
 
+  // Para ve Kuyumcu / Banka Sistemi
+  public sendConvertCurrency(rule: "SILVER_TO_GOLD" | "GOLD_TO_SILVER" | "GOLD_TO_BAR" | "BAR_TO_GOLD", count: number): void {
+    this.send({ type: "CONVERT_CURRENCY", rule, count });
+  }
+
+  public sendRequestBank(): void {
+    this.send({ type: "REQUEST_BANK" });
+  }
+
+  public sendBankDeposit(kind: "silver" | "gold" | "goldBar", count: number): void {
+    this.send({ type: "BANK_DEPOSIT", kind, count });
+  }
+
+  public sendBankWithdraw(kind: "silver" | "gold" | "goldBar", count: number): void {
+    this.send({ type: "BANK_WITHDRAW", kind, count });
+  }
+
+  public sendBankDepositItem(itemNum: number, count = 1): void {
+    this.send({ type: "BANK_DEPOSIT_ITEM", itemNum, count });
+  }
+
+  public sendBankWithdrawItem(bankSlotIndex: number, count = 1): void {
+    this.send({ type: "BANK_WITHDRAW_ITEM", bankSlotIndex, count });
+  }
+
   private startPingLoop(): void {
     this.stopPingLoop();
     this.send({ type: "PING", clientTime: Date.now() });

@@ -2,7 +2,7 @@
   "project": "TRWEBKO",
   "status": "IN_PROGRESS",
   "approvalNeeded": false,
-  "lastUpdated": "2026-10-25T22:51:36.085Z",
+  "lastUpdated": "2026-10-26T05:42:38.007Z",
   "agents": {
     "nvidia": {
       "id": "nvidia",
@@ -97,23 +97,6 @@
   },
   "tasks": [
     {
-      "id": "task_1792967921745",
-      "title": "bayraklar hafifçe sallansın,",
-      "description": "bayraklar hafifçe sallansın, hepsi aynı anda değil ama, gerçekçi olsun, karakterlerde birbirlerinin içinden geçemesin,",
-      "agent": "antigravity",
-      "priority": "HIGH",
-      "status": "COMPLETED",
-      "progress": 100,
-      "order": 1,
-      "files": [
-        "client/src/scene/ArenaScene.ts",
-        "packages/shared/src/world.ts",
-        "server/src/index.ts",
-        "server/test/collision.test.ts"
-      ],
-      "updatedAt": "2026-10-25T22:45:00.000Z"
-    },
-    {
       "id": "task_1792966989025",
       "title": "PARA SİSTEMİ",
       "description": "gümüş ve altın olmalı, noah değil, 1000 gümüş 1 altın gibi, altı çok ender çıkmalı. gümüşleri eritip altın yapan kuyumcu olabilir.1000 altında bir külçe altın olabilir, yine eritebilir. banka sistemi olacak oraya koyup saklayabilecek.",
@@ -121,7 +104,7 @@
       "priority": "HIGH",
       "status": "IN_PROGRESS",
       "progress": 75,
-      "order": 2,
+      "order": 1,
       "files": [
         "packages/shared/src/currency.ts",
         "packages/shared/src/index.ts",
@@ -138,7 +121,7 @@
       "priority": "HIGH",
       "status": "COMPLETED",
       "progress": 100,
-      "order": 3,
+      "order": 2,
       "files": [
         "packages/shared/src/world.ts",
         "packages/shared/src/index.ts",
@@ -155,7 +138,7 @@
       "priority": "HIGH",
       "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 4,
+      "order": 3,
       "files": [
         "server/src/index.ts"
       ],
@@ -169,7 +152,7 @@
       "priority": "URGENT",
       "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 5,
+      "order": 4,
       "files": [
         "client/src/main.ts"
       ],
@@ -182,7 +165,7 @@
       "priority": "HIGH",
       "status": "IN_PROGRESS",
       "progress": 70,
-      "order": 6,
+      "order": 5,
       "description": "Babylon.js ACES Tone Mapping, bloom, silah +7/+8 Rebirth alev ve şimşek partikülleri, akıcı kamera yumuşatma.",
       "files": [
         "client/src/scene/ArenaScene.ts",
@@ -197,7 +180,7 @@
       "priority": "MEDIUM",
       "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 7,
+      "order": 6,
       "description": "Sundries NPC'si ile Pot/Ok/Scroll alım-satım paketleri, x1/x10/x50/x200 adet seçimi ve altın KO vitrini.",
       "files": [
         "server/src/npc.ts",
@@ -212,7 +195,7 @@
       "priority": "HIGH",
       "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 8,
+      "order": 7,
       "description": "DeepSeek API tarafından Worm, Kecoon ve Lycan drop tabloları, Noah oranları ve kapı dışı spawnları kodlandı (3297 token harcandı, 182 test geçti).",
       "files": [
         "server/src/monsters.ts",
@@ -228,7 +211,7 @@
       "priority": "HIGH",
       "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 9,
+      "order": 8,
       "description": "Seviye atlayınca verilen 3 stat puanı ve 2 skill puanı dağıtımı, sunucu onaylı stat hesabı (AP/AC/HP/MP artışı) ve [U] penceresi altın [+] dağıtım butonları tamamlandı (193 birim test geçti).",
       "files": [
         "server/src/stats.ts",
@@ -248,7 +231,7 @@
       "priority": "MEDIUM",
       "status": "IN_PROGRESS",
       "progress": 100,
-      "order": 10,
+      "order": 9,
       "description": "Karus (kırmızı zırh) ve El Morad (kraliyet mavisi zırh) savaşçı ve okçu modelleri, Raptor/Shard kuşanımları, zemin hizası düzeltildi.",
       "files": [
         "client/src/scene/CharacterRig.ts",
@@ -263,7 +246,7 @@
       "priority": "LOW",
       "status": "PAUSED",
       "progress": 80,
-      "order": 11,
+      "order": 10,
       "description": "Kuyruktaki takı, kalkan ve iki elli balta/çekiç ikonları (Iron Impact, Mirage Dagger, Chitin Shield) 128x128 şeffaf PNG üretimi.",
       "files": [
         "client/public/assets/icons/",
@@ -278,7 +261,7 @@
       "priority": "LOW",
       "status": "PAUSED",
       "progress": 20,
-      "order": 12,
+      "order": 11,
       "description": "Claude kotası (%95) sıfırlandığında devreye girecek olan genel güvenlik, anti-cheat doğrulaması ve MySQL entegrasyon incelemesi.",
       "files": [
         "docs/ANTICHEAT_REVIEW.md",
@@ -294,7 +277,7 @@
       "priority": "MEDIUM",
       "status": "IN_PROGRESS",
       "progress": 0,
-      "order": 13,
+      "order": 12,
       "files": [],
       "updatedAt": "2026-10-25T22:42:49.335Z"
     }
@@ -357,6 +340,21 @@
     }
   ],
   "logs": [
+    {
+      "time": "08:39:31",
+      "agent": "Kullanıcı",
+      "text": "🗑️ Görev silindi: \"bayraklar hafifçe sallansın,\""
+    },
+    {
+      "time": "08:39:22",
+      "agent": "Kullanıcı",
+      "text": "Görev sırası değiştirildi: \"z düşman seçme\" [▲ Yukarı]"
+    },
+    {
+      "time": "08:39:17",
+      "agent": "Kullanıcı",
+      "text": "Görev sırası değiştirildi: \"z ve r saldırısı\" [▲ Yukarı]"
+    },
     {
       "time": "01:45:32",
       "agent": "NVIDIA (Müdür)",
@@ -636,21 +634,6 @@
       "time": "23:56:12",
       "agent": "Kullanıcı",
       "text": "Görev sırası değiştirildi: \"🛒 Moradon Sundries NPC Dükkan & Alışveriş Sistemi\" [▲ Yukarı]"
-    },
-    {
-      "time": "23:56:12",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🛒 Moradon Sundries NPC Dükkan & Alışveriş Sistemi\" [▲ Yukarı]"
-    },
-    {
-      "time": "23:56:11",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🛒 Moradon Sundries NPC Dükkan & Alışveriş Sistemi\" [▲ Yukarı]"
-    },
-    {
-      "time": "23:55:56",
-      "agent": "Kullanıcı",
-      "text": "Görev sırası değiştirildi: \"🐺 PvE Canavar Çeşitliliği & Drop Oranları (Lycan, Kecoon, Worm, Sarı Sandık)\" [▼ Aşağı]"
     }
   ]
 }

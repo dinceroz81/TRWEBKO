@@ -3,6 +3,9 @@ import {
   InventoryEntry,
   PlayerPublicState,
   ServerPacket,
+  Wallet,
+  BankAccount,
+  createEmptyBank,
 } from "@trwebko/shared";
 import { anvilNoahCost, koDatabase } from "./db/koDatabase.js";
 
@@ -18,6 +21,8 @@ const START_GOLD = 25_000_000;
 export interface PlayerInventory {
   items: number[]; // Sahip olunan silah numaraları
   gold: number;
+  wallet: Wallet;
+  bank: BankAccount;
   busCount: number;
   trinaCount: number;
   equippedNum: number | null;
@@ -53,6 +58,17 @@ export function normalizeInventory(inv: PlayerInventory): PlayerInventory {
   inv.hpPots = fix(inv.hpPots, START_POTIONS.hpPots);
   inv.mpPots = fix(inv.mpPots, START_POTIONS.mpPots);
   inv.minorPots = fix(inv.minorPots, START_POTIONS.minorPots);
+
+  if (!inv.wallet || typeof inv.wallet.silver !== "number") {
+    inv.wallet = {
+      silver: typeof inv.gold === "number" ? inv.gold : 5000,
+      gold: 2,
+      goldBar: 0,
+    };
+  }
+  if (!inv.bank || !Array.isArray(inv.bank.bankSlots)) {
+    inv.bank = createEmptyBank();
+  }
   return inv;
 }
 
@@ -61,7 +77,16 @@ export function createInventory(charClass: CharacterClass): PlayerInventory {
     charClass === CharacterClass.ROGUE
       ? [111150004, 168210003] // Mirage Dagger +4, Iron Bow +3
       : [156210005, 156210003]; // Raptor +5, Raptor +3
-  return { items, gold: START_GOLD, busCount: 10, trinaCount: 3, equippedNum: items[0], ...START_POTIONS };
+  return {
+    items,
+    gold: START_GOLD,
+    wallet: { silver: 5000, gold: 2, goldBar: 0 },
+    bank: createEmptyBank(),
+    busCount: 10,
+    trinaCount: 3,
+    equippedNum: items[0],
+    ...START_POTIONS,
+  };
 }
 
 export function inventoryPacket(inv: PlayerInventory): ServerPacket {
@@ -82,7 +107,8 @@ export function inventoryPacket(inv: PlayerInventory): ServerPacket {
   return {
     type: "INVENTORY",
     items: entries,
-    gold: inv.gold,
+    gold: inv.wallet ? inv.wallet.silver : inv.gold,
+    wallet: inv.wallet,
     busCount: inv.busCount,
     trinaCount: inv.trinaCount,
     hpPotCount: inv.hpPots,

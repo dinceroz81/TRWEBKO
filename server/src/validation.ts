@@ -40,6 +40,32 @@ const SCHEMAS: Record<string, Record<string, Field>> = {
   UPGRADE_ITEM: { itemNum: ITEM_NUM, useTrina: { k: "bool" } },
   USE_SKILL: { skillId: { k: "int", min: 0, max: 1000 } },
   AI_NPC_CHAT: { npcName: { k: "str", min: 1, max: 64 }, message: { k: "str", min: 1, max: 500 } },
+  REQUEST_STATS: {},
+  DISTRIBUTE_STAT: {
+    stat: { k: "enum", values: ["STR", "HP", "DEX", "INT", "MP"] },
+    amount: { k: "int", min: 1, max: 255 },
+  },
+  CONVERT_CURRENCY: {
+    rule: { k: "enum", values: ["SILVER_TO_GOLD", "GOLD_TO_SILVER", "GOLD_TO_BAR", "BAR_TO_GOLD"] },
+    count: { k: "int", min: 1, max: 2_000_000_000 },
+  },
+  REQUEST_BANK: {},
+  BANK_DEPOSIT: {
+    kind: { k: "enum", values: ["silver", "gold", "goldBar"] },
+    count: { k: "int", min: 1, max: 2_000_000_000 },
+  },
+  BANK_WITHDRAW: {
+    kind: { k: "enum", values: ["silver", "gold", "goldBar"] },
+    count: { k: "int", min: 1, max: 2_000_000_000 },
+  },
+  BANK_DEPOSIT_ITEM: {
+    itemNum: ITEM_NUM,
+    count: { k: "int", min: 1, max: 9999, opt: true },
+  },
+  BANK_WITHDRAW_ITEM: {
+    bankSlotIndex: { k: "int", min: 0, max: 47 },
+    count: { k: "int", min: 1, max: 9999, opt: true },
+  },
 };
 
 function fieldOk(f: Field, v: unknown): boolean {

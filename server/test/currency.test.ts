@@ -116,4 +116,28 @@ describe("Para, Kuyumcu ve Banka Sistemi (Zero Client Trust)", () => {
       expect(resWith.bank.bankSlots[0]).toBeNull();
     });
   });
+
+  describe("Para & Banka Paket Doğrulama (Runtime Schemas - O6)", () => {
+    it("Geçerli dönüşüm ve banka paketleri doğrulanır", async () => {
+      const { validateClientPacket } = await import("../src/validation.js");
+      expect(validateClientPacket({ type: "CONVERT_CURRENCY", rule: "SILVER_TO_GOLD", count: 2 })).toBeTruthy();
+      expect(validateClientPacket({ type: "REQUEST_BANK" })).toBeTruthy();
+      expect(validateClientPacket({ type: "BANK_DEPOSIT", kind: "gold", count: 5 })).toBeTruthy();
+      expect(validateClientPacket({ type: "BANK_WITHDRAW", kind: "silver", count: 1000 })).toBeTruthy();
+      expect(validateClientPacket({ type: "BANK_DEPOSIT_ITEM", itemNum: 156210005 })).toBeTruthy();
+      expect(validateClientPacket({ type: "BANK_WITHDRAW_ITEM", bankSlotIndex: 3 })).toBeTruthy();
+    });
+
+    it("Geçersiz veya zararlı alanlar içeren paketler reddedilir", async () => {
+      const { validateClientPacket } = await import("../src/validation.js");
+      // Bilinmeyen kural
+      expect(validateClientPacket({ type: "CONVERT_CURRENCY", rule: "CHEAT_UNLIMITED", count: 10 })).toBeNull();
+      // Negatif adet
+      expect(validateClientPacket({ type: "BANK_DEPOSIT", kind: "gold", count: -5 })).toBeNull();
+      // Geçersiz slot indeksi
+      expect(validateClientPacket({ type: "BANK_WITHDRAW_ITEM", bankSlotIndex: 999 })).toBeNull();
+      // Bilinmeyen ek enjeksiyon alanı
+      expect(validateClientPacket({ type: "REQUEST_BANK", hack: true })).toBeNull();
+    });
+  });
 });
