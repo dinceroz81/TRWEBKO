@@ -1,4 +1,15 @@
 
+### ✅ Moradon: Kompakt Merkez Kasaba, Alçak Surlar & Şehir İçi Barış Bölgesi
+- **Ajan:** antigravity | **Öncelik:** HIGH | **Tarih:** 26.10.2026 23:55:00
+- **Açıklama:** Kullanıcı talebi: "maradon çok büyük çok gereksiz binalar var, maradon daha küçük bir merkez olacak, dış duvarlar daha alçak olsun, düşman yaratıklar duvarların dışında olacak maradon içerisnde savaşma olmayacak. alışverş tamirci, mağaza gibi şeyler olacak"
+- **Yapılan İyileştirmeler:**
+  1. `LAYOUT.CITY_HALF` 180m'den kompakt 50m ölçeğine indirildi (100x100m ferah KO kasaba meydanı).
+  2. Sur duvarları 12m devasa hapishane duvarlarından 4.5m alçak tarihi kasaba surlarına çekildi. Mazgallar ve kuleler bu alçak insan ölçeğine uyarlandı; dış dünya, yeşil çayırlar ve dağlar görünür hale getirildi.
+  3. Şehir içindeki 40 adet gereksiz rastgele ev (`houses`) ve dev kışla kaldırıldı. Yalnızca amaca hizmet eden binalar bırakıldı: Meydan Çeşmesi (0,0), Demirci Heppa (Tamirci / Blacksmith), Sundries (Mağaza & İksirci), Inn Hostess (Banka / Kasa), Moradon Tapınağı & Magic Anvil, ve pazar tezgâhları (`stalls`).
+  4. Canavar doğma alanları (`MONSTER_SPAWNS`) 54m-98m arasında surların ve kapıların DIŞINDA tutuldu. `isOutdoorMob` ve `isCitySafeZone` kontrolleri güncellendi.
+  5. Moradon surları içinde savaşma engellendi: Sunucu soket katmanında (`server/src/index.ts`) oyuncu veya hedefi şehir içindeyken saldırı skilleri ve 'R' temel vuruşu Zero Client Trust ile `ACTION_DENIED` (`NOT_ALLOWED`) olarak reddedildi. İstemcide "Güvenli bölgede (Moradon) savaşamazsın veya bu eylem geçersiz!" uyarısı bağlandı.
+  6. `server/test/collision.test.ts` güncellendi, tüm 207 sunucu testi başarıyla geçti, `npm run build` hatasız tamamlandı.
+
 ### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
 - **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 19:40:12
 - **Açıklama:** AGENTS.md dosyasının SONUNA, mevcut içeriğin hiçbir satırına dokunmadan, bir boş satırdan sonra aşağıdaki bölümü AYNEN (metni değiştirmeden, kısaltmadan) ekle.
@@ -10980,6 +10991,222 @@ EKLENECEK METİN:
 ---
 ### ✅ 📜 Canavar Hikayeleri & Bilgi Bankası (monster_lore.json) (ID: task_monster_lore_data_1793043359832)
 - **Ajan:** groq | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:37:16
+- **Açıklama:** server/data/monster_lore.json: Worm, Kecoon, Lycan, Goblin, Skeleton, Harpy, Golem ve Dragon yaratıklarının Türkçe hikayeleri, zayıflıkları ve ganimet ipuçları.
+- **Dosyalar:** server/data/monster_lore.json
+- **Sonuç / Doğrulama:** Yazılan dosyalar: server/data/monster_lore.json
+---
+### ✅ 🗺️ Bölge Görevleri & Ödül Tohum Verileri (quests_zones.json) (ID: task_quests_zones_data_1793043359836)
+- **Ajan:** groq | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:37:59
+- **Açıklama:** server/data/quests_zones.json: Moradon, Karus Ovası, El Morad Ovası ve Karanlık Orman bölgeleri için seviyeli görev tanımları, NPC verenler ve deneyim/para ödülleri.
+- **Dosyalar:** server/data/quests_zones.json
+- **Sonuç / Doğrulama:** Yazılan dosyalar: server/data/quests_zones.json
+---
+### ✅ 🗺️ Bölge Görevleri & Ödül Tohum Verileri (quests_zones.json) (ID: task_quests_zones_data_1793043359836)
+- **Ajan:** groq | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:38:00
+- **Açıklama:** server/data/quests_zones.json: Moradon, Karus Ovası, El Morad Ovası ve Karanlık Orman bölgeleri için seviyeli görev tanımları, NPC verenler ve deneyim/para ödülleri.
+- **Dosyalar:** server/data/quests_zones.json
+- **Sonuç / Doğrulama:** Yazılan dosyalar: server/data/quests_zones.json
+---
+### ✅ ✨ Eşya İkonları & +7/+8/+9 Kenar Işıltı Efektleri (ID: task_item_glows_icons_1793038635030)
+- **Ajan:** nvidia | **Öncelik:** HIGH | **Tarih:** 26.10.2026 22:42:15
+- **Açıklama:** client/src/ui/InventoryUi.ts ve ShopUi.ts: Tüm eşyalar için KO boyalı ikonlarının gösterimi, +7 (yeşil/zehir), +8 (kırmızı/alev), +9 (rebirth parıltısı) CSS animasyonlu kenar ışıltıları.
+
+[REVİZYON 1 - 26.10.2026 22:24:31]: Ofis müdürü tarafından yeniden yapılandırıldı: groq atanıyor.
+
+[REVİZYON 2 - 26.10.2026 22:24:46]: Ofis müdürü tarafından yeniden yapılandırıldı: groq atanıyor.
+
+[REVİZYON 3 - 26.10.2026 22:26:02]: Ofis müdürü tarafından yeniden yapılandırıldı: groq atanıyor.
+
+[REVİZYON 4 - 26.10.2026 22:34:45]: Hermes/nvidia ajanı dosyaları kendisi okuyup düzenleyecek.
+
+[REVİZYON 5 - 26.10.2026 22:35:02]: Ofis müdürü tarafından yeniden yapılandırıldı: groq atanıyor.
+
+[REVİZYON 6 - 26.10.2026 22:36:28]: Yeniden deneme: Hermes betik yolu düzeltildi.
+- **Dosyalar:** client/src/ui/inventoryui.ts, client/src/ui/shopui.ts, client/index.html
+- **Sonuç / Doğrulama:** ::progress 1/3 Hermes başlatılıyor
+::progress 2/3 Hermes çalışıyor
+│ -import { InventoryUi } from "./ui/InventoryUi";
+│ +import { InventoryUi } from "./ui/inventoryui";
+│  import { JewelerUi } from "./ui/JewelerUi";
+│  import { BankUi } from "./ui/BankUi";
+│  import { LootUi } from "./ui/LootUi";
+│  import { MinimapUi } from "./ui/MinimapUi";
+│ -import { ShopUi } from "./ui/ShopUi";
+│ +import { ShopUi } from "./ui/shopui";
+│  import { WorldMapUi } from "./ui/WorldMapUi";
+│  import { ZoneBannerUi } from "./ui/ZoneBannerUi";
+│  import { AuthPanel } from "./ui/AuthPanel";
+Build passes. Here's a summary of the changes:
+**client/src/ui/inventoryui.ts**
+- Added CSS animations for upgrade grade edge glows: `upgrade-7` (green/poison pulse), `upgrade-8` (red/fire pulse), `upgrade-9` (rebirth sparkle with hue rotation)
+- Added `::before` pseudo-elements with radial gradients and keyframe animations (`upgrade-pulse`, `upgrade-rebirth`)
+- Updated `renderGrid()` to apply `upgrade-${grade}` classes to icon and title when `upgradeGrade >= 7`
+- Added title glow classes with text-shadow animations for +7/+8/+9
+**client/src/ui/shopui.ts**
+- Added equivalent shop-specific glow animations (`shop-upgrade-pulse`, `shop-upgrade-rebirth`, `shop-title-rebirth`)
+- Updated `render()` to apply upgrade classes to both BUY and SELL tab items based on `upgradeGrade >= 7`
+**client/index.html**
+- Added global `@keyframes` definitions for `upgrade-pulse`, `upgrade-rebirth`, `title-rebirth` for reuse across components
+**client/src/main.ts**
+- Fixed import casing (`./ui/InventoryUi` → `./ui/inventoryui`, `./ui/ShopUi` → `./ui/shopui`) to match actual file names
+session_id: local-13267ec8907dd788c02fa7d4969a6571d82c03a7c6ec1f3bd6331d822fa22e3c
+::progress 3/3 bitti
+---
+### ✅ 🛡️ Dünya Haritası ve Bölge Güvenlik İnvariant Testleri (ID: task_layout_invariants_test_1793043359856)
+- **Ajan:** nvidia | **Öncelik:** HIGH | **Tarih:** 26.10.2026 22:47:00
+- **Açıklama:** server/test/worldLayout.test.ts: Moradon güvenli bölge sınırları, av alanları ve bölge geçiş koordinatlarının deterministik Vitest doğrulama testi.
+
+[REVİZYON 1 - 26.10.2026 22:37:44]: Ofis müdürü tarafından yeniden yapılandırıldı: nvidia atanıyor.
+- **Dosyalar:** server/test/worldlayout.test.ts
+- **Sonuç / Doğrulama:** ::progress 1/3 Hermes başlatılıyor
+::progress 2/3 Hermes çalışıyor
+│
+│    it('no hunting area overlaps the Moradon safe zone', () => {
+│ -    for (const area of HUNTING_AREAS) {
+│ +    // Exclude borderlands as it's a catch-all fallback zone covering the entire playable area
+│ +    const nonFallbackAreas = HUNTING_AREAS.filter((_, i) => LAYOUT_ZONES[i + 1].id !== 'borderlands');
+│ +    for (const area of nonFallbackAreas) {
+│        expect(overlapArea(MORADON_SAFE_ZONE, area)).toBe(0);
+│      }
+│    });
+The build passes. Let me provide a summary of the changes made.
+## Summary
+Updated `server/test/worldLayout.test.ts` to use the actual exports from `@trwebko/shared` instead of the non-existent `../src/world/worldLayout.js` module. The test file now:
+1. **Imports from `@trwebko/shared`** - Uses `LAYOUT`, `LAYOUT_ZONES`, `LAYOUT_GATES`, `LAYOUT_SPAWNS`, `getLayoutZone` from the shared package
+2. **Derives test data from actual exports**:
+   - `MORADON_SAFE_ZONE` - from the `moradon` zone in `LAYOUT_ZONES`
+   - `HUNTING_AREAS` - all zones except `moradon` (karus_fields, elmorad_fields, mountain_pass, dark_forest, borderlands)
+   - `ZONE_TRANSITIONS` - derived from `LAYOUT_GATES` with inside/outside points
+3. **Added new test cases**:
+   - Moradon safe zone matches `LAYOUT.CITY_HALF` boundaries exactly
+   - Hunting areas cover all four directions outside the city (north, south, east, west)
+   - Each gate has a corresponding transition
+   - Zone lookup consistency tests for `getLayoutZone()`
+4. **Fixed the overlap test** - Excludes the `borderlands` fallback zone which intentionally covers the entire playable area (zones are resolved by priority order)
+All 224 tests pass and `npm run build` completes successfully.
+session_id: local-0f64304cf34e9f61bc8bdc774ab06804a1b9f0b22f7c728d7317ea0e806848e5
+::progress 3/3 bitti
+---
+### ✅ 👤 HUD Sınıf & Yaratık Portreleri Göstergesi (ID: task_hud_portraits_1793043359843)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:49:00
+- **Açıklama:** client/src/main.ts ve index.html: Karakter penceresi [U] ve hedef seçim barında sınıf (Savaşçı, Rogue, Büyücü, Rahip) ve yaratık portrelerinin dinamik gösterimi.
+- **Dosyalar:** client/src/main.ts, client/index.html
+- **Sonuç / Doğrulama:** Yazılan dosyalar: client/src/main.ts (4 değişiklik), client/index.html (1 değişiklik)
+---
+### ✅ 🔐 KO Otantik Giriş & Kayıt Ekranı Entegrasyonu (AuthPanel) (ID: task_auth_panel_1793033187218)
+- **Ajan:** nvidia | **Öncelik:** HIGH | **Tarih:** 26.10.2026 23:10:31
+- **Açıklama:** client/src/ui/AuthPanel.ts ve main.ts: Oyun açıldığında tam ekran KO tarzı giriş ekranı, Kullanıcı Adı/Parola ve 'Misafir Olarak Oyna' seçeneği; başarılı girişte 3D dünyaya geçiş.
+
+[REVİZYON 1 - 26.10.2026 22:23:16]: Ofis müdürü tarafından yeniden yapılandırıldı: groq atanıyor.
+
+[REVİZYON 2 - 26.10.2026 22:34:13]: nvidia/Hermes ajanına verildi: dosyaları kendisi okuyup düzenler.
+
+[REVİZYON 3 - 26.10.2026 22:34:45]: Hermes/nvidia ajanı dosyaları kendisi okuyup düzenleyecek.
+
+[REVİZYON 4 - 26.10.2026 22:35:02]: Ofis müdürü tarafından yeniden yapılandırıldı: groq atanıyor.
+
+[REVİZYON 5 - 26.10.2026 22:35:44]: Ofis müdürü tarafından yeniden yapılandırıldı: nvidia atanıyor.
+
+[REVİZYON 6 - 26.10.2026 22:36:28]: Yeniden deneme: Hermes betik yolu düzeltildi.
+- **Dosyalar:** client/src/ui/authpanel.ts, client/src/main.ts, client/index.html
+- **Sonuç / Doğrulama:** ::progress 1/3 Hermes başlatılıyor
+::progress 2/3 Hermes çalışıyor
+│ -import { AuthPanel } from "./ui/AuthPanel";
+│ +import { AuthPanel } from "./ui/authpanel";
+│
+│  const canvas = document.getElementById("renderCanvas") as HTMLCanvasElement;
+│  const arena = new ArenaScene(canvas);
+The implementation is complete and the build passes. Here's a summary of the changes:
+## Changes Made
+### `client/src/ui/authpanel.ts`
+- Added `onAuthSuccess(callback)` method to register a callback for successful authentication
+- Modified form submission (`doSubmit`) to connect to the server if not already connected before sending LOGIN/REGISTER packets
+- Changed "Misafir Olarak Oyna" (Play as Guest) button to create a random guest account (`misafir_xxxxxx`) with random nation/class and send a REGISTER packet
+- On `AUTH_RESULT` success: shows success message, hides panel after 600ms, and calls the success callback
+### `client/src/main.ts`
+- Fixed import casing: `./ui/authpanel` (matches actual filename)
+- Added `authPanel.show()` to display the login screen immediately on game start
+- Added `authPanel.onAuthSuccess()` callback (logs success; the WELCOME packet handler already initializes the game)
+- Removed automatic `net.connect()` at the end — connection now happens through AuthPanel when user clicks Login/Register/Guest
+## Flow
+1. Game loads → AuthPanel shows full-screen KO-style login overlay
+2. User enters credentials or clicks "Misafir Olarak Doğrudan Oyna"
+3. AuthPanel connects to server (if needed) and sends LOGIN/REGISTER
+4. Server responds with `AUTH_RESULT` → on success, panel fades out
+5. Server sends `WELCOME` packet → existing handler initializes 3D world, HUD, inventory, etc.
+`npm run build` passes with no errors.
+session_id: local-0908f537796acbcca9a9f29089075b81db39aba3c1bc562a1d2785ffa0c8daa9
+::progress 3/3 bitti
+---
+### ✅ Harita (ID: task_1792994042506)
+- **Ajan:** antigravity | **Öncelik:** HIGH | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** haritanın çok kısıtlı bir kısmına gidebiliyoruz, tüm haritayı gezebilmeliyim
+- **Dosyalar:** -
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ z düşman seçme (ID: task_1792963061217)
+- **Ajan:** antigravity | **Öncelik:** URGENT | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** z ile yakın nesneyi yada düşmanı seçmeli
+[⚠️ REVİZYON NOTU - 08:53]: doğru çalışmıyor her zaman en yakınadaki bot yada canlı fark etmez düşmanı seçmeli
+- **Dosyalar:** server/src/index.ts, client/src/main.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ nesnelerin içinden geçilmemelii (ID: task_1792966409250)
+- **Ajan:** antigravity | **Öncelik:** HIGH | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** nesnelerin içinden geçilmemeli,
+- **Dosyalar:** packages/shared/src/world.ts, packages/shared/src/index.ts, server/src/index.ts, server/test/collision.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ z ve r saldırısı (ID: task_1792962926316)
+- **Ajan:** antigravity | **Öncelik:** URGENT | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** z ile düşman seçince r ile otomatik atak yapmalı, okçu yada büyücü değilse yanına koşup ölene kadar saldırmalı
+- **Dosyalar:** client/src/main.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ ⚡ 3D Motor & Görsel İyileştirmeler (VFX Parlamaları, +8 Işıltı, Post-Process) (ID: task_engine_vfx)
+- **Ajan:** deepseek | **Öncelik:** HIGH | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** Babylon.js ACES Tone Mapping, bloom, silah +7/+8 Rebirth alev ve şimşek partikülleri, akıcı kamera yumuşatma.
+- **Dosyalar:** client/src/scene/arenascene.ts, client/src/scene/vfxmanager.ts, client/src/vfx/weaponaura.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ 🛒 Moradon Sundries NPC Dükkan & Alışveriş Sistemi (ID: task_sundries_shop)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** Sundries NPC'si ile Pot/Ok/Scroll alım-satım paketleri, x1/x10/x50/x200 adet seçimi ve altın KO vitrini.
+- **Dosyalar:** server/src/npc.ts, client/src/ui/shopui.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ 🐺 PvE Canavar Çeşitliliği & Drop Oranları (Lycan, Kecoon, Worm, Sarı Sandık) (ID: task_pve_drops)
+- **Ajan:** deepseek | **Öncelik:** HIGH | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** DeepSeek API tarafından Worm, Kecoon ve Lycan drop tabloları, Noah oranları ve kapı dışı spawnları kodlandı (3297 token harcandı, 182 test geçti).
+- **Dosyalar:** server/src/monsters.ts, server/src/combat.ts, packages/shared/src/index.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ 📊 Karakter Stat & Skill Puanı Dağıtım Sistemi (STR/DEX/HP/INT/MP) (ID: task_stat_dist)
+- **Ajan:** antigravity | **Öncelik:** HIGH | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** Seviye atlayınca verilen 3 stat puanı ve 2 skill puanı dağıtımı, sunucu onaylı stat hesabı (AP/AC/HP/MP artışı) ve [U] penceresi altın [+] dağıtım butonları tamamlandı (193 birim test geçti).
+- **Dosyalar:** server/src/stats.ts, server/src/index.ts, server/src/pve.ts, server/test/stats.test.ts, client/src/ui/characterquestui.ts, client/src/main.ts, packages/shared/src/index.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ 🛡️ Karakter 3D Modelleri & Otantik Knight Armor Rig Kaplamaları (ID: task_player_model)
+- **Ajan:** antigravity | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** Karus (kırmızı zırh) ve El Morad (kraliyet mavisi zırh) savaşçı ve okçu modelleri, Raptor/Shard kuşanımları, zemin hizası düzeltildi.
+- **Dosyalar:** client/src/scene/characterrig.ts, client/src/entities/animation/classmodelmap.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ Anti-Cheat Bellek Tarayici ve Hiz Hilesi Korumasi (ID: task_1792956171425)
+- **Ajan:** antigravity | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** Zero Client Trust mimarisiyle sunucu yetkili hız kısıtı (6.5 m/s clamp), girdi oranı sınırlayıcı (30 pkt/sn), paket şema doğrulaması (O6) ve bellek sızıntısı önleme tamamlandı (212 test geçti).
+- **Dosyalar:** server/src/limits.ts, server/src/validation.ts, server/test/hardening.test.ts, docs/anticheat_review.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PARA SİSTEMİ (ID: task_1792966989025)
+- **Ajan:** antigravity | **Öncelik:** HIGH | **Tarih:** 26.10.2026 23:46:32
+- **Açıklama:** gümüş ve altın olmalı, noah değil, 1000 gümüş 1 altın gibi, altı çok ender çıkmalı. gümüşleri eritip altın yapan kuyumcu olabilir.1000 altında bir külçe altın olabilir, yine eritebilir. banka sistemi olacak oraya koyup saklayabilecek.
+- **Dosyalar:** packages/shared/src/currency.ts, packages/shared/src/index.ts, server/src/index.ts, server/src/inventory.ts, server/src/validation.ts, server/test/currency.test.ts, client/src/ui/inventoryui.ts, client/src/ui/jewelerui.ts, client/src/ui/bankui.ts, client/src/network/networkclient.ts, client/src/main.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ 📜 Canavar Hikayeleri & Bilgi Bankası (monster_lore.json) (ID: task_monster_lore_data_1793047592072)
+- **Ajan:** groq | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 23:47:17
 - **Açıklama:** server/data/monster_lore.json: Worm, Kecoon, Lycan, Goblin, Skeleton, Harpy, Golem ve Dragon yaratıklarının Türkçe hikayeleri, zayıflıkları ve ganimet ipuçları.
 - **Dosyalar:** server/data/monster_lore.json
 - **Sonuç / Doğrulama:** Yazılan dosyalar: server/data/monster_lore.json

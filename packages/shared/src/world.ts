@@ -9,10 +9,10 @@ import { LAYOUT, LAYOUT_WALLS, LAYOUT_TOWERS, LAYOUT_BUILDINGS } from "./worldLa
 export const WORLD = {
   SIZE: 240, // Arazi karesinin kenarı (metre); merkez (0, 0)
   PLAYABLE_RADIUS: 100, // Oynanabilir alanın yarıçapı; ötesi çevre dağlarıdır
-  CITY_RADIUS: 48, // Sur halkasının yarıçapı
-  FLAT_RADIUS: 56, // Bu yarıçapın içinde arazi tamamen düz (y = 0)
-  WALL_HEIGHT: 7,
-  GATE_HALF_WIDTH: 4.5, // Kapı açıklığının yarı genişliği
+  CITY_RADIUS: 50, // Sur halkasının yarıçapı (LAYOUT.CITY_HALF ile uyumlu)
+  FLAT_RADIUS: 60, // Bu yarıçapın içinde arazi tamamen düz (y = 0)
+  WALL_HEIGHT: 4.5, // Alçak tarihi kasaba surları
+  GATE_HALF_WIDTH: 8, // Kapı açıklığının yarı genişliği
   SEED: 20261025,
 } as const;
 
@@ -35,8 +35,8 @@ export interface WorldZone {
 }
 
 export const WORLD_ZONES: readonly WorldZone[] = [
-  { id: "moradon", name: "Moradon", kind: "CITY", rMin: 0, rMax: 52, color: "#ffd97d" },
-  { id: "meadows", name: "Moradon Çayırları", kind: "FIELD", rMin: 52, rMax: 78, color: "#8fd16a" },
+  { id: "moradon", name: "Moradon", kind: "CITY", rMin: 0, rMax: 50, color: "#ffd97d" },
+  { id: "meadows", name: "Moradon Çayırları", kind: "FIELD", rMin: 50, rMax: 78, color: "#8fd16a" },
   { id: "wolf_hills", name: "Kurt Tepeleri", kind: "WILDS", rMin: 78, rMax: 1000, color: "#d98a5c" },
 ];
 

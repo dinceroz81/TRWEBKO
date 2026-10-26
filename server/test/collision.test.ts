@@ -17,16 +17,16 @@ describe("Dünya ve Nesne Çarpışma Sistemi (Zero Client Trust)", () => {
     }
   });
 
-  it("Moradon sur duvarına (x=180m, z=50m) kapı dışından çarpmayı engeller", () => {
-    // Doğu sur duvarı, kapı açıklığı dışı (z=50)
-    expect(checkWorldCollision(180, 50)).toBe(true);
+  it("Moradon sur duvarına (x=50m, z=25m) kapı dışından çarpmayı engeller", () => {
+    // Doğu sur duvarı, kapı açıklığı dışı (z=25)
+    expect(checkWorldCollision(50, 25)).toBe(true);
   });
 
-  it("Doğu kapısından (x=180m, z=0) ve Kuzey kapısından (x=0, z=180m) geçişe izin verir", () => {
-    // Doğu kapısının ortası (x = 180, z = 0)
-    expect(checkWorldCollision(180, 0)).toBe(false);
-    // Kuzey kapısının ortası (x = 0, z = 180)
-    expect(checkWorldCollision(0, 180)).toBe(false);
+  it("Doğu kapısından (x=50m, z=0) ve Kuzey kapısından (x=0, z=50m) geçişe izin verir", () => {
+    // Doğu kapısının ortası (x = 50, z = 0)
+    expect(checkWorldCollision(50, 0)).toBe(false);
+    // Kuzey kapısının ortası (x = 0, z = 50)
+    expect(checkWorldCollision(0, 50)).toBe(false);
   });
 
   it("resolveWorldCollision engellere çarpınca duvar boyunca kaydırır veya durdurur", () => {

@@ -14,6 +14,8 @@ import {
   withdrawCurrency,
   depositItemToBank,
   withdrawItemFromBank,
+  SKILLS,
+  isInsideCity,
 } from "@trwebko/shared";
 import { handlePlayerChat } from "./chat.js";
 import {
@@ -431,6 +433,25 @@ wss.on("connection", (ws: WebSocket, req) => {
         }
 
         case "USE_SKILL": {
+          // Moradon şehir içi barış / güvenli bölge kontrolü (Zero Client Trust):
+          // Şehir surları içinde (Merkez Kasaba) savaşma/saldırı yapılamaz (potlar hariç).
+          const skill = SKILLS[packet.skillId];
+          if (skill && skill.kind === "ATTACK") {
+            const isAttackerInCity = isInsideCity(connectedPlayer.state.position.x, connectedPlayer.state.position.z);
+            let isTargetInCity = false;
+            if (connectedPlayer.state.targetId) {
+              const target = players.get(connectedPlayer.state.targetId)?.state ??
+                pve.monsters.entities().find((e) => e.id === connectedPlayer.state.targetId);
+              if (target) {
+                isTargetInCity = isInsideCity(target.position.x, target.position.z);
+              }
+            }
+            if (isAttackerInCity || isTargetInCity) {
+              sendPacket(ws, { type: "ACTION_DENIED", skillId: packet.skillId, reason: "NOT_ALLOWED" });
+              break;
+            }
+          }
+
           useSkill(connectedPlayer.state, connectedPlayer.combat, packet.skillId, {
             ...combatHostBase,
             reply: (p) => sendPacket(ws, p),

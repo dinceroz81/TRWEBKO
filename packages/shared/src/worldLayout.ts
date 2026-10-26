@@ -8,15 +8,15 @@
 export const LAYOUT = {
   WORLD_HALF: 600, // dünya kare: x,z in [-600, 600]
   PLAYABLE_HALF: 560, // oynanabilir alan; ötesi dağ (görsel sınır + sunucu kenetleme)
-  CITY_HALF: 180, // sur karesi: x,z in [-180, 180]
-  WALL_THICK: 6,
-  WALL_HEIGHT: 12,
-  GATE_HALF: 14, // kapı açıklığı 28 m
-  PLAZA_RADIUS: 45,
-  ROAD_WIDTH: 16,
-  RING_ROAD_RADIUS: 110,
-  RING_ROAD_WIDTH: 10,
-  FLAT_HALF: 210, // bu kare içinde arazi düz (y=0)
+  CITY_HALF: 50, // Kompakt Moradon sur karesi: x,z in [-50, 50] (100x100m kasaba merkezi)
+  WALL_THICK: 4,
+  WALL_HEIGHT: 4.5, // Alçak tarihi kasaba surları (dış dünyayı ve çayırları gören insan ölçeği)
+  GATE_HALF: 8, // kapı açıklığı 16 m ferah geçiş
+  PLAZA_RADIUS: 24,
+  ROAD_WIDTH: 10,
+  RING_ROAD_RADIUS: 36,
+  RING_ROAD_WIDTH: 6,
+  FLAT_HALF: 60, // bu kare içinde arazi düz (y=0)
   SEED: 20261025,
 } as const;
 
@@ -71,11 +71,11 @@ export const LAYOUT_WALLS: readonly Rect[] = (() => {
 /** Kuleler (yuvarlak, çarpışır): 4 köşe + her kapının iki yanı. */
 export const LAYOUT_TOWERS: readonly Circle[] = (() => {
   const h = LAYOUT.CITY_HALF;
-  const o = 28; // kapı yanı ofseti
+  const o = 14; // kapı yanı ofseti
   return [
-    { x: h, z: h, r: 9 }, { x: -h, z: h, r: 9 }, { x: h, z: -h, r: 9 }, { x: -h, z: -h, r: 9 },
-    { x: -o, z: h, r: 7 }, { x: o, z: h, r: 7 }, { x: -o, z: -h, r: 7 }, { x: o, z: -h, r: 7 },
-    { x: h, z: -o, r: 7 }, { x: h, z: o, r: 7 }, { x: -h, z: -o, r: 7 }, { x: -h, z: o, r: 7 },
+    { x: h, z: h, r: 5 }, { x: -h, z: h, r: 5 }, { x: h, z: -h, r: 5 }, { x: -h, z: -h, r: 5 },
+    { x: -o, z: h, r: 4 }, { x: o, z: h, r: 4 }, { x: -o, z: -h, r: 4 }, { x: o, z: -h, r: 4 },
+    { x: h, z: -o, r: 4 }, { x: h, z: o, r: 4 }, { x: -h, z: -o, r: 4 }, { x: -h, z: o, r: 4 },
   ];
 })();
 
@@ -97,60 +97,25 @@ export interface LayoutBuilding {
   blocks: boolean; // sunucu çarpışması
 }
 
+/** Kompakt Moradon Şehir Merkezi binaları: Tamirci, Mağaza, Kasa, Tapınak ve Çeşme */
 const specials: LayoutBuilding[] = [
-  { id: "fountain", kind: "FOUNTAIN", name: "Moradon Çeşmesi", model: "prop_fountain", x: 0, z: 0, w: 14, d: 14, rotY: 0, blocks: true },
-  { id: "temple", kind: "TEMPLE", name: "Moradon Tapınağı", model: "bld_temple", x: 100, z: 100, w: 44, d: 44, rotY: Math.PI * 0.75, blocks: true },
-  { id: "smith_1", kind: "SMITH", name: "Demirci Heppa", model: "bld_blacksmith", x: -110, z: 95, w: 28, d: 24, rotY: Math.PI / 2, blocks: true },
-  { id: "smith_2", kind: "SMITH", name: "Zırhçı", model: "bld_blacksmith", x: -110, z: 135, w: 28, d: 24, rotY: Math.PI / 2, blocks: true },
-  { id: "barracks", kind: "BARRACKS", name: "Kışla", model: "bld_house", x: -60, z: 140, w: 40, d: 30, rotY: 0, blocks: true },
-  { id: "inn_1", kind: "INN", name: "Moradon Hanı", model: "bld_inn", x: 100, z: -110, w: 34, d: 30, rotY: -Math.PI / 2, blocks: true },
-  { id: "inn_2", kind: "INN", name: "Gezgin Hanı", model: "bld_inn", x: -150, z: -30, w: 34, d: 30, rotY: Math.PI / 2, blocks: true },
-  { id: "arena", kind: "ARENA", name: "Düello Arenası", model: "", x: -105, z: -105, w: 84, d: 84, rotY: 0, blocks: false },
+  { id: "fountain", kind: "FOUNTAIN", name: "Moradon Çeşmesi", model: "prop_fountain", x: 0, z: 0, w: 6, d: 6, rotY: 0, blocks: true },
+  { id: "smith_1", kind: "SMITH", name: "Demirci Heppa (Tamirci)", model: "bld_blacksmith", x: -28, z: 24, w: 12, d: 10, rotY: Math.PI / 2, blocks: true },
+  { id: "sundries", kind: "SMITH", name: "Sundries (Mağaza & İksir)", model: "bld_blacksmith", x: 28, z: 24, w: 12, d: 10, rotY: -Math.PI / 2, blocks: true },
+  { id: "inn_1", kind: "INN", name: "Inn Hostess (Banka / Kasa)", model: "bld_inn", x: -28, z: -24, w: 12, d: 10, rotY: Math.PI / 2, blocks: true },
+  { id: "temple", kind: "TEMPLE", name: "Moradon Tapınağı (Magic Anvil)", model: "bld_temple", x: 28, z: -24, w: 12, d: 12, rotY: -Math.PI / 2, blocks: true },
 ];
 
-// Pazar yeri: 3 sütun x 4 sıra tezgâh (GD, +x,-z çeyreği)
-const stalls: LayoutBuilding[] = [];
-for (let i = 0; i < 4; i++) {
-  for (let j = 0; j < 3; j++) {
-    stalls.push({
-      id: `stall_${i}_${j}`, kind: "MARKET_STALL", name: "Pazar Tezgâhı", model: "prop_stall",
-      x: 52 + i * 14, z: -48 - j * 11, w: 8, d: 6, rotY: 0, blocks: true,
-    });
-  }
-}
+// Pazar yeri tezgâhları: Meydan çevresinde ferah ve düzenli alışveriş alanı
+const stalls: LayoutBuilding[] = [
+  { id: "stall_1", kind: "MARKET_STALL", name: "Pazar Tezgâhı (Silah & Zırh)", model: "prop_stall", x: -12, z: 8, w: 4, d: 3, rotY: 0, blocks: true },
+  { id: "stall_2", kind: "MARKET_STALL", name: "Pazar Tezgâhı (İksir & Parşömen)", model: "prop_stall", x: 12, z: 8, w: 4, d: 3, rotY: 0, blocks: true },
+  { id: "stall_3", kind: "MARKET_STALL", name: "Pazar Tezgâhı (Takı & Maden)", model: "prop_stall", x: -12, z: -8, w: 4, d: 3, rotY: Math.PI, blocks: true },
+  { id: "stall_4", kind: "MARKET_STALL", name: "Pazar Tezgâhı (Gezgin Tüccar)", model: "prop_stall", x: 12, z: -8, w: 4, d: 3, rotY: Math.PI, blocks: true },
+];
 
-// Konut/ev ızgarası: her çeyrekte, yollardan, meydandan, çember yoldan ve özel binalardan uzak
-function pseudo(n: number): number {
-  const s = Math.sin(n * 12.9898 + LAYOUT.SEED * 0.0001) * 43758.5453;
-  return s - Math.floor(s);
-}
+// Gereksiz evler kaldırıldı; Moradon sade, ferah ve kompakt bir merkez kasaba haline getirildi.
 const houses: LayoutBuilding[] = [];
-{
-  const step = 36;
-  let n = 0;
-  for (let gx = -4; gx <= 4; gx++) {
-    for (let gz = -4; gz <= 4; gz++) {
-      const x = gx * step;
-      const z = gz * step;
-      if (Math.abs(x) < 30 || Math.abs(z) < 30) continue; // eksen yolları
-      if (Math.max(Math.abs(x), Math.abs(z)) > LAYOUT.CITY_HALF - 24) continue; // sur dibi boş
-      const r = Math.hypot(x, z);
-      if (r < 70) continue; // meydan çevresi
-      if (Math.abs(r - LAYOUT.RING_ROAD_RADIUS) < 16) continue; // çember yol
-      let clash = false;
-      for (const s of [...specials, ...stalls]) {
-        if (Math.abs(x - s.x) < (s.w + 26) / 2 + 4 && Math.abs(z - s.z) < (s.d + 26) / 2 + 4) { clash = true; break; }
-      }
-      if (clash) continue;
-      const k = pseudo(++n);
-      houses.push({
-        id: `house_${n}`, kind: "HOUSE", name: "Ev", model: "bld_house", x, z,
-        w: 22 + Math.round(k * 4), d: 18 + Math.round(pseudo(n + 100) * 4),
-        rotY: Math.round(pseudo(n + 200) * 3) * (Math.PI / 2), blocks: true,
-      });
-    }
-  }
-}
 
 export const LAYOUT_BUILDINGS: readonly LayoutBuilding[] = [...specials, ...stalls, ...houses];
 
@@ -207,3 +172,8 @@ export const LAYOUT_DECOR = {
   treesPerHa: { karus_fields: 14, elmorad_fields: 22, mountain_pass: 10, dark_forest: 90, borderlands: 20 },
   rocksPerHa: { karus_fields: 8, elmorad_fields: 6, mountain_pass: 30, dark_forest: 10, borderlands: 25 },
 } as const;
+
+/** Moradon sur karesi içi güvenli alan mı? */
+export function isInsideCity(x: number, z: number): boolean {
+  return Math.abs(x) <= LAYOUT.CITY_HALF && Math.abs(z) <= LAYOUT.CITY_HALF;
+}

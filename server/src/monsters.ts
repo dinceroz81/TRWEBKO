@@ -11,18 +11,19 @@ import {
   ServerPacket,
   WORLD,
   getWorldHeight,
+  isInsideCity,
 } from "@trwebko/shared";
 import { DEFENSE_AC } from "./combat.js";
 import { koDatabase } from "./db/koDatabase.js";
 
-/** Moradon şehir surlarının (r = 48m) dışındaki yaratıklar */
+/** Moradon kompakt şehir surlarının (r = 50m) dışındaki yaratıklar */
 export function isOutdoorMob(spawnX: number, spawnZ: number): boolean {
-  return Math.hypot(spawnX, spawnZ) >= WORLD.CITY_RADIUS;
+  return !isInsideCity(spawnX, spawnZ) && Math.hypot(spawnX, spawnZ) >= WORLD.CITY_RADIUS;
 }
 
-/** Moradon şehir içi güvenli alan sınırı (r <= 48m + 1.0m tolerans payı) */
+/** Moradon şehir içi güvenli alan sınırı (surların içi ve kapı girişleri tam güvenli) */
 export function isCitySafeZone(x: number, z: number): boolean {
-  return Math.hypot(x, z) <= WORLD.CITY_RADIUS + 1.0;
+  return isInsideCity(x, z) || Math.hypot(x, z) <= WORLD.CITY_RADIUS + 1.0;
 }
 
 /**

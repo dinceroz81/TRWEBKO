@@ -162,7 +162,7 @@ const DENY_TEXT: Record<string, string> = {
   NO_TARGET: "Hedef seçili değil (Z).",
   OUT_OF_RANGE: "Hedef menzil dışında.",
   DEAD: "Ölüyken skill kullanamazsın.",
-  NOT_ALLOWED: "Bu skill sınıfın için kullanılamaz.",
+  NOT_ALLOWED: "Güvenli bölgede (Moradon) savaşamazsın veya bu eylem geçersiz!",
   NO_STOCK: "Stokta yeterli pot yok!",
 };
 
