@@ -187,7 +187,7 @@ class OfficeManager {
       for (const t of failedTasks) {
         console.log(`🔧 [Müdür]: Hata veren görev tespit edildi: "${t.title}" (${t.id}). İnceleniyor...`);
         // Eğer yerel modelde tıkandıysa Groq veya DeepSeek'e aktar
-        let newAgent = "groq";
+        let newAgent = "nvidia"; // Hermes ile araç kullanan gerçek ajan (groq tek atışlık, zayıf)
         if (t.title.includes("test") || t.title.includes(".ts")) {
           newAgent = "deepseek";
         }
