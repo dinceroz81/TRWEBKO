@@ -109,10 +109,9 @@ Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests
       - **İş Dağılımı & Yeni Görev Ekleme:** DeepSeek (kodlama & backend PvE AI), Antigravity/Gemini (3D motor, kamera, VFX), ComfyUI (2D/3D varlık) ve Claude arasında görev ataması yapılabilir; `➕ YENİ GÖREV EKLE` modalı ile anında yeni görevler kuyruğa sokulabilir.
       - 182 Vitest testi ve `npm run build` hatasız doğrulandı.
 
-   14. **Tüm Ekip Uyandırıldı & Tam Kadro Çalışma Devam Ediyor (2026-10-25):**
-       - Kullanıcı emri ("çalışmaya devam tüm ekibi uyandır") ile tüm servisler ayağa kaldırıldı:
-         - **Oyun Sunucusu (Port 8080):** 20Hz deterministik döngü ve WebSocket sunucusu aktif.
-         - **Oyun İstemcisi (Port 5173):** Babylon.js 3D istemci, canlı kamera takibi ve ses motoru devrede.
-         - **Çoklu Ajan Canlı Stüdyosu (Port 3333):** Görev ve öncelik yönetim ekranı kesintisiz çalışıyor.
-         - **ComfyUI Desktop (Port 8000):** RTX 5060 Ti varlık üretim hattı hazır.
-       - 182/182 Vitest testi ve `npm run build` hatasız doğrulandı.
+   15. **Z ve R Saldırısı Revizyonu (task_1792962926316) Tamamlandı:**
+       - **Z Tuşu Davranışı:** Otomatik saldırı ve hedefe anında koşma tetiklemesi tamamen kaldırıldı. Z artık *yalnızca* en yakındaki yaşayan düşmanı (canavarlar, karşı ulus oyuncuları ve kuklalar) seçer ve Z'ye tekrar basıldığında en yakından uzağa doğru döngü yapar (Z-Cycle). Aynı ulustan dost oyuncular asla düşman olarak seçilmez.
+       - **R Tuşu Davranışı:** Seçili hedefe `R` (temel saldırı) basıldığında otomatik saldırı döngüsü başlar. Karakter okçu (yay kuşanmış Rogue) veya büyücü (Mage) değilse hedefin dibine (2.2m) kadar koşar ve hedef ölene kadar durmaksızın vurur; hedef öldüğünde veya menzilden çıktığında otomatik saldırı sonlanır.
+       - `client/src/ui/InventoryUi.ts` içine `getEquippedItems()` API'si eklendi. `server/src/combat.ts` kuklaların (`dummy_*`) her ulusça vurulabilmesi sağlandı.
+       - `npm run build` ve 207 Vitest testi hatasız doğrulandı, Agent Office v2 üzerinde görev DONE olarak teslim edildi ve yerel `main` dalına commitlendi.
+
