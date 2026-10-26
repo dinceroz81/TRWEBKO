@@ -282,6 +282,10 @@ export class InventoryUi {
     this.renderGrid();
   }
 
+  public getEquippedItems(): readonly InventoryItemView[] {
+    return this.items.filter((i) => i.equipped);
+  }
+
   public showAnvilMessage(msg: string, success: boolean): void {
     this.resultMsgEl.textContent = msg;
     this.resultMsgEl.style.color = success ? "#5cff7a" : "#ff5c5c";

@@ -164,17 +164,27 @@ const DENY_TEXT: Record<string, string> = {
   NO_STOCK: "Stokta yeterli pot yok!",
 };
 
-// Otomatik 'R' Temel Saldırı Durumu (Düşmana Çift Tıklandığında veya Z ile Seçildiğinde Başlar)
+// Otomatik 'R' Temel Saldırı Durumu (R tuşuna veya hedefe çift tıklandığında başlar)
 let autoAttackTargetId: string | null = null;
-let autoAttackOnNextZ = false;
 let lastAutoAttackAt = 0;
 
 function stopAutoAttack(reason?: string): void {
-  autoAttackOnNextZ = false;
   if (autoAttackTargetId) {
     autoAttackTargetId = null;
     if (reason) appendChat(`[Oto-Atak]: ${reason}`, "chat-sys");
   }
+}
+
+function isRangedCombatant(me: PlayerPublicState): boolean {
+  if (me.charClass === CharacterClass.MAGE) return true;
+  if (me.charClass === CharacterClass.ROGUE) {
+    const equipped = inventoryUi.getEquippedItems();
+    return equipped.some((item) => {
+      const n = item.strName.toLowerCase();
+      return n.includes("bow") || n.includes("yay");
+    });
+  }
+  return false;
 }
 
 // Zemine Sol Tıklandığında Sunucuya Girdi Gönder (Zero Client Trust)
@@ -236,17 +246,60 @@ window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
   const skillId = combatUi.skillForKey(k);
   if (skillId !== null) {
-    // R (temel saldırı): hedef seçiliyse otomatik saldırı döngüsünü de başlatır
-    if (skillId === 0 && currentTargetId) {
-      autoAttackTargetId = currentTargetId;
-      const target = latestWorldPlayers.find((p) => p.id === currentTargetId);
-      if (target) appendChat(`[Oto-Atak]: ${target.name} hedefine 'R' saldırısı başlatıldı.`, "chat-npc");
+    // R (temel saldırı): hedef seçiliyse otomatik saldırı döngüsünü başlatır
+    if (skillId === 0) {
+      if (!currentTargetId) {
+        appendChat("[Savaş]: Hedef seçili değil (Önce Z ile düşman seçin).", "chat-sys");
+      } else {
+        const target = latestWorldPlayers.find((p) => p.id === currentTargetId);
+        if (target && !target.dead && target.hp > 0) {
+          autoAttackTargetId = currentTargetId;
+          appendChat(`[Oto-Atak]: ${target.name} hedefine 'R' otomatik saldırısı devrede.`, "chat-npc");
+        }
+      }
     }
     net.sendUseSkill(skillId);
     return;
   }
   if (k === "z" && !e.repeat) {
-    autoAttackOnNextZ = true;
+    // Z sadece en yakındaki düşmanı seçer (asla otomatik saldırmaz)
+    const me = latestWorldPlayers.find((p) => p.id === net.playerId);
+    if (me) {
+      // Sadece yaşayan düşmanlar: Canavarlar, karşı ulus ve eğitim kuklaları
+      const validEnemies = latestWorldPlayers
+        .filter((p) => {
+          if (p.id === me.id || p.dead || p.hp <= 0) return false;
+          if (p.isNpc && !p.id.startsWith("dummy_")) return false;
+          const isMonster = p.nation === Nation.MONSTER;
+          const isEnemyNation = p.nation !== me.nation;
+          const isDummy = p.id.startsWith("dummy_");
+          return isMonster || isEnemyNation || isDummy;
+        })
+        .map((p) => ({
+          p,
+          d: Math.hypot(p.position.x - me.position.x, p.position.z - me.position.z),
+        }))
+        .filter((x) => x.d <= 40)
+        .sort((a, b) => a.d - b.d);
+
+      if (validEnemies.length > 0) {
+        let chosenId = validEnemies[0].p.id;
+        // Eğer zaten en yakındaki seçiliyse, bir sonrakine geç (Z-Cycle)
+        if (currentTargetId) {
+          const curIdx = validEnemies.findIndex((x) => x.p.id === currentTargetId);
+          if (curIdx !== -1 && curIdx < validEnemies.length - 1) {
+            chosenId = validEnemies[curIdx + 1].p.id;
+          }
+        }
+        currentTargetId = chosenId;
+        arena.setTarget(chosenId);
+        minimap.render(net.playerId, currentTargetId, latestWorldPlayers);
+        sfx.playTargetLock();
+        updateTargetHud();
+        net.sendSelectTarget("DIRECT", chosenId);
+        return;
+      }
+    }
     net.sendSelectTarget("NEAREST");
   } else if (((e.ctrlKey || e.metaKey) && k === "m") || (k === "n" && !e.repeat)) {
     const muted = sfx.toggleMute();
@@ -280,7 +333,10 @@ window.setInterval(() => {
   if (heldKeys.size > 0) pushMoveDir();
 }, 100);
 
-// Otomatik 'R' Takip ve Saldırı Döngüsü (~150ms)
+// Otomatik 'R' Takip ve Saldırı Döngüsü (~120ms)
+let lastMoveTargetId: string | null = null;
+let lastMoveTargetPos = { x: 0, z: 0 };
+
 window.setInterval(() => {
   if (!autoAttackTargetId) return;
 
@@ -297,13 +353,25 @@ window.setInterval(() => {
   const dist = Math.hypot(dx, dz);
 
   // Kural: "okçu yada büyücü değilse yanına koşup ölene kadar saldırmalı"
-  const isMage = me.charClass === CharacterClass.MAGE;
-  const desiredRange = isMage ? 13.5 : 2.5;
-  const hitRange = isMage ? 15.0 : 3.4;
+  const isRanged = isRangedCombatant(me);
+  const desiredRange = isRanged ? 12.0 : 2.2;
+  const hitRange = isRanged ? 15.0 : 3.5;
 
   // Menzil dışındaysa hedefin dibine koş
   if (dist > desiredRange) {
-    net.sendMoveInput(target.position.x, target.position.z);
+    const targetMoved =
+      lastMoveTargetId !== target.id ||
+      Math.hypot(target.position.x - lastMoveTargetPos.x, target.position.z - lastMoveTargetPos.z) > 0.4;
+
+    if (targetMoved) {
+      lastMoveTargetId = target.id;
+      lastMoveTargetPos = { x: target.position.x, z: target.position.z };
+      net.sendMoveInput(target.position.x, target.position.z);
+    }
+  } else {
+    if (lastMoveTargetId) {
+      lastMoveTargetId = null;
+    }
   }
 
   // Saldırı menzilindeyse 'R' (Temel Saldırı) vur
@@ -314,7 +382,7 @@ window.setInterval(() => {
       net.sendUseSkill(0);
     }
   }
-}, 150);
+}, 120);
 
 // Sunucudan Gelen Paketleri Dinle
 net.onPacket((packet) => {
@@ -355,14 +423,6 @@ net.onPacket((packet) => {
       currentTargetId = packet.targetId;
       if (!packet.targetId) {
         stopAutoAttack();
-      } else if (autoAttackOnNextZ) {
-        autoAttackOnNextZ = false;
-        autoAttackTargetId = packet.targetId;
-        const targetObj = latestWorldPlayers.find((p) => p.id === packet.targetId);
-        if (targetObj) {
-          appendChat(`[Oto-Atak]: Z ile ${targetObj.name} kilitlendi! Otomatik saldırı ve yaklaşma başladı.`, "chat-npc");
-        }
-        net.sendUseSkill(0);
       }
       arena.setTarget(packet.targetId);
       minimap.render(net.playerId, currentTargetId, latestWorldPlayers);

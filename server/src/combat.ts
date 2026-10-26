@@ -78,7 +78,7 @@ export function useSkill(
   if (skill.kind === "ATTACK") {
     const target = attacker.targetId ? host.find(attacker.targetId) : undefined;
     if (!target || target.dead || target.hp <= 0) return deny("NO_TARGET");
-    if (target.id === attacker.id || target.nation === attacker.nation) return deny("INVALID");
+    if (target.id === attacker.id || (target.nation === attacker.nation && !target.id.startsWith("dummy_"))) return deny("INVALID");
 
     const dx = target.position.x - attacker.position.x;
     const dz = target.position.z - attacker.position.z;

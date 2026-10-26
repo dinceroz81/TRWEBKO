@@ -134,13 +134,13 @@ function enemiesInRange(self: PlayerPublicState): PlayerPublicState[] {
       // Yalnızca barışçıl tüccar/dükkân NPC'leri (ör. Sundries, Heppa) Z ile seçilemez
       if (e.isNpc === true && !e.id.startsWith("dummy_")) return false;
 
-      // Kullanıcı kuralı: "her zaman en yakınadaki bot yada canlı fark etmez düşmanı seçmeli"
+      // Düşman tanımı: Canavarlar, karşı ulus oyuncuları ve eğitim kuklaları
+      // Kendi ulusundan dost oyuncular Z ile düşman seçilemez!
       const isDummy = e.id.startsWith("dummy_");
       const isMonster = e.nation === Nation.MONSTER;
       const isEnemyNation = e.nation !== self.nation;
-      const isOtherCombatant = !e.isNpc; // Arenadaki her canlı bot/oyuncu
 
-      return isDummy || isMonster || isEnemyNation || isOtherCombatant;
+      return isMonster || isEnemyNation || isDummy;
     })
     .map((e) => ({
       e,
@@ -375,12 +375,19 @@ wss.on("connection", (ws: WebSocket, req) => {
               }
             }
           } else {
-            // Z Tuşu / NEAREST: "her zaman en yakınadaki bot yada canlı fark etmez düşmanı seçmeli"
+            // Z Tuşu / NEAREST: en yakın düşmanı seçer; halihazırda seçiliyse bir sonrakine geçer (KO Z-Cycle)
             const list = enemiesInRange(self);
             if (list.length === 0) {
               self.targetId = null;
+            } else if (!self.targetId) {
+              self.targetId = list[0].id;
             } else {
-              self.targetId = list[0].id; // Her zaman en yakındakini seç!
+              const curIdx = list.findIndex((e) => e.id === self.targetId);
+              if (curIdx === -1 || curIdx >= list.length - 1) {
+                self.targetId = list[0].id;
+              } else {
+                self.targetId = list[curIdx + 1].id;
+              }
             }
           }
           sendPacket(ws, { type: "TARGET_UPDATE", targetId: self.targetId ?? null });
