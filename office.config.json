@@ -45,6 +45,7 @@
     { "key": "ollama", "name": "Ollama", "port": 11434 }
   ],
   "dispatcher": { "enabled": true, "pollSeconds": 10 },
+  "supervisor": { "enabled": true, "assign": true, "includeManual": true, "intervalSeconds": 30, "waitingMinutes": 10, "approvalMinutes": 30, "renotifyMinutes": 60 },
   "gpu": { "comfyUrl": "http://127.0.0.1:8000", "minFreeMb": 3500 },
   "git": { "baseBranch": "main", "linkDirs": ["node_modules", "client/node_modules", "server/node_modules"] },
   "telegram": { "enabled": false, "muteFile": "tools/.notify_muted" }
