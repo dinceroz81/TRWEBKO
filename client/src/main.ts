@@ -4,6 +4,7 @@ import { NetworkClient } from "./network/NetworkClient";
 import { ArenaScene } from "./scene/ArenaScene";
 import { VfxManager } from "./scene/VfxManager";
 import { CharacterQuestUi } from "./ui/CharacterQuestUi";
+import { portraitForState, renderPortrait } from "./ui/Portraits";
 import { CombatUi } from "./ui/CombatUi";
 import { InventoryUi } from "./ui/InventoryUi";
 import { JewelerUi } from "./ui/JewelerUi";
@@ -68,6 +69,8 @@ const uiXpText = document.getElementById("ui-xp-text")!;
 
 const hudTargetBar = document.getElementById("hud-target-bar")!;
 const uiTargetName = document.getElementById("ui-target-name")!;
+const uiTargetPortrait = document.getElementById("ui-target-portrait")!;
+let lastTargetPortraitKey = "";
 const uiTargetNation = document.getElementById("ui-target-nation")!;
 const uiTargetHpFill = document.getElementById("ui-target-hp-fill")!;
 const uiTargetHpText = document.getElementById("ui-target-hp-text")!;
@@ -135,6 +138,11 @@ function updateTargetHud(): void {
   }
   hudTargetBar.classList.add("active");
   uiTargetName.textContent = target.name;
+  const portraitKey = target.monsterType ?? `class:${target.charClass}`;
+  if (portraitKey !== lastTargetPortraitKey) {
+    lastTargetPortraitKey = portraitKey;
+    renderPortrait(uiTargetPortrait, portraitForState(target));
+  }
   if (target.nation === Nation.MONSTER) {
     uiTargetNation.textContent = `YARATIK Sv.${target.level ?? "?"}`;
     uiTargetNation.style.background = "#3a3d14";
