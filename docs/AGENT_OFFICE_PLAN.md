@@ -1,6 +1,6 @@
 # Agent Office v2 — Taşınabilir Ajan Yönetim Sistemi Planı
 
-Durum: **A–F onaylandı (26.10.2026)** — ayrı klasör, SQLite yerel diskte, ajanlar şimdilik manual, her aşama sonunda onay. **A tamamlandı**, B için onay bekleniyor.
+Durum: **A–F onaylandı (26.10.2026)** — ayrı klasör, SQLite yerel diskte, ajanlar şimdilik manual, her aşama sonunda onay. **A ve B tamamlandı** (B: `Y:\GDrive\Projeller\agent-office`), C için onay bekleniyor.
 Son inceleme: 26.10.2026 — canlı ofisin bir kopyası (port 3334) üzerinde uçtan uca deneme yapıldı; gerçek `agent_state.json` değiştirilmedi.
 
 ## 1. Tespit edilen sorunlar

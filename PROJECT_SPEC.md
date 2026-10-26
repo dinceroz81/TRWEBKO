@@ -123,7 +123,7 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 
 ### 🏢 Agent Office v2 (Ajan Ofisi, plan: `docs/AGENT_OFFICE_PLAN.md`)
 - [x] **A. Acil düzeltme (26.10.2026):** `_agent_office/server.js` artık ilerleme/test/maliyet uydurmuyor; görev yalnızca atandığı ajanda kalır (çalma ve tek görev kilitlenmesi giderildi); ilerlemeyi ajanlar `POST /api/tasks` ile bildirir. "Testi koştur" gerçek `npm --workspace=@trwebko/server run test` çalıştırır. Servis portları (8080/5173/8000/11434/1234) 15 sn'de bir yoklanır, üst çubukta gösterilir. Sunucu `127.0.0.1`'e bağlı (`OFFICE_HOST`, `OFFICE_PORT`, `OFFICE_STATE_PATH` ile değiştirilebilir); tüm yazmalar diskten taze okuyup atomik kaydeder. İstemci WebSocket koparsa yeniden bağlanır. `tools/deepseek_runner.mjs` ofise API ile bildirir; `deepseek_coder_agent.mjs` taslak + test doğrulamalı; `local_supervisor.ps1` model `qwen2.5:7b`; `agent_orchestrator.ps1` ComfyUI portu 8000.
-- [ ] B. Çekirdek (SQLite, durum makinesi, kilitler) — ayrı klasör `Y:\GDrive\Projeller\agent-office`
+- [x] **B. Çekirdek (26.10.2026)** — ayrı depo `Y:\GDrive\Projeller\agent-office` (Node 24, TypeScript doğrudan, `node:sqlite`): yaşam döngüsü `PROPOSED→APPROVED→RUNNING→VERIFYING→(REVIEW)→DONE`, yetenek eşlemeli `claim` (görev çalma yok), dosya kilitleri, adım tabanlı ilerleme, olay günlüğü, token korumalı REST+WS API (port 3340), `init/start/status` CLI. Veri `%LOCALAPPDATA%\agent-office\<proje>`. 30 test geçiyor. TRWEBKO henüz eski `_agent_office` (3333) ile çalışıyor; geçiş F'de.
 - [ ] C. Runner'lar + doğrulama kapıları
 - [ ] D. MCP + hook + Telegram
 - [ ] E. Arayüz (sağlık, maliyet, diff)
