@@ -4,6 +4,8 @@
 // görseldir (sunucu düz zemin varsayar); şehir ve çevresi (FLAT_RADIUS) zaten tamamen düzdür.
 // =========================================================
 
+import { LAYOUT, LAYOUT_WALLS, LAYOUT_TOWERS, LAYOUT_BUILDINGS } from "./worldLayout";
+
 export const WORLD = {
   SIZE: 240, // Arazi karesinin kenarı (metre); merkez (0, 0)
   PLAYABLE_RADIUS: 100, // Oynanabilir alanın yarıçapı; ötesi çevre dağlarıdır
@@ -218,13 +220,12 @@ export function checkWorldCollision(px: number, pz: number, bodyRadius = 0.6): b
   const anvilDist = Math.hypot(px - WORLD_SPAWNS.ANVIL.x, pz - WORLD_SPAWNS.ANVIL.z);
   if (anvilDist < 1.8 + bodyRadius) return true;
 
-  // 2. 8 Adet Şehir Binası OBB (Oriented Bounding Box) Kontrolü
+  // 2. Şehir Binaları (WORLD_BUILDINGS & LAYOUT_BUILDINGS)
   for (const b of WORLD_BUILDINGS) {
     const cosA = Math.cos(-b.rotY);
     const sinA = Math.sin(-b.rotY);
     const dx = px - b.x;
     const dz = pz - b.z;
-    // Yerel koordinata çevir
     const localX = dx * cosA - dz * sinA;
     const localZ = dx * sinA + dz * cosA;
     const halfW = b.width / 2 + bodyRadius;
@@ -234,21 +235,37 @@ export function checkWorldCollision(px: number, pz: number, bodyRadius = 0.6): b
     }
   }
 
-  // 3. Sur Duvarı Kontrolü (r ≈ 48m, kalınlık ~2.2m)
-  const r = Math.hypot(px, pz);
-  const wallInner = WORLD.CITY_RADIUS - 1.2 - bodyRadius;
-  const wallOuter = WORLD.CITY_RADIUS + 1.2 + bodyRadius;
-  if (r >= wallInner && r <= wallOuter) {
-    // 4 Kapıdan birinde mi?
-    // Doğu (angle 0, x > 0), Kuzey (angle PI/2, z > 0), Batı (angle PI, x < 0), Güney (angle -PI/2, z < 0)
-    const gateMargin = WORLD.GATE_HALF_WIDTH - bodyRadius;
-    const inEastGate = px > 0 && Math.abs(pz) <= gateMargin;
-    const inWestGate = px < 0 && Math.abs(pz) <= gateMargin;
-    const inNorthGate = pz > 0 && Math.abs(px) <= gateMargin;
-    const inSouthGate = pz < 0 && Math.abs(px) <= gateMargin;
-    if (!inEastGate && !inWestGate && !inNorthGate && !inSouthGate) {
-      return true; // Sura çarptı
+  for (const b of LAYOUT_BUILDINGS) {
+    if (!b.blocks) continue;
+    const halfW = b.w / 2 + bodyRadius;
+    const halfD = b.d / 2 + bodyRadius;
+    if (Math.abs(px - b.x) <= halfW && Math.abs(pz - b.z) <= halfD) {
+      return true;
     }
+  }
+
+  // 3. Moradon 360x360m Gerçek Sur Duvarları Kontrolü (LAYOUT_WALLS - x,z = ±180m, kapı açıklıkları serbest)
+  for (const w of LAYOUT_WALLS) {
+    if (
+      px >= w.minX - bodyRadius &&
+      px <= w.maxX + bodyRadius &&
+      pz >= w.minZ - bodyRadius &&
+      pz <= w.maxZ + bodyRadius
+    ) {
+      return true;
+    }
+  }
+
+  // 4. Kuleler Kontrolü (LAYOUT_TOWERS)
+  for (const t of LAYOUT_TOWERS) {
+    if (Math.hypot(px - t.x, pz - t.z) < t.r + bodyRadius) {
+      return true;
+    }
+  }
+
+  // 5. Oynanabilir Harita Sınırı (±560m dışındaki dağlar)
+  if (Math.abs(px) > LAYOUT.PLAYABLE_HALF - bodyRadius || Math.abs(pz) > LAYOUT.PLAYABLE_HALF - bodyRadius) {
+    return true;
   }
 
   return false;

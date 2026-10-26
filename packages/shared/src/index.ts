@@ -13,7 +13,7 @@ import type { ConversionRule, CurrencyKind, Wallet, BankAccount } from "./curren
 export const GAME_CONFIG = {
   SERVER_PORT: 8080,
   TICK_RATE_HZ: 20, // Saniyede 20 paket senkronizasyonu (50ms tick)
-  ARENA_RADIUS: 100, // Moradon Dünya oynanabilir yarıçapı (metre)
+  ARENA_RADIUS: 560, // Moradon Dünya oynanabilir yarıçapı (metre) - 1200m dünya, LAYOUT.PLAYABLE_HALF (560m)
   DEFAULT_MOVE_SPEED: 6.5, // Klasik KO yürüyüş/koşu hızı (birim/sn)
   TARGET_MAX_RANGE: 40, // Z-Target için en yüksek seçim mesafesi (metre)
   MAX_INPUT_PER_SEC: 30, // Oyuncu başına saniyede kabul edilen en çok girdi paketi

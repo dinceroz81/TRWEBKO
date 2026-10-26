@@ -105,7 +105,7 @@ function spawnDummy(id: string, name: string, nation: Nation, x: number, z: numb
     maxHp: 5000,
     mp: 0,
     maxMp: 0,
-    isNpc: true,
+    isNpc: false, // DUMMIES / BOTLAR HEDEFLENEBİLİR VE SALDIRILABİLİR OLMALIDIR
     targetId: null,
   });
 }
@@ -127,25 +127,29 @@ function findEntity(id: string): PlayerPublicState | undefined {
   return players.get(id)?.state ?? npcs.get(id) ?? monsterIndex.get(id);
 }
 
-/** Z-Target: düşman ulustan veya yaratıklardan, yaşayan ve menzildeki en yakın varlıkları sıralar. */
+/** Z-Target: yaşayan en yakın varlıkları (canavar, bot/manken, rakip ulus veya arenadaki hedefler) mesafeye göre sıralar. */
 function enemiesInRange(self: PlayerPublicState): PlayerPublicState[] {
   return allEntities()
     .filter((e) => {
       if (e.id === self.id) return false;
       if (e.dead === true || e.hp <= 0) return false;
-      if (e.isNpc === true) return false; // Barışçıl dükkân NPC'leri Z ile seçilemez
-      // Düşman ulus oyuncuları veya yaratıklar (Nation.MONSTER) seçilebilir
-      return e.nation !== self.nation;
+      // Yalnızca barışçıl tüccar/dükkân NPC'leri (ör. Sundries, Heppa) Z ile seçilemez
+      if (e.isNpc === true && !e.id.startsWith("dummy_")) return false;
+
+      // Kullanıcı kuralı: "her zaman en yakınadaki bot yada canlı fark etmez düşmanı seçmeli"
+      const isDummy = e.id.startsWith("dummy_");
+      const isMonster = e.nation === Nation.MONSTER;
+      const isEnemyNation = e.nation !== self.nation;
+      const isOtherCombatant = !e.isNpc; // Arenadaki her canlı bot/oyuncu
+
+      return isDummy || isMonster || isEnemyNation || isOtherCombatant;
     })
     .map((e) => ({
       e,
       d: Math.hypot(e.position.x - self.position.x, e.position.z - self.position.z),
     }))
     .filter((x) => x.d <= GAME_CONFIG.TARGET_MAX_RANGE)
-    .sort((a, b) => {
-      if (a.d !== b.d) return a.d - b.d;
-      return a.e.id.localeCompare(b.e.id);
-    })
+    .sort((a, b) => a.d - b.d)
     .map((x) => x.e);
 }
 let serverTick = 0;
@@ -381,18 +385,12 @@ wss.on("connection", (ws: WebSocket, req) => {
               }
             }
           } else {
+            // Z Tuşu / NEAREST: "her zaman en yakınadaki bot yada canlı fark etmez düşmanı seçmeli"
             const list = enemiesInRange(self);
             if (list.length === 0) {
               self.targetId = null;
-            } else if (self.targetId === null) {
-              self.targetId = list[0].id;
             } else {
-              const idx = list.findIndex((e) => e.id === self.targetId);
-              if (idx === -1) {
-                self.targetId = list[0].id;
-              } else {
-                self.targetId = list[(idx + 1) % list.length].id;
-              }
+              self.targetId = list[0].id; // Her zaman en yakındakini seç!
             }
           }
           sendPacket(ws, { type: "TARGET_UPDATE", targetId: self.targetId ?? null });

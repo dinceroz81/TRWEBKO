@@ -6,8 +6,8 @@ describe("Dünya ve Nesne Çarpışma Sistemi (Zero Client Trust)", () => {
     // Tam anvil noktası
     expect(checkWorldCollision(WORLD_SPAWNS.ANVIL.x, WORLD_SPAWNS.ANVIL.z)).toBe(true);
 
-    // Anvil'den uzak bir nokta serbesttir
-    expect(checkWorldCollision(0, 0)).toBe(false);
+    // Meydanda boş bir nokta serbesttir
+    expect(checkWorldCollision(20, 20)).toBe(false);
   });
 
   it("Şehir binalarının içine girmeyi engeller", () => {
@@ -17,17 +17,16 @@ describe("Dünya ve Nesne Çarpışma Sistemi (Zero Client Trust)", () => {
     }
   });
 
-  it("Sur duvarına (r=48m) kapı dışından çarpmayı engeller", () => {
-    // 45 derecelik açıda sur duvarı (kapı yok: 0, 90, 180, 270 hariç)
-    const angle45 = Math.PI / 4;
-    const wallX = Math.cos(angle45) * WORLD.CITY_RADIUS;
-    const wallZ = Math.sin(angle45) * WORLD.CITY_RADIUS;
-    expect(checkWorldCollision(wallX, wallZ)).toBe(true);
+  it("Moradon sur duvarına (x=180m, z=50m) kapı dışından çarpmayı engeller", () => {
+    // Doğu sur duvarı, kapı açıklığı dışı (z=50)
+    expect(checkWorldCollision(180, 50)).toBe(true);
   });
 
-  it("Doğu kapısından (r=48m, z=0, x>0) geçişe izin verir", () => {
-    // Doğu kapısının ortası (x = 48, z = 0)
-    expect(checkWorldCollision(WORLD.CITY_RADIUS, 0)).toBe(false);
+  it("Doğu kapısından (x=180m, z=0) ve Kuzey kapısından (x=0, z=180m) geçişe izin verir", () => {
+    // Doğu kapısının ortası (x = 180, z = 0)
+    expect(checkWorldCollision(180, 0)).toBe(false);
+    // Kuzey kapısının ortası (x = 0, z = 180)
+    expect(checkWorldCollision(0, 180)).toBe(false);
   });
 
   it("resolveWorldCollision engellere çarpınca duvar boyunca kaydırır veya durdurur", () => {

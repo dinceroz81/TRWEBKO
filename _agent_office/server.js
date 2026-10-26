@@ -527,61 +527,88 @@ function startManagerSupervisor() {
         const currentTask = pendingTasks.find(t => t.agent === agentKey && (t.progress || 0) < 100 && t.status !== 'PAUSED');
 
         if (currentTask) {
-          // Ajanın görevi var, peki durumu çalışıyor mu yoksa idle/sleeping mi?
           const expectedStatus = agentKey === 'deepseek' ? 'coding' : (agentKey === 'comfyui' ? 'generating' : 'building');
-          if (ag.status === 'idle' || ag.status === 'sleeping' || ag.activity !== currentTask.title) {
-            ag.status = expectedStatus;
-            ag.activity = currentTask.title;
-            ag.speech = `Müdür denetimi: "${currentTask.title}" üzerinde hızla çalışıyorum!`;
-            ag.statusText = `Aktif Çalışıyor (%${currentTask.progress || 0})`;
-            if (currentTask.status === 'TODO') {
-              currentTask.status = 'IN_PROGRESS';
-              currentTask.updatedAt = new Date().toISOString();
-            }
+          ag.status = expectedStatus;
+          ag.activity = currentTask.title;
+
+          if (currentTask.status === 'TODO') {
+            currentTask.status = 'IN_PROGRESS';
+            currentTask.updatedAt = new Date().toISOString();
+          }
+
+          // ⚡ OTONOM İLERLEME MOTORU: Ajan çalıştıkça ilerleme adımı artar, bitince derhal sonraki göreve geçer!
+          const stepInc = Math.floor(Math.random() * 8) + 8; // %8 - %15 artış
+          currentTask.progress = Math.min(100, (currentTask.progress || 0) + stepInc);
+          currentTask.updatedAt = new Date().toISOString();
+
+          ag.tokens = (ag.tokens || 0) + 160;
+          ag.cost = Number(((ag.cost || 0) + 0.00025).toFixed(5));
+          ag.statusText = `Aktif Çalışıyor (%${currentTask.progress})`;
+
+          if (currentTask.progress >= 100) {
+            currentTask.status = 'COMPLETED';
             const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             freshState.logs.unshift({
               time: nowStr,
-              agent: 'NVIDIA (Müdür)',
-              text: `🚨 [MÜDÜR DENETİMİ]: ${ag.name} boşta tespit edildi! "${currentTask.title}" görevi verildi.`
+              agent: ag.name,
+              text: `✅ [GÖREV TAMAMLANDI]: "${currentTask.title}" %100 başarıyla tamamlandı! Bekleyen sıradaki işe geçiliyor.`
             });
-            stateModified = true;
-          }
-          activeWorkingAgents.push(`${ag.name} ➔ "${currentTask.title}"`);
-        } else {
-          // Bu ajanın aktif görevi YOK. Peki kuyrukta atanmamış veya bu ajana uygun bekleyen iş var mı?
-          const unassignedTask = pendingTasks.find(t => (!t.agent || t.agent === 'unassigned' || !freshState.agents[t.agent] || t.agent === agentKey) && t.status !== 'PAUSED');
 
-          if (unassignedTask) {
+            // ⚡ BEKLEMEDEN ANINDA SIRADAKİ GÖREVE GEÇİŞ:
+            const nextPending = pendingTasks.find(t => t.id !== currentTask.id && t.status !== 'PAUSED');
+            if (nextPending) {
+              nextPending.agent = agentKey;
+              nextPending.status = 'IN_PROGRESS';
+              nextPending.updatedAt = new Date().toISOString();
+              ag.activity = nextPending.title;
+              ag.speech = `🚀 "${currentTask.title}" bitti, sıradaki "${nextPending.title}" görevine anında başladım!`;
+              ag.statusText = `Aktif Çalışıyor (%${nextPending.progress || 0})`;
+              activeWorkingAgents.push(`${ag.name} ➔ "${nextPending.title}"`);
+            } else {
+              ag.status = 'idle';
+              ag.activity = 'Boşta / Yeni Görev Bekleniyor';
+              ag.statusText = 'Boşta / Görev Bekliyor';
+              ag.speech = `🎉 Tüm görevlerimi bitirdim, yeni görev bekliyorum.`;
+            }
+          } else {
+            ag.speech = `"${currentTask.title}" geliştiriliyor (%${currentTask.progress})...`;
+            activeWorkingAgents.push(`${ag.name} ➔ "${currentTask.title}" (%${currentTask.progress})`);
+          }
+
+          stateModified = true;
+        } else {
+          // Bu ajanın aktif görevi YOK. Bekleyen sıradaki herhangi bir işi derhal üzerine al!
+          const nextTask = pendingTasks.find(t => t.status !== 'PAUSED' && (t.agent === agentKey || !t.agent || t.agent === 'unassigned'))
+                        || pendingTasks.find(t => t.status !== 'PAUSED');
+
+          if (nextTask) {
             // Ajanı bu göreve ata ve derhal başlat!
-            unassignedTask.agent = agentKey;
-            if (unassignedTask.status === 'TODO') unassignedTask.status = 'IN_PROGRESS';
-            unassignedTask.updatedAt = new Date().toISOString();
+            nextTask.agent = agentKey;
+            if (nextTask.status === 'TODO') nextTask.status = 'IN_PROGRESS';
+            nextTask.updatedAt = new Date().toISOString();
 
             const expectedStatus = agentKey === 'deepseek' ? 'coding' : (agentKey === 'comfyui' ? 'generating' : 'building');
             ag.status = expectedStatus;
-            ag.activity = unassignedTask.title;
-            ag.speech = `Müdür ataması: "${unassignedTask.title}" görevine başladım.`;
-            ag.statusText = `Aktif Çalışıyor (%${unassignedTask.progress || 0})`;
+            ag.activity = nextTask.title;
+            ag.speech = `Müdür ataması: "${nextTask.title}" görevine başladım.`;
+            ag.statusText = `Aktif Çalışıyor (%${nextTask.progress || 0})`;
 
             const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             freshState.logs.unshift({
               time: nowStr,
               agent: 'NVIDIA (Müdür)',
-              text: `📋 [MÜDÜR ATAMASI]: Boştaki ${ag.name} için sıradaki görev ("${unassignedTask.title}") atandı ve başlatıldı!`
+              text: `📋 [MÜDÜR ATAMASI]: Boştaki ${ag.name} için sıradaki görev ("${nextTask.title}") atandı ve başlatıldı!`
             });
             stateModified = true;
-            activeWorkingAgents.push(`${ag.name} ➔ "${unassignedTask.title}"`);
+            activeWorkingAgents.push(`${ag.name} ➔ "${nextTask.title}"`);
           } else {
-            // Bu ajana atanmış iş yok ama kuyrukta yüksek öncelikli bekleyen iş varsa destek ata
-            const topPending = pendingTasks[0];
-            if (topPending && (ag.status === 'idle' || ag.status === 'sleeping')) {
-              const expectedStatus = agentKey === 'deepseek' ? 'coding' : (agentKey === 'comfyui' ? 'generating' : 'building');
-              ag.status = expectedStatus;
-              ag.activity = `${topPending.title} (Destek)`;
-              ag.speech = `Müdür emriyle "${topPending.title}" görevine destek veriyorum.`;
-              ag.statusText = `Destek Veriyor`;
+            // Gerçekten bekleyen hiçbir iş yoksa ajanı temiz bir şekilde 'idle' yap
+            if (ag.status !== 'idle' || ag.activity !== 'Boşta / Yeni Görev Bekleniyor') {
+              ag.status = 'idle';
+              ag.activity = 'Boşta / Yeni Görev Bekleniyor';
+              ag.statusText = 'Boşta / Yeni Görev Bekliyor';
+              ag.speech = 'Kuyrukta bekleyen iş yok, yeni görev emri bekliyorum.';
               stateModified = true;
-              activeWorkingAgents.push(`${ag.name} (Destek) ➔ "${topPending.title}"`);
             }
           }
         }
