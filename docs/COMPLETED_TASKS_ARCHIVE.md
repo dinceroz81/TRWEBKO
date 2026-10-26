@@ -11217,3 +11217,9 @@ session_id: local-0908f537796acbcca9a9f29089075b81db39aba3c1bc562a1d2785ffa0c8da
 - **Dosyalar:** client/src/ui/authpanel.ts, client/src/main.ts, client/index.html
 - **Sonuç / Doğrulama:** AuthPanel tam ekran KO tarzı altın kenarlıklı giriş/kayıt paneli olarak kodlandı, main.ts ve NetworkClient'a bağlandı. Giriş, kayıt ve Misafir Olarak Oyna akışları tamamlandı, derleme ve testler başarıyla geçti.
 ---
+### ✅ ⚙️ Oyun İçi Ayarlar Menüsü (Grafik Kalitesi, Ses ve Tuşlar) (ID: task_settings_ui_1793048297301)
+- **Ajan:** antigravity | **Öncelik:** LOW | **Tarih:** 27.10.2026 00:02:17
+- **Açıklama:** client/src/ui/SettingsUi.ts: [O] veya menü düğmesi ile açılan grafik kalitesi (Düşük/Orta/Yüksek), ses seviyesi kaydırıcıları ve tuş atama göstergesi.
+- **Dosyalar:** client/src/ui/settingsui.ts, client/src/main.ts
+- **Sonuç / Doğrulama:** client/src/ui/SettingsUi.ts oluşturuldu ve main.ts'e bağlandı. [O] tuşu ve ESC ile açılıp kapanan KO altın temalı ayarlar penceresi; Düşük/Orta/Yüksek grafik kalitesi, Master/SFX/Ortam ses kaydırıcıları ve W/A/S/D, Z, R, 1-7, I, P, K, B tuş atama rehberi eklendi.
+---

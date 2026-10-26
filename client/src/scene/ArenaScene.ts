@@ -416,6 +416,7 @@ export class ArenaScene {
         this.playerVisuals.set(st.id, visual);
       }
       visual.state = st;
+      this.updateNameplate(visual, st);
       this.applyWeaponGlow(visual, st);
       visual.targetPosition.set(st.position.x, getWorldHeight(st.position.x, st.position.z), st.position.z);
       visual.targetRotationY = st.rotationY;
@@ -438,6 +439,29 @@ export class ArenaScene {
     }
   }
 
+  private updateNameplate(visual: PlayerVisual, state: PlayerPublicState): void {
+    const isMonster = state.nation === Nation.MONSTER;
+    const isDummy = state.id.startsWith("dummy_") || state.name.toLowerCase().includes("manken");
+    const lvl = state.level ?? (isDummy ? 1 : undefined);
+    const lvlPrefix = lvl !== undefined ? `[Lv.${lvl}] ` : "";
+    const nameText = `${lvlPrefix}${state.name}`;
+
+    let typeClass = "elmorad";
+    if (isMonster) typeClass = "monster";
+    else if (isDummy) typeClass = "dummy";
+    else if (state.nation === Nation.KARUS) typeClass = "karus";
+
+    visual.nameplateEl.className = `ko-nameplate ${typeClass}`;
+
+    const hpPct = state.maxHp > 0 ? Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100)) : 100;
+    visual.nameplateEl.innerHTML = `
+      <div class="nameplate-title">${nameText}</div>
+      <div class="nameplate-hp-track">
+        <div class="nameplate-hp-fill" style="width: ${hpPct.toFixed(1)}%;"></div>
+      </div>
+    `;
+  }
+
   private createPlayerVisual(state: PlayerPublicState): PlayerVisual {
     const rig = this.rigBuilder.createRig(state);
     const animCtrl = new AnimatedEntityController(
@@ -449,11 +473,9 @@ export class ArenaScene {
     );
 
     const nameplateEl = document.createElement("div");
-    nameplateEl.className = `ko-nameplate ${state.nation === Nation.KARUS || state.nation === Nation.MONSTER ? "karus" : "elmorad"}`;
-    nameplateEl.textContent = state.nation === Nation.MONSTER && state.level ? `[Lv.${state.level}] ${state.name}` : state.name;
     this.nameplatesLayer?.appendChild(nameplateEl);
 
-    return {
+    const visual: PlayerVisual = {
       root: rig.root,
       bodyMesh: rig.bodyMesh,
       weaponR: rig.weaponR,
@@ -466,6 +488,9 @@ export class ArenaScene {
       nameplateEl,
       state,
     };
+
+    this.updateNameplate(visual, state);
+    return visual;
   }
 
   private updatePlayersInterpolation(dt: number): void {
@@ -588,17 +613,45 @@ export class ArenaScene {
 
 
       // Baş Üstü Nameplate 2D Projeksiyonu
+      const heightOffset = visual.state.nation === Nation.MONSTER ? 1.85 : 2.42;
       const headPos = new Vector3(
         visual.root.position.x,
-        visual.root.position.y + 2.42,
+        visual.root.position.y + heightOffset,
         visual.root.position.z
       );
       const projected = Vector3.Project(headPos, Matrix.Identity(), transformMatrix, viewport);
+
       if (projected.z >= 0 && projected.z <= 1) {
-        visual.nameplateEl.style.display = "block";
-        visual.nameplateEl.style.left = `${projected.x}px`;
-        visual.nameplateEl.style.top = `${projected.y}px`;
-        visual.nameplateEl.classList.toggle("targeted", id === this.currentTargetId);
+        const isSelf = id === this.selfPlayerId;
+        const isTargeted = id === this.currentTargetId;
+
+        // Kendi oyuncumuz ile aradaki mesafe
+        const selfPos = this.selfPlayerId ? this.playerVisuals.get(this.selfPlayerId)?.root.position : null;
+        const dist = selfPos ? Vector3.Distance(selfPos, visual.root.position) : 0;
+
+        // Yaklaşınca görünme kuralı:
+        // - Kendi karakterimiz: her zaman görünür.
+        // - Seçili hedef (Z-Target veya tık): 40m'ye kadar görünür.
+        // - Düşman yaratıklar, mankenler ve diğer oyuncular: YALNIZCA YAKLAŞINCA (<= 18 metre) görünür!
+        const NEAR_DISTANCE = 18.0;
+        const shouldShow = isSelf || isTargeted || dist <= NEAR_DISTANCE;
+
+        if (shouldShow) {
+          visual.nameplateEl.style.display = "flex";
+          visual.nameplateEl.style.left = `${projected.x}px`;
+          visual.nameplateEl.style.top = `${projected.y}px`;
+          visual.nameplateEl.classList.toggle("targeted", isTargeted);
+
+          // 12m - 18m arasında yumuşak yaklaşma opaklığı (fade)
+          if (!isSelf && !isTargeted && dist > 12) {
+            const alpha = 1.0 - (dist - 12) / (NEAR_DISTANCE - 12);
+            visual.nameplateEl.style.opacity = Math.max(0.1, alpha).toFixed(2);
+          } else {
+            visual.nameplateEl.style.opacity = "1";
+          }
+        } else {
+          visual.nameplateEl.style.display = "none";
+        }
       } else {
         visual.nameplateEl.style.display = "none";
       }

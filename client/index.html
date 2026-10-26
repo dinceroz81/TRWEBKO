@@ -160,12 +160,29 @@
       .ko-nameplate {
         position: absolute;
         transform: translate(-50%, -100%);
-        font-size: 12px;
-        font-weight: 700;
-        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 4px rgba(0, 0, 0, 0.9);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cinzel", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 4px rgba(0, 0, 0, 0.95);
         white-space: nowrap;
-        padding: 1px 5px;
-        border-radius: 2px;
+        pointer-events: none;
+        transition: opacity 0.15s ease-out, transform 0.1s ease;
+      }
+
+      .nameplate-title {
+        letter-spacing: 0.5px;
+      }
+
+      .ko-nameplate.monster {
+        color: #ff4d4d; /* Düşman Yaratık Kırmızısı */
+      }
+
+      .ko-nameplate.dummy {
+        color: #ffd700; /* Eğitim Mankeni Altın Sarısı */
       }
 
       .ko-nameplate.karus {
@@ -177,8 +194,30 @@
       }
 
       .ko-nameplate.targeted {
-        color: #ffe066;
-        border-bottom: 1px solid #ff3b30;
+        transform: translate(-50%, -100%) scale(1.08);
+        filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.85));
+      }
+      .ko-nameplate.targeted .nameplate-title {
+        color: #ffe066 !important;
+        text-shadow: 0 0 8px #ff4500, -1px -1px 0 #000, 1px 1px 0 #000;
+      }
+
+      /* Mini Baş Üstü Can Çubuğu */
+      .nameplate-hp-track {
+        width: 44px;
+        height: 3px;
+        background: rgba(0, 0, 0, 0.85);
+        border: 1px solid rgba(0, 0, 0, 0.9);
+        border-radius: 1px;
+        overflow: hidden;
+      }
+      .nameplate-hp-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+        transition: width 0.15s ease;
+      }
+      .ko-nameplate.elmorad .nameplate-hp-fill {
+        background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
       }
 
       /* Sağ Üst Sunucu & Telemetri Paneli */

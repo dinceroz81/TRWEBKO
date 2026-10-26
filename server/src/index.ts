@@ -107,6 +107,7 @@ function spawnDummy(id: string, name: string, nation: Nation, x: number, z: numb
     maxMp: 0,
     isNpc: false, // DUMMIES / BOTLAR HEDEFLENEBİLİR VE SALDIRILABİLİR OLMALIDIR
     targetId: null,
+    level: 1, // Eğitim Mankeni Seviyesi
   });
 }
 spawnDummy("dummy_1", "Karus Mankeni", Nation.KARUS, 10, 8);
