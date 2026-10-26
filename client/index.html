@@ -149,6 +149,28 @@
         display: block;
       }
 
+      #ui-target-portrait {
+        position: absolute;
+        left: -50px;
+        top: 4px;
+        width: 44px;
+        height: 44px;
+        border: 2px solid #c9963e;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        overflow: hidden;
+      }
+
+      #ui-target-portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
       /* 3D Karakter Baş Üstü İsim Etiketleri (Nameplate) Katmanı */
       #nameplates-layer {
         position: absolute;
@@ -341,6 +363,7 @@
 
     <!-- Üst Orta Klasik KO Target (Hedef) HP Barı -->
     <div id="hud-target-bar">
+      <div id="ui-target-portrait"></div>
       <div class="ko-header-row">
         <span id="ui-target-name">Hedef Yok</span>
         <span id="ui-target-nation" class="nation-badge">KARUS</span>

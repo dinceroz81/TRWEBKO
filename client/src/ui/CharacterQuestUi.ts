@@ -1,3 +1,4 @@
+import { portraitFor, renderPortrait } from "./Portraits";
 import { CharacterClass, Nation, PlayerPublicState, PlayerStatsData, getLayoutZone } from "@trwebko/shared";
 
 /**
@@ -184,6 +185,16 @@ const CHAR_QUEST_STYLE = `
   object-fit: cover;
   background: #0d0a07;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  overflow: hidden;
+}
+.cq-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .cq-stats-grid {
   display: grid;
@@ -540,10 +551,8 @@ export class CharacterQuestUi {
 
   private renderChar(self: PlayerPublicState): void {
     const isRogue = self.charClass === CharacterClass.ROGUE;
-    const portrait = isRogue
-      ? "/assets/gen/concepts/chr_rogue.png"
-      : "/assets/gen/concepts/chr_warrior.png";
-    const classTitle = isRogue ? "Shadow Vain (Assassin)" : "Arch Tuarek (Blade Master)";
+    const portraitInfo = portraitFor({ type: "class", charClass: self.charClass });
+    const classTitle = isRogue ? "Shadow Vain (Assassin)" : `${portraitInfo.label}`;
     const nationTitle = self.nation === Nation.KARUS ? "Karus (Luferson)" : "El Morad (Elmorad Castle)";
     const grade = self.weaponGrade ?? 1;
     const glow = self.weaponGlow ?? "NONE";
@@ -574,7 +583,7 @@ export class CharacterQuestUi {
 
     this.charPane.innerHTML = `
       <div class="cq-hero">
-        <img class="cq-portrait" src="${portrait}" alt="${classTitle}" />
+        <div class="cq-portrait" id="cq-portrait-host"></div>
         <div>
           <div style="font-size:14px;font-weight:700;color:#ffd97d;">${self.name}</div>
           <div style="font-size:11px;color:#d6b87c;">${classTitle} • Sv. ${self.level ?? 1}</div>
@@ -616,6 +625,8 @@ export class CharacterQuestUi {
     `;
 
     // [+] butonlarına tıklama olaylarını bağla
+    const portraitHost = this.charPane.querySelector<HTMLElement>("#cq-portrait-host");
+    if (portraitHost) renderPortrait(portraitHost, portraitInfo);
     this.charPane.querySelectorAll<HTMLButtonElement>(".cq-stat-plus-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const stat = btn.getAttribute("data-stat") as "STR" | "HP" | "DEX" | "INT" | "MP" | null;
