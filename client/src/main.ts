@@ -27,12 +27,25 @@ const worldMapUi = new WorldMapUi({
   onClose: () => sfx.playMapClose(),
 });
 const authPanel = new AuthPanel(net);
+const fpsEl = document.createElement("div");
+fpsEl.style.cssText = "position:fixed;top:6px;right:8px;z-index:900;padding:1px 6px;border-radius:3px;background:rgba(0,0,0,.55);color:#9fd69f;font:11px monospace;pointer-events:none;display:none";
+document.body.appendChild(fpsEl);
+let fpsAcc = 0;
+arena.scene.onAfterRenderObservable.add(() => {
+  if (fpsEl.style.display === "none") return;
+  fpsAcc += arena.engine.getDeltaTime();
+  if (fpsAcc < 500) return;
+  fpsAcc = 0;
+  fpsEl.textContent = `${Math.round(arena.engine.getFps())} FPS`;
+});
 const settingsUi = new SettingsUi((data) => {
   if (arena.engine) {
-    if (data.graphics === "LOW") arena.engine.setHardwareScalingLevel(1.4);
-    else if (data.graphics === "MEDIUM") arena.engine.setHardwareScalingLevel(1.2);
-    else arena.engine.setHardwareScalingLevel(1.0);
+    // Çözünürlük ölçeği + sahne kalite profili (gölge/post-process); render/Quality.ts tek giriş noktasıdır
+    arena.engine.setHardwareScalingLevel(data.graphics === "LOW" ? 1.4 : data.graphics === "MEDIUM" ? 1.2 : 1.0);
+    arena.render.setQuality(data.graphics === "LOW" ? "low" : data.graphics === "MEDIUM" ? "medium" : "high");
   }
+  sfx.setVolumes(data.masterVolume, data.sfxVolume, data.musicVolume);
+  fpsEl.style.display = data.showFps ? "block" : "none";
 });
 
 // UI Elemanları
@@ -279,15 +292,17 @@ window.addEventListener("keydown", (e) => {
     // Z sadece en yakındaki düşmanı seçer (asla otomatik saldırmaz)
     const me = latestWorldPlayers.find((p) => p.id === net.playerId);
     if (me) {
-      // Sadece yaşayan düşmanlar: Canavarlar, karşı ulus ve eğitim kuklaları
+      // Sadece yaşayan düşmanlar: Canavarlar (Nation.MONSTER), eğitim kuklaları (dummy_*) ve karşı ulus oyuncuları
       const allEnemies = latestWorldPlayers
         .filter((p) => {
           if (p.id === me.id || p.dead || p.hp <= 0) return false;
-          if (p.isNpc && !p.id.startsWith("dummy_")) return false;
-          const isMonster = p.nation === Nation.MONSTER;
-          const isEnemyNation = p.nation !== me.nation;
-          const isDummy = p.id.startsWith("dummy_");
-          return isMonster || isEnemyNation || isDummy;
+          // Barışçıl dükkan/tüccar NPC'leri seçilemez
+          if (p.id.startsWith("npc_")) return false;
+          // Canavarlar (Ork, Kurt, Solucan vb.) ve eğitim kuklaları her zaman hedeflenebilir
+          if (p.nation === Nation.MONSTER || p.id.startsWith("dummy_")) return true;
+          // Karşı ulus oyuncuları hedeflenebilir (kendi ulusundan dost oyuncular seçilmez)
+          if (!p.isNpc && p.nation !== me.nation) return true;
+          return false;
         })
         .map((p) => ({
           p,

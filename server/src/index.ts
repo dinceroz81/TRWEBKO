@@ -134,16 +134,14 @@ function enemiesInRange(self: PlayerPublicState): PlayerPublicState[] {
     .filter((e) => {
       if (e.id === self.id) return false;
       if (e.dead === true || e.hp <= 0) return false;
-      // Yalnızca barışçıl tüccar/dükkân NPC'leri (ör. Sundries, Heppa) Z ile seçilemez
-      if (e.isNpc === true && !e.id.startsWith("dummy_")) return false;
+      // Yalnızca barışçıl tüccar/dükkân NPC'leri (ör. npc_merchant) Z ile seçilemez
+      if (e.id.startsWith("npc_")) return false;
 
-      // Düşman tanımı: Canavarlar, karşı ulus oyuncuları ve eğitim kuklaları
-      // Kendi ulusundan dost oyuncular Z ile düşman seçilemez!
-      const isDummy = e.id.startsWith("dummy_");
-      const isMonster = e.nation === Nation.MONSTER;
-      const isEnemyNation = e.nation !== self.nation;
+      // Düşman tanımı: Canavarlar (Nation.MONSTER), eğitim kuklaları (dummy_*) ve karşı ulus oyuncuları
+      if (e.nation === Nation.MONSTER || e.id.startsWith("dummy_")) return true;
+      if (!e.isNpc && e.nation !== self.nation) return true;
 
-      return isMonster || isEnemyNation || isDummy;
+      return false;
     })
     .map((e) => ({
       e,
