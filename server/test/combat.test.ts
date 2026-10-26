@@ -383,7 +383,7 @@ describe("D4: respawn zamanlayıcısı", () => {
 
 describe("D3: ölü varlık", () => {
   it("ölüyken hedef/equip/upgrade/AI sohbet/hareket paketleri engelli listesinde", () => {
-    for (const t of ["SELECT_TARGET", "EQUIP_ITEM", "UPGRADE_ITEM", "AI_NPC_CHAT", "MOVE_DIR", "MOVE_INPUT"]) {
+    for (const t of ["SELECT_TARGET", "EQUIP_ITEM", "UPGRADE_ITEM", "MOVE_DIR", "MOVE_INPUT"]) {
       expect(BLOCKED_WHILE_DEAD.has(t)).toBe(true);
     }
     for (const t of ["PING", "REQUEST_INVENTORY", "USE_SKILL"]) expect(BLOCKED_WHILE_DEAD.has(t)).toBe(false);

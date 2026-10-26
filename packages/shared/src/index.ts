@@ -19,6 +19,14 @@ export const GAME_CONFIG = {
   MAX_INPUT_PER_SEC: 30, // Oyuncu başına saniyede kabul edilen en çok girdi paketi
 } as const;
 
+/** Oyuncu sohbeti kanalları: NEAR = çevredekiler (CHAT_CONFIG.NEAR_RADIUS içindekiler), NATION = aynı ulustaki herkes. */
+export type ChatChannel = "NEAR" | "NATION";
+
+export const CHAT_CONFIG = {
+  MAX_TEXT: 200, // bir mesajın en çok karakteri (sunucu temizledikten sonra)
+  NEAR_RADIUS: 40, // NEAR kanalının duyulduğu mesafe (metre)
+} as const;
+
 export enum Nation {
   MONSTER = 0, // PvE yaratıkları: her iki ulusa da düşman
   KARUS = 1,
@@ -184,9 +192,10 @@ export type ClientPacket =
       skillId: number;
     }
   | {
-      type: "AI_NPC_CHAT";
-      npcName: string;
-      message: string;
+      // Oyuncular arası sohbet. Gönderen adı, ulusu ve konumu sunucudan alınır; istemci yalnızca metin ve kanal söyler.
+      type: "CHAT_SEND";
+      channel: ChatChannel;
+      text: string;
     }
   | { type: "PICKUP_LOOT"; lootId: string }
   | { type: "NPC_SHOP_LIST"; npcId: string }
@@ -214,8 +223,6 @@ export type ServerPacket =
       tickRateHz: number;
       selfState: PlayerPublicState;
       players: PlayerPublicState[];
-      ollamaAvailable: boolean;
-      ollamaModel: string;
     }
   | {
       type: "AUTH_RESULT";
@@ -319,9 +326,14 @@ export type ServerPacket =
       targetId: string | null;
     }
   | {
-      type: "AI_NPC_REPLY";
-      npcName: string;
-      reply: string;
+      // Sunucunun dağıttığı oyuncu sohbeti; gönderene de yansıtılır (kendi mesajını sunucudan görür).
+      // SYSTEM = sunucu duyurusu/uyarısı (oyuncu yazmaz; ulus yok).
+      type: "CHAT_MESSAGE";
+      channel: ChatChannel | "SYSTEM";
+      senderId: string;
+      senderName: string;
+      nation?: Nation;
+      text: string;
     }
   // M3
   | { type: "PLAYER_PROGRESS"; level: number; xp: number; xpToNext: number; gained: number }

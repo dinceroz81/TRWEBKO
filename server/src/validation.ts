@@ -39,7 +39,7 @@ const SCHEMAS: Record<string, Record<string, Field>> = {
   EQUIP_ITEM: { itemNum: ITEM_NUM },
   UPGRADE_ITEM: { itemNum: ITEM_NUM, useTrina: { k: "bool" } },
   USE_SKILL: { skillId: { k: "int", min: 0, max: 1000 } },
-  AI_NPC_CHAT: { npcName: { k: "str", min: 1, max: 64 }, message: { k: "str", min: 1, max: 500 } },
+  CHAT_SEND: { channel: { k: "enum", values: ["NEAR", "NATION"] }, text: { k: "str", min: 1, max: 400 } },
   REQUEST_STATS: {},
   DISTRIBUTE_STAT: {
     stat: { k: "enum", values: ["STR", "HP", "DEX", "INT", "MP"] },

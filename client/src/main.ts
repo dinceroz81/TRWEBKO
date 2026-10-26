@@ -53,11 +53,10 @@ const uiFps = document.getElementById("ui-fps")!;
 const uiTick = document.getElementById("ui-tick")!;
 const uiTickRate = document.getElementById("ui-tickrate")!;
 const uiPos = document.getElementById("ui-pos")!;
-const uiOllama = document.getElementById("ui-ollama")!;
 
 const chatLog = document.getElementById("chat-log")!;
-const npcForm = document.getElementById("npc-chat-form") as HTMLFormElement;
-const npcInput = document.getElementById("npc-input") as HTMLInputElement;
+const chatForm = document.getElementById("player-chat-form") as HTMLFormElement;
+const chatInput = document.getElementById("chat-input") as HTMLInputElement;
 
 function appendChat(text: string, cssClass = "chat-sys"): void {
   const div = document.createElement("div");
@@ -142,10 +141,6 @@ const bankUi = new BankUi({
 });
 
 const charQuestUi = new CharacterQuestUi({
-  onAskNpc: (npcName, prompt) => {
-    appendChat(`[Sen -> ${npcName}]: ${prompt}`, "chat-line");
-    net.sendNpcChat(npcName, prompt);
-  },
   onToggleInventory: () => inventoryUi.toggle(),
   onToggleWorldMap: () => worldMapUi.toggle(),
   onQuestCompleteSound: () => sfx.playLevelUp(),
@@ -328,9 +323,6 @@ net.onPacket((packet) => {
       netDot.classList.add("online");
       netStatus.textContent = "Sunucu Bağlı (Yetkili Mod)";
       uiTickRate.textContent = String(packet.tickRateHz);
-      uiOllama.textContent = packet.ollamaAvailable
-        ? `Aktif (${packet.ollamaModel})`
-        : "Hazırlanıyor / Model Bekleniyor";
 
       updateSelfHud(packet.selfState);
       net.requestInventory();
@@ -343,7 +335,7 @@ net.onPacket((packet) => {
         `[Sunucu]: Hoş geldin ${packet.selfState.name}! Sunucu Tick: ${packet.serverTick}`,
         "chat-sys"
       );
-      appendChat(`[İpucu]: M: Harita | I: Envanter & Anvil | K: Kuyumcu | B: Banka Kasası | U: Karakter | Q: Görevler | N: Ses Aç/Kapat | F: Ganimet.`, "chat-sys");
+      appendChat(`[İpucu]: M: Harita | I: Envanter & Anvil | K: Kuyumcu | B: Banka Kasası | U: Karakter | Q: Görevler | N: Ses Aç/Kapat | F: Ganimet | Enter: Sohbet (/u = ulus).`, "chat-sys");
       break;
     }
 
@@ -585,21 +577,36 @@ net.onPacket((packet) => {
       break;
     }
 
-    case "AI_NPC_REPLY": {
-      appendChat(packet.reply, "chat-npc");
+    case "CHAT_MESSAGE": {
+      // Metin yalnızca textContent ile eklenir (appendChat); sunucu zaten temizlemiştir
+      if (packet.channel === "SYSTEM") appendChat(`[${packet.senderName}]: ${packet.text}`, "chat-sys");
+      else if (packet.channel === "NATION") appendChat(`[Ulus] ${packet.senderName}: ${packet.text}`, "chat-nation");
+      else appendChat(`[Yakın] ${packet.senderName}: ${packet.text}`, "chat-near");
       break;
     }
   }
 });
 
-// Demirci Heppa (Yerel LLM) Sohbet Gönderimi
-npcForm.addEventListener("submit", (e) => {
+// Oyuncu sohbeti: "/u mesaj" ulusa, düz yazı çevredekilere gider. Alıcıları ve metni sunucu belirler.
+chatForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const msg = npcInput.value.trim();
-  if (!msg) return;
-  appendChat(`[Sen -> Demirci Heppa]: ${msg}`, "chat-line");
-  net.sendNpcChat("Demirci Heppa", msg);
-  npcInput.value = "";
+  const raw = chatInput.value.trim();
+  if (!raw) return;
+  const nation = /^\/(u|ulus)\s+/i.exec(raw);
+  const text = nation ? raw.slice(nation[0].length).trim() : raw;
+  if (text) net.sendChat(nation ? "NATION" : "NEAR", text);
+  chatInput.value = "";
+  chatInput.blur(); // oyun tuşları (WASD vb.) tekrar çalışsın
+});
+
+// Enter sohbeti açar, Esc kapatır (oyun tuşları kutuda yazarken kapalı)
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !(e.target instanceof HTMLInputElement)) {
+    e.preventDefault();
+    chatInput.focus();
+  } else if (e.key === "Escape" && e.target === chatInput) {
+    chatInput.blur();
+  }
 });
 
 // Telemetri Sayacı (FPS & Ping)

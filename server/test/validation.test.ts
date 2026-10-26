@@ -15,7 +15,8 @@ describe("O6: çalışma zamanı paket şeması", () => {
     ok({ type: "EQUIP_ITEM", itemNum: 156210005 });
     ok({ type: "UPGRADE_ITEM", itemNum: 156210005, useTrina: false });
     ok({ type: "USE_SKILL", skillId: 3 });
-    ok({ type: "AI_NPC_CHAT", npcName: "Demirci Heppa", message: "Selam" });
+    ok({ type: "CHAT_SEND", channel: "NEAR", text: "Selam" });
+    ok({ type: "CHAT_SEND", channel: "NATION", text: "Ulusa selam" });
     ok({ type: "LOGIN", username: "abc", password: "x" });
     ok({ type: "REGISTER", username: "abc", password: "x", nation: 1, charClass: 101 });
     ok({ type: "BUY_ITEM", npcId: "npc_merchant", itemNum: 111210001, qty: 2 });
@@ -49,10 +50,12 @@ describe("O6: çalışma zamanı paket şeması", () => {
   });
 
   it("string uzunluğu ve biçimi", () => {
-    bad({ type: "AI_NPC_CHAT", npcName: "x".repeat(65), message: "a" });
-    bad({ type: "AI_NPC_CHAT", npcName: "Heppa", message: "a".repeat(501) });
-    bad({ type: "AI_NPC_CHAT", npcName: "Heppa", message: "" });
-    bad({ type: "AI_NPC_CHAT", npcName: "Heppa", message: 5 });
+    bad({ type: "CHAT_SEND", channel: "NEAR", text: "a".repeat(401) });
+    bad({ type: "CHAT_SEND", channel: "NEAR", text: "" });
+    bad({ type: "CHAT_SEND", channel: "NEAR", text: 5 });
+    bad({ type: "CHAT_SEND", channel: "SYSTEM", text: "sahte duyuru" });
+    bad({ type: "CHAT_SEND", channel: "NEAR", text: "x", senderName: "Admin" });
+    bad({ type: "AI_NPC_CHAT", npcName: "Heppa", message: "selam" }); // yapay zeka sohbeti artık yok
     bad({ type: "SELECT_TARGET", mode: "DIRECT", targetId: "a".repeat(41) });
     bad({ type: "SELECT_TARGET", mode: "DIRECT", targetId: "../etc" });
     bad({ type: "SELECT_TARGET", mode: "DIRECT" }); // hedefsiz DIRECT

@@ -253,12 +253,21 @@
         color: #63e2ff;
       }
 
-      #npc-chat-form {
+      /* Oyuncu sohbeti: yakın = beyaz, ulus = yeşil; sistem duyuruları .chat-sys */
+      .chat-near {
+        color: #f5ebd6;
+      }
+
+      .chat-nation {
+        color: #7ee08a;
+      }
+
+      #player-chat-form {
         display: flex;
         gap: 6px;
       }
 
-      #npc-input {
+      #chat-input {
         flex: 1;
         background: #141210;
         border: 1px solid #6b532b;
@@ -269,7 +278,7 @@
         outline: none;
       }
 
-      #npc-send-btn {
+      #chat-send-btn {
         background: linear-gradient(180deg, #8c6f3e 0%, #523d1c 100%);
         border: 1px solid #c9a35e;
         color: #fff;
@@ -280,7 +289,7 @@
         border-radius: 2px;
       }
 
-      #npc-send-btn:hover {
+      #chat-send-btn:hover {
         filter: brightness(1.15);
       }
     </style>
@@ -332,23 +341,23 @@
       <div>Ping (RTT): <span id="ui-ping">--</span> ms | FPS: <span id="ui-fps">--</span></div>
       <div>Server Tick: <span id="ui-tick">0</span> (<span id="ui-tickrate">20</span> Hz)</div>
       <div>Konum (Sunucu): <span id="ui-pos">0.0, 0.0</span></div>
-      <div>Yerel LLM (Ollama): <span id="ui-ollama">Kontrol ediliyor...</span></div>
     </div>
 
-    <!-- Sol Alt Sistem & Demirci Heppa (Yerel LLM) Sohbet Kutusu -->
+    <!-- Sol Alt: sistem günlüğü + oyuncular arası sohbet (Enter ile yaz; /u mesaj = ulus sohbeti) -->
     <div id="hud-bottom-left">
       <div id="chat-log">
         <div class="chat-line chat-sys">[Sistem]: Moradon Duel Arena (Faz 1) yüklendi.</div>
         <div class="chat-line chat-sys">[Kontrol]: WASD = Hareket | Z = En Yakın Düşman (tekrar = sonraki) | Esc = Hedefi Bırak | Sağ Tık Basılı Tut = Kamera | Tekerlek = Zoom | Sol Tık Zemin = Git</div>
       </div>
-      <form id="npc-chat-form">
+      <form id="player-chat-form">
         <input
-          id="npc-input"
+          id="chat-input"
           type="text"
-          placeholder="Demirci Heppa'ya sor (Yerel Ollama AI)..."
+          maxlength="200"
+          placeholder="Yakındakilere yaz (Enter) — /u mesaj = ulusuna"
           autocomplete="off"
         />
-        <button id="npc-send-btn" type="submit">Sor</button>
+        <button id="chat-send-btn" type="submit">Gönder</button>
       </form>
     </div>
 

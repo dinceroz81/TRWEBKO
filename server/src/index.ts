@@ -15,15 +15,14 @@ import {
   depositItemToBank,
   withdrawItemFromBank,
 } from "@trwebko/shared";
-import { OllamaService } from "./ai/OllamaService.js";
-import { handleNpcChat } from "./ai/npcChat.js";
+import { handlePlayerChat } from "./chat.js";
 import {
   ConnectionLimiter,
   Heartbeat,
   InputGuard,
   IpBuckets,
   LogSampler,
-  NpcChatLimiter,
+  PlayerChatLimiter,
   dropIfBackedUp,
 } from "./limits.js";
 import { parseFrame } from "./validation.js";
@@ -67,12 +66,11 @@ interface ConnectedPlayer {
   stats: PlayerStats;
 }
 
-const ollama = new OllamaService();
 const players = new Map<string, ConnectedPlayer>();
 const connectionLimiter = new ConnectionLimiter(Number(process.env.TRWEBKO_MAX_PER_IP) || 8, Number(process.env.TRWEBKO_MAX_CONNECTIONS) || 200);
 const ipBuckets = new IpBuckets();
 const heartbeat = new Heartbeat();
-const chatLimiter = new NpcChatLimiter();
+const chatLimiter = new PlayerChatLimiter();
 const invalidLog = new LogSampler();
 
 // M4: hesap deposu (varsayılan bellek; MYSQL_URL ya da PLAYER_STORE=json ile kalıcı) ve hesap -> bağlantı eşlemesi.
@@ -192,7 +190,7 @@ const combatHostBase: Omit<CombatHost, "reply"> = {
   ...pve.hooks,
 };
 
-// Anti-cheat (docs/ANTICHEAT_REVIEW.md Y2): en büyük meşru paket AI_NPC_CHAT (~300 bayt); varsayılan 100 MiB.
+// Anti-cheat (docs/ANTICHEAT_REVIEW.md Y2): en büyük meşru paket CHAT_SEND (~450 bayt); varsayılan 100 MiB.
 const wss = new WebSocketServer({
   port: Number(process.env.TRWEBKO_PORT) || GAME_CONFIG.SERVER_PORT,
   maxPayload: 2048,
@@ -202,8 +200,6 @@ const wss = new WebSocketServer({
 wss.on("error", (err) => console.warn("[WSS HATA]", err.message));
 process.on("uncaughtException", (err) => console.error("[KRİTİK] uncaughtException:", err));
 process.on("unhandledRejection", (err) => console.error("[KRİTİK] unhandledRejection:", err));
-// Ollama durumu bağlantı yolunda değil, periyodik olarak yenilenir.
-setInterval(() => void ollama.checkStatus(true), 15_000).unref();
 heartbeat.start(30_000); // Y4: 30 sn'de bir ping; yanıtsız bağlantı terminate edilir
 
 function sendPacket(ws: WebSocket, packet: ServerPacket): void {
@@ -221,15 +217,11 @@ function broadcast(packet: ServerPacket, excludeId?: string): void {
   }
 }
 
-wss.on("listening", async () => {
-  const aiReady = await ollama.checkStatus();
+wss.on("listening", () => {
   console.log("====================================================");
   console.log("⚔️  TRWEBKO - Server-Authoritative Game Server (Faz 1)");
   console.log(`📡 WebSocket Dinleniyor : ws://localhost:${GAME_CONFIG.SERVER_PORT}`);
   console.log(`⏱️  Sunucu Tick Rate     : ${GAME_CONFIG.TICK_RATE_HZ} Hz (${1000 / GAME_CONFIG.TICK_RATE_HZ}ms)`);
-  console.log(
-    `🤖 Yerel AI (Ollama)    : ${aiReady ? `Aktif (${ollama.activeModel})` : "Beklemede (Kurulum sonrası aktifleşir)"}`
-  );
   console.log("====================================================");
 });
 
@@ -291,7 +283,7 @@ wss.on("connection", (ws: WebSocket, req) => {
   };
 
   connectedPlayer.combat.weaponDamage = applyEquipment(connectedPlayer.inventory, initialState);
-  // Y1/O1: bağlantı yolunda await yok; message/close dinleyicileri senkron bağlanır (Ollama durumu önbellekten okunur).
+  // Y1/O1: bağlantı yolunda await yok; message/close dinleyicileri senkron bağlanır.
   players.set(playerId, connectedPlayer);
 
   console.log(`[BAĞLANTI] ${initialState.name} (${playerId}) Arena'ya katıldı. Toplam: ${players.size}`);
@@ -304,8 +296,6 @@ wss.on("connection", (ws: WebSocket, req) => {
     tickRateHz: GAME_CONFIG.TICK_RATE_HZ,
     selfState: initialState,
     players: allEntities(),
-    ollamaAvailable: ollama.isAvailable,
-    ollamaModel: ollama.activeModel,
   });
 
   const initBonuses = calculateStatBonuses(connectedPlayer.stats, initialState.charClass);
@@ -427,7 +417,7 @@ wss.on("connection", (ws: WebSocket, req) => {
           if (result.success && result.newItemNum !== null) {
             const grade = result.newItemNum % 10;
             if (grade >= 8) {
-              broadcast({ type: "AI_NPC_REPLY", npcName: "Sunucu", reply: `${connectedPlayer.state.name}, +${grade} basmayı başardı!` });
+              broadcast({ type: "CHAT_MESSAGE", channel: "SYSTEM", senderId: "system", senderName: "Sunucu", text: `${connectedPlayer.state.name}, +${grade} basmayı başardı!` });
             }
           }
           break;
@@ -644,11 +634,23 @@ wss.on("connection", (ws: WebSocket, req) => {
           break;
         }
 
-        case "AI_NPC_CHAT": {
-          await handleNpcChat(
-            { limiter: chatLimiter, ollama, reply: (p) => sendPacket(ws, p) },
+        case "CHAT_SEND": {
+          handlePlayerChat(
+            {
+              limiter: chatLimiter,
+              participants: () =>
+                [...players.entries()].map(([id, p]) => ({
+                  id,
+                  name: p.state.name,
+                  nation: p.state.nation,
+                  x: p.state.position.x,
+                  z: p.state.position.z,
+                  send: (pkt) => sendPacket(p.ws, pkt),
+                })),
+            },
             playerId,
-            packet
+            packet,
+            (message) => sendPacket(ws, { type: "CHAT_MESSAGE", channel: "SYSTEM", senderId: "system", senderName: "Sistem", text: message })
           );
           break;
         }

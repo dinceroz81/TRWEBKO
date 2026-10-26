@@ -1,4 +1,4 @@
-import { CharacterClass, ClientPacket, ServerPacket, GAME_CONFIG, Nation } from "@trwebko/shared";
+import { CharacterClass, ChatChannel, ClientPacket, ServerPacket, GAME_CONFIG, Nation } from "@trwebko/shared";
 
 export type PacketListener = (packet: ServerPacket) => void;
 
@@ -127,12 +127,8 @@ export class NetworkClient {
     this.send({ type: "SELL_ITEM", npcId, itemNum, qty });
   }
 
-  public sendNpcChat(npcName: string, message: string): void {
-    this.send({
-      type: "AI_NPC_CHAT",
-      npcName,
-      message,
-    });
+  public sendChat(channel: ChatChannel, text: string): void {
+    this.send({ type: "CHAT_SEND", channel, text });
   }
 
   public sendRequestStats(): void {

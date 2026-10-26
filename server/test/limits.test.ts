@@ -5,7 +5,7 @@ import {
   InputGuard,
   IpBuckets,
   LogSampler,
-  NpcChatLimiter,
+  PlayerChatLimiter,
   PACKET_COST,
   TokenBucket,
   dropIfBackedUp,
@@ -109,10 +109,11 @@ describe("O7: jeton kovası ve ağırlıklı girdi sınırı", () => {
     expect(b.take(1)).toBe(false);
   });
 
-  it("paket türü ağırlıkları: ucuz hareket, pahalı anvil/AI/giriş", () => {
+  it("paket türü ağırlıkları: ucuz hareket, orta sohbet, pahalı anvil/giriş", () => {
     expect(packetCost("MOVE_DIR")).toBeLessThan(packetCost("REQUEST_INVENTORY"));
     expect(packetCost("REQUEST_INVENTORY")).toBeLessThan(packetCost("UPGRADE_ITEM"));
-    expect(packetCost("UPGRADE_ITEM")).toBeLessThan(packetCost("AI_NPC_CHAT"));
+    expect(packetCost("MOVE_DIR")).toBeLessThan(packetCost("CHAT_SEND"));
+    expect(packetCost("UPGRADE_ITEM")).toBeLessThan(packetCost("LOGIN"));
     expect(packetCost("BILINMEYEN")).toBeGreaterThan(1);
     expect(packetCost("toString")).toBeGreaterThan(1); // prototip anahtarı tabloya sızmaz
     expect(Object.keys(PACKET_COST)).toContain("LOGIN");
@@ -128,10 +129,13 @@ describe("O7: jeton kovası ve ağırlıklı girdi sınırı", () => {
     };
     const move = count("MOVE_DIR");
     const anvil = count("UPGRADE_ITEM");
-    const chat = count("AI_NPC_CHAT");
+    const login = count("LOGIN");
+    const chat = count("CHAT_SEND");
     expect(move).toBeGreaterThan(anvil * 5);
-    expect(anvil).toBeGreaterThan(chat);
-    expect(chat).toBeLessThanOrEqual(4);
+    expect(anvil).toBeGreaterThan(login);
+    expect(chat).toBeGreaterThan(login); // sohbet girişten ucuz, hareketten pahalı
+    expect(chat).toBeLessThan(move);
+    expect(login).toBeLessThanOrEqual(4);
   });
 
   it("IP kovası bağlantı sayısıyla çarpılamaz", () => {
@@ -186,59 +190,48 @@ describe("D7: hız sınırlı log", () => {
   });
 });
 
-describe("Y3: NPC sohbet sınırlayıcı", () => {
-  const limits = { cooldownMs: 3000, perMinute: 3, maxPending: 2 };
+describe("Oyuncu sohbeti sınırlayıcı", () => {
+  const limits = { cooldownMs: 700, perMinute: 3, duplicateMs: 10_000 };
 
-  it("oyuncu başına 1 eşzamanlı istek", () => {
+  it("iki mesaj arası bekleme", () => {
     const c = clock();
-    const l = new NpcChatLimiter(limits, c.now);
-    const a = l.tryAcquire("p1");
-    expect(a.ok).toBe(true);
-    c.advance(10_000);
-    expect(l.tryAcquire("p1")).toEqual({ ok: false, reason: "IN_FLIGHT" });
-    (a as any).release();
-    expect(l.tryAcquire("p1").ok).toBe(true);
-  });
-
-  it("3 sn bekleme", () => {
-    const c = clock();
-    const l = new NpcChatLimiter(limits, c.now);
-    (l.tryAcquire("p1") as any).release();
-    c.advance(2999);
-    expect(l.tryAcquire("p1")).toEqual({ ok: false, reason: "COOLDOWN" });
+    const l = new PlayerChatLimiter(limits, c.now);
+    expect(l.check("p1", "NEAR:a").ok).toBe(true);
+    c.advance(699);
+    expect(l.check("p1", "NEAR:b")).toEqual({ ok: false, reason: "COOLDOWN" });
     c.advance(1);
-    expect(l.tryAcquire("p1").ok).toBe(true);
+    expect(l.check("p1", "NEAR:b").ok).toBe(true);
   });
 
-  it("dakikada üst sınır", () => {
+  it("dakikada üst sınır; pencere kayınca yeniden açılır", () => {
     const c = clock();
-    const l = new NpcChatLimiter(limits, c.now);
+    const l = new PlayerChatLimiter(limits, c.now);
     for (let i = 0; i < 3; i++) {
-      (l.tryAcquire("p1") as any).release();
-      c.advance(3100);
+      expect(l.check("p1", `NEAR:${i}`).ok).toBe(true);
+      c.advance(800);
     }
-    expect(l.tryAcquire("p1")).toEqual({ ok: false, reason: "RATE" });
+    expect(l.check("p1", "NEAR:x")).toEqual({ ok: false, reason: "RATE" });
     c.advance(60_000);
-    expect(l.tryAcquire("p1").ok).toBe(true);
+    expect(l.check("p1", "NEAR:x").ok).toBe(true);
   });
 
-  it("global üst sınır dolunca BUSY; yer açılınca devam", () => {
+  it("aynı kanal+metin 10 sn içinde tekrar edilemez; farklı kanal ya da süre sonrası serbest; reddedilen sayaç yemez", () => {
     const c = clock();
-    const l = new NpcChatLimiter(limits, c.now);
-    const a = l.tryAcquire("a");
-    expect(l.tryAcquire("b").ok).toBe(true);
-    expect(l.tryAcquire("c")).toEqual({ ok: false, reason: "BUSY" });
-    expect(l.pending).toBe(2);
-    (a as any).release();
-    expect(l.tryAcquire("c").ok).toBe(true);
+    const l = new PlayerChatLimiter({ ...limits, perMinute: 100 }, c.now);
+    expect(l.check("p1", "NEAR:selam").ok).toBe(true);
+    c.advance(800);
+    expect(l.check("p1", "NEAR:selam")).toEqual({ ok: false, reason: "DUPLICATE" });
+    expect(l.check("p1", "NATION:selam").ok).toBe(true);
+    c.advance(10_000);
+    expect(l.check("p1", "NATION:selam").ok).toBe(true);
   });
 
-  it("forget oyuncu kayıtlarını ve bekleyen yuvayı bırakır", () => {
+  it("oyuncular birbirini sınırlamaz; forget kayıtları bırakır", () => {
     const c = clock();
-    const l = new NpcChatLimiter(limits, c.now);
-    l.tryAcquire("a");
+    const l = new PlayerChatLimiter(limits, c.now);
+    expect(l.check("a", "NEAR:x").ok).toBe(true);
+    expect(l.check("b", "NEAR:x").ok).toBe(true);
     l.forget("a");
-    expect(l.pending).toBe(0);
-    expect(l.tryAcquire("a").ok).toBe(true);
+    expect(l.check("a", "NEAR:x").ok).toBe(true);
   });
 });

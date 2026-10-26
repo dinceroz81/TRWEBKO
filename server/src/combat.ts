@@ -182,7 +182,6 @@ export const BLOCKED_WHILE_DEAD: ReadonlySet<string> = new Set([
   "SELECT_TARGET",
   "EQUIP_ITEM",
   "UPGRADE_ITEM",
-  "AI_NPC_CHAT",
 ]);
 
 /** D3: yeniden doğuşta ölüm anından kalan yön/hedef girdisini sıfırlar (doğar doğmaz yürüme/eski hedef yok). */

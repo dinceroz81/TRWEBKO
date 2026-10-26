@@ -116,7 +116,7 @@ export class TokenBucket {
   }
 }
 
-/** Paket türüne göre maliyet (jeton). Hareket/ping ucuz; envanter, anvil, AI sohbet, giriş pahalı. */
+/** Paket türüne göre maliyet (jeton). Hareket/ping ucuz; envanter, anvil, giriş pahalı; sohbet orta. */
 export const PACKET_COST: Record<string, number> = {
   MOVE_DIR: 1,
   MOVE_INPUT: 1,
@@ -130,7 +130,7 @@ export const PACKET_COST: Record<string, number> = {
   EQUIP_ITEM: 5,
   REQUEST_INVENTORY: 5,
   UPGRADE_ITEM: 10,
-  AI_NPC_CHAT: 15,
+  CHAT_SEND: 4,
   REGISTER: 15,
   LOGIN: 15,
 };
@@ -269,53 +269,50 @@ export class LogSampler {
 }
 
 // ---------------------------------------------------------------------------
-// AI NPC sohbeti: oyuncu başına 1 eşzamanlı + bekleme + dakika sınırı, global üst sınır - Y3
+// Oyuncu sohbeti: oyuncu başına bekleme + dakika sınırı + aynı mesajı tekrar etme engeli (spam)
 // ---------------------------------------------------------------------------
-export type ChatDenial = "IN_FLIGHT" | "COOLDOWN" | "RATE" | "BUSY";
+export type ChatDenial = "COOLDOWN" | "RATE" | "DUPLICATE";
 
 export interface ChatLimits {
-  cooldownMs: number;
-  perMinute: number;
-  maxPending: number; // sistem genelinde eşzamanlı istek üst sınırı (dolunca 'meşgul')
+  cooldownMs: number; // iki mesaj arası en az süre
+  perMinute: number; // dakikada en çok mesaj
+  duplicateMs: number; // aynı kanal+metin bu süre içinde tekrar gönderilemez
 }
 
-export const DEFAULT_CHAT_LIMITS: ChatLimits = { cooldownMs: 3000, perMinute: 8, maxPending: 4 };
+export const DEFAULT_CHAT_LIMITS: ChatLimits = { cooldownMs: 700, perMinute: 20, duplicateMs: 10_000 };
 
-export class NpcChatLimiter {
-  private readonly inFlight = new Set<string>();
+export class PlayerChatLimiter {
   private readonly lastAt = new Map<string, number>();
   private readonly history = new Map<string, number[]>();
+  private readonly lastText = new Map<string, { key: string; at: number }>();
 
   constructor(
     private readonly limits: ChatLimits = DEFAULT_CHAT_LIMITS,
     private readonly now: Clock = Date.now
   ) {}
 
-  get pending(): number {
-    return this.inFlight.size;
-  }
-
-  tryAcquire(playerId: string): { ok: true; release: () => void } | { ok: false; reason: ChatDenial } {
+  /** `key` = kanal + normalize metin. Kabul edilirse sayaçlar işlenir; reddedilirse hiçbir şey değişmez. */
+  check(playerId: string, key: string): { ok: true } | { ok: false; reason: ChatDenial } {
     const t = this.now();
-    if (this.inFlight.has(playerId)) return { ok: false, reason: "IN_FLIGHT" };
     if (t - (this.lastAt.get(playerId) ?? -Infinity) < this.limits.cooldownMs) return { ok: false, reason: "COOLDOWN" };
     const recent = (this.history.get(playerId) ?? []).filter((x) => t - x < 60_000);
     if (recent.length >= this.limits.perMinute) {
       this.history.set(playerId, recent);
       return { ok: false, reason: "RATE" };
     }
-    if (this.inFlight.size >= this.limits.maxPending) return { ok: false, reason: "BUSY" };
+    const last = this.lastText.get(playerId);
+    if (last && last.key === key && t - last.at < this.limits.duplicateMs) return { ok: false, reason: "DUPLICATE" };
     recent.push(t);
     this.history.set(playerId, recent);
     this.lastAt.set(playerId, t);
-    this.inFlight.add(playerId);
-    return { ok: true, release: () => void this.inFlight.delete(playerId) };
+    this.lastText.set(playerId, { key, at: t });
+    return { ok: true };
   }
 
   /** Bağlantı kapanınca oyuncuya ait kayıtları bırakır. */
   forget(playerId: string): void {
-    this.inFlight.delete(playerId);
     this.lastAt.delete(playerId);
     this.history.delete(playerId);
+    this.lastText.delete(playerId);
   }
 }

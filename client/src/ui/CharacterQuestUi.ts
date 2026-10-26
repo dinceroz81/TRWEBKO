@@ -19,7 +19,6 @@ export interface QuestDef {
   rewardExp: number;
   rewardNoah: number;
   rewardItem?: string;
-  prompt: string;
 }
 
 export const KO_QUESTS: readonly QuestDef[] = [
@@ -34,7 +33,6 @@ export const KO_QUESTS: readonly QuestDef[] = [
     objective: "Doğu Kapısı'ndan çıkarak Karus Ovası'nda dolaşan 5 Kurt yaratığını avla.",
     rewardExp: 5000,
     rewardNoah: 50000,
-    prompt: "Kaptan Kunabarl, Karus Ovası'ndaki kurt tehlikesi hakkında bilgi verir misiniz?",
   },
   {
     id: 102,
@@ -48,7 +46,6 @@ export const KO_QUESTS: readonly QuestDef[] = [
     rewardExp: 18000,
     rewardNoah: 120000,
     rewardItem: "1x Blessed Upgrade Scroll",
-    prompt: "Kaptan Kunabarl, El Morad Ovası'ndaki iskelet akıncılarını nasıl durdurabilirim?",
   },
   {
     id: 103,
@@ -62,7 +59,6 @@ export const KO_QUESTS: readonly QuestDef[] = [
     rewardExp: 45000,
     rewardNoah: 250000,
     rewardItem: "Chitin Shell Parçası",
-    prompt: "Gezgin Hanı Bekçisi, Goblin haydutlarının saklandığı yer neresidir?",
   },
   {
     id: 104,
@@ -76,7 +72,6 @@ export const KO_QUESTS: readonly QuestDef[] = [
     rewardExp: 90000,
     rewardNoah: 500000,
     rewardItem: "1x Trina's Piece",
-    prompt: "Avcı Rehberi, Karanlık Orman'daki dev zehirli örümceklerin zayıf noktası nedir?",
   },
   {
     id: 105,
@@ -90,7 +85,6 @@ export const KO_QUESTS: readonly QuestDef[] = [
     rewardExp: 180000,
     rewardNoah: 1200000,
     rewardItem: "Raptor Mızrağı / Shard Hançeri",
-    prompt: "Kışla Muhafızı, Dağ Geçidi'ndeki Ork akıncılarına karşı nasıl savaşmalıyım?",
   },
   {
     id: 106,
@@ -104,12 +98,10 @@ export const KO_QUESTS: readonly QuestDef[] = [
     rewardExp: 25000,
     rewardNoah: 350000,
     rewardItem: "Rebirth Alev Parıltısı",
-    prompt: "Demirci Heppa, Magic Anvil'de silahları +8 ve +9 yapmanın sırrı nedir?",
   },
 ];
 
 export interface CharacterQuestUiCallbacks {
-  onAskNpc?: (npcName: string, prompt: string) => void;
   onToggleInventory?: () => void;
   onToggleWorldMap?: () => void;
   onQuestCompleteSound?: () => void;
@@ -327,21 +319,6 @@ const CHAR_QUEST_STYLE = `
 .cq-quest-rew {
   font-size: 10px;
   color: #f5c542;
-}
-.cq-ask-btn {
-  background:
-    linear-gradient(180deg, #8c6f3e 0%, #523d1c 100%),
-    url("/assets/gen/ui/ui_button_gold.png") center/cover no-repeat;
-  border: 1px solid #d4af63;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 2px;
-  cursor: pointer;
-}
-.cq-ask-btn:hover {
-  filter: brightness(1.15);
 }
 
 #ko-quick-menu {
@@ -673,12 +650,8 @@ export class CharacterQuestUi {
         </div>
         <div class="cq-quest-foot">
           <span class="cq-quest-rew">🎁 ${q.rewardExp.toLocaleString()} EXP • ${q.rewardNoah.toLocaleString()} Noah ${q.rewardItem ? `• ${q.rewardItem}` : ""}</span>
-          <button class="cq-ask-btn">NPC'ye Sor</button>
         </div>
       `;
-      card.querySelector(".cq-ask-btn")?.addEventListener("click", () => {
-        this.callbacks.onAskNpc?.(q.npc, q.prompt);
-      });
       wrap.appendChild(card);
     }
     this.questPane.innerHTML = "";
