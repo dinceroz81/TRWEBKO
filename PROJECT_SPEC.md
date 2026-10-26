@@ -13,7 +13,7 @@ Klasik Knight Online (1299/1453 dönemi) oyun mekaniklerini, kombo hissiyatını
 - **Client (Grafik Motoru):** Babylon.js v7 (TypeScript + Vite) - PBR materyaller, Glow/Parlama (+8/+9 item efektleri), İskelet animasyonları.
 - **UI (Arayüz):** HTML5 / CSS3 (Canvas üzerinde DOM katmanı olarak klasik KO HP/MP bar, Skill Bar, Target Bar ve Inventory).
 - **Server (Backend):** Node.js (TypeScript + `tsx`) + saf WebSockets (`ws`) — 20 Hz (`50ms`) deterministik sunucu döngüsü.
-- **Yerel Yapay Zeka (Local AI):** **Ollama (`qwen2.5:7b`)** — NVIDIA GeForce RTX 5060 Ti (16 GB VRAM) üzerinde çalışır (`http://127.0.0.1:11434`). Oyun içi NPC diyalogları (Demirci Heppa, Kunabarl vb.) ve KO `ITEM`/`MAGIC` tablo verisi üretimi için kullanılır.
+- **Yerel Yapay Zeka (Local AI):** **Ollama (`qwen2.5:7b`)** — NVIDIA GeForce RTX 5060 Ti (16 GB VRAM) üzerinde çalışır (`http://127.0.0.1:11434`). Yalnızca KO `ITEM`/`MAGIC` tablo verisi üretimi ve ofis ajanı için kullanılır; oyunda yapay zeka sohbeti yoktur (oyun içi sohbet yalnızca oyuncular arasındadır).
 - **Veritabanı:** MySQL (Klasik KO tablo mantığına uygun: `ITEM`, `MAGIC`, `USERDATA`, `K_NPCPOS` modernleştirilmiş şemaları - Faz 4'te bağlanacak).
 - **3D Model Formatı:** `.glb` / `.glTF` (İlk 4 fazda prosedürel/test modelleri, Faz 5'te eski `.n3chr`, `.n3shape` modellerinin dönüştürülmüş halleri).
 
@@ -44,7 +44,7 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 - [x] `@trwebko/server` altında `ws://localhost:8080` üzerinde çalışan 20 Hz deterministik sunucu döngüsü, Zero-Client-Trust `MOVE_INPUT` doğrulaması (hız + arena yarıçapı sınırı) ve RTT Ping/Pong sistemi yazıldı.
 - [x] `@trwebko/client` altında Babylon.js Moradon Duel Arena (PBR taş zemin, iç/dış düello halkaları, 8 meşaleli sütun, gölge haritası, Magic Anvil anıtı, +8/+9 `GlowLayer` ve klasik KO sağ-tık `ArcRotateCamera`) kuruldu.
 - [x] Google Drive sanal sürücüsü (`Y:\GDrive`) üzerinde Vite `EPERM: realpath` hatasını önlemek için `client/vite.config.ts` içine `resolve: { preserveSymlinks: true }` eklendi.
-- [x] Bilgisayara **Ollama v0.40.10** kuruldu, **RTX 5060 Ti (16 GB VRAM)** üzerinde `qwen2.5:7b` modeli indirildi ve `OllamaService.ts` + `tools/ko-ai-generator.ts` ile oyun içi NPC sohbeti (Demirci Heppa) ve `ITEM` JSON üretimi doğrulandı.
+- [x] Bilgisayara **Ollama v0.40.10** kuruldu, **RTX 5060 Ti (16 GB VRAM)** üzerinde `qwen2.5:7b` modeli indirildi ve `OllamaService.ts` + `tools/ko-ai-generator.ts` ile oyun içi NPC sohbeti (Demirci Heppa) ve `ITEM` JSON üretimi doğrulandı (oyun içi NPC sohbeti sonradan kaldırıldı).
 
 ### ✅ Faz 2: WASD + Mouse Hareket, Z-Target ve Multiplayer Senkronizasyon (Tamamlandı - 24.10.2026)
 - [x] **2.1 Girdi Sistemi (WASD + Mouse Click):**
@@ -110,7 +110,7 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 - [x] **Kalite Planı B: Işık/İşleme hattı (`client/src/render/**`, `docs/CLIENT_QUALITY_PLAN.md` B):**
   - `initRender(scene, camera, opts)` tek giriş noktası: gün/akşam/gece döngüsü (`setTimeOfDay`, `startCycle`), meşale PointLight'ları geceleri açılır (en çok 4/6/8, mesafeye göre), CascadedShadowGenerator (`addCaster/removeCaster`, blob gölge yedeği), prosedürel IBL, ACES + renk derecelendirme + bloom + SSAO2 + FXAA/MSAA + vinyet, rüzgâr (`WindSway` malzeme eklentisi), `setQuality("low"|"medium"|"high"|"auto")` + `onQualityChange`. Demo: `/_viewer/render.html` (yalnızca `npm run dev:client`).
 - [x] **Anti-cheat sertleştirme (Y3/Y4/O2/O3/O6/O7/D3/D4/D7, `docs/ANTICHEAT_REVIEW.md` §7, dal `cloud/harden`):**
-  - Yeni sunucu modülleri: `server/src/validation.ts` (her paket için şema doğrulaması), `server/src/limits.ts` (bağlantı/IP sınırı, ping/pong, tampon sınırı, jeton kovası + paket ağırlığı, log örnekleme, NPC sohbet sınırlayıcı), `server/src/ai/npcRegistry.ts` (izinli NPC tablosu + sunucuda sistem istemi), `server/src/ai/npcChat.ts`.
+  - Yeni sunucu modülleri: `server/src/validation.ts` (her paket için şema doğrulaması), `server/src/limits.ts` (bağlantı/IP sınırı, ping/pong, tampon sınırı, jeton kovası + paket ağırlığı, log örnekleme, oyuncu sohbeti sınırlayıcı (PlayerChatLimiter)), `server/src/chat.ts`.
   - `SkillDef.classes` (Ok Yağmuru yalnızca Rogue); pot/Minor envanter stoğu (`INVENTORY.hpPotCount/mpPotCount/minorCount`, `ACTION_DENIED` `NOT_ALLOWED`/`NO_STOCK`); MySQL şemasında `hp_pots/mp_pots/minor_pots`.
   - Ortam: `TRWEBKO_MAX_PER_IP` (8), `TRWEBKO_MAX_CONNECTIONS` (200).
 - [ ] **Faz 8: Sunucu Yetkili Yaratık (Monster AI), Spawn, XP/Level ve Kutu (Loot Box) Sistemi:**
@@ -148,7 +148,7 @@ TRWEBKO/
 │   ├── tsconfig.json
 │   └── src/
 │       ├── index.ts             # 20Hz Server Tick Loop, bağlantı ve hareket doğrulaması
-│       └── ai/OllamaService.ts  # Yerel Ollama (http://127.0.0.1:11434 - qwen2.5:7b) entegrasyonu
+│       └── chat.ts  # Oyuncular arası sohbet (NEAR/NATION)
 ├── client/                      # @trwebko/client: Vite + Babylon.js 3D istemci (Port: 5173)
 │   ├── package.json
 │   ├── tsconfig.json
@@ -171,7 +171,7 @@ TRWEBKO/
 - **Oyun Sunucusu (Port `8080`):** `npm run dev:server`
 - **Oyun İstemcisi (Port `5173`):** `npm run dev:client` -> Tarayıcıda `http://localhost:5173`
 - **Tüm Projeyi Derleme & Tip Kontrolü:** `npm run build`
-- **Yerel LLM (Ollama Servisi - Port `11434`):** `C:\Users\dince\AppData\Local\Programs\Ollama\ollama.exe serve` (Model: `qwen2.5:7b`)
+- **Yerel LLM (Ollama Servisi - Port `11434`):** `C:\Users\dince\AppData\Local\Programs\Ollama\ollama.exe serve` (Model: `qwen2.5:7b`) (yalnızca ofis ajanı ve veri üretimi için; oyun için gerekmez)
 - **AI Veri Üretim Aracı:** `npx tsx tools/ko-ai-generator.ts items`
 
 ### ✅ İstemci Kalite Planı — A. Animasyon Hattı (`cloud/anim`, 25.10.2026)
