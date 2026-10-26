@@ -100,11 +100,43 @@ const INV_STYLE = `
   height: 100%;
   object-fit: cover;
 }
-.inv-slot-ico.glow-FLAME { border-color: #ff6b3d; box-shadow: 0 0 8px rgba(255,107,61,.65); }
-.inv-slot-ico.glow-GLACIER { border-color: #5ce1ff; box-shadow: 0 0 8px rgba(92,225,255,.65); }
-.inv-slot-ico.glow-LIGHTNING { border-color: #ffe066; box-shadow: 0 0 8px rgba(255,224,102,.65); }
-.inv-slot-ico.glow-POISON { border-color: #63ff7a; box-shadow: 0 0 8px rgba(99,255,122,.65); }
-.inv-slot-ico.glow-REBIRTH { border-color: #ff42a1; box-shadow: 0 0 12px rgba(255,66,161,.9); }
+
+@keyframes ko-glow-poison {
+  0% { border-color: #10b981; box-shadow: 0 0 6px #059669, inset 0 0 4px #10b981; }
+  50% { border-color: #34d399; box-shadow: 0 0 14px #10b981, inset 0 0 8px #34d399; }
+  100% { border-color: #10b981; box-shadow: 0 0 6px #059669, inset 0 0 4px #10b981; }
+}
+
+@keyframes ko-glow-flame {
+  0% { border-color: #ef4444; box-shadow: 0 0 8px #dc2626, inset 0 0 6px #f97316; }
+  50% { border-color: #f97316; box-shadow: 0 0 16px #ef4444, inset 0 0 10px #fbbf24; }
+  100% { border-color: #ef4444; box-shadow: 0 0 8px #dc2626, inset 0 0 6px #f97316; }
+}
+
+@keyframes ko-glow-rebirth {
+  0% { border-color: #ec4899; box-shadow: 0 0 10px #d946ef, 0 0 20px #8b5cf6, inset 0 0 8px #f43f5e; }
+  50% { border-color: #a855f7; box-shadow: 0 0 18px #ec4899, 0 0 26px #06b6d4, inset 0 0 12px #c084fc; }
+  100% { border-color: #ec4899; box-shadow: 0 0 10px #d946ef, 0 0 20px #8b5cf6, inset 0 0 8px #f43f5e; }
+}
+
+/* +7 / Zehir */
+.inv-slot-ico.glow-POISON, .inv-slot-ico.grade-7 {
+  border-color: #10b981;
+  animation: ko-glow-poison 1.6s infinite ease-in-out;
+}
+/* +8 / Alev */
+.inv-slot-ico.glow-FLAME, .inv-slot-ico.grade-8 {
+  border-color: #ef4444;
+  animation: ko-glow-flame 1.2s infinite ease-in-out;
+}
+/* +9 / Rebirth */
+.inv-slot-ico.glow-REBIRTH, .inv-slot-ico.grade-9 {
+  border-color: #ec4899;
+  animation: ko-glow-rebirth 2s infinite linear;
+}
+.inv-slot-ico.glow-GLACIER { border-color: #5ce1ff; box-shadow: 0 0 10px rgba(92,225,255,.8); }
+.inv-slot-ico.glow-LIGHTNING { border-color: #ffe066; box-shadow: 0 0 10px rgba(255,224,102,.8); }
+
 .inv-slot:hover {
   border-color: #ffd97d;
 }
@@ -121,11 +153,11 @@ const INV_STYLE = `
   font-weight: 700;
   color: #ffd97d;
 }
-.inv-slot-title.glow-FLAME { color: #ff6b3d; }
-.inv-slot-title.glow-GLACIER { color: #5ce1ff; }
-.inv-slot-title.glow-LIGHTNING { color: #b589ff; }
-.inv-slot-title.glow-POISON { color: #63ff7a; }
-.inv-slot-title.glow-REBIRTH { color: #ff42a1; text-shadow: 0 0 6px #ff42a1; }
+.inv-slot-title.glow-POISON, .inv-slot-title.grade-7 { color: #34d399; text-shadow: 0 0 8px rgba(52,211,153,0.7); }
+.inv-slot-title.glow-FLAME, .inv-slot-title.grade-8 { color: #fb923c; text-shadow: 0 0 8px rgba(251,146,60,0.7); }
+.inv-slot-title.glow-REBIRTH, .inv-slot-title.grade-9 { color: #f472b6; text-shadow: 0 0 10px rgba(244,114,182,0.85); }
+.inv-slot-title.glow-GLACIER { color: #5ce1ff; text-shadow: 0 0 8px rgba(92,225,255,0.7); }
+.inv-slot-title.glow-LIGHTNING { color: #fde047; text-shadow: 0 0 8px rgba(253,224,71,0.7); }
 .inv-slot-meta {
   font-size: 11px;
   color: #bfb293;
@@ -338,12 +370,13 @@ export class InventoryUi {
         item.num === this.selectedItemNum ? " selected" : ""
       }`;
       const icoUrl = this.iconForItem(item.strName);
+      const gradeClass = item.upgradeGrade >= 9 ? "grade-9" : item.upgradeGrade === 8 ? "grade-8" : item.upgradeGrade === 7 ? "grade-7" : "";
       slot.innerHTML = `
-        <div class="inv-slot-ico glow-${item.glowType}">
+        <div class="inv-slot-ico glow-${item.glowType} ${gradeClass}">
           <img src="${icoUrl}" alt="${item.strName}" draggable="false" />
         </div>
         <div style="min-width:0;flex:1;">
-          <div class="inv-slot-title glow-${item.glowType}">${item.strName}</div>
+          <div class="inv-slot-title glow-${item.glowType} ${gradeClass}">${item.strName}</div>
           <div class="inv-slot-meta">AP: ${item.damage} | +${item.upgradeGrade} ${
         item.equipped ? "• [E]" : ""
       }</div>

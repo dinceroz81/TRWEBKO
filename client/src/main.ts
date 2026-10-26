@@ -243,7 +243,11 @@ function pushMoveDir(): void {
   net.sendMoveDir(dx, dz);
 }
 
+// Admin paneli (yalnızca geliştirme, F4): harita düzenleyici + model kütüphanesi
+if ((import.meta as any).env?.DEV) void import("./admin/AdminPanel").then((m) => m.installAdminPanel());
+
 window.addEventListener("keydown", (e) => {
+  if (document.body.dataset.adminOpen) return; // admin paneli açıkken oyun tuşları kapalı
   if (e.target instanceof HTMLInputElement) return; // sohbet kutusunda yazarken oyun tuşları kapalı
   const k = e.key.toLowerCase();
   const skillId = combatUi.skillForKey(k);
@@ -406,6 +410,15 @@ net.onPacket((packet) => {
         "chat-sys"
       );
       appendChat(`[İpucu]: M: Harita | I: Envanter & Anvil | K: Kuyumcu | B: Banka Kasası | U: Karakter | Q: Görevler | N: Ses Aç/Kapat | F: Ganimet | Enter: Sohbet (/u = ulus).`, "chat-sys");
+      break;
+    }
+
+    case "AUTH_RESULT": {
+      if (packet.success) {
+        appendChat(`[Giriş]: Hoş geldin, ${packet.username ?? "Savaşçı"}! Giriş başarılı.`, "chat-npc");
+      } else {
+        appendChat(`[Giriş]: ${packet.message}`, "chat-sys");
+      }
       break;
     }
 

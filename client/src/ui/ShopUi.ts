@@ -195,8 +195,45 @@ const SHOP_STYLE = `
   background: #000;
   border: 1px solid #8c6f3e;
   border-radius: 4px;
-  object-fit: contain;
+  object-fit: cover;
+  transition: all 0.2s;
 }
+
+@keyframes ko-shop-poison {
+  0% { border-color: #10b981; box-shadow: 0 0 6px #059669; }
+  50% { border-color: #34d399; box-shadow: 0 0 14px #10b981; }
+  100% { border-color: #10b981; box-shadow: 0 0 6px #059669; }
+}
+
+@keyframes ko-shop-flame {
+  0% { border-color: #ef4444; box-shadow: 0 0 8px #dc2626; }
+  50% { border-color: #f97316; box-shadow: 0 0 16px #ef4444; }
+  100% { border-color: #ef4444; box-shadow: 0 0 8px #dc2626; }
+}
+
+@keyframes ko-shop-rebirth {
+  0% { border-color: #ec4899; box-shadow: 0 0 10px #d946ef, 0 0 18px #8b5cf6; }
+  50% { border-color: #a855f7; box-shadow: 0 0 18px #ec4899, 0 0 24px #06b6d4; }
+  100% { border-color: #ec4899; box-shadow: 0 0 10px #d946ef, 0 0 18px #8b5cf6; }
+}
+
+/* +7 / Zehir */
+.shop-item-icon.grade-7, .shop-item-icon.glow-POISON {
+  animation: ko-shop-poison 1.6s infinite ease-in-out;
+}
+/* +8 / Alev */
+.shop-item-icon.grade-8, .shop-item-icon.glow-FLAME {
+  animation: ko-shop-flame 1.2s infinite ease-in-out;
+}
+/* +9 / Rebirth */
+.shop-item-icon.grade-9, .shop-item-icon.glow-REBIRTH {
+  animation: ko-shop-rebirth 2s infinite linear;
+}
+
+.shop-item-name.grade-7 { color: #34d399; text-shadow: 0 0 6px rgba(52,211,153,0.6); }
+.shop-item-name.grade-8 { color: #fb923c; text-shadow: 0 0 6px rgba(251,146,60,0.6); }
+.shop-item-name.grade-9 { color: #f472b6; text-shadow: 0 0 8px rgba(244,114,182,0.8); }
+
 .shop-item-texts {
   display: flex;
   flex-direction: column;
@@ -262,11 +299,41 @@ const SHOP_STYLE = `
 
 function getItemIcon(name: string): string {
   const n = name.toLowerCase();
-  if (n.includes("hp") || n.includes("can")) return "/assets/icons/icon_5_hp_pot.png";
-  if (n.includes("mp") || n.includes("mana")) return "/assets/icons/icon_6_mp_pot.png";
-  if (n.includes("ok") || n.includes("arrow")) return "/assets/icons/icon_3_arrows.png";
-  if (n.includes("scroll") || n.includes("parşömen")) return "/assets/icons/icon_1_quick.png";
-  return "/assets/icons/icon_r_basic.png";
+  if (n.includes("shard")) return "/assets/gen/items/item_shard_dagger.png";
+  if (n.includes("mirage") || n.includes("dagger") || n.includes("cleaver")) {
+    return "/assets/gen/items/item_mirage_dagger.png";
+  }
+  if (n.includes("raptor") || n.includes("glave") || n.includes("spear")) {
+    return "/assets/gen/items/item_raptor_spear.png";
+  }
+  if (n.includes("bow") || n.includes("crossbow") || n.includes("ok")) {
+    return "/assets/gen/items/item_iron_bow.png";
+  }
+  if (n.includes("elixir") || n.includes("staff") || n.includes("wizard")) {
+    return "/assets/gen/items/item_elixir_staff.png";
+  }
+  if (n.includes("impact") || n.includes("mace") || n.includes("club")) {
+    return "/assets/gen/items/item_iron_impact.png";
+  }
+  if (n.includes("scorpion")) return "/assets/gen/items/item_scorpion_shield.png";
+  if (n.includes("shield") || n.includes("kalkan")) return "/assets/gen/items/item_chitin_shield.png";
+  if (n.includes("pauldron") || n.includes("breastplate") || n.includes("göğüslük")) {
+    return "/assets/gen/items/item_shell_pauldron.png";
+  }
+  if (n.includes("pad") || n.includes("legging") || n.includes("donluk")) return "/assets/gen/items/item_shell_pads.png";
+  if (n.includes("helmet") || n.includes("cap") || n.includes("kask")) return "/assets/gen/items/item_shell_helmet.png";
+  if (n.includes("boot") || n.includes("çizme")) return "/assets/gen/items/item_shell_boots.png";
+  if (n.includes("gauntlet") || n.includes("glove") || n.includes("eldiven")) {
+    return "/assets/gen/items/item_shell_gauntlets.png";
+  }
+  if (n.includes("robe")) return "/assets/gen/items/item_crimson_robe.png";
+  if (n.includes("scroll") || n.includes("bus") || n.includes("parşömen")) return "/assets/gen/items/item_bus_scroll.png";
+  if (n.includes("trina")) return "/assets/gen/items/item_trina_piece.png";
+  if (n.includes("ring") || n.includes("yüzük")) return "/assets/gen/items/item_ring_of_life.png";
+  if (n.includes("neck") || n.includes("belt") || n.includes("kolye") || n.includes("kemer")) return "/assets/gen/items/item_iron_necklace.png";
+  if (n.includes("hp") || n.includes("water") || n.includes("can")) return "/assets/gen/items/item_hp_potion.png";
+  if (n.includes("mp") || n.includes("potion") || n.includes("mana")) return "/assets/gen/items/item_mp_potion.png";
+  return "/assets/gen/items/item_raptor_spear.png";
 }
 
 export class ShopUi {
@@ -413,13 +480,15 @@ export class ShopUi {
       for (const it of this.stock) {
         const isConsumable = it.damage === 0;
         const iconSrc = getItemIcon(it.strName);
+        const gradeClass = it.upgradeGrade >= 9 ? "grade-9" : it.upgradeGrade === 8 ? "grade-8" : it.upgradeGrade === 7 ? "grade-7" : "";
+        const glowClass = it.glowType ? `glow-${it.glowType}` : "";
         const card = document.createElement("div");
         card.className = "shop-item-card";
         card.innerHTML = `
           <div class="shop-item-info">
-            <img class="shop-item-icon" src="${iconSrc}" alt="${it.strName}" onerror="this.src='/assets/icons/icon_r_basic.png'"/>
+            <img class="shop-item-icon ${gradeClass} ${glowClass}" src="${iconSrc}" alt="${it.strName}" onerror="this.src='/assets/icons/icon_r_basic.png'"/>
             <div class="shop-item-texts">
-              <span class="shop-item-name">${it.strName}</span>
+              <span class="shop-item-name ${gradeClass}">${it.strName}${it.upgradeGrade > 0 ? ` (+${it.upgradeGrade})` : ""}</span>
               <span class="shop-item-stats">${isConsumable ? "Sarf Malzemesi / İksir" : `Saldırı Gücü (AP): ${it.damage}`}</span>
             </div>
           </div>
@@ -443,13 +512,15 @@ export class ShopUi {
       }
       for (const it of sellable) {
         const iconSrc = getItemIcon(it.strName);
+        const gradeClass = it.upgradeGrade >= 9 ? "grade-9" : it.upgradeGrade === 8 ? "grade-8" : it.upgradeGrade === 7 ? "grade-7" : "";
+        const glowClass = it.glowType ? `glow-${it.glowType}` : "";
         const card = document.createElement("div");
         card.className = "shop-item-card";
         card.innerHTML = `
           <div class="shop-item-info">
-            <img class="shop-item-icon" src="${iconSrc}" alt="${it.strName}" onerror="this.src='/assets/icons/icon_r_basic.png'"/>
+            <img class="shop-item-icon ${gradeClass} ${glowClass}" src="${iconSrc}" alt="${it.strName}" onerror="this.src='/assets/icons/icon_r_basic.png'"/>
             <div class="shop-item-texts">
-              <span class="shop-item-name">${it.strName}${it.upgradeGrade > 0 ? ` (+${it.upgradeGrade})` : ""}</span>
+              <span class="shop-item-name ${gradeClass}">${it.strName}${it.upgradeGrade > 0 ? ` (+${it.upgradeGrade})` : ""}</span>
               <span class="shop-item-stats">${it.damage > 0 ? `AP: ${it.damage}` : "Kullanılabilir"}</span>
             </div>
           </div>
