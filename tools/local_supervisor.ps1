@@ -1,7 +1,7 @@
 # Yerel denetleyici: Claude yokken (haftalik limit) projeyi canli tutar. Her dongude:
 #  1) tools/auto_merge.ps1 (guvenli birlestirme)  2) Ollama CPU modeliyle tools/hermes_worker.ps1 kuyrugu
 #  3) docs/STATUS_LOCAL.md durum ozeti.  Cikmak icin: Ctrl+C veya bu sureci durdur.
-param([int]$EveryMinutes = 30, [string]$Model = "qwen3.5-cpu")
+param([int]$EveryMinutes = 30, [string]$Model = "qwen2.5:7b")
 $Root = Split-Path -Parent $PSScriptRoot
 $Status = Join-Path $Root "docs\STATUS_LOCAL.md"
 while ($true) {

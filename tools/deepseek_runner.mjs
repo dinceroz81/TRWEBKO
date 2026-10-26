@@ -26,6 +26,10 @@ const env = loadEnv();
 const API_KEY = env.DEEPSEEK_API_KEY;
 const BASE_URL = env.DEEPSEEK_BASE_URL || "https://api.deepseek.com";
 const MODEL = env.DEEPSEEK_MODEL || "deepseek-chat";
+const OFFICE_API = env.OFFICE_API || "http://127.0.0.1:3333/api";
+// 1M token başına $ (girdi / çıktı); fiyat değişirse .env'den verilebilir
+const PRICE_IN = Number(env.DEEPSEEK_PRICE_IN || 0.14);
+const PRICE_OUT = Number(env.DEEPSEEK_PRICE_OUT || 0.28);
 
 if (!API_KEY) {
   console.error("HATA: .env dosyasında DEEPSEEK_API_KEY bulunamadı!");
@@ -60,40 +64,43 @@ export async function askDeepSeek(messages, temperature = 0.2, max_tokens = 4000
 
   console.log(`[DeepSeek] Yanıt alındı! Token Kullanımı: Girdi: ${usage.prompt_tokens}, Çıktı: ${usage.completion_tokens}, Toplam: ${usage.total_tokens}`);
 
-  // agent_state.json güncelle (Gerçek harcanan kontör ve token)
-  updateOfficeState(usage);
+  const cost = (usage.prompt_tokens / 1_000_000) * PRICE_IN + (usage.completion_tokens / 1_000_000) * PRICE_OUT;
+
+  // Ajan Ofisine gerçek harcanan token ve maliyeti bildir
+  await reportToOffice(usage, cost);
 
   return {
     content: choice.message.content || "",
     usage,
+    cost,
   };
 }
 
-// Ajan Ofisindeki DeepSeek jeton ve maliyet sayacını gerçek verilerle güncelle
-function updateOfficeState(usage) {
+// Ofis sunucusu açıksa API ile bildirir (sunucu tek yazıcıdır); kapalıysa dosyaya yazar
+async function reportToOffice(usage, cost) {
+  const text = `⚡ DeepSeek API çalıştı: ${usage.total_tokens} token ($${cost.toFixed(4)}).`;
+  try {
+    const post = (p, body) => fetch(`${OFFICE_API}${p}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(3000),
+    });
+    await post("/agent", { key: "deepseek", tokens: usage.total_tokens, cost });
+    await post("/log", { agent: "DeepSeek", text });
+    return;
+  } catch {
+    // Ofis kapalı: doğrudan dosyaya yaz
+  }
   if (!fs.existsSync(STATE_PATH)) return;
   try {
     const state = JSON.parse(fs.readFileSync(STATE_PATH, "utf8"));
     const agent = state.agents?.deepseek;
     if (agent) {
-      const promptCost = (usage.prompt_tokens / 1_000_000) * 0.14;
-      const completionCost = (usage.completion_tokens / 1_000_000) * 0.28;
-      const callCost = promptCost + completionCost;
-
       agent.tokens = (agent.tokens || 0) + usage.total_tokens;
-      agent.cost = Number(((agent.cost || 0) + callCost).toFixed(5));
-      agent.status = "coding";
-      agent.statusText = `Aktif Çalışıyor (${agent.tokens.toLocaleString()} Token Harcandı)`;
-      agent.speech = `DeepSeek API üzerinden ${usage.total_tokens} token harcayarak kod ürettim (Maliyet: $${callCost.toFixed(4)}).`;
-
-      const nowStr = new Date().toTimeString().slice(0, 8);
-      state.logs.unshift({
-        time: nowStr,
-        agent: "DeepSeek",
-        text: `⚡ DeepSeek API çalıştı: ${usage.total_tokens} token tüketildi ($${callCost.toFixed(4)} harcandı).`,
-      });
-      if (state.logs.length > 50) state.logs = state.logs.slice(0, 50);
-
+      agent.cost = Number(((agent.cost || 0) + cost).toFixed(5));
+      state.logs.unshift({ time: new Date().toTimeString().slice(0, 8), agent: "DeepSeek", text });
+      if (state.logs.length > 100) state.logs = state.logs.slice(0, 100);
       fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), "utf8");
     }
   } catch (err) {

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { spawnSync } from "child_process";
 import { askDeepSeek } from "./deepseek_runner.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -45,9 +46,28 @@ Lütfen geçerli, hatasız TypeScript kodunu tek bir kod bloğunda (\`\`\`typesc
   const codeMatch = result.content.match(/```typescript\s*([\s\S]*?)\s*```/) || result.content.match(/```\s*([\s\S]*?)\s*```/);
   const tsCode = codeMatch ? codeMatch[1].trim() : result.content.trim();
 
+  // Önce taslağa yaz; mevcut dosyayı ASLA ezme (hermes_worker.ps1 ile aynı kural)
+  const stagedDir = path.join(ROOT, "assets_src", "deepseek_out", "stats");
+  fs.mkdirSync(stagedDir, { recursive: true });
+  const stagedPath = path.join(stagedDir, "stats.ts");
+  fs.writeFileSync(stagedPath, tsCode, "utf8");
+  console.log(`[TASLAK] ${path.relative(ROOT, stagedPath)} yazıldı (${tsCode.length} karakter)`);
+
   const targetPath = path.join(ROOT, "server", "src", "stats.ts");
-  fs.writeFileSync(targetPath, tsCode, "utf8");
-  console.log(`[BAŞARILI] server/src/stats.ts oluşturuldu! (${tsCode.length} karakter)`);
+  if (fs.existsSync(targetPath)) {
+    console.log("[ATLA] server/src/stats.ts zaten var; taslağı elle inceleyip birleştirin.");
+    return;
+  }
+
+  // Hedefe koy, sunucu testleri geçmezse geri al
+  fs.copyFileSync(stagedPath, targetPath);
+  const test = spawnSync("npm --workspace=@trwebko/server run test", { cwd: ROOT, shell: true, encoding: "utf8" });
+  if (test.status !== 0) {
+    fs.unlinkSync(targetPath);
+    console.error("[RED] Testler geçmedi; server/src/stats.ts geri alındı. Taslak duruyor.");
+    process.exit(1);
+  }
+  console.log("[BAŞARILI] server/src/stats.ts eklendi, testler geçti.");
 }
 
 runDeepSeekTask5().catch((err) => {

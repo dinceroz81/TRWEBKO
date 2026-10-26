@@ -4,8 +4,6 @@ import { fileURLToPath } from "url";
 import { askDeepSeek } from "./deepseek_runner.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
-const STATE_PATH = path.join(ROOT, "_agent_office", "agent_state.json");
 
 async function main() {
   console.log("=== DEEPSEEK: Z DÜŞMAN SEÇME & HEDEF ALGORİTMASI ===");
@@ -39,21 +37,7 @@ Lütfen doğrudan temiz TypeScript fonksiyonlarını ver.`;
   // Sonucu dosyaya kaydet
   const outPath = path.join(__dirname, "deepseek_z_target_solution.txt");
   fs.writeFileSync(outPath, result.content, "utf8");
-
-  // agent_state.json güncelle
-  if (fs.existsSync(STATE_PATH)) {
-    const state = JSON.parse(fs.readFileSync(STATE_PATH, "utf8"));
-    if (state.agents && state.agents.deepseek) {
-      state.agents.deepseek.status = "coding";
-      state.agents.deepseek.tokens = (state.agents.deepseek.tokens || 0) + result.usage.total_tokens;
-      state.agents.deepseek.cost = (state.agents.deepseek.cost || 0) + result.cost;
-      state.agents.deepseek.speech = `Z-Target seçim algoritmasını ${result.usage.total_tokens} token ile optimize ettim.`;
-      state.agents.deepseek.activity = "Z düşman seçme algoritması optimize ediliyor.";
-      state.agents.deepseek.statusText = `Aktif Çalışıyor (${state.agents.deepseek.tokens} Token)`;
-    }
-    fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), "utf8");
-    console.log("agent_state.json güncellendi.");
-  }
+  // Token/maliyet ofise askDeepSeek içinde bildirildi
 }
 
 main().catch(err => {

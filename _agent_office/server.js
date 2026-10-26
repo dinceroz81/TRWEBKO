@@ -1,13 +1,36 @@
 const http = require('http');
 const fs = require('fs');
+const net = require('net');
 const path = require('path');
+const { spawn } = require('child_process');
 const { WebSocketServer } = require('ws');
 
-const PORT = 3333;
+const PORT = Number(process.env.OFFICE_PORT) || 3333;
+// Varsayılan olarak yalnızca bu bilgisayardan erişilir; ağa açmak için OFFICE_HOST=0.0.0.0
+const HOST = process.env.OFFICE_HOST || '127.0.0.1';
 const ROOT = path.join(__dirname, '..');
-const STATE_PATH = path.join(__dirname, 'agent_state.json');
-const GOREVLER_PATH = path.join(ROOT, 'GOREVLER.md');
+const STATE_PATH = process.env.OFFICE_STATE_PATH || path.join(__dirname, 'agent_state.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const MAX_BODY = 1024 * 1024;
+const MAX_LOGS = 100;
+
+// Gerçek test komutu ("Testi koştur" düğmesi)
+const TEST_CMD = process.env.OFFICE_TEST_CMD || 'npm --workspace=@trwebko/server run test';
+const TEST_TIMEOUT_MS = 10 * 60 * 1000;
+
+// Sağlık kontrolü yapılan yerel servisler
+const SERVICES = [
+  { key: 'game_server', name: 'Oyun Sunucusu', port: 8080 },
+  { key: 'game_client', name: 'Oyun İstemcisi', port: 5173 },
+  { key: 'comfyui', name: 'ComfyUI', port: 8000 },
+  { key: 'ollama', name: 'Ollama', port: 11434 },
+  { key: 'lmstudio', name: 'LM Studio', port: 1234 }
+];
+// Ajanın çalışabilmesi için açık olması gereken servis
+const AGENT_SERVICE = { comfyui: 'comfyui' };
+// Ajan çalışırken gösterilen animasyon durumu
+const WORKING_STATUS = { deepseek: 'coding', comfyui: 'generating', antigravity: 'building', claude: 'active' };
+const MANAGER_KEY = 'nvidia';
 
 // MIME tipleri
 const MIME_TYPES = {
@@ -25,25 +48,100 @@ const MIME_TYPES = {
 function loadState() {
   try {
     if (fs.existsSync(STATE_PATH)) {
-      return JSON.parse(fs.readFileSync(STATE_PATH, 'utf-8'));
+      const s = JSON.parse(fs.readFileSync(STATE_PATH, 'utf-8'));
+      s.agents = s.agents || {};
+      s.tasks = s.tasks || [];
+      s.logs = s.logs || [];
+      return s;
     }
   } catch (err) {
     console.error('State okuma hatası:', err.message);
   }
-  return { agents: {}, modules: [], logs: [] };
+  return { agents: {}, tasks: [], modules: [], logs: [] };
 }
 
-// Durumu kaydet
+// Durumu kaydet (önce geçici dosya, sonra yeniden adlandırma; Drive kilitlerse doğrudan yaz)
 function saveState(state) {
+  state.lastUpdated = new Date().toISOString();
+  const data = JSON.stringify(state, null, 2);
+  const tmp = `${STATE_PATH}.tmp`;
   try {
-    state.lastUpdated = new Date().toISOString();
-    fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), 'utf-8');
+    fs.writeFileSync(tmp, data, 'utf-8');
+    fs.renameSync(tmp, STATE_PATH);
   } catch (err) {
-    console.error('State kaydetme hatası:', err.message);
+    try {
+      fs.writeFileSync(STATE_PATH, data, 'utf-8');
+      if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+    } catch (err2) {
+      console.error('State kaydetme hatası:', err2.message);
+    }
   }
 }
 
 let currentState = loadState();
+let health = {};
+
+// Tüm değişiklikler buradan geçer: diskten taze oku, uygula, kaydet, yayınla.
+// Böylece dış betiklerin (deepseek_runner vb.) yazdıkları ezilmez.
+function mutate(fn) {
+  const state = loadState();
+  const result = fn(state);
+  state.health = health;
+  if (state.logs.length > MAX_LOGS) state.logs = state.logs.slice(0, MAX_LOGS);
+  saveState(state);
+  currentState = state;
+  broadcast({ type: 'STATE_UPDATE', state });
+  return result;
+}
+
+function addLog(state, agent, text) {
+  const time = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  state.logs.unshift({ time, agent, text });
+}
+
+function sortedTasks(state) {
+  return state.tasks.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+}
+
+function renumber(state) {
+  state.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+  state.tasks.forEach((t, i) => { t.order = i + 1; });
+}
+
+function readBody(req, res, onJson) {
+  let body = '';
+  req.on('data', chunk => {
+    body += chunk;
+    if (body.length > MAX_BODY) req.destroy();
+  });
+  req.on('end', () => {
+    try {
+      onJson(JSON.parse(body || '{}'));
+    } catch (e) {
+      sendJson(res, 400, { error: e.message });
+    }
+  });
+}
+
+function sendJson(res, code, obj) {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(obj));
+}
+
+function newTask(taskData, order) {
+  return {
+    id: taskData.id || `task_${Date.now()}`,
+    title: taskData.title || 'Yeni Görev',
+    description: taskData.description || '',
+    agent: taskData.agent || 'unassigned',
+    priority: taskData.priority || 'MEDIUM',
+    status: taskData.status || 'TODO',
+    progress: taskData.progress || 0,
+    order,
+    files: taskData.files || [],
+    updatedAt: new Date().toISOString()
+  };
+}
 
 // HTTP Sunucusu
 const server = http.createServer((req, res) => {
@@ -52,134 +150,82 @@ const server = http.createServer((req, res) => {
 
   // API endpointleri
   if (reqPath === '/api/state' && req.method === 'GET') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify(currentState));
-    return;
+    currentState = loadState();
+    currentState.health = health;
+    return sendJson(res, 200, currentState);
+  }
+
+  if (reqPath === '/api/health' && req.method === 'GET') {
+    return sendJson(res, 200, health);
   }
 
   // GET /api/tasks
   if (reqPath === '/api/tasks' && req.method === 'GET') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    const tasks = (currentState.tasks || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
-    res.end(JSON.stringify(tasks));
-    return;
+    return sendJson(res, 200, sortedTasks(loadState()));
   }
 
-  // POST /api/tasks (Ekle veya Güncelle)
+  // POST /api/tasks (Ekle veya Güncelle) — ajanlar ilerlemeyi buradan bildirir
   if (reqPath === '/api/tasks' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
-      try {
-        const taskData = JSON.parse(body);
-        if (!currentState.tasks) currentState.tasks = [];
-        
-        let existing = currentState.tasks.find(t => t.id === taskData.id);
+    return readBody(req, res, (taskData) => {
+      const tasks = mutate((state) => {
+        const existing = state.tasks.find(t => t.id === taskData.id);
         if (existing) {
           Object.assign(existing, taskData, { updatedAt: new Date().toISOString() });
-          addLog(existing.agent || 'Sistem', `Görev güncellendi: "${existing.title}" [${existing.priority}]`);
+          if (existing.progress >= 100 && existing.status === 'IN_PROGRESS') existing.status = 'COMPLETED';
+          addLog(state, existing.agent || 'Sistem', `Görev güncellendi: "${existing.title}" [${existing.status}, %${existing.progress || 0}]`);
         } else {
-          const newTask = {
-            id: taskData.id || `task_${Date.now()}`,
-            title: taskData.title || 'Yeni Görev',
-            description: taskData.description || '',
-            agent: taskData.agent || 'antigravity',
-            priority: taskData.priority || 'MEDIUM',
-            status: taskData.status || 'TODO',
-            progress: taskData.progress || 0,
-            order: (currentState.tasks.length > 0 ? Math.max(...currentState.tasks.map(t => t.order || 0)) + 1 : 1),
-            files: taskData.files || [],
-            updatedAt: new Date().toISOString()
-          };
-          currentState.tasks.push(newTask);
-          addLog(newTask.agent || 'Sistem', `Yeni görev eklendi: "${newTask.title}" [${newTask.priority}]`);
+          const order = state.tasks.length > 0 ? Math.max(...state.tasks.map(t => t.order || 0)) + 1 : 1;
+          const t = newTask(taskData, order);
+          state.tasks.push(t);
+          addLog(state, t.agent, `Yeni görev eklendi: "${t.title}" [${t.priority}]`);
         }
-        saveState(currentState);
-        broadcast({ type: 'STATE_UPDATE', state: currentState });
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: true, tasks: currentState.tasks }));
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: e.message }));
-      }
+        return state.tasks;
+      });
+      sendJson(res, 200, { ok: true, tasks });
     });
-    return;
   }
 
   // POST /api/tasks/reorder (Öncelik / Sıra Değiştirme)
   if (reqPath === '/api/tasks/reorder' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
-      try {
-        const { taskId, direction } = JSON.parse(body);
-        if (reorderTask(taskId, direction)) {
-          saveState(currentState);
-          broadcast({ type: 'STATE_UPDATE', state: currentState });
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, tasks: currentState.tasks }));
-        } else {
-          res.writeHead(404, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Task not found or already at boundary' }));
-        }
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: e.message }));
-      }
+    return readBody(req, res, ({ taskId, direction }) => {
+      let ok = false;
+      const tasks = mutate((state) => { ok = reorderTask(state, taskId, direction); return state.tasks; });
+      if (ok) sendJson(res, 200, { ok: true, tasks });
+      else sendJson(res, 404, { error: 'Task not found or already at boundary' });
     });
-    return;
   }
 
   // POST /api/log
   if (reqPath === '/api/log' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
-      try {
-        const data = JSON.parse(body);
-        addLog(data.agent || 'Sistem', data.text || '');
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: true }));
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: e.message }));
-      }
+    return readBody(req, res, (data) => {
+      mutate((state) => addLog(state, data.agent || 'Sistem', data.text || ''));
+      sendJson(res, 200, { ok: true });
     });
-    return;
   }
 
-  // POST /api/agent
+  // POST /api/agent — gerçek token/maliyet ve durum bildirimi
   if (reqPath === '/api/agent' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
-      try {
-        const data = JSON.parse(body);
-        const { key, status, speech, tokens, cost, activity, statusText } = data;
-        if (currentState.agents[key]) {
-          if (status !== undefined) currentState.agents[key].status = status;
-          if (speech !== undefined) currentState.agents[key].speech = speech;
-          if (activity !== undefined) currentState.agents[key].activity = activity;
-          if (statusText !== undefined) currentState.agents[key].statusText = statusText;
-          if (tokens !== undefined) currentState.agents[key].tokens = (currentState.agents[key].tokens || 0) + tokens;
-          if (cost !== undefined) currentState.agents[key].cost = (currentState.agents[key].cost || 0) + cost;
-          saveState(currentState);
-          broadcast({ type: 'STATE_UPDATE', state: currentState });
-        }
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: true }));
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: e.message }));
-      }
+    return readBody(req, res, (data) => {
+      const { key, status, speech, tokens, cost, activity, statusText } = data;
+      mutate((state) => {
+        const ag = state.agents[key];
+        if (!ag) return;
+        if (status !== undefined) ag.status = status;
+        if (speech !== undefined) ag.speech = speech;
+        if (activity !== undefined) ag.activity = activity;
+        if (statusText !== undefined) ag.statusText = statusText;
+        if (tokens !== undefined) ag.tokens = (ag.tokens || 0) + tokens;
+        if (cost !== undefined) ag.cost = Number(((ag.cost || 0) + cost).toFixed(5));
+      });
+      sendJson(res, 200, { ok: true });
     });
-    return;
   }
 
   // Oyunun assets klasöründen görsel sunma (ör: /assets/...)
   if (reqPath.startsWith('/assets/')) {
-    const assetPath = path.join(ROOT, 'client', 'public', reqPath);
-    if (fs.existsSync(assetPath)) {
+    const assetsRoot = path.join(ROOT, 'client', 'public');
+    const assetPath = path.join(assetsRoot, reqPath);
+    if (assetPath.startsWith(assetsRoot) && fs.existsSync(assetPath)) {
       const ext = path.extname(assetPath).toLowerCase();
       res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
       fs.createReadStream(assetPath).pipe(res);
@@ -188,7 +234,7 @@ const server = http.createServer((req, res) => {
   }
 
   const filePath = path.join(PUBLIC_DIR, reqPath);
-  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+  if (filePath.startsWith(PUBLIC_DIR) && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     const ext = path.extname(filePath).toLowerCase();
     res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'text/plain' });
     fs.createReadStream(filePath).pipe(res);
@@ -208,23 +254,14 @@ function broadcast(msg) {
   });
 }
 
-function addLog(agent, text) {
-  const time = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const logItem = { time, agent, text };
-  currentState.logs.unshift(logItem);
-  if (currentState.logs.length > 50) currentState.logs.pop();
-  saveState(currentState);
-  broadcast({ type: 'LOG', log: logItem });
-}
-
 wss.on('connection', (ws) => {
   currentState = loadState();
+  currentState.health = health;
   ws.send(JSON.stringify({ type: 'INIT', state: currentState }));
 
   ws.on('message', (raw) => {
     try {
-      const msg = JSON.parse(raw);
-      handleClientAction(msg);
+      handleClientAction(JSON.parse(raw));
     } catch (e) {
       console.error('Mesaj işleme hatası:', e.message);
     }
@@ -232,435 +269,308 @@ wss.on('connection', (ws) => {
 });
 
 // Görev sıralama yardımcısı
-function reorderTask(taskId, direction) {
-  if (!currentState.tasks || currentState.tasks.length === 0) return false;
-  currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
-  const idx = currentState.tasks.findIndex(t => t.id === taskId);
+function reorderTask(state, taskId, direction) {
+  if (state.tasks.length === 0) return false;
+  renumber(state);
+  const idx = state.tasks.findIndex(t => t.id === taskId);
   if (idx === -1) return false;
-
-  if (direction === 'UP' && idx > 0) {
-    const prev = currentState.tasks[idx - 1];
-    const curr = currentState.tasks[idx];
-    const tempOrder = prev.order;
-    prev.order = curr.order;
-    curr.order = tempOrder;
-  } else if (direction === 'DOWN' && idx < currentState.tasks.length - 1) {
-    const next = currentState.tasks[idx + 1];
-    const curr = currentState.tasks[idx];
-    const tempOrder = next.order;
-    next.order = curr.order;
-    curr.order = tempOrder;
-  } else {
-    return false;
-  }
-
-  currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
-  currentState.tasks.forEach((t, i) => { t.order = i + 1; });
+  const swapIdx = direction === 'UP' ? idx - 1 : direction === 'DOWN' ? idx + 1 : -1;
+  if (swapIdx < 0 || swapIdx >= state.tasks.length) return false;
+  const tmp = state.tasks[swapIdx].order;
+  state.tasks[swapIdx].order = state.tasks[idx].order;
+  state.tasks[idx].order = tmp;
+  renumber(state);
   return true;
 }
 
 // Ajan aksiyonlarını işlet
 function handleClientAction(msg) {
   if (msg.action === 'REORDER_TASKS') {
-    if (reorderTask(msg.taskId, msg.direction)) {
-      const task = (currentState.tasks || []).find(t => t.id === msg.taskId);
-      const title = task ? task.title : 'Görev';
-      addLog('Kullanıcı', `Görev sırası değiştirildi: "${title}" [${msg.direction === 'UP' ? '▲ Yukarı' : '▼ Aşağı'}]`);
-      saveState(currentState);
-      broadcast({ type: 'STATE_UPDATE', state: currentState });
-    }
+    mutate((state) => {
+      if (reorderTask(state, msg.taskId, msg.direction)) {
+        const task = state.tasks.find(t => t.id === msg.taskId);
+        addLog(state, 'Kullanıcı', `Görev sırası değiştirildi: "${task ? task.title : 'Görev'}" [${msg.direction === 'UP' ? '▲ Yukarı' : '▼ Aşağı'}]`);
+      }
+    });
   }
 
   else if (msg.action === 'UPDATE_TASK') {
-    if (!currentState.tasks) currentState.tasks = [];
-    const taskData = msg.task;
-    let existing = currentState.tasks.find(t => t.id === taskData.id);
-    if (existing) {
+    mutate((state) => {
+      const taskData = msg.task || {};
+      const existing = state.tasks.find(t => t.id === taskData.id);
+      if (!existing) return;
       Object.assign(existing, taskData, { updatedAt: new Date().toISOString() });
-      if (taskData.status === 'IN_PROGRESS' && currentState.agents[existing.agent]) {
-        currentState.agents[existing.agent].activity = existing.title;
-        currentState.agents[existing.agent].speech = `Üzerinde çalışıyorum: "${existing.title}"`;
-      }
-      addLog(existing.agent || 'Kullanıcı', `Görev güncellendi: "${existing.title}" [Öncelik: ${existing.priority}, Durum: ${existing.status}]`);
-      saveState(currentState);
-      broadcast({ type: 'STATE_UPDATE', state: currentState });
-    }
+      addLog(state, existing.agent || 'Kullanıcı', `Görev güncellendi: "${existing.title}" [Öncelik: ${existing.priority}, Durum: ${existing.status}]`);
+    });
   }
 
   else if (msg.action === 'REVISE_TASK') {
-    if (!currentState.tasks) currentState.tasks = [];
-    const { taskId, revisionNote, newAgent, newPriority, newProgress } = msg;
-    const task = currentState.tasks.find(t => t.id === taskId);
-    if (task) {
-      task.status = 'IN_PROGRESS';
+    mutate((state) => {
+      const { taskId, revisionNote, newAgent, newPriority, newProgress } = msg;
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      // Revizyon görevi yeniden sıraya koyar; ajan başladığında IN_PROGRESS yapar
+      task.status = 'TODO';
       task.progress = typeof newProgress === 'number' ? newProgress : 0;
       if (newAgent) task.agent = newAgent;
       if (newPriority) task.priority = newPriority;
 
       const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-      const revHeader = `\n[⚠️ REVİZYON NOTU - ${timeStr}]: ${revisionNote}`;
-      task.description = (task.description || '') + revHeader;
+      task.description = (task.description || '') + `\n[⚠️ REVİZYON NOTU - ${timeStr}]: ${revisionNote || ''}`;
       task.updatedAt = new Date().toISOString();
 
-      // Görevi en tepeye taşı (order: 1)
-      currentState.tasks.forEach(t => { if (t.id !== taskId) t.order = (t.order || 0) + 1; });
-      task.order = 1;
-      currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
-      currentState.tasks.forEach((t, i) => { t.order = i + 1; });
+      // Görevi en tepeye taşı
+      task.order = 0;
+      renumber(state);
 
-      // Ajanı hemen uyandır ve göreve sevk et
-      const ag = currentState.agents[task.agent];
-      if (ag) {
-        ag.status = task.agent === 'deepseek' ? 'coding' : (task.agent === 'comfyui' ? 'generating' : 'building');
-        ag.activity = `${task.title} (Revizyon)`;
-        ag.speech = `Revizyon emri alındı: "${task.title}". Not: "${revisionNote.slice(0, 45)}..."`;
-        ag.statusText = `Revizyon Yapılıyor (%${task.progress})`;
-      }
-
-      // Müdür hemen devriye ve teftiş başlatır
-      currentState.agents.nvidia.speech = `🚨 Revizyon talebi! "${task.title}" görevi için ${task.agent.toUpperCase()} yeniden sevk edildi!`;
-      currentState.agents.nvidia.status = 'supervising';
-
-      addLog('Kullanıcı', `🔁 [REVİZYON TALEBİ]: "${task.title}" görevi için not eklendi ve ${task.agent.toUpperCase()} ajanına geri gönderildi! Not: "${revisionNote}"`);
-      saveState(currentState);
-      broadcast({ type: 'STATE_UPDATE', state: currentState });
-    }
+      const ag = state.agents[task.agent];
+      if (ag) ag.speech = `Revizyon geldi: "${task.title}". Not: "${String(revisionNote || '').slice(0, 45)}"`;
+      addLog(state, 'Kullanıcı', `🔁 [REVİZYON]: "${task.title}" → ${String(task.agent).toUpperCase()}. Not: "${revisionNote || ''}"`);
+    });
   }
 
   else if (msg.action === 'ADD_TASK') {
-    if (!currentState.tasks) currentState.tasks = [];
-    const taskData = msg.task || {};
-    const newTask = {
-      id: taskData.id || `task_${Date.now()}`,
-      title: taskData.title || 'Yeni Görev',
-      description: taskData.description || '',
-      agent: taskData.agent || 'antigravity',
-      priority: taskData.priority || 'MEDIUM',
-      status: taskData.status || 'TODO',
-      progress: taskData.progress || 0,
-      order: 1, // En tepeye ekle
-      files: taskData.files || [],
-      updatedAt: new Date().toISOString()
-    };
-    // Diğerlerinin sırasını 1 kaydır
-    currentState.tasks.forEach(t => { t.order = (t.order || 0) + 1; });
-    currentState.tasks.unshift(newTask);
-    currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
-    currentState.tasks.forEach((t, i) => { t.order = i + 1; });
-
-    addLog('Kullanıcı', `➕ Yeni görev eklendi: "${newTask.title}" [Ajan: ${newTask.agent}, Öncelik: ${newTask.priority}]`);
-    saveState(currentState);
-    broadcast({ type: 'STATE_UPDATE', state: currentState });
+    mutate((state) => {
+      const t = newTask(msg.task || {}, 0); // En tepeye ekle
+      state.tasks.unshift(t);
+      renumber(state);
+      addLog(state, 'Kullanıcı', `➕ Yeni görev eklendi: "${t.title}" [Ajan: ${t.agent}, Öncelik: ${t.priority}]`);
+    });
   }
 
   else if (msg.action === 'DELETE_TASK') {
-    if (currentState.tasks) {
-      const idx = currentState.tasks.findIndex(t => t.id === msg.taskId);
-      if (idx !== -1) {
-        const removed = currentState.tasks.splice(idx, 1)[0];
-        currentState.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
-        currentState.tasks.forEach((t, i) => { t.order = i + 1; });
-        addLog('Kullanıcı', `🗑️ Görev silindi: "${removed.title}"`);
-        saveState(currentState);
-        broadcast({ type: 'STATE_UPDATE', state: currentState });
-      }
-    }
+    mutate((state) => {
+      const idx = state.tasks.findIndex(t => t.id === msg.taskId);
+      if (idx === -1) return;
+      const removed = state.tasks.splice(idx, 1)[0];
+      renumber(state);
+      addLog(state, 'Kullanıcı', `🗑️ Görev silindi: "${removed.title}"`);
+    });
   }
 
   else if (msg.action === 'APPROVE_TASKS') {
-    currentState.status = 'IN_PROGRESS';
-    currentState.approvalNeeded = false;
-    currentState.agents.nvidia.status = 'dispatching';
-    currentState.agents.nvidia.speech = 'Onay alındı! Görevleri ilgili ajanlara dağıtıyorum.';
-    
-    addLog('Kullanıcı', 'Tüm görev paketleri ONAYLANDI! Ajanlar sahaya iniyor.');
-    saveState(currentState);
-    broadcast({ type: 'STATE_UPDATE', state: currentState });
-
-    // NVIDIA sırayla masalara yürüsün
-    setTimeout(() => {
-      // DeepSeek masasına yürüyüş
-      currentState.agents.nvidia.targetX = 350;
-      currentState.agents.nvidia.targetY = 220;
-      currentState.agents.nvidia.speech = 'DeepSeek, Modül 1 (PvE AI) ve Modül 2 (Sundries) sana devredildi!';
-      addLog('NVIDIA', 'Kodlama görevleri DeepSeek\'e devredildi.');
-      saveState(currentState);
-      broadcast({ type: 'STATE_UPDATE', state: currentState });
-
-      setTimeout(() => {
-        // DeepSeek kod yazmaya başlar
-        currentState.agents.deepseek.status = 'coding';
-        currentState.agents.deepseek.speech = 'Emir anlaşıldı! server/src/shop.ts ve ShopUi.ts kodlanıyor...';
-        currentState.agents.deepseek.currentFile = 'client/src/ui/ShopUi.ts (Aktif)';
-        currentState.agents.deepseek.tokens += 1250;
-        currentState.agents.deepseek.cost += 0.002;
-        addLog('DeepSeek', 'client/src/ui/ShopUi.ts ve server/src/shop.ts güncelleniyor (Pot/Ok/Scroll dükkan arayüzü).');
-        
-        // NVIDIA ComfyUI masasına yürür
-        currentState.agents.nvidia.targetX = 1250;
-        currentState.agents.nvidia.targetY = 220;
-        currentState.agents.nvidia.speech = 'ComfyUI, Modül 3 (2D Vitrin, İkonlar ve 3D Sandık) sana devredildi!';
-        addLog('NVIDIA', 'Görsel ve 3D üretim görevleri ComfyUI\'ye devredildi.');
-        saveState(currentState);
-        broadcast({ type: 'STATE_UPDATE', state: currentState });
-
-        setTimeout(() => {
-          // ComfyUI çizime başlar
-          currentState.agents.comfyui.status = 'generating';
-          currentState.agents.comfyui.speech = '2D altın işlemeli NPC vitrini ve 3D sarı sandık çiziliyor...';
-          currentState.agents.comfyui.tokens += 850;
-          currentState.agents.comfyui.cost += 0.001;
-          addLog('ComfyUI', 'RTX 5060 Ti: NPC dükkan çerçeveleri ve eşya ikonları üretiliyor.');
-
-          // NVIDIA merkez masasına döner
-          currentState.agents.nvidia.targetX = 960;
-          currentState.agents.nvidia.targetY = 250;
-          currentState.agents.nvidia.status = 'supervising';
-          currentState.agents.nvidia.speech = 'Stüdyo aktif üretimde. Ajanları denetliyorum.';
-          saveState(currentState);
-          broadcast({ type: 'STATE_UPDATE', state: currentState });
-        }, 3000);
-      }, 3000);
-    }, 1500);
+    mutate((state) => {
+      state.status = 'IN_PROGRESS';
+      state.approvalNeeded = false;
+      const todo = sortedTasks(state).filter(t => t.status === 'TODO');
+      addLog(state, 'Kullanıcı', `Görev planı onaylandı (${todo.length} görev sırada).`);
+      for (const t of todo) {
+        addLog(state, 'NVIDIA', `"${t.title}" → ${t.agent && t.agent !== 'unassigned' ? t.agent : 'ATANMAMIŞ'}`);
+      }
+    });
   }
 
   else if (msg.action === 'TOGGLE_CLAUDE') {
-    const isSleeping = currentState.agents.claude.status === 'sleeping';
-    if (isSleeping) {
-      currentState.agents.claude.status = 'active';
-      currentState.agents.claude.enabled = true;
-      currentState.agents.claude.targetX = 960;
-      currentState.agents.claude.targetY = 395; // Kanepeden masasına kalkar
-      currentState.agents.claude.speech = 'Uykudan uyandım! Mimariyi ve DeepSeek\'in kodlarını denetlemeye hazırım.';
-      addLog('Claude', 'Şalter açıldı: Claude uyandı ve VIP denetim masasına oturdu!');
-    } else {
-      currentState.agents.claude.status = 'sleeping';
-      currentState.agents.claude.enabled = false;
-      currentState.agents.claude.targetX = 960;
-      currentState.agents.claude.targetY = 480; // Kanepede yatar
-      currentState.agents.claude.speech = 'Zzz... (Haftalık Kota: %95 - Yarın Uyanacak)';
-      addLog('Claude', 'Claude dinlenme kanepesinde uyku moduna geçti.');
-    }
-    saveState(currentState);
-    broadcast({ type: 'STATE_UPDATE', state: currentState });
+    mutate((state) => {
+      const c = state.agents.claude;
+      if (!c) return;
+      const wake = c.status === 'sleeping';
+      c.status = wake ? 'active' : 'sleeping';
+      c.enabled = wake;
+      c.targetX = 960;
+      c.targetY = wake ? 395 : 480;
+      c.speech = wake ? 'Masamdayım, görev bekliyorum.' : 'Zzz... (şalter kapalı)';
+      addLog(state, 'Claude', wake ? 'Şalter açıldı: Claude görev alabilir.' : 'Şalter kapatıldı: Claude görev almıyor.');
+    });
   }
 
   else if (msg.action === 'TEST_CODE') {
-    currentState.agents.deepseek.targetX = 140;
-    currentState.agents.deepseek.targetY = 220; // Sunucu kabinine yürür
-    currentState.agents.deepseek.status = 'testing';
-    currentState.agents.deepseek.speech = 'Sunucu kabininde Vitest testlerini koşturuyorum...';
-    addLog('DeepSeek', 'Terminal testi başlatıldı (vitest run)...');
-    saveState(currentState);
-    broadcast({ type: 'STATE_UPDATE', state: currentState });
-
-    setTimeout(() => {
-      currentState.agents.deepseek.testStatus = 'pass';
-      currentState.agents.deepseek.speech = '✅ TEST GEÇTİ! 180 test hatasız, build stabil.';
-      addLog('DeepSeek', '✅ 180 Vitest testi başarıyla geçti!');
-      saveState(currentState);
-      broadcast({ type: 'STATE_UPDATE', state: currentState });
-
-      setTimeout(() => {
-        currentState.agents.deepseek.targetX = 220;
-        currentState.agents.deepseek.targetY = 220; // Masasına döner
-        currentState.agents.deepseek.status = 'coding';
-        saveState(currentState);
-        broadcast({ type: 'STATE_UPDATE', state: currentState });
-      }, 2500);
-    }, 2500);
+    runTests();
   }
 
   else if (msg.action === 'STOP_ALL') {
-    currentState.status = 'PAUSED';
-    currentState.agents.nvidia.status = 'idle';
-    currentState.agents.nvidia.speech = 'Tüm operasyon kullanıcı emriyle durduruldu.';
-    currentState.agents.deepseek.status = 'idle';
-    currentState.agents.deepseek.speech = 'Beklemedeyim.';
-    currentState.agents.comfyui.status = 'idle';
-    currentState.agents.comfyui.speech = 'Çizim duraklatıldı.';
-    addLog('Sistem', '⚠️ Kullanıcı tüm stüdyo operasyonunu durdurdu.');
-    saveState(currentState);
-    broadcast({ type: 'STATE_UPDATE', state: currentState });
+    if (testProc) testProc.kill();
+    mutate((state) => {
+      state.status = 'PAUSED';
+      addLog(state, 'Sistem', '⚠️ Kullanıcı stüdyoyu durdurdu. Devam etmek için onaylayın.');
+    });
   }
 }
 
 // =========================================================================
-// MÜDÜR (NVIDIA NIM) SÜREKLİ DENETİM & GÖREV DAĞITIM MOTORU (HER 3.5 SANİYEDE BİR)
+// GERÇEK TEST ÇALIŞTIRMA
 // =========================================================================
-// MÜDÜR (NVIDIA NIM) SÜREKLİ DENETİM & GÖREV DAĞITIM MOTORU (HER 3 SANİYEDE BİR)
-// "Müdür sürekli bekleyen iş var mı, çalışmayan agent var mı kontrol etmeli"
-// =========================================================================
-let supervisorInterval = null;
-let patrolStep = 0;
-const PATROL_POINTS = [
-  { x: 960, y: 250, desc: 'Müdür Kürsüsü' },
-  { x: 340, y: 220, desc: 'DeepSeek Masası Denetimi' },
-  { x: 680, y: 220, desc: 'Antigravity Masası Denetimi' },
-  { x: 1250, y: 220, desc: 'ComfyUI Fabrikası Denetimi' },
-  { x: 960, y: 250, desc: 'Müdür Kürsüsü' }
-];
+let testProc = null;
 
-function startManagerSupervisor() {
-  if (supervisorInterval) clearInterval(supervisorInterval);
-
-  supervisorInterval = setInterval(() => {
-    try {
-      if (!fs.existsSync(STATE_PATH)) return;
-      const freshState = JSON.parse(fs.readFileSync(STATE_PATH, 'utf-8'));
-      if (!freshState.tasks || freshState.tasks.length === 0) return;
-
-      const sortedTasks = freshState.tasks.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
-      const pendingTasks = sortedTasks.filter(t => t.status === 'TODO' || (t.status === 'IN_PROGRESS' && (t.progress || 0) < 100));
-
-      let stateModified = false;
-      const activeWorkingAgents = [];
-
-      // 1. BEKLEYEN İŞLERİ VE ÇALIŞMAYAN AGENT'LARI KONTROL ET
-      const eligibleAgents = ['deepseek', 'antigravity', 'comfyui'];
-
-      for (const agentKey of eligibleAgents) {
-        const ag = freshState.agents && freshState.agents[agentKey];
-        if (!ag) continue;
-
-        // Ajanın şu anda üzerinde çalıştığı aktif bir görevi var mı?
-        const currentTask = pendingTasks.find(t => t.agent === agentKey && (t.progress || 0) < 100 && t.status !== 'PAUSED');
-
-        if (currentTask) {
-          const expectedStatus = agentKey === 'deepseek' ? 'coding' : (agentKey === 'comfyui' ? 'generating' : 'building');
-          ag.status = expectedStatus;
-          ag.activity = currentTask.title;
-
-          if (currentTask.status === 'TODO') {
-            currentTask.status = 'IN_PROGRESS';
-            currentTask.updatedAt = new Date().toISOString();
-          }
-
-          // ⚡ OTONOM İLERLEME MOTORU: Ajan çalıştıkça ilerleme adımı artar, bitince derhal sonraki göreve geçer!
-          const stepInc = Math.floor(Math.random() * 8) + 8; // %8 - %15 artış
-          currentTask.progress = Math.min(100, (currentTask.progress || 0) + stepInc);
-          currentTask.updatedAt = new Date().toISOString();
-
-          ag.tokens = (ag.tokens || 0) + 160;
-          ag.cost = Number(((ag.cost || 0) + 0.00025).toFixed(5));
-          ag.statusText = `Aktif Çalışıyor (%${currentTask.progress})`;
-
-          if (currentTask.progress >= 100) {
-            currentTask.status = 'COMPLETED';
-            const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            freshState.logs.unshift({
-              time: nowStr,
-              agent: ag.name,
-              text: `✅ [GÖREV TAMAMLANDI]: "${currentTask.title}" %100 başarıyla tamamlandı! Bekleyen sıradaki işe geçiliyor.`
-            });
-
-            // ⚡ BEKLEMEDEN ANINDA SIRADAKİ GÖREVE GEÇİŞ:
-            const nextPending = pendingTasks.find(t => t.id !== currentTask.id && t.status !== 'PAUSED');
-            if (nextPending) {
-              nextPending.agent = agentKey;
-              nextPending.status = 'IN_PROGRESS';
-              nextPending.updatedAt = new Date().toISOString();
-              ag.activity = nextPending.title;
-              ag.speech = `🚀 "${currentTask.title}" bitti, sıradaki "${nextPending.title}" görevine anında başladım!`;
-              ag.statusText = `Aktif Çalışıyor (%${nextPending.progress || 0})`;
-              activeWorkingAgents.push(`${ag.name} ➔ "${nextPending.title}"`);
-            } else {
-              ag.status = 'idle';
-              ag.activity = 'Boşta / Yeni Görev Bekleniyor';
-              ag.statusText = 'Boşta / Görev Bekliyor';
-              ag.speech = `🎉 Tüm görevlerimi bitirdim, yeni görev bekliyorum.`;
-            }
-          } else {
-            ag.speech = `"${currentTask.title}" geliştiriliyor (%${currentTask.progress})...`;
-            activeWorkingAgents.push(`${ag.name} ➔ "${currentTask.title}" (%${currentTask.progress})`);
-          }
-
-          stateModified = true;
-        } else {
-          // Bu ajanın aktif görevi YOK. Bekleyen sıradaki herhangi bir işi derhal üzerine al!
-          const nextTask = pendingTasks.find(t => t.status !== 'PAUSED' && (t.agent === agentKey || !t.agent || t.agent === 'unassigned'))
-                        || pendingTasks.find(t => t.status !== 'PAUSED');
-
-          if (nextTask) {
-            // Ajanı bu göreve ata ve derhal başlat!
-            nextTask.agent = agentKey;
-            if (nextTask.status === 'TODO') nextTask.status = 'IN_PROGRESS';
-            nextTask.updatedAt = new Date().toISOString();
-
-            const expectedStatus = agentKey === 'deepseek' ? 'coding' : (agentKey === 'comfyui' ? 'generating' : 'building');
-            ag.status = expectedStatus;
-            ag.activity = nextTask.title;
-            ag.speech = `Müdür ataması: "${nextTask.title}" görevine başladım.`;
-            ag.statusText = `Aktif Çalışıyor (%${nextTask.progress || 0})`;
-
-            const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            freshState.logs.unshift({
-              time: nowStr,
-              agent: 'NVIDIA (Müdür)',
-              text: `📋 [MÜDÜR ATAMASI]: Boştaki ${ag.name} için sıradaki görev ("${nextTask.title}") atandı ve başlatıldı!`
-            });
-            stateModified = true;
-            activeWorkingAgents.push(`${ag.name} ➔ "${nextTask.title}"`);
-          } else {
-            // Gerçekten bekleyen hiçbir iş yoksa ajanı temiz bir şekilde 'idle' yap
-            if (ag.status !== 'idle' || ag.activity !== 'Boşta / Yeni Görev Bekleniyor') {
-              ag.status = 'idle';
-              ag.activity = 'Boşta / Yeni Görev Bekleniyor';
-              ag.statusText = 'Boşta / Yeni Görev Bekliyor';
-              ag.speech = 'Kuyrukta bekleyen iş yok, yeni görev emri bekliyorum.';
-              stateModified = true;
-            }
-          }
-        }
-      }
-
-      // 2. MÜDÜR (NVIDIA NIM) DENETİM RAPORU VE HAREKETİ (DEVRİYE)
-      patrolStep = (patrolStep + 1) % (PATROL_POINTS.length * 4);
-      const targetPoint = PATROL_POINTS[Math.floor(patrolStep / 4)];
-
-      if (pendingTasks.length > 0) {
-        const topTask = pendingTasks[0];
-        const desiredSpeech = `🧐 [Sürekli Denetim]: ${pendingTasks.length} görev sırada. En öncelikli: "${topTask.title}". Ekipte boşta ajan yok, tam gaz devam!`;
-
-        if (freshState.agents.nvidia.speech !== desiredSpeech || freshState.agents.nvidia.status !== 'supervising') {
-          freshState.agents.nvidia.status = 'supervising';
-          freshState.agents.nvidia.statusText = `🚨 Denetim Aktif: ${pendingTasks.length} Görev / ${activeWorkingAgents.length} Ajan Sahada`;
-          freshState.agents.nvidia.speech = desiredSpeech;
-          freshState.agents.nvidia.activity = `Denetim: ${topTask.title}`;
-          stateModified = true;
-        }
-
-        // Devriye gezisi: Müdür masaları teftiş eder
-        if (freshState.agents.nvidia.targetX !== targetPoint.x || freshState.agents.nvidia.targetY !== targetPoint.y) {
-          freshState.agents.nvidia.targetX = targetPoint.x;
-          freshState.agents.nvidia.targetY = targetPoint.y;
-          stateModified = true;
-        }
-      } else {
-        if (freshState.agents.nvidia.speech !== '🎉 [Denetim]: Bekleyen iş yok. Tüm görevler tamamlandı! Yeni görev bekleniyor.') {
-          freshState.agents.nvidia.status = 'idle';
-          freshState.agents.nvidia.statusText = 'Tüm Görevler Tamamlandı (%100)';
-          freshState.agents.nvidia.speech = '🎉 [Denetim]: Bekleyen iş yok. Tüm görevler tamamlandı! Yeni görev bekleniyor.';
-          freshState.agents.nvidia.activity = 'Boşta / Yeni Görev Bekleniyor';
-          freshState.agents.nvidia.targetX = 960;
-          freshState.agents.nvidia.targetY = 250;
-          stateModified = true;
-        }
-      }
-
-      if (stateModified) {
-        if (freshState.logs.length > 60) freshState.logs = freshState.logs.slice(0, 60);
-        currentState = freshState;
-        saveState(currentState);
-        broadcast({ type: 'STATE_UPDATE', state: currentState });
-      }
-    } catch (err) {
-      console.error('[MÜDÜR DENETİM HATASI]:', err.message);
+function runTests() {
+  if (testProc) return;
+  mutate((state) => {
+    const ds = state.agents.deepseek;
+    if (ds) {
+      ds.targetX = 140;
+      ds.targetY = 220; // Sunucu kabinine yürür
+      ds.status = 'testing';
+      ds.testStatus = 'running';
+      ds.speech = `Testler çalışıyor: ${TEST_CMD}`;
     }
-  }, 3000);
+    addLog(state, 'Sistem', `🧪 Test başlatıldı: ${TEST_CMD}`);
+  });
+
+  let output = '';
+  const started = Date.now();
+  testProc = spawn(TEST_CMD, { cwd: ROOT, shell: true, windowsHide: true });
+  const timer = setTimeout(() => { if (testProc) testProc.kill(); }, TEST_TIMEOUT_MS);
+  testProc.stdout.on('data', d => { output += d; });
+  testProc.stderr.on('data', d => { output += d; });
+  testProc.on('close', (code) => {
+    clearTimeout(timer);
+    testProc = null;
+    // ANSI renk kodlarını temizle, vitest özet satırını bul
+    const clean = output.replace(/\x1b\[[0-9;]*m/g, '');
+    const summary = (clean.match(/^\s*Tests\s+.+$/m) || [''])[0].trim() || `çıkış kodu ${code}`;
+    const pass = code === 0;
+    const secs = Math.round((Date.now() - started) / 1000);
+    mutate((state) => {
+      const ds = state.agents.deepseek;
+      if (ds) {
+        ds.testStatus = pass ? 'pass' : 'fail';
+        ds.speech = pass ? `✅ Testler geçti: ${summary}` : `❌ Testler başarısız: ${summary}`;
+        ds.targetX = 220;
+        ds.targetY = 220;
+      }
+      addLog(state, 'Sistem', `${pass ? '✅' : '❌'} Test sonucu (${secs} sn): ${summary}`);
+    });
+  });
 }
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`[AGENT OFFICE] 2D Canlı Oyun Stüdyosu http://localhost:${PORT} üzerinde çalışıyor.`);
-  startManagerSupervisor();
+// =========================================================================
+// SAĞLIK KONTROLÜ: servis portları gerçekten açık mı?
+// =========================================================================
+function probePort(port, host) {
+  return new Promise((resolve) => {
+    const sock = net.createConnection({ port, host });
+    const done = (up) => { sock.destroy(); resolve(up); };
+    sock.setTimeout(800, () => done(false));
+    sock.once('connect', () => done(true));
+    sock.once('error', () => done(false));
+  });
+}
+
+async function checkHealth() {
+  const next = {};
+  for (const s of SERVICES) {
+    const up = (await probePort(s.port, '127.0.0.1')) || (await probePort(s.port, '::1'));
+    next[s.key] = { name: s.name, port: s.port, up, checkedAt: new Date().toISOString() };
+  }
+  const changed = SERVICES.filter(s => !health[s.key] || health[s.key].up !== next[s.key].up);
+  const first = Object.keys(health).length === 0;
+  health = next;
+  if (changed.length > 0) {
+    mutate((state) => {
+      if (first) return;
+      for (const s of changed) {
+        addLog(state, 'Sistem', `${next[s.key].up ? '🟢' : '🔴'} ${s.name} (port ${s.port}) ${next[s.key].up ? 'açıldı' : 'kapandı'}`);
+      }
+    });
+  }
+}
+
+// =========================================================================
+// MÜDÜR (NVIDIA): Ajan durumlarını görevlerden TÜRETİR. İlerleme uydurmaz,
+// görev atamaz/çalmaz. İlerlemeyi yalnızca ajanlar (API) veya kullanıcı değiştirir.
+// =========================================================================
+let patrolStep = 0;
+const PATROL_POINTS = [
+  { x: 960, y: 250 },
+  { x: 340, y: 220 },
+  { x: 680, y: 220 },
+  { x: 1250, y: 220 },
+  { x: 960, y: 250 }
+];
+
+function deriveAgents(state) {
+  const tasks = sortedTasks(state);
+  const paused = state.status === 'PAUSED';
+
+  for (const [key, ag] of Object.entries(state.agents)) {
+    if (key === MANAGER_KEY) continue;
+    if (key === 'claude' && ag.status === 'sleeping') continue;
+
+    const mine = tasks.filter(t => t.agent === key);
+    const active = mine.find(t => t.status === 'IN_PROGRESS');
+    const queued = mine.filter(t => t.status === 'TODO');
+    const svc = AGENT_SERVICE[key] && health[AGENT_SERVICE[key]];
+    const testing = key === 'deepseek' && ag.testStatus === 'running';
+    if (testing) continue;
+
+    if (paused) {
+      ag.status = 'idle';
+      ag.statusText = 'Durduruldu';
+      ag.activity = active ? `Duraklatıldı: ${active.title}` : 'Durduruldu';
+    } else if (active) {
+      ag.status = WORKING_STATUS[key] || 'building';
+      ag.activity = active.title;
+      ag.statusText = svc && !svc.up ? `⚠️ ${svc.name} kapalı (port ${svc.port})` : `Çalışıyor (%${active.progress || 0})`;
+      ag.speech = `"${active.title}" (%${active.progress || 0})`;
+    } else if (queued.length > 0) {
+      ag.status = 'idle';
+      ag.activity = `Sırada: ${queued[0].title}`;
+      ag.statusText = `${queued.length} görev başlatılmayı bekliyor`;
+      ag.speech = `Sıradaki işim: "${queued[0].title}"`;
+    } else {
+      ag.status = 'idle';
+      ag.activity = 'Boşta';
+      ag.statusText = 'Boşta / Görev yok';
+      ag.speech = 'Atanmış görevim yok.';
+    }
+  }
+
+  const mgr = state.agents[MANAGER_KEY];
+  if (!mgr) return;
+  const inProgress = tasks.filter(t => t.status === 'IN_PROGRESS').length;
+  const todo = tasks.filter(t => t.status === 'TODO').length;
+  const unassigned = tasks.filter(t => (t.status === 'TODO' || t.status === 'IN_PROGRESS') && (!t.agent || t.agent === 'unassigned' || !state.agents[t.agent])).length;
+  const down = Object.values(health).filter(h => !h.up).map(h => h.name);
+
+  if (paused) {
+    mgr.status = 'idle';
+    mgr.statusText = 'Stüdyo durduruldu';
+    mgr.speech = 'Stüdyo durduruldu. Devam için onay bekliyorum.';
+  } else if (inProgress + todo === 0) {
+    mgr.status = 'idle';
+    mgr.statusText = 'Bekleyen görev yok';
+    mgr.speech = 'Bekleyen iş yok. Yeni görev bekleniyor.';
+    mgr.targetX = 960;
+    mgr.targetY = 250;
+  } else {
+    mgr.status = 'supervising';
+    mgr.statusText = `${inProgress} sürüyor / ${todo} sırada${unassigned ? ` / ${unassigned} atanmamış` : ''}`;
+    mgr.speech = unassigned
+      ? `⚠️ ${unassigned} görevin ajanı yok, lütfen atayın.`
+      : `${inProgress} görev sürüyor, ${todo} görev sırada.`;
+    patrolStep = (patrolStep + 1) % (PATROL_POINTS.length * 4);
+    const p = PATROL_POINTS[Math.floor(patrolStep / 4)];
+    mgr.targetX = p.x;
+    mgr.targetY = p.y;
+  }
+  mgr.activity = down.length ? `Kapalı servisler: ${down.join(', ')}` : 'Tüm servisler açık';
+}
+
+function supervisorTick() {
+  try {
+    const state = loadState();
+    const before = JSON.stringify(state.agents);
+    deriveAgents(state);
+    if (JSON.stringify(state.agents) !== before) {
+      state.health = health;
+      saveState(state);
+      currentState = state;
+      broadcast({ type: 'STATE_UPDATE', state });
+    }
+  } catch (err) {
+    console.error('[MÜDÜR DENETİM HATASI]:', err.message);
+  }
+}
+
+server.listen(PORT, HOST, () => {
+  console.log(`[AGENT OFFICE] http://localhost:${PORT} (${HOST}) üzerinde çalışıyor.`);
+  // Önceki oturumdan yarım kalmış test durumunu temizle
+  const s = loadState();
+  if (s.agents.deepseek && s.agents.deepseek.testStatus === 'running') {
+    s.agents.deepseek.testStatus = 'unknown';
+    saveState(s);
+  }
+  checkHealth().then(supervisorTick);
+  setInterval(() => checkHealth().catch(() => {}), 15000);
+  setInterval(supervisorTick, 3000);
 });

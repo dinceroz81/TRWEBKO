@@ -109,6 +109,19 @@ body {
   color: var(--nvidia-green);
 }
 
+.stat-badge .svc-dot {
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.stat-badge .svc-dot.up {
+  color: var(--nvidia-green);
+}
+
+.stat-badge .svc-dot.down {
+  color: #f87171;
+}
+
 @keyframes blinkText {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }

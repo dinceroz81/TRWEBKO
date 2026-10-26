@@ -34,11 +34,11 @@ let state = {
   status: 'IN_PROGRESS',
   approvalNeeded: false,
   agents: {
-    nvidia: { x: 960, y: 250, targetX: 960, targetY: 250, speech: 'Stüdyo aktif üretimde. Ajanları denetliyorum.', status: 'supervising', color: '#76b900' },
-    antigravity: { x: 600, y: 220, targetX: 600, targetY: 220, speech: '🚀 3D Motor & VFX Aktif: Ganimet sandığı ve dükkan entegre ediliyor.', status: 'building', color: '#06b6d4' },
-    deepseek: { x: 240, y: 220, targetX: 240, targetY: 220, speech: '⚡ Kod Yazıyor: ShopUi.ts ve sunucu dükkan paketleri geliştiriliyor.', status: 'coding', color: '#0078d4' },
-    comfyui: { x: 1350, y: 220, targetX: 1350, targetY: 220, speech: '🎨 Port 8000 Aktif: RTX 5060 Ti üzerinde eşya ikonları ve vitrin çiziliyor.', status: 'generating', color: '#a855f7' },
-    claude: { x: 960, y: 460, targetX: 960, targetY: 460, speech: 'Zzz... (Haftalık Kota: %95 - Yarın Uyanacak)', status: 'sleeping', color: '#f59e0b' }
+    nvidia: { x: 960, y: 250, targetX: 960, targetY: 250, speech: 'Bağlanıyor...', status: 'idle', color: '#76b900' },
+    antigravity: { x: 600, y: 220, targetX: 600, targetY: 220, speech: 'Bağlanıyor...', status: 'idle', color: '#06b6d4' },
+    deepseek: { x: 240, y: 220, targetX: 240, targetY: 220, speech: 'Bağlanıyor...', status: 'idle', color: '#0078d4' },
+    comfyui: { x: 1350, y: 220, targetX: 1350, targetY: 220, speech: 'Bağlanıyor...', status: 'idle', color: '#a855f7' },
+    claude: { x: 960, y: 460, targetX: 960, targetY: 460, speech: 'Bağlanıyor...', status: 'sleeping', color: '#f59e0b' }
   },
   logs: []
 };
@@ -46,29 +46,65 @@ let state = {
 let selectedAgentKey = 'nvidia';
 let tick = 0;
 
-// WebSocket Bağlantısı
+// WebSocket Bağlantısı (kopunca artan beklemeyle yeniden bağlanır)
 const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-const ws = new WebSocket(`${protocol}//${window.location.host}`);
+let ws = null;
+let wsRetryMs = 1000;
 
-ws.onopen = () => {
-  console.log('WS Bağlandı');
-};
+function connectWs() {
+  ws = new WebSocket(`${protocol}//${window.location.host}`);
 
-ws.onmessage = (event) => {
-  try {
-    const data = JSON.parse(event.data);
-    if (data.type === 'INIT' || data.type === 'STATE_UPDATE') {
-      applyState(data.state);
-    } else if (data.type === 'LOG') {
-      if (!state.logs) state.logs = [];
-      state.logs.unshift(data.log);
-      if (state.logs.length > 100) state.logs.pop();
-      renderLogsUI();
+  ws.onopen = () => {
+    console.log('WS Bağlandı');
+    wsRetryMs = 1000;
+  };
+
+  ws.onclose = () => {
+    const statusEl = document.getElementById('studio-status');
+    if (statusEl) {
+      statusEl.textContent = '🔌 BAĞLANTI KOPTU (yeniden deneniyor)';
+      statusEl.className = 'val highlight';
     }
-  } catch (err) {
-    console.error('WS mesaj hatası:', err);
+    setTimeout(connectWs, wsRetryMs);
+    wsRetryMs = Math.min(wsRetryMs * 2, 15000);
+  };
+
+  ws.onmessage = (event) => {
+    try {
+      const data = JSON.parse(event.data);
+      if (data.type === 'INIT' || data.type === 'STATE_UPDATE') {
+        applyState(data.state);
+      } else if (data.type === 'LOG') {
+        if (!state.logs) state.logs = [];
+        state.logs.unshift(data.log);
+        if (state.logs.length > 100) state.logs.pop();
+        renderLogsUI();
+      }
+    } catch (err) {
+      console.error('WS mesaj hatası:', err);
+    }
+  };
+}
+connectWs();
+
+// Servis sağlık rozetini çiz (sunucunun port yoklamasından)
+function renderHealth(health) {
+  const el = document.getElementById('services-status');
+  if (!el) return;
+  el.textContent = '';
+  const entries = Object.values(health || {});
+  if (entries.length === 0) {
+    el.textContent = 'kontrol ediliyor...';
+    return;
   }
-};
+  entries.forEach((h) => {
+    const span = document.createElement('span');
+    span.className = `svc-dot ${h.up ? 'up' : 'down'}`;
+    span.title = `${h.name} (port ${h.port}): ${h.up ? 'açık' : 'kapalı'}`;
+    span.textContent = `${h.up ? '●' : '○'} ${h.name}`;
+    el.appendChild(span);
+  });
+}
 
 function applyState(newState) {
   state = newState;
@@ -85,12 +121,14 @@ function applyState(newState) {
     tasksBadge.textContent = `${activeTasks.length}/${state.tasks.length}`;
   }
 
-  if (state.approvalNeeded) {
-    statusEl.textContent = '❓ ONAY BEKLENİYOR';
+  renderHealth(state.health);
+
+  if (state.approvalNeeded || state.status === 'PAUSED') {
+    statusEl.textContent = state.status === 'PAUSED' ? '⏸ DURDURULDU' : '❓ ONAY BEKLENİYOR';
     statusEl.className = 'val highlight';
     if (btnApprove) btnApprove.style.display = 'flex';
   } else {
-    statusEl.textContent = '⚡ ÜRETİMDE (AKTİF)';
+    statusEl.textContent = activeTasks.length > 0 ? `⚡ ${activeTasks.length} GÖREV SÜRÜYOR` : '● BOŞTA';
     statusEl.className = 'val live';
     if (btnApprove) btnApprove.style.display = 'none';
     if (dialogMsg) {
@@ -103,7 +141,7 @@ function applyState(newState) {
         taskHtml += '<span style="color:#38bdf8; font-weight:bold;">👉 Öncelikleri yukarı/aşağı taşımak veya görev atamak için üstteki [📋 GÖREV LİSTESİ] butonuna tıklayın.</span>';
         dialogMsg.innerHTML = taskHtml;
       } else {
-        dialogMsg.innerHTML = state.activeTaskText || '<strong style="color:#76b900;">NVIDIA (Müdür):</strong> "Stüdyo aktif üretimde. DeepSeek kodluyor, Gemini 3D motoru yönetiyor."';
+        dialogMsg.textContent = (state.agents.nvidia && state.agents.nvidia.speech) || 'Şu anda süren görev yok.';
       }
     }
   }
@@ -113,24 +151,15 @@ function applyState(newState) {
   claudeToggle.checked = state.agents.claude && state.agents.claude.status !== 'sleeping';
 
   // Legend Bar Güncellemeleri
-  if (state.agents.nvidia) {
-    document.getElementById('legend-status-nvidia').textContent = state.approvalNeeded ? '● ONAY BEKLİYOR' : '● ÇALIŞIYOR';
-  }
-  if (state.agents.antigravity) {
-    const agStatus = state.agents.antigravity.status;
-    document.getElementById('legend-status-antigravity').textContent = agStatus === 'building' ? '⚡ 3D Motor & VFX Aktif' : '● Hazır';
-  }
-  if (state.agents.deepseek) {
-    const dsStatus = state.agents.deepseek.status;
-    document.getElementById('legend-status-deepseek').textContent = dsStatus === 'coding' ? '⚡ Kod Yazıyor' : dsStatus === 'testing' ? '🧪 Test Yapıyor' : '○ Onay Bekliyor';
-  }
-  if (state.agents.comfyui) {
-    const cfStatus = state.agents.comfyui.status;
-    document.getElementById('legend-status-comfyui').textContent = cfStatus === 'generating' ? '🎨 Çizim Yapıyor' : '● Port 8000 Açık (Hazır)';
-  }
+  // Lejant: ajanın sunucudan türetilen gerçek durum metni
+  ['nvidia', 'antigravity', 'deepseek', 'comfyui'].forEach((key) => {
+    const el = document.getElementById(`legend-status-${key}`);
+    const ag = state.agents[key];
+    if (el && ag) el.textContent = `● ${ag.statusText || ag.status}`;
+  });
   if (state.agents.claude) {
     const isSleeping = state.agents.claude.status === 'sleeping';
-    document.getElementById('legend-status-claude').textContent = isSleeping ? '💤 Kanepede Uyuyor (Kota %95)' : '● Masasında (Aktif)';
+    document.getElementById('legend-status-claude').textContent = isSleeping ? '💤 Şalter kapalı' : `● ${state.agents.claude.statusText || 'Aktif'}`;
   }
 
   // Logları bas
@@ -330,7 +359,7 @@ document.getElementById('btn-approve').addEventListener('click', () => {
   playApprovalChime();
   ws.send(JSON.stringify({ action: 'APPROVE_TASKS' }));
   document.getElementById('btn-approve').style.display = 'none';
-  document.getElementById('dialog-message').innerHTML = '<strong style="color:#76b900;">NVIDIA (Müdür):</strong> "Harika! Görevleri hemen DeepSeek ve ComfyUI\'ye devrediyorum!"';
+  document.getElementById('dialog-message').textContent = 'Onay gönderildi.';
 });
 
 document.getElementById('btn-test').addEventListener('click', () => {
@@ -393,7 +422,7 @@ function drawStudio() {
   drawStationPlacard(600, 50, '🚀 ANTIGRAVITY (3D MOTOR & SHADER)', '#06b6d4', 'Model: Gemini 3.8 Flash (DeepMind)');
   drawStationPlacard(960, 130, '🟢 NVIDIA (MÜDÜR & ORKESTRATÖR)', '#76b900', 'Model: Nemotron-3 550B / R1');
   drawStationPlacard(1350, 50, '🎨 COMFYUI (2D & 3D FABRİKASI)', '#a855f7', 'Model: RTX 5060 Ti (Port 8000)');
-  drawStationPlacard(960, 360, '💤 CLAUDE (MİMAR & KOD DENETÇİSİ)', '#f59e0b', 'Model: Claude 3.5 Sonnet (Kota %95)');
+  drawStationPlacard(960, 360, '💤 CLAUDE (MİMAR & KOD DENETÇİSİ)', '#f59e0b', 'Model: Claude');
 
   // 3. İstasyonlar ve Mobilyalar
   drawServerRacks(80, 200);            // Sunucu Kabini
@@ -807,7 +836,7 @@ function drawCharacterSprite(key, agent, x, y, isWalking) {
     const zOffset = (tick * 0.04) % 1;
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 15px "Chakra Petch"';
-    ctx.fillText('Zzz... (Kota: %95)', x + 20, y - 25 - zOffset * 22);
+    ctx.fillText('Zzz...',x + 20, y - 25 - zOffset * 22);
     return;
   }
 

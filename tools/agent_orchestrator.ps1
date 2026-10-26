@@ -64,15 +64,20 @@ if ($CheckHealth) {
 
   # ComfyUI
   try {
-    $c = Invoke-WebRequest -Uri "http://127.0.0.1:8188/system_stats" -TimeoutSec 2
-    Write-Host "[OK] ComfyUI Desktop: 8188 portunda aktif" -ForegroundColor Green
+    $c = Invoke-WebRequest -Uri "http://127.0.0.1:8000/system_stats" -TimeoutSec 2
+    Write-Host "[OK] ComfyUI Desktop: 8000 portunda aktif" -ForegroundColor Green
   } catch {
-    Write-Host "[BEKLEMEDE] ComfyUI Desktop kapali veya 8188 dinlenmiyor (Gerektiginde acilacak)" -ForegroundColor Yellow
+    Write-Host "[BEKLEMEDE] ComfyUI Desktop kapali veya 8000 dinlenmiyor (Gerektiginde acilacak)" -ForegroundColor Yellow
   }
 
-  # Claude Durumu
-  Write-Host "[KOTA KORUMASI] Claude: PASIF (Haftalik kota %95 - Yarin devreye alinacak)" -ForegroundColor Magenta
+  # Ollama (yerel model)
+  try {
+    $tags = Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 2
+    Write-Host "[OK] Ollama: $(($tags.models.name) -join ', ')" -ForegroundColor Green
+  } catch {
+    Write-Host "[BEKLEMEDE] Ollama (11434) kapali" -ForegroundColor Yellow
+  }
   exit 0
 }
 
-Write-Host "Orkestrasyon betigi hazir. Gorev: $Task | Ajan: $Agent"
+Write-Host "Gorev calistirma bu betikte yok (Agent Office v2, Asama C). Saglik kontrolu icin: -CheckHealth" -ForegroundColor Yellow

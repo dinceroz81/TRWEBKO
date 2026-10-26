@@ -121,6 +121,14 @@ Kullanıcı ile **adım adım, soru-cevap ve modüler** şekilde ilerlenecektir.
 - [ ] **Faz 10: Colony Zone (Ronark Land) & Warp Gate Geçişi:**
   - Moradon Warp Gate üzerinden **Ronark Land (CZ)** PK haritasına ışınlanma, Bowl bölgesi (Chaos Stone / Boss spawn) ve Irk Savaşı (NP - National Point) sıralaması.
 
+### 🏢 Agent Office v2 (Ajan Ofisi, plan: `docs/AGENT_OFFICE_PLAN.md`)
+- [x] **A. Acil düzeltme (26.10.2026):** `_agent_office/server.js` artık ilerleme/test/maliyet uydurmuyor; görev yalnızca atandığı ajanda kalır (çalma ve tek görev kilitlenmesi giderildi); ilerlemeyi ajanlar `POST /api/tasks` ile bildirir. "Testi koştur" gerçek `npm --workspace=@trwebko/server run test` çalıştırır. Servis portları (8080/5173/8000/11434/1234) 15 sn'de bir yoklanır, üst çubukta gösterilir. Sunucu `127.0.0.1`'e bağlı (`OFFICE_HOST`, `OFFICE_PORT`, `OFFICE_STATE_PATH` ile değiştirilebilir); tüm yazmalar diskten taze okuyup atomik kaydeder. İstemci WebSocket koparsa yeniden bağlanır. `tools/deepseek_runner.mjs` ofise API ile bildirir; `deepseek_coder_agent.mjs` taslak + test doğrulamalı; `local_supervisor.ps1` model `qwen2.5:7b`; `agent_orchestrator.ps1` ComfyUI portu 8000.
+- [ ] B. Çekirdek (SQLite, durum makinesi, kilitler) — ayrı klasör `Y:\GDrive\Projeller\agent-office`
+- [ ] C. Runner'lar + doğrulama kapıları
+- [ ] D. MCP + hook + Telegram
+- [ ] E. Arayüz (sağlık, maliyet, diff)
+- [ ] F. Paketleme ve TRWEBKO geçişi
+
 ---
 
 ## 7. Mimari ve Dosya Haritası (Antigravity & Claude Code İçin Rehber)
