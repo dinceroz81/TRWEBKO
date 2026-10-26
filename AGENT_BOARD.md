@@ -115,3 +115,10 @@ Birleştirme sırası (Claude): `cloud/anticheat` raporu okunur → `cloud/tests
        - `client/src/ui/InventoryUi.ts` içine `getEquippedItems()` API'si eklendi. `server/src/combat.ts` kuklaların (`dummy_*`) her ulusça vurulabilmesi sağlandı.
        - `npm run build` ve 207 Vitest testi hatasız doğrulandı, Agent Office v2 üzerinde görev DONE olarak teslim edildi ve yerel `main` dalına commitlendi.
 
+   16. **Z-Target 20 Metre Yakınlık Havuzu ve Döngü Kısıtı Tamamlandı:**
+       - Oyuncunun yakınında (<= 20m) yaşayan bir düşman (Karus/El Morad kuklası, canavar vb.) varsa, Z tuşu hedef havuzunu YALNIZCA bu 20m içindeki hedeflerle sınırlar.
+       - Z'ye tekrar tekrar basıldığında (Z-Cycle), döngü yalnızca bu yakın havuz içinde döner (`(curIdx + 1) % validEnemies.length`); uzaktaki (20m+) düşmanlara ASLA sıçrama yapmaz. Yakında tek bir hedef varsa seçim o hedefte kalır.
+       - Yalnızca 20m içinde hiçbir hedef yoksa 20-40m arasındaki uzaktaki hedeflere geçişe izin verilir.
+       - Hem `client/src/main.ts` hem de `server/src/index.ts` üzerinde kural Zero Client Trust prensibiyle eşitlendi; `npm run build` ve 207 test başarıyla geçti.
+
+
