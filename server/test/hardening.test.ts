@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { spawn, ChildProcess } from "node:child_process";
+import { spawn, spawnSync, ChildProcess } from "node:child_process";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import WebSocket from "ws";
@@ -36,7 +36,13 @@ beforeAll(async () => {
   throw new Error("sunucu başlamadı");
 }, 30_000);
 
-afterAll(() => proc?.kill());
+afterAll(() => {
+  if (process.platform === "win32" && proc?.pid) {
+    spawnSync("taskkill", ["/pid", String(proc.pid), "/T", "/F"], { windowsHide: true });
+  } else {
+    proc?.kill();
+  }
+});
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
