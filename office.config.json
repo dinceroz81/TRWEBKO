@@ -24,6 +24,24 @@
       }
     },
     {
+      "id": "nvidia",
+      "name": "NVIDIA NIM (Ofis Müdürü)",
+      "role": "Stüdyo Müdürü & Sürekli Geliştirme Orkestratörü (Nemotron 550B)",
+      "capabilities": ["manage", "plan", "review", "audit"],
+      "runner": "openai-compat",
+      "workspace": "worktree",
+      "maxConcurrent": 1,
+      "budget": { "dailyRequests": 300 },
+      "options": {
+        "baseUrl": "https://integrate.api.nvidia.com/v1",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "apiKeyEnv": "NVIDIA_API_KEY",
+        "maxTokens": 4000,
+        "maxPromptChars": 16000,
+        "timeoutMinutes": 10
+      }
+    },
+    {
       "id": "groq", "name": "Groq (gpt-oss-120b, ücretsiz)", "role": "Hızlı yardımcı: küçük kod/metin görevleri. Yalnızca kendisine atanan ya da docs/quick-code etiketli görevleri alır",
       "capabilities": ["docs", "quick-code"], "runner": "openai-compat", "workspace": "worktree", "maxConcurrent": 1,
       "cooldownSeconds": 60, "budget": { "dailyRequests": 800 },
@@ -33,7 +51,7 @@
       }
     }
   ],
-  "workflow": { "requireApproval": true, "requireReview": false, "staleMinutes": 30 },
+  "workflow": { "requireApproval": false, "requireReview": false, "staleMinutes": 30 },
   "verify": {
     "default": ["npm run build", "npm --workspace=@trwebko/server run test"],
     "timeoutMinutes": 20

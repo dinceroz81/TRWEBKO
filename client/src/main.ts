@@ -13,6 +13,7 @@ import { MinimapUi } from "./ui/MinimapUi";
 import { ShopUi } from "./ui/ShopUi";
 import { WorldMapUi } from "./ui/WorldMapUi";
 import { ZoneBannerUi } from "./ui/ZoneBannerUi";
+import { AuthPanel } from "./ui/AuthPanel";
 
 const canvas = document.getElementById("renderCanvas") as HTMLCanvasElement;
 const arena = new ArenaScene(canvas);
@@ -24,6 +25,7 @@ const worldMapUi = new WorldMapUi({
   onOpen: () => sfx.playMapOpen(),
   onClose: () => sfx.playMapClose(),
 });
+const authPanel = new AuthPanel(net);
 
 // UI Elemanları
 const uiPlayerName = document.getElementById("ui-player-name")!;

@@ -1,6 +1,6 @@
 # TRWEBKO — Görev panosu
 
-> Bu dosya **agent-office** tarafından otomatik üretilir (26.10.2026 19:04:58). Elle düzenlemeyin; görevleri arayüzden, MCP araçlarından veya `agent-office add` ile yönetin. Güncel hâli için: `agent-office status`.
+> Bu dosya **agent-office** tarafından otomatik üretilir (26.10.2026 19:42:30). Elle düzenlemeyin; görevleri arayüzden, MCP araçlarından veya `agent-office add` ile yönetin. Güncel hâli için: `agent-office status`.
 
 ## Ajanlar
 
@@ -11,6 +11,7 @@
 | ComfyUI (RTX 5060 Ti) (`comfyui`) | art | manual | boşta |
 | DeepSeek (`deepseek`) | code, server, docs | openai-compat | boşta |
 | Groq (gpt-oss-120b, ücretsiz) (`groq`) | docs, quick-code | openai-compat | boşta |
+| NVIDIA NIM (Ofis Müdürü) (`nvidia`) | manage, plan, review, audit | openai-compat | boşta |
 | Yerel model (qwen2.5:3b) (`yerel-llm`) | content | openai-compat | boşta |
 
 ## Onay bekleyenler (2)

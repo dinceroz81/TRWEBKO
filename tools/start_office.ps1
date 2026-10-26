@@ -51,6 +51,16 @@ if ($Legacy) {
   Write-Host "[1/3] Ajan Ofisi (Port $OfficePort) zaten calisiyor." -ForegroundColor Green
 }
 
+# 2.5 Ofis Müdürü & Sürekli Geliştirme Orkestratörü
+$MgrScript = Join-Path $PSScriptRoot "office_manager.mjs"
+$mgrRunning = Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like "*office_manager.mjs*" }
+if (-not $mgrRunning) {
+  Write-Host "[1.5/3] Ofis Müdürü & Orkestratör (NVIDIA NIM) baslatiliyor..." -ForegroundColor Yellow
+  Start-Process -FilePath "node" -ArgumentList "`"$MgrScript`"" -WorkingDirectory $Root -WindowStyle Hidden
+} else {
+  Write-Host "[1.5/3] Ofis Müdürü & Orkestratör zaten calisiyor." -ForegroundColor Green
+}
+
 # 3. Oyun Sunucusu (Port 8080)
 if (-not (Test-PortListening 8080)) {
   Write-Host "[2/3] WebSocket Oyun Sunucusu (Port 8080) baslatiliyor..." -ForegroundColor Yellow
