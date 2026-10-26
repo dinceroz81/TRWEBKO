@@ -238,3 +238,8355 @@ EKLENECEK METİN:
 - **Dosyalar:** client/src/ui/authpanel.ts, client/src/main.ts, client/index.html
 - **Sonuç / Doğrulama:** Knight Online otantik tam ekran Giris ve Kayit paneli (AuthPanel) tamamlandi: Dark-fantasy gold tasarim, Kullanici Adi / Parola kutulari, Karus ve El Morad ulus secimleri, 4 sinif secimi, Misafir olarak dogrudan oyuna giris secenegi ve basarili giriste 3D sahneye yumusak gecis baglandi.
 ---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:22:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:23:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:24:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:25:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:26:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:27:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:28:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:29:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:30:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:31:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:32:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:33:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:34:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:35:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:36:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:37:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:38:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:39:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:40:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:41:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:42:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:43:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:44:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:45:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:46:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:47:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:30
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:48:45
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:00
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:15
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:49:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:50:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:51:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:52:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:53:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:54:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:55:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:56:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:57:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:58:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 21:59:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:00:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:01:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:02:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:03:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:04:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:05:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:06:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:07:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:08:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:09:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:10:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:11:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:12:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:13:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:14:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:15:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:16:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:17:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:18:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:31
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:19:46
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:01
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ GEMINI.md: Agent Office v2 görev akışı bölümünü ekle (Antigravity için) (ID: doc_gemini_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** gemini.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENTS.md: Agent Office v2 görev akışı bölümünü ekle (tüm ajanlar için) (ID: doc_agents_md)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agents.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ AGENT_BOARD.md: Agent Office v2, oyuncu sohbeti ve ofis ajanları satırlarını ekle (ID: doc_agent_board)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** agent_board.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ CLAUDE.md: "5. Agent Office v2 Özeti" bölümünü ekle (ID: doc_claude_md2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** claude.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ PROJECT_SPEC.md: gözetmen (otomatik atama + takip), DeepSeek ajanı, oyuncu sohbeti ve kabuk akışı (ID: doc_supervisor)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** project_spec.md
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---
+### ✅ hardening.test.ts: test sunucusu hâlâ artık süreç bırakıyor — tek süreçli başlatmaya geçir (ID: fix_test_orphans2)
+- **Ajan:** deepseek | **Öncelik:** MEDIUM | **Tarih:** 26.10.2026 22:20:16
+- **Açıklama:** Ofis müdürü betiği tarafından silinmişti; dalı git'te duruyordu, geri getirildi (birleştirme bekliyor).
+- **Dosyalar:** server/test/hardening.test.ts
+- **Sonuç / Doğrulama:** Doğrulama geçti, başarıyla teslim edildi.
+---

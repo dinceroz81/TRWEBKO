@@ -1,6 +1,6 @@
 # TRWEBKO — Görev panosu
 
-> Bu dosya **agent-office** tarafından otomatik üretilir (26.10.2026 19:42:30). Elle düzenlemeyin; görevleri arayüzden, MCP araçlarından veya `agent-office add` ile yönetin. Güncel hâli için: `agent-office status`.
+> Bu dosya **agent-office** tarafından otomatik üretilir (26.10.2026 19:46:47). Elle düzenlemeyin; görevleri arayüzden, MCP araçlarından veya `agent-office add` ile yönetin. Güncel hâli için: `agent-office status`.
 
 ## Ajanlar
 

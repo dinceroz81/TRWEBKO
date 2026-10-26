@@ -175,7 +175,14 @@ class OfficeManager {
         archiveCompletedTask(t);
         this.processedHistory.add(t.id);
         try {
-          await apiRequest(`/api/tasks/${t.id}`, "DELETE");
+          if (t.branch && !t.mergedAt) {
+            try {
+              await apiRequest(`/api/tasks/${t.id}/merge`, "POST");
+            } catch (mergeErr) {
+              console.warn(`Birleştirme notu (${t.id}):`, mergeErr.message);
+            }
+          }
+          await apiRequest(`/api/tasks/${t.id}?force=1&actor=arayüz`, "DELETE");
           await logToOffice(`🧹 [Müdür]: "${t.title}" görevi denetlendi, başarıyla onaylandı ve panodan temizlendi.`, "nvidia", t.id);
         } catch (err) {
           console.warn(`Silme uyarısı (${t.id}):`, err.message);
@@ -186,18 +193,28 @@ class OfficeManager {
       const failedTasks = tasks.filter((t) => t.status === "FAILED");
       for (const t of failedTasks) {
         console.log(`🔧 [Müdür]: Hata veren görev tespit edildi: "${t.title}" (${t.id}). İnceleniyor...`);
-        // Eğer yerel modelde tıkandıysa Groq veya DeepSeek'e aktar
-        let newAgent = "nvidia"; // Hermes ile araç kullanan gerçek ajan (groq tek atışlık, zayıf)
-        if (t.title.includes("test") || t.title.includes(".ts")) {
-          newAgent = "deepseek";
+        if ((t.revision || 0) >= 3) {
+          console.log(`⚠️ [Müdür]: "${t.title}" görevi çok sayıda revizyon aldı, temizleniyor...`);
+          try {
+            await apiRequest(`/api/tasks/${t.id}/cancel`, "POST", { reason: "Çoklu hata", actor: "nvidia" });
+            await apiRequest(`/api/tasks/${t.id}?force=1&actor=arayüz`, "DELETE");
+          } catch (cancelErr) {
+            console.warn(`İptal uyarısı (${t.id}):`, cancelErr.message);
+          }
+          continue;
+        }
+
+        let newAgent = "deepseek";
+        if (t.files && t.files.every((f) => f.endsWith(".json") || f.endsWith(".md"))) {
+          newAgent = "groq";
         }
         try {
           await apiRequest(`/api/tasks/${t.id}/revise`, "POST", {
             note: `Ofis müdürü tarafından yeniden yapılandırıldı: ${newAgent} atanıyor.`,
             agentId: newAgent,
             priority: "HIGH",
+            actor: "nvidia",
           });
-          await apiRequest(`/api/tasks/${t.id}/approve`, "POST", { actor: "nvidia" });
           await logToOffice(`🔧 [Müdür]: Hata veren "${t.title}" görevi incelendi, ${newAgent} ajanına devredildi ve onaylandı.`, "nvidia", t.id);
         } catch (err) {
           console.warn(`Hata düzeltme uyarısı (${t.id}):`, err.message);
@@ -233,8 +250,10 @@ class OfficeManager {
 
             // Onayla ve sıraya al
             if (newTask && newTask.id) {
-              await apiRequest(`/api/tasks/${newTask.id}/approve`, "POST", { actor: "nvidia" });
-              await logToOffice(`📋 [Müdür]: Yeni oyun geliştirme görevi onaylandı ve sıraya alındı: "${plan.title}" -> ${plan.agentId}`, "nvidia", newTask.id);
+              if (newTask.status === "PROPOSED") {
+                await apiRequest(`/api/tasks/${newTask.id}/approve`, "POST", { actor: "nvidia" });
+              }
+              await logToOffice(`📋 [Müdür]: Yeni oyun geliştirme görevi sıraya alındı: "${plan.title}" -> ${plan.agentId}`, "nvidia", newTask.id);
               activeTasks.push(newTask);
               existingTitles.add(plan.title.toLowerCase());
             }
