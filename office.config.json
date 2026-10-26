@@ -1,4 +1,4 @@
-{
+﻿{
   "project": "TRWEBKO",
   "server": { "host": "127.0.0.1", "port": 3333 },
   "agents": [
@@ -19,7 +19,7 @@
       "budget": { "dailyRequests": 300 },
       "options": {
         "baseUrl": "https://api.deepseek.com", "model": "deepseek-flash", "apiKeyEnv": "DEEPSEEK_API_KEY",
-        "maxTokens": 8000, "maxPromptChars": 90000, "timeoutMinutes": 10
+        "maxTokens": 16000, "maxPromptChars": 90000, "timeoutMinutes": 10
       }
     },
     { "id": "comfyui", "name": "ComfyUI (RTX 5060 Ti)", "role": "2D/3D varlık fabrikası", "capabilities": ["art"], "runner": "manual" },
@@ -42,7 +42,7 @@
       "maxConcurrent": 1,
       "budget": { "dailyRequests": 300 },
       "options": {
-        "command": "node tools/hermes_task.mjs --base-url https://integrate.api.nvidia.com/v1 --model nvidia/nemotron-3-ultra-550b-a55b --key-env NVIDIA_API_KEY --max-turns 30 --budget 900",
+        "command": "node Y:/GDrive/Projeller/TRWEBKO/tools/hermes_task.mjs --base-url https://integrate.api.nvidia.com/v1 --model nvidia/nemotron-3-ultra-550b-a55b --key-env NVIDIA_API_KEY --max-turns 30 --budget 900",
         "timeoutMinutes": 20
       }
     },
