@@ -4,7 +4,15 @@
   "agents": [
     { "id": "claude", "name": "Claude Code", "role": "Baş denetçi & mimar", "capabilities": ["code", "review", "architecture"], "runner": "manual" },
     { "id": "antigravity", "name": "Antigravity (Gemini)", "role": "Oyun motoru & istemci mimarı", "capabilities": ["code", "client", "3d"], "runner": "manual" },
-    { "id": "deepseek", "name": "DeepSeek", "role": "Kodlama işçisi (sunucu mantığı, testler)", "capabilities": ["code", "server"], "runner": "manual" },
+    {
+      "id": "deepseek", "name": "DeepSeek", "role": "Kodlama işçisi (sunucu mantığı, testler, dokümanlar)",
+      "capabilities": ["code", "server", "docs"], "runner": "openai-compat", "workspace": "worktree", "maxConcurrent": 1,
+      "budget": { "dailyRequests": 150 },
+      "options": {
+        "baseUrl": "https://api.deepseek.com", "model": "deepseek-flash", "apiKeyEnv": "DEEPSEEK_API_KEY",
+        "maxTokens": 8000, "maxPromptChars": 90000, "timeoutMinutes": 10
+      }
+    },
     { "id": "comfyui", "name": "ComfyUI (RTX 5060 Ti)", "role": "2D/3D varlık fabrikası", "capabilities": ["art"], "runner": "manual" },
     {
       "id": "yerel-llm", "name": "Yerel model (qwen2.5:3b)", "role": "Basit içerik/metin işleri (NPC diyalogları, ipuçları, lore)",
