@@ -13,7 +13,7 @@
       "attackCooldownMs": 2500,
       "leashRange": 15,
       "wanderRadius": 4,
-      "respawnMs": 10000,
+      "respawnMs": 22000,
       "xp": 15,
       "noah": {
         "min": 20,
@@ -43,7 +43,7 @@
       "attackCooldownMs": 1800,
       "leashRange": 28,
       "wanderRadius": 5,
-      "respawnMs": 15000,
+      "respawnMs": 30000,
       "xp": 40,
       "noah": {
         "min": 800,
@@ -73,7 +73,7 @@
       "attackCooldownMs": 2000,
       "leashRange": 22,
       "wanderRadius": 5,
-      "respawnMs": 12000,
+      "respawnMs": 24000,
       "xp": 45,
       "noah": {
         "min": 80,
@@ -103,7 +103,7 @@
       "attackCooldownMs": 2000,
       "leashRange": 30,
       "wanderRadius": 5,
-      "respawnMs": 18000,
+      "respawnMs": 36000,
       "xp": 120,
       "noah": {
         "min": 2000,
@@ -133,7 +133,7 @@
       "attackCooldownMs": 1700,
       "leashRange": 32,
       "wanderRadius": 6,
-      "respawnMs": 18000,
+      "respawnMs": 36000,
       "xp": 150,
       "noah": {
         "min": 500,
@@ -167,7 +167,7 @@
       "attackCooldownMs": 1900,
       "leashRange": 30,
       "wanderRadius": 6,
-      "respawnMs": 20000,
+      "respawnMs": 40000,
       "xp": 220,
       "noah": {
         "min": 4000,
@@ -197,7 +197,7 @@
       "attackCooldownMs": 1600,
       "leashRange": 32,
       "wanderRadius": 6,
-      "respawnMs": 25000,
+      "respawnMs": 50000,
       "xp": 400,
       "noah": {
         "min": 8000,
@@ -227,7 +227,7 @@
       "attackCooldownMs": 2200,
       "leashRange": 34,
       "wanderRadius": 7,
-      "respawnMs": 40000,
+      "respawnMs": 75000,
       "xp": 800,
       "noah": {
         "min": 15000,
