@@ -14,6 +14,7 @@ import { ShopUi } from "./ui/ShopUi";
 import { WorldMapUi } from "./ui/WorldMapUi";
 import { ZoneBannerUi } from "./ui/ZoneBannerUi";
 import { AuthPanel } from "./ui/AuthPanel";
+import { SettingsUi } from "./ui/SettingsUi";
 
 const canvas = document.getElementById("renderCanvas") as HTMLCanvasElement;
 const arena = new ArenaScene(canvas);
@@ -26,6 +27,13 @@ const worldMapUi = new WorldMapUi({
   onClose: () => sfx.playMapClose(),
 });
 const authPanel = new AuthPanel(net);
+const settingsUi = new SettingsUi((data) => {
+  if (arena.engine) {
+    if (data.graphics === "LOW") arena.engine.setHardwareScalingLevel(1.4);
+    else if (data.graphics === "MEDIUM") arena.engine.setHardwareScalingLevel(1.2);
+    else arena.engine.setHardwareScalingLevel(1.0);
+  }
+});
 
 // UI Elemanları
 const uiPlayerName = document.getElementById("ui-player-name")!;

@@ -12,7 +12,9 @@ import {
   VertexBuffer,
   VertexData,
 } from "@babylonjs/core";
+import { isHiddenSpot } from "@trwebko/shared";
 import { CullManager } from "./cull";
+import { labelRadius, registerModelLabel } from "./modelLabels";
 
 const AI_DIR = "/models/ai/";
 
@@ -392,6 +394,7 @@ export function createBatches(
   cell: number,
   stats?: BatchStats
 ): Mesh[] {
+  placements = placements.filter((p) => !isHiddenSpot(p.x, p.z));
   const buckets = new Map<string, Placement[]>();
   for (const p of placements) {
     const key = `${Math.floor(p.x / cell)},${Math.floor(p.z / cell)}`;
@@ -400,6 +403,11 @@ export function createBatches(
     b.push(p);
   }
   const out: Mesh[] = [];
+  const main = tiers[0]?.tpl;
+  if (main) {
+    const text = main.name === tag ? `${tag} [${main.source}]` : `${tag} · ${main.name} [${main.source}]`;
+    for (const p of placements) registerModelLabel(text, p.x, p.y + p.h, p.z, labelRadius(p.w, p.d, p.h));
+  }
   for (const [key, list] of buckets) {
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
     for (const p of list) {

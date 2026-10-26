@@ -7,6 +7,7 @@ import {
   LAYOUT_TOWERS,
   LAYOUT_WALLS,
   LAYOUT_ZONES,
+  LayoutBuilding,
   LayoutBuildingKind,
 } from "@trwebko/shared";
 
@@ -35,7 +36,11 @@ const WALL = "#4a3b2e";
  * `LAYOUT_*` verisinden vektör harita çizer (bölgeler, göl, yollar, sur, kuleler, kapılar, binalar, arena).
  * Hem minimap (canlı dönüşüm) hem tam ekran harita (statik tuval) kullanır.
  */
-export function drawLayout(ctx: CanvasRenderingContext2D, m: MapXform, opts: { zones?: boolean; zoneAlpha?: number } = {}): void {
+export function drawLayout(
+  ctx: CanvasRenderingContext2D,
+  m: MapXform,
+  opts: { zones?: boolean; zoneAlpha?: number; buildings?: readonly LayoutBuilding[] } = {}
+): void {
   const { x, y, s } = m;
   if (opts.zones !== false) {
     ctx.save();
@@ -91,7 +96,7 @@ export function drawLayout(ctx: CanvasRenderingContext2D, m: MapXform, opts: { z
   ctx.stroke();
 
   // Binalar
-  for (const b of LAYOUT_BUILDINGS) {
+  for (const b of opts.buildings ?? LAYOUT_BUILDINGS) {
     if (b.kind === "ARENA") continue;
     const w = Math.max(2.4, b.w * s);
     const d = Math.max(2.4, b.d * s);

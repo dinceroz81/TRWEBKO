@@ -3,6 +3,8 @@
  * burada yalnızca tip ve dünya sabitleri bulunur. İstemci bu değerleri yalnızca gösterim için okur.
  */
 
+import { MAP_EDITS, applySpawnEdits } from "./mapEdits";
+
 export interface MonsterLootEntry {
   itemNum: number;
   chancePct: number; // 0..100
@@ -38,7 +40,7 @@ export interface MonsterSpawn {
  * Yaratık doğma noktaları (Tümü Moradon şehir surlarının (r = 48m) DIŞINDADIR).
  * Şehir içi (r <= 50m) tam güvenli alandır; yaratıklar yalnızca dış av alanlarında doğar.
  */
-export const MONSTER_SPAWNS: readonly MonsterSpawn[] = [
+export const BASE_MONSTER_SPAWNS: readonly MonsterSpawn[] = [
   // 0. Moradon Kapı Çıkışları (Worm & Kecoon Başlangıç Alanları - r: 54-60m)
   { monsterId: "worm", x: 55, z: 2, count: 5 },       // Doğu Kapısı Solu - Toprak Solucanları
   { monsterId: "kecoon", x: 58, z: -10, count: 4 },   // Doğu Kapısı Sağı - Kecoon Çetesi
@@ -79,6 +81,8 @@ export const MONSTER_SPAWNS: readonly MonsterSpawn[] = [
   { monsterId: "spider", x: -72, z: -58, count: 3 },  // Tepe Mağarası Örümcekleri
 ];
 
+/** Admin düzenlemeleri (silinen/taşınan/eklenen slotlar) uygulanmış etkin doğma listesi. */
+export const MONSTER_SPAWNS: readonly MonsterSpawn[] = applySpawnEdits(BASE_MONSTER_SPAWNS, MAP_EDITS);
 
 /** Yerdeki ganimet kuralları (ms). */
 export const LOOT_CONFIG = {

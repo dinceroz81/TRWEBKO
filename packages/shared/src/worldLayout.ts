@@ -5,6 +5,8 @@
 // Bu dosya VERİdir (tasarım). Çarpışma/arazi/çizim bu veriyi okuyan modüllerin işidir.
 // =========================================================
 
+import { MAP_EDITS, applyBuildingEdits } from "./mapEdits";
+
 export const LAYOUT = {
   WORLD_HALF: 600, // dünya kare: x,z in [-600, 600]
   PLAYABLE_HALF: 560, // oynanabilir alan; ötesi dağ (görsel sınır + sunucu kenetleme)
@@ -117,7 +119,10 @@ const stalls: LayoutBuilding[] = [
 // Gereksiz evler kaldırıldı; Moradon sade, ferah ve kompakt bir merkez kasaba haline getirildi.
 const houses: LayoutBuilding[] = [];
 
-export const LAYOUT_BUILDINGS: readonly LayoutBuilding[] = [...specials, ...stalls, ...houses];
+/** Düzenlemeler uygulanmamış temel liste (admin düzenleyici bunun üstüne çalışır). */
+export const BASE_LAYOUT_BUILDINGS: readonly LayoutBuilding[] = [...specials, ...stalls, ...houses];
+
+export const LAYOUT_BUILDINGS: readonly LayoutBuilding[] = applyBuildingEdits(BASE_LAYOUT_BUILDINGS, MAP_EDITS);
 
 // --- Bölgeler (zone) -----------------------------------------------------------
 export interface LayoutZone {

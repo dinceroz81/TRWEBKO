@@ -8,10 +8,11 @@ import {
   Texture,
   VertexBuffer,
 } from "@babylonjs/core";
-import { LAYOUT, LAYOUT_DECOR, LAYOUT_LAKE, LAYOUT_ZONES, LayoutZone, getLayoutZone } from "@trwebko/shared";
+import { isHiddenSpot, LAYOUT, LAYOUT_DECOR, LAYOUT_LAKE, LAYOUT_ZONES, LayoutZone, getLayoutZone } from "@trwebko/shared";
 import { CullManager } from "./cull";
 import { axisRoadWeight, groundHeight, groundNormal } from "./heightFallback";
 import { BatchStats, Placement, Template, getProcTemplate, getTemplate, mergeColored, placementMatrix } from "./models";
+import { registerModelLabel } from "./modelLabels";
 import { sn, singleTemplate } from "./quaternius";
 import { Streamer, originMatrix } from "./streamer";
 import { rng } from "./noise";
@@ -185,8 +186,12 @@ export async function buildOutskirts(scene: Scene, cull: CullManager, stats: Bat
     stats.instances += tier.items.length;
     stats.meshes += 1;
   };
-  const addTier = (tag: string, tpl: Template, items: Array<{ x: number; z: number; m: ReturnType<typeof originMatrix> }>, minDist: number, maxDist: number) => {
+  const addTier = (tag: string, tpl: Template, allItems: Array<{ x: number; z: number; m: ReturnType<typeof originMatrix> }>, minDist: number, maxDist: number) => {
+    const items = allItems.filter((it) => !isHiddenSpot(it.x, it.z));
     const tier = { tpl, minDist, maxDist, items };
+    if (!/(_far|_mid)$|^rock_ai$/.test(tag)) {
+      for (const it of items) registerModelLabel(`${tpl.name} [${tpl.source}]`, it.x, it.m.m[13] + 2, it.z, 35);
+    }
     streamer.add(tag, tier);
     tally(tier);
   };

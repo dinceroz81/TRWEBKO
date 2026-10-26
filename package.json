@@ -20,6 +20,7 @@
     "office:add": "node ../agent-office/bin/agent-office.mjs add",
     "dev:server": "npm --workspace=@trwebko/server run dev",
     "dev:client": "npm --workspace=@trwebko/client run dev",
+    "dev:admin": "node tools/admin_server.mjs",
     "build": "npm --workspace=@trwebko/shared run build && npm --workspace=@trwebko/server run build && npm --workspace=@trwebko/client run build"
   }
 }

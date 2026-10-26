@@ -4,6 +4,7 @@ import { buildCity } from "./city";
 import { CullManager } from "./cull";
 import { groundHeight } from "./heightFallback";
 import { BatchStats } from "./models";
+import { installModelLabels } from "./modelLabels";
 import { buildLake, buildMountainRing, buildOutskirts } from "./outskirts";
 import { buildSky } from "./sky";
 import { Streamer } from "./streamer";
@@ -42,6 +43,7 @@ export function buildWorld(scene: Scene, _shadowGenerator?: ShadowGenerator, glo
   scene.fogMode = Scene.FOGMODE_EXP2;
   if (scene.activeCamera) scene.activeCamera.maxZ = 2600;
 
+  installModelLabels(scene);
   buildSky(scene);
   buildTerrain(scene);
   buildLake(scene);

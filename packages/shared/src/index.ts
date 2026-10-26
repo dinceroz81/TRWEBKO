@@ -5,6 +5,8 @@
  */
 
 export * from "./monsters";
+export { EMPTY_MAP_EDITS, applyBuildingEdits, applySpawnEdits, isHiddenSpot, MAP_EDITS } from "./mapEdits";
+export type { MapEdits } from "./mapEdits";
 export * from "./progression";
 export * from "./world";
 export * from "./currency";
