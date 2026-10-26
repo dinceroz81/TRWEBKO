@@ -12,7 +12,7 @@ Bu proje **Antigravity IDE** ve **Claude Code** tarafından ortaklaşa geliştir
 - **GPU:** NVIDIA GeForce RTX 5060 Ti (16 GB VRAM)
 - **Yerel LLM (Ollama):** `C:\Users\dince\AppData\Local\Programs\Ollama\ollama.exe`
   - **API Adresi:** `http://127.0.0.1:11434`
-  - **Kurulu Model:** `qwen2.5:7b`
+  - **Kurulu Modeller (26.10.2026'da Ollama yeniden kuruldu):** `qwen2.5:3b` ve ofis ajanının kullandığı `ofis-yerel` (3b, bağlam 8192). Oyun içi NPC sohbeti (`OllamaService.ts`) hâlâ `qwen2.5:7b` ister; o model kurulu değil (ComfyUI ile aynı GPU'yu paylaştığı için bilerek indirilmedi) — gerekirse `ollama pull qwen2.5:7b`.
   - Oyun içi NPC diyalogları (`server/src/ai/OllamaService.ts`) ve veritabanı/tablo üretimi (`tools/ko-ai-generator.ts`) için yerel model kullanılır.
 
 ## 3. Hızlı Komutlar

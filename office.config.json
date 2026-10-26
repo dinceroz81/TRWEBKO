@@ -5,7 +5,25 @@
     { "id": "claude", "name": "Claude Code", "role": "Baş denetçi & mimar", "capabilities": ["code", "review", "architecture"], "runner": "manual" },
     { "id": "antigravity", "name": "Antigravity (Gemini)", "role": "Oyun motoru & istemci mimarı", "capabilities": ["code", "client", "3d"], "runner": "manual" },
     { "id": "deepseek", "name": "DeepSeek", "role": "Kodlama işçisi (sunucu mantığı, testler)", "capabilities": ["code", "server"], "runner": "manual" },
-    { "id": "comfyui", "name": "ComfyUI (RTX 5060 Ti)", "role": "2D/3D varlık fabrikası", "capabilities": ["art"], "runner": "manual" }
+    { "id": "comfyui", "name": "ComfyUI (RTX 5060 Ti)", "role": "2D/3D varlık fabrikası", "capabilities": ["art"], "runner": "manual" },
+    {
+      "id": "yerel-llm", "name": "Yerel model (qwen2.5:3b)", "role": "Basit içerik/metin işleri (NPC diyalogları, ipuçları, lore)",
+      "capabilities": ["content"], "runner": "openai-compat", "workspace": "worktree", "maxConcurrent": 1,
+      "resources": ["gpu"],
+      "options": {
+        "baseUrl": "http://127.0.0.1:11434/v1", "model": "ofis-yerel",
+        "maxTokens": 2000, "maxPromptChars": 9000, "timeoutMinutes": 10, "unloadAfter": true
+      }
+    },
+    {
+      "id": "groq", "name": "Groq (gpt-oss-120b, ücretsiz)", "role": "Hızlı yardımcı: küçük kod/metin görevleri. Yalnızca kendisine atanan ya da docs/quick-code etiketli görevleri alır",
+      "capabilities": ["docs", "quick-code"], "runner": "openai-compat", "workspace": "worktree", "maxConcurrent": 1,
+      "cooldownSeconds": 60, "budget": { "dailyRequests": 800 },
+      "options": {
+        "baseUrl": "https://api.groq.com/openai/v1", "model": "openai/gpt-oss-120b", "apiKeyEnv": "GROQ_API_KEY",
+        "maxTokens": 3500, "maxPromptChars": 12000, "timeoutMinutes": 5, "maxRetryWaitSeconds": 60
+      }
+    }
   ],
   "workflow": { "requireApproval": true, "requireReview": false, "staleMinutes": 30 },
   "verify": {
@@ -18,7 +36,8 @@
     { "key": "comfyui", "name": "ComfyUI", "port": 8000 },
     { "key": "ollama", "name": "Ollama", "port": 11434 }
   ],
-  "dispatcher": { "enabled": false, "pollSeconds": 10 },
+  "dispatcher": { "enabled": true, "pollSeconds": 10 },
+  "gpu": { "comfyUrl": "http://127.0.0.1:8000", "minFreeMb": 3500 },
   "git": { "baseBranch": "main", "linkDirs": ["node_modules", "client/node_modules", "server/node_modules"] },
   "telegram": { "enabled": false, "muteFile": "tools/.notify_muted" }
 }
