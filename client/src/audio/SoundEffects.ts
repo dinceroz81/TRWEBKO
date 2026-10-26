@@ -8,6 +8,31 @@
 export class SoundEffects {
   private ctx: AudioContext | null = null;
   public muted = false;
+  private master: GainNode | null = null;
+  /** 0..1 ayar çarpanları (Ayarlar menüsü [O]) */
+  private masterVol = 0.8;
+  private sfxVol = 0.9;
+  /** Ortam/şehir sesi çarpanı; ortam sesleri eklenince okunur (şu an prosedürel ortam sesi yok). */
+  public ambientVolume = 0.7;
+
+  /** Tüm efektlerin geçtiği ortak ses düğümü: genel × efekt ses seviyesi. */
+  private output(ctx: AudioContext): AudioNode {
+    if (!this.master) {
+      this.master = ctx.createGain();
+      this.master.connect(ctx.destination);
+    }
+    this.master.gain.value = this.masterVol * this.sfxVol;
+    return this.master;
+  }
+
+  /** Ayar yüzdeleri 0..100. */
+  public setVolumes(master: number, sfx: number, ambient: number): void {
+    const c = (v: number) => Math.min(1, Math.max(0, v / 100));
+    this.masterVol = c(master);
+    this.sfxVol = c(sfx);
+    this.ambientVolume = c(ambient) * this.masterVol;
+    if (this.master) this.master.gain.value = this.masterVol * this.sfxVol;
+  }
 
   private ensureCtx(): AudioContext | null {
     if (this.muted) return null;
@@ -40,7 +65,7 @@ export class SoundEffects {
     osc.frequency.exponentialRampToValueAtTime(920, now + 0.06);
     gain.gain.setValueAtTime(0.08, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-    osc.connect(gain).connect(ctx.destination);
+    osc.connect(gain).connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.07);
   }
@@ -58,7 +83,7 @@ export class SoundEffects {
     osc.frequency.exponentialRampToValueAtTime(90, now + 0.14);
     gain.gain.setValueAtTime(0.09, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-    osc.connect(gain).connect(ctx.destination);
+    osc.connect(gain).connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.15);
   }
@@ -75,7 +100,7 @@ export class SoundEffects {
     osc.frequency.exponentialRampToValueAtTime(42, now + (crit ? 0.22 : 0.12));
     gain.gain.setValueAtTime(crit ? 0.18 : 0.11, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + (crit ? 0.23 : 0.13));
-    osc.connect(gain).connect(ctx.destination);
+    osc.connect(gain).connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + (crit ? 0.23 : 0.13));
   }
@@ -94,7 +119,7 @@ export class SoundEffects {
       osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + idx * 0.05 + 0.14);
       gain.gain.setValueAtTime(0.08, now + idx * 0.05);
       gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.15);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(this.output(ctx));
       osc.start(now + idx * 0.05);
       osc.stop(now + idx * 0.05 + 0.15);
     });
@@ -114,7 +139,7 @@ export class SoundEffects {
         osc.frequency.setValueAtTime(freq, now + i * 0.08);
         gain.gain.setValueAtTime(0.12, now + i * 0.08);
         gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
-        osc.connect(gain).connect(ctx.destination);
+        osc.connect(gain).connect(this.output(ctx));
         osc.start(now + i * 0.08);
         osc.stop(now + i * 0.08 + 0.25);
       });
@@ -126,7 +151,7 @@ export class SoundEffects {
       osc.frequency.linearRampToValueAtTime(65, now + 0.35);
       gain.gain.setValueAtTime(0.14, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(this.output(ctx));
       osc.start(now);
       osc.stop(now + 0.36);
     }
@@ -144,7 +169,7 @@ export class SoundEffects {
     bassOsc.frequency.setValueAtTime(146.83, now);
     bassGain.gain.setValueAtTime(0.08, now);
     bassGain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-    bassOsc.connect(bassGain).connect(ctx.destination);
+    bassOsc.connect(bassGain).connect(this.output(ctx));
     bassOsc.start(now);
     bassOsc.stop(now + 1.2);
 
@@ -158,7 +183,7 @@ export class SoundEffects {
       osc.frequency.setValueAtTime(freq, startT);
       gain.gain.setValueAtTime(0.09, startT);
       gain.gain.exponentialRampToValueAtTime(0.001, startT + 0.85);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(this.output(ctx));
       osc.start(startT);
       osc.stop(startT + 0.86);
     });
@@ -176,7 +201,7 @@ export class SoundEffects {
     osc.frequency.exponentialRampToValueAtTime(180, now + 0.16);
     gain.gain.setValueAtTime(0.06, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-    osc.connect(gain).connect(ctx.destination);
+    osc.connect(gain).connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.18);
   }
@@ -193,7 +218,7 @@ export class SoundEffects {
     osc.frequency.exponentialRampToValueAtTime(110, now + 0.12);
     gain.gain.setValueAtTime(0.05, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-    osc.connect(gain).connect(ctx.destination);
+    osc.connect(gain).connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.14);
   }
@@ -221,7 +246,7 @@ export class SoundEffects {
       osc.frequency.setValueAtTime(n.f, startT);
       gain.gain.setValueAtTime(0.12, startT);
       gain.gain.exponentialRampToValueAtTime(0.001, startT + n.d + 0.08);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(this.output(ctx));
       osc.start(startT);
       osc.stop(startT + n.d + 0.09);
       offset += n.d;
@@ -240,7 +265,7 @@ export class SoundEffects {
     osc.frequency.exponentialRampToValueAtTime(240, now + 0.04);
     gain.gain.setValueAtTime(0.07, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-    osc.connect(gain).connect(ctx.destination);
+    osc.connect(gain).connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.05);
   }

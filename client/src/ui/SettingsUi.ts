@@ -227,7 +227,8 @@ export class SettingsUi {
 
     // Kısayol: [O] veya ESC
     window.addEventListener("keydown", (e) => {
-      if (e.target instanceof HTMLInputElement || e.repeat) return;
+      if (e.repeat || document.body.dataset.adminOpen) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
       if (e.key.toLowerCase() === "o") {
         this.toggle();
       } else if (e.key === "Escape" && this.modal.classList.contains("open")) {
@@ -278,7 +279,8 @@ export class SettingsUi {
       </div>
 
       <div class="settings-footer">
-        <button class="settings-save-btn" id="st-save">Kaydet ve Kapat</button>
+        <button class="settings-opt-btn" id="st-reset" title="Tüm ayarları varsayılana döndür">Varsayılana dön</button>
+        <button class="settings-save-btn" id="st-save">Kapat</button>
       </div>
     `;
 
@@ -302,8 +304,20 @@ export class SettingsUi {
       btn.addEventListener("click", (e) => {
         const gfx = (e.currentTarget as HTMLElement).dataset.gfx as SettingsData["graphics"];
         this.settings.graphics = gfx;
+        this.save(); // canlı uygula
         this.render();
       });
+    });
+
+    // FPS göstergesi
+    this.modal.querySelector("#st-chk-fps")?.addEventListener("change", (e) => {
+      this.settings.showFps = (e.currentTarget as HTMLInputElement).checked;
+      this.save();
+    });
+    this.modal.querySelector("#st-reset")?.addEventListener("click", () => {
+      this.settings = { ...DEFAULT_SETTINGS };
+      this.save();
+      this.render();
     });
 
     // Ses Kaydırıcıları
@@ -313,6 +327,7 @@ export class SettingsUi {
         this.settings.masterVolume = parseInt(masterSlider.value, 10);
         const valEl = this.modal.querySelector("#st-val-master");
         if (valEl) valEl.textContent = `%${this.settings.masterVolume}`;
+        this.save(); // canlı uygula
       });
     }
 
@@ -322,6 +337,7 @@ export class SettingsUi {
         this.settings.sfxVolume = parseInt(sfxSlider.value, 10);
         const valEl = this.modal.querySelector("#st-val-sfx");
         if (valEl) valEl.textContent = `%${this.settings.sfxVolume}`;
+        this.save(); // canlı uygula
       });
     }
 
@@ -331,6 +347,7 @@ export class SettingsUi {
         this.settings.musicVolume = parseInt(musicSlider.value, 10);
         const valEl = this.modal.querySelector("#st-val-music");
         if (valEl) valEl.textContent = `%${this.settings.musicVolume}`;
+        this.save(); // canlı uygula
       });
     }
   }
@@ -376,7 +393,7 @@ export class SettingsUi {
         </div>
 
         <div class="settings-row">
-          <label>Ortam ve Şehir Sesi:</label>
+          <label>Müzik:</label>
           <div style="display:flex;align-items:center;gap:8px;">
             <input type="range" class="settings-slider" id="st-slider-music" min="0" max="100" value="${this.settings.musicVolume}" />
             <span id="st-val-music" style="width:36px;font-size:11px;color:#ffd700;">%${this.settings.musicVolume}</span>

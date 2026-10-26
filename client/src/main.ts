@@ -15,11 +15,18 @@ import { WorldMapUi } from "./ui/WorldMapUi";
 import { ZoneBannerUi } from "./ui/ZoneBannerUi";
 import { AuthPanel } from "./ui/AuthPanel";
 import { SettingsUi } from "./ui/SettingsUi";
+import { MusicPlayer, ZONE_TRACK } from "./audio/MusicPlayer";
 
 const canvas = document.getElementById("renderCanvas") as HTMLCanvasElement;
 const arena = new ArenaScene(canvas);
 const net = new NetworkClient();
 const sfx = new SoundEffects();
+const music = new MusicPlayer();
+music.play("login"); // giriş ekranı müziği; girişten sonra bölgeye göre değişir
+function updateMusic(): void {
+  const me = latestWorldPlayers.find((p) => p.id === net.playerId);
+  music.play(me ? (ZONE_TRACK[getLayoutZone(me.position.x, me.position.z).id] ?? "fields") : "login");
+}
 const minimap = new MinimapUi();
 const zoneBannerUi = new ZoneBannerUi(() => sfx.playZoneDiscovery());
 const worldMapUi = new WorldMapUi({
@@ -45,6 +52,7 @@ const settingsUi = new SettingsUi((data) => {
     arena.render.setQuality(data.graphics === "LOW" ? "low" : data.graphics === "MEDIUM" ? "medium" : "high");
   }
   sfx.setVolumes(data.masterVolume, data.sfxVolume, data.musicVolume);
+  music.setVolume(data.masterVolume, data.musicVolume);
   fpsEl.style.display = data.showFps ? "block" : "none";
 });
 
@@ -339,7 +347,8 @@ window.addEventListener("keydown", (e) => {
     net.sendSelectTarget("NEAREST");
   } else if (((e.ctrlKey || e.metaKey) && k === "m") || (k === "n" && !e.repeat)) {
     const muted = sfx.toggleMute();
-    appendChat(`[Ses]: Ses efektleri ${muted ? "kapatıldı" : "açıldı"} (N / Ctrl+M).`, "chat-sys");
+    if (music.muted !== muted) music.toggleMute();
+    appendChat(`[Ses]: Ses efektleri ve müzik ${muted ? "kapatıldı" : "açıldı"} (N / Ctrl+M).`, "chat-sys");
   } else if (k === "m" && !e.repeat && !e.ctrlKey && !e.metaKey) {
     worldMapUi.toggle();
   } else if (k === "escape") {
@@ -432,6 +441,7 @@ net.onPacket((packet) => {
       net.requestInventory();
       net.sendRequestBank();
       latestWorldPlayers = packet.players;
+      updateMusic();
       arena.syncWorldState(packet.playerId, packet.players);
       minimap.render(packet.playerId, currentTargetId, packet.players);
       updateTargetHud();
@@ -454,6 +464,7 @@ net.onPacket((packet) => {
 
     case "WORLD_STATE": {
       latestWorldPlayers = packet.players;
+      updateMusic();
       arena.syncWorldState(net.playerId, packet.players);
       minimap.render(net.playerId, currentTargetId, packet.players);
       const me = packet.players.find((p) => p.id === net.playerId);
