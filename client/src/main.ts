@@ -570,6 +570,9 @@ net.onPacket((packet) => {
 
     case "LOOT_RESULT": {
       appendChat(`[Ganimet]: ${packet.message}`, packet.success ? "chat-npc" : "chat-sys");
+      if (packet.success) {
+        sfx.playTargetLock();
+      }
       break;
     }
 

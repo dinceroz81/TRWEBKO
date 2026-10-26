@@ -127,6 +127,8 @@ interface Monster {
   idleUntil: number;
   wanderX: number;
   wanderZ: number;
+  wanderUntil: number;
+  patrolStep: number;
   diedAt: number;
   respawnAt: number;
   threat: Map<string, number>;
@@ -179,13 +181,14 @@ export class MonsterManager {
     this.monsters.set(id, {
       state, def, spawnX: state.position.x, spawnZ: state.position.z, ai: "IDLE", targetId: null,
       nextAttackAt: 0, idleUntil: this.clock() + this.idleTime(), wanderX: x, wanderZ: z,
+      wanderUntil: 0, patrolStep: Math.floor(this.rng() * 4),
       diedAt: 0, respawnAt: 0, threat: new Map(),
     });
     return state;
   }
 
   private idleTime(): number {
-    return 2000 + this.rng() * 3000;
+    return 3000 + this.rng() * 3500;
   }
 
   /** Dünya durumuna girecek yaratıklar (cesetler kısa süre sonra düşer). */
@@ -279,8 +282,12 @@ export class MonsterManager {
         }
         if (m.ai === "IDLE") {
           if (now >= m.idleUntil && m.def.wanderRadius > 0) {
-            const a = this.rng() * Math.PI * 2;
-            const r = this.rng() * m.def.wanderRadius;
+            // Doğma noktası etrafında 4 adımlı yumuşak devriye rotası
+            m.patrolStep = (m.patrolStep + 1) % 4;
+            const baseAngle = (m.patrolStep / 4) * Math.PI * 2;
+            const variance = (this.rng() - 0.5) * 0.9;
+            const a = baseAngle + variance;
+            const r = 1.2 + this.rng() * (m.def.wanderRadius - 1.2);
             let wx = m.spawnX + Math.cos(a) * r;
             let wz = m.spawnZ + Math.sin(a) * r;
             if (isOutdoorMob(m.spawnX, m.spawnZ)) {
@@ -293,9 +300,13 @@ export class MonsterManager {
             }
             m.wanderX = wx;
             m.wanderZ = wz;
+            m.wanderUntil = now + 7000; // En fazla 7 sn devriye adımı sürsün
             m.ai = "WANDER";
           }
-        } else if (this.moveToward(m, m.wanderX, m.wanderZ, m.def.moveSpeed * WANDER_SPEED_MULT, dt) <= ARRIVE_DIST) {
+        } else if (
+          now >= m.wanderUntil ||
+          this.moveToward(m, m.wanderX, m.wanderZ, m.def.moveSpeed * WANDER_SPEED_MULT, dt) <= ARRIVE_DIST
+        ) {
           m.ai = "IDLE";
           m.idleUntil = now + this.idleTime();
         }

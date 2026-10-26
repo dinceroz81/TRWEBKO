@@ -52,11 +52,15 @@
       "loot": [
         {
           "itemNum": 111210001,
-          "chancePct": 6
+          "chancePct": 5
         },
         {
           "itemNum": 111150001,
-          "chancePct": 6
+          "chancePct": 5
+        },
+        {
+          "itemNum": 379021000,
+          "chancePct": 1
         }
       ]
     },
@@ -117,6 +121,10 @@
         {
           "itemNum": 111210002,
           "chancePct": 4
+        },
+        {
+          "itemNum": 379021000,
+          "chancePct": 1.8
         }
       ]
     },
@@ -149,8 +157,12 @@
           "chancePct": 3
         },
         {
+          "itemNum": 168210001,
+          "chancePct": 3
+        },
+        {
           "itemNum": 379021000,
-          "chancePct": 1.2
+          "chancePct": 2
         }
       ]
     },
@@ -179,8 +191,16 @@
           "chancePct": 5
         },
         {
+          "itemNum": 156210001,
+          "chancePct": 3
+        },
+        {
+          "itemNum": 111210001,
+          "chancePct": 3
+        },
+        {
           "itemNum": 379021000,
-          "chancePct": 1.5
+          "chancePct": 2.5
         }
       ]
     },
@@ -209,8 +229,12 @@
           "chancePct": 4
         },
         {
+          "itemNum": 111210002,
+          "chancePct": 4
+        },
+        {
           "itemNum": 379021000,
-          "chancePct": 2.5
+          "chancePct": 3.5
         }
       ]
     },
@@ -236,15 +260,23 @@
       "loot": [
         {
           "itemNum": 156210003,
+          "chancePct": 4
+        },
+        {
+          "itemNum": 111210003,
+          "chancePct": 4
+        },
+        {
+          "itemNum": 168210002,
           "chancePct": 3
         },
         {
           "itemNum": 379021000,
-          "chancePct": 4
+          "chancePct": 6
         },
         {
           "itemNum": 700002000,
-          "chancePct": 0.5
+          "chancePct": 1
         }
       ]
     }

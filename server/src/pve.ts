@@ -118,8 +118,33 @@ export class Pve {
   }
 
   private drop(d: MonsterDeath, ownerId: string | null): void {
-    this.loot.dropFrom(d.def, d.monster.position.x, d.monster.position.z, ownerId);
+    const dropped = this.loot.dropFrom(d.def, d.monster.position.x, d.monster.position.z, ownerId);
     this.host.broadcast({ type: "LOOT_STATE", loot: this.loot.view() });
+
+    // Nadir ganimet düştüğünde sistem sohbet duyurusu (Shard, Raptor, Iron Bow, BUS, Trina)
+    for (const item of dropped) {
+      if (item.kind === "ITEM" && item.itemNum) {
+        const isRare =
+          item.itemNum === 379021000 || // BUS
+          item.itemNum === 700002000 || // Trina
+          item.name.includes("Shard") ||
+          item.name.includes("Raptor") ||
+          item.name.includes("Iron Bow");
+        if (isRare) {
+          const owner = ownerId ? this.host.getPlayer(ownerId)?.state.name : null;
+          const msg = owner
+            ? `[Ganimet]: 🌟 ${owner}, ${d.def.name} yaratığından [${item.name}] düşürdü!`
+            : `[Ganimet]: 🌟 ${d.def.name} katledildi ve yere [${item.name}] düştü!`;
+          this.host.broadcast({
+            type: "CHAT_MESSAGE",
+            senderId: "SERVER",
+            senderName: "Sistem",
+            text: msg,
+            channel: "SYSTEM",
+          });
+        }
+      }
+    }
   }
 
   /** Bağımsız hız sınırı + şema doğrulaması. Geçersiz/aşırı paket sessizce düşer (O6/O7). */
