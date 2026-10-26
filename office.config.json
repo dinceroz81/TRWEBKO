@@ -2,12 +2,21 @@
   "project": "TRWEBKO",
   "server": { "host": "127.0.0.1", "port": 3333 },
   "agents": [
-    { "id": "claude", "name": "Claude Code", "role": "Baş denetçi & mimar", "capabilities": ["code", "review", "architecture"], "runner": "manual" },
-    { "id": "antigravity", "name": "Antigravity (Gemini)", "role": "Oyun motoru & istemci mimarı", "capabilities": ["code", "client", "3d"], "runner": "manual" },
+    {
+      "id": "claude", "name": "Claude Code", "role": "Baş denetçi & mimar", "capabilities": ["code", "review", "architecture"], "runner": "manual",
+      "wake": { "enabled": false, "command": "claude -p --permission-mode acceptEdits \"%OFFICE_WAKE_PROMPT%\"", "cooldownMinutes": 30, "maxPerHour": 2 }
+    },
+    {
+      "id": "antigravity", "name": "Antigravity (Gemini)", "role": "Oyun motoru & istemci mimarı", "capabilities": ["code", "client", "3d"], "runner": "manual",
+      "wake": {
+        "command": "\"C:\\Users\\dince\\AppData\\Local\\Programs\\Antigravity IDE\\bin\\antigravity-ide.cmd\" chat --mode agent --reuse-window \"%OFFICE_WAKE_PROMPT%\"",
+        "cooldownMinutes": 10, "maxPerHour": 4
+      }
+    },
     {
       "id": "deepseek", "name": "DeepSeek", "role": "Kodlama işçisi (sunucu mantığı, testler, dokümanlar)",
       "capabilities": ["code", "server", "docs"], "runner": "openai-compat", "workspace": "worktree", "maxConcurrent": 1,
-      "budget": { "dailyRequests": 150 },
+      "budget": { "dailyRequests": 300 },
       "options": {
         "baseUrl": "https://api.deepseek.com", "model": "deepseek-flash", "apiKeyEnv": "DEEPSEEK_API_KEY",
         "maxTokens": 8000, "maxPromptChars": 90000, "timeoutMinutes": 10
@@ -63,8 +72,9 @@
     { "key": "ollama", "name": "Ollama", "port": 11434 }
   ],
   "dispatcher": { "enabled": true, "pollSeconds": 10 },
+  "manager": { "enabled": true, "intervalSeconds": 30, "baseUrl": "http://127.0.0.1:11434/v1", "model": "ofis-mudur-cpu", "timeoutSeconds": 30, "gpu": false },
   "supervisor": { "enabled": true, "assign": true, "includeManual": true, "intervalSeconds": 30, "waitingMinutes": 10, "approvalMinutes": 30, "renotifyMinutes": 60 },
-  "gpu": { "comfyUrl": "http://127.0.0.1:8000", "minFreeMb": 3500 },
+  "gpu": { "comfyUrl": "http://127.0.0.1:8000", "minFreeMb": 2800 },
   "git": { "baseBranch": "main", "linkDirs": ["node_modules", "client/node_modules", "server/node_modules"] },
   "telegram": { "enabled": false, "muteFile": "tools/.notify_muted" }
 }
